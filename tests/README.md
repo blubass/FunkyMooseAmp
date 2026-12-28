@@ -143,3 +143,19 @@ REAPER 7.86 actual VST3 checks and 26 passing native renders are separate from
 CTest. See [host reproduction](host/README.md),
 [architecture and limits](../docs/DAW_TRACKING_2026-12-28.md) and
 [full records](../docs/verification/2026-12-28-daw-tracking/).
+
+
+## Cubase preflight follow-up (2026-12-28)
+
+Current root CTest: 5/5 passed, exit 0. Engine references now explicitly include
+32-sample blocks; LiveMode also tests a recording-only playhead flag. Optional
+`FunkyMooseLiveTests --small-buffers` measures per-call median/P99/P99.9/max at
+stereo 48kHz and 32/64/128 samples for both modes, with finite output and stable
+latency/recording deferral assertions. Run it separately from CTest. Its functional
+exit code is not a timing pass and its ordinary test thread does not measure host
+xruns. Some measured wall-clock intervals exceeded nominal budgets.
+
+Actual Cubase recording/PDC/DI/bypass validation remains blocked by native app
+control after initial synthetic 32-sample monitoring setup. See
+[explicit status and recovery](../docs/CUBASE_MONITORING_2026-12-28.md) and
+[records](../docs/verification/2026-12-28-cubase-preflight/).

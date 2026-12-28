@@ -65,7 +65,7 @@ void dryPath(double rate, int inputs, int outputs, int mode, bool live = false) 
   heapRequests = 0;
   int offset = 0, index = 0;
   bool stableLatency = true;
-  const int sizes[] = {0, 1, 7, 64, 127, 512, 2048};
+  const int sizes[] = {0, 1, 7, 32, 64, 127, 512, 2048};
   while (offset < 14000) {
     const int n = sizes[index++ % 7];
     // Alternate effects while fully dry: no latency jump or stale DI is allowed.

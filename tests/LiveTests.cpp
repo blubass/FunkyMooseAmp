@@ -208,13 +208,66 @@ void aliasRejection() {
 }
 
 struct TestPlayHead : juce::AudioPlayHead {
-  bool playing = false;
+  bool playing = false, recording = false;
   juce::Optional<PositionInfo> getPosition() const override {
     PositionInfo info;
     info.setIsPlaying(playing);
+    info.setIsRecording(recording);
     return info;
   }
 };
+
+// A direct-processor timing probe on an ordinary test thread. These statistics
+// are not Cubase audio-device deadlines, xruns, or realtime scheduling evidence.
+void smallBufferProbe() {
+  constexpr int measuredBlocks = 10000;
+  for (int size : {32, 64, 128}) {
+    for (bool live : {true, false}) {
+      FunkyMooseAudioProcessor p;
+      setup(p, live, 2, 50.0f);
+      parameter(p, "octOn", 1.0f);
+      parameter(p, "octMix", 35.0f);
+      p.setRateAndBufferSizeDetails(48000.0, size);
+      p.prepareToPlay(48000.0, size);
+      TestPlayHead transport;
+      transport.recording = true;
+      p.setPlayHead(&transport);
+      juce::AudioBuffer<float> buffer(2, size);
+      juce::MidiBuffer midi;
+      std::vector<double> elapsed(measuredBlocks);
+      bool finite = true;
+      for (int block = -500; block < measuredBlocks; ++block) {
+        for (int i = 0; i < size; ++i) {
+          const double phase = (block + 500.0) * size + i;
+          const float input = (float)(0.12 * std::sin(phase * 55.0 * juce::MathConstants<double>::twoPi / 48000.0)
+                           + 0.06 * std::sin(phase * 110.0 * juce::MathConstants<double>::twoPi / 48000.0));
+          buffer.setSample(0, i, input);
+          buffer.setSample(1, i, input * 0.93f);
+        }
+        const auto start = juce::Time::getHighResolutionTicks();
+        p.processBlock(buffer, midi);
+        const auto end = juce::Time::getHighResolutionTicks();
+        if (block >= 0)
+          elapsed[(size_t)block] = juce::Time::highResolutionTicksToSeconds(end - start) * 1.0e6;
+        for (int ch = 0; ch < 2; ++ch)
+          for (int i = 0; i < size; ++i) finite &= std::isfinite(buffer.getSample(ch, i));
+      }
+      const double budget = size / 48000.0 * 1.0e6;
+      const auto over = std::count_if(elapsed.begin(), elapsed.end(), [budget](double t) { return t > budget; });
+      std::sort(elapsed.begin(), elapsed.end());
+      std::cout << (live ? "Live" : "Studio") << " rate=48000 block=" << size
+                << " blocks=" << measuredBlocks << " median-us=" << elapsed[5000]
+                << " p99-us=" << elapsed[9899] << " p99.9-us=" << elapsed[9989]
+                << " max-us=" << elapsed.back() << " nominal-budget-us=" << budget
+                << " over-budget=" << over << '\n';
+      check(finite && p.getLatencySamples() == (live ? 18 : 1036),
+            "Small-buffer recording-flag probe stays finite with stable latency");
+      p.requestLiveMode(!live);
+      check(!p.applyPendingProcessingMode(), "Small-buffer recording flag defers reconfiguration");
+      p.setPlayHead(nullptr);
+    }
+  }
+}
 
 void modesAndState() {
   FunkyMooseAudioProcessor p;
@@ -235,6 +288,11 @@ void modesAndState() {
   check(!p.applyPendingProcessingMode() && p.getLatencySamples() == 18,
         "Mode change is deferred during playback");
   playhead.playing = false;
+  playhead.recording = true;
+  p.processBlock(empty, midi);
+  check(!p.applyPendingProcessingMode() && p.getLatencySamples() == 18,
+        "Recording-only transport state also defers mode changes");
+  playhead.recording = false;
   p.processBlock(empty, midi);
   check(p.applyPendingProcessingMode() && !p.isLiveMode() && p.getLatencySamples() == 1036,
         "Stopped transport applies Studio and updates latency");
@@ -270,6 +328,10 @@ int main(int argc, char** argv) {
               << "Mean block time incl. identical input fill: Live=" << live[1] << " us; Studio=" << studio[1]
               << " us; ratio=" << live[1] / studio[1] << '\n';
     return 0;
+  }
+  if (argc == 2 && juce::String(argv[1]) == "--small-buffers") {
+    smallBufferProbe();
+    return failures == 0 ? 0 : 1;
   }
   modesAndState();
   aliasRejection();

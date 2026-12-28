@@ -4,6 +4,77 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — 2026-12-28 — Cubase preflight; host matrix blocked
+
+Request: test recording monitoring at small buffers, mode latency, DI blend and
+bypass in Cubase and repair reproducible problems. This host task remains open.
+
+History reconciliation
+- Baseline `6b8ef7452259b4eef95b682142a877c3fa946d1c`: complete 109-file
+  GitHub/local tree/blob match; all 30 known history/docs/verification text files
+  independently read back and matched by contents/SHA-256 before project changes.
+- Separate internal FunkyMoose history and other-machine mirrors remain
+  unidentified/unverified. Existing entries are preserved; no global sync claim.
+
+Observed setup and blocker
+- Started Cubase Pro 16.0.10.208 arm64 with a separate empty project under
+  /private/tmp/fm-cubase-check; no existing music project opened.
+- Added the already verified development VST3 to the previously absent user VST3
+  directory, recording per-file SHA-256 and verifying signature. No existing
+  plugin replaced. Cubase scanned one new effect and loaded FunkyMoose.
+- Project 48kHz, built-in CoreAudio 5.3.0.2, original 128-sample buffer changed
+  to 32 and read back. A 64-sample option exists but was not tested.
+- Input-bus TestGenerator: 50Hz sine, -18dB, INPUT GAIN OFF. Record-armed mono
+  amp track monitored this synthetic signal; input -18dB / track about -28.1dB
+  and orange monitor state observed. Stereo Out fader lowered to -infinity;
+  system volume unchanged. Plugin UI reports LIVE 0.38ms, not a host PDC measure.
+- Native app control failed repeatedly, ending with discovery timeout for all
+  native apps. User asked to reconnect computer control. Read-only stack sample
+  shows Cubase main-loop and BAIOS/JUCE/FunkyMoose callback activity; no proven
+  plugin deadlock or xrun cause. Do not repair based on that unconfirmed link.
+- Cubase remains open, project unsaved, temporary user plugin installed, buffer
+  still 32 (128 restoration pending), output fader down. The observed empty
+  preallocated WAV is not a successful recording. Remaining capture/64/PDC/DI/
+  bypass/CDC/ASIO-Guard/overload tests are explicitly open.
+
+Independent regression work and verification
+- Added explicit 32-sample engine reference/allocation cases, recording-only
+  playhead deferral case, and optional --small-buffers timing/finite/latency probe.
+  Production DSP, parameter IDs and plugin binaries unchanged; no speculative fix.
+- Current test targets built, exit 0; CTest 5/5 passed, exit 0.
+  The optional probe also passes functional assertions for both modes at stereo
+  48kHz, 32/64/128 samples and 10000 calls per case with active octave/amp/drive/
+  comp/Punch/cab, global 50% mix and recording flag.
+- Final Live P99.9 times 232.92/423.79/608.17us for 32/64/128. Wallclock maxima
+  1782.83/4384.00/1620.92us; one over-budget interval each at 32 and 64.
+  Ordinary non-realtime test thread, Cubase running in background: no Cubase
+  xrun claim and no bounded scheduling guarantee. Cause unresolved. Initial
+  run overlapped CTest; it is retained separately, not silently discarded.
+- Added docs/CUBASE_MONITORING_2026-12-28.md and complete focused verification
+  records. Full machine stack source stays local; task excerpts and source hash
+  are published. No new release or packaged production binary.
+
+Requirements review
+- Cubase loading and initial synthetic monitoring are observed. Requested full
+  host validation and possible fixes remain incomplete due to the concrete tool
+  blocker; processor tests do not substitute for them.
+
+Code-quality review
+- Test-only edits preserve production behavior. Timing collection, vector sorting
+  and output checks stay outside the measured production callback; timing is not
+  used as a flaky CTest gate. Existing allocation/timing suites continue passing.
+
+Was hätte ich besser machen können?
+- Save a named test project and capture an early short print before building a
+  larger GUI-only workflow. With intermittent app control, that preserves a
+  recoverable host checkpoint. Also serialize benchmarks against regression runs
+  from the first measurement to separate scheduling contention from DSP cost.
+
+Known repository copies are reconciled again after push using independent full
+file-list/blob and SHA-256 readback. The missing internal source remains open.
+
+---
+
 ## Unreleased — 2026-12-28 — REAPER host checks and harmonic-safe Live tracking
 
 Request: test Live mode in a DAW, especially latency switching, DI blend and
