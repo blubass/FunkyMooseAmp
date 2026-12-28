@@ -1,5 +1,11 @@
 # Cubase-Monitoring: erreichter Prüfstand, noch keine Freigabe
 
+**Historischer Vorlauf.** Der spätere Wiederverbindungsversuch hat das Projekt
+gespeichert, Eingangsaufnahmen bei 32/64 Samples ermöglicht und den Puffer auf
+128 zurückgestellt. Aktueller Befund und verbleibende Grenzen:
+[Fortsetzung](CUBASE_MONITORING_RESUME_2026-12-28.md). Der folgende damalige
+Prüfstand bleibt als Historie erhalten.
+
 Basis: `6b8ef7452259b4eef95b682142a877c3fa946d1c`, JUCE 8.0.10.
 **Die angeforderte Cubase-Prüfung ist nicht abgeschlossen.** Die native
 App-Steuerung fiel nach dem Aufbau des Monitorpfads aus. Es gibt keinen

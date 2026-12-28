@@ -4,6 +4,65 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — 2026-12-28 — Cubase input recordings; buffer restored to 128
+
+Request: resume Cubase tests, save first, test monitoring at 32/64 samples,
+mode latency, DI and bypass, then restore 128. Full host acceptance remains open.
+
+History reconciliation
+- Before this work, all 118 local/GitHub tracked paths/blob IDs and all 39 known
+  history/documentation/verification text files matched at
+  `de7c9e7c265eaabe4eb143dc7fc99ab0726ff397`, independently read and SHA-256 checked.
+  Remote tree rechecked before documentation edits; no intervening branch change.
+- Separate internal history/other-machine copies remain unidentified/unverified.
+  Historical entries and earlier incomplete-at-the-time reports are preserved.
+
+Changes and observations
+- Saved the separate test project first: /private/tmp/fm-cubase-check/Ohne Titel.cpr;
+  independently read it and later checkpoints. Final readback 219698 bytes; hash
+  and complete input-file facts under docs/verification/2026-12-28-cubase-monitoring/.
+- Actual synthetic-input recording with the Amp monitored: 35.4635625 seconds
+  at 32 samples and 20.5198542 seconds at 64. Driver values read back in UI.
+  Input PCM24 files contain the expected -18dBFS 50Hz sine. These captures are
+  pre-Amp, not a proof of processed-monitor signal continuity or DI/bypass/PDC.
+- At 32 the red performance overload indicator returned after reset; at 64 it
+  was dark at observed checkpoints. Dropout list said none detected, but its
+  complete collection interval was not established. No universal xrun-free claim
+  and no demonstrated plugin-specific cause. No speculative DSP change.
+- Restored 128 and explicitly read back `Einblendmenü 128`. No subsequent buffer
+  changes. Output fader stays -infinity; system volume unchanged.
+- Added mono FM Print group; routing/print capture remained incomplete. Temporary
+  previously unassigned Control+Option+Shift+E opens channel settings, allowing
+  the plugin editor to open. LIVE 0.38ms -> STUDIO (pending) was observed, but
+  precise record/play state and post-stop applied mode/PDC were not independently
+  verified. DI endpoints/blends and both bypass paths remain open in Cubase.
+- Main-window clicks failed with noWindowsAvailable; later app access timed out.
+  Pending cleanup: explicitly stop transport, confirm applied Live and save,
+  remove the temporary shortcut, independently reopen/check 128. Last confirmed
+  buffer is already 128; current transport/pending-mode state is unverified.
+- Added a dated continuation report and machine-readable observations; the
+  earlier report now links to it without removing its historical contents.
+
+Verification / review
+- Independent RIFF/PCM24 file analysis and documentation/history preservation
+  checks performed; facts/limits distinguished from acceptance. Production DSP,
+  test code and plugin binary are unchanged, so previous CTest is not relabeled
+  as a new run. Requirement review: save and buffer restoration observed; complete
+  monitoring/DI/bypass/mode acceptance still blocked. Quality review: evidence
+  records preserve unsuccessful attempts and avoid unsupported DSP diagnoses.
+
+Was hätte ich besser machen können?
+- I used the record toggle without an independently visible transport state
+  during the mode test. Future host cases first explicitly Stop via the native
+  transport command, then Record and verify the red recording state before
+  requesting a mode. Also complete a short post-Amp capture before expanding tests.
+
+Known repository copies are independently read back after push, comparing full
+file lists/blob IDs and history contents/SHA-256 in the adjacent receipt.
+Separate internal copies remain unverified; this is not complete host acceptance.
+
+---
+
 ## Unreleased — 2026-12-28 — Cubase preflight; host matrix blocked
 
 Request: test recording monitoring at small buffers, mode latency, DI blend and

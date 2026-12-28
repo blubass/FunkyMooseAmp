@@ -1,0 +1,44 @@
+{
+  "baseline": "de7c9e7c265eaabe4eb143dc7fc99ab0726ff397",
+  "production_dsp_changed": false,
+  "host": "Cubase Pro 16.0.10.208 arm64",
+  "sample_rate": 48000,
+  "driver": "Integrated CoreAudio 5.3.0.2",
+  "saved_project": "/private/tmp/fm-cubase-check/Ohne Titel.cpr",
+  "runs": [
+    {
+      "buffer": 32,
+      "input_file": "FM Live Cubase Test_01.wav",
+      "seconds": 35.4635625,
+      "monitor_enabled": true,
+      "overload_indicator": "red returned after reset",
+      "dropout_list": "Keine Audio-Aussetzer erkannt; not a validated complete dropout log"
+    },
+    {
+      "buffer": 64,
+      "input_file": "FM Live Cubase Test_02.wav",
+      "seconds": 20.519854166666665,
+      "monitor_enabled": true,
+      "overload_indicator": "dark at observed checkpoints",
+      "dropout_list": "Keine Audio-Aussetzer erkannt; not a validated complete dropout log"
+    }
+  ],
+  "buffer_restored_and_read_back": 128,
+  "mode_observation": "LIVE 0.38 ms -> STUDIO (pending); playback/record state not independently established at request; no applied-mode/PDC pass",
+  "post_amp_capture": false,
+  "di_blend_verified_in_cubase": false,
+  "bypass_verified_in_cubase": false,
+  "pending_cleanup": [
+    "Remove temporary Control+Option+Shift+E binding for Bearbeiten / Kanaleinstellungen bearbeiten (originally unassigned)",
+    "Explicitly stop Cubase transport and restore confirmed Live mode; save current state",
+    "Reopen driver settings to independently confirm 128 after final tool failure"
+  ],
+  "last_confirmed_buffer": 128,
+  "output_fader": "Stereo Out -infinity",
+  "system_volume_changed": false,
+  "tool_errors": [
+    "Computer Use server error -10005: noWindowsAvailable",
+    "js execution timed out; kernel reset"
+  ],
+  "separate_internal_history": "unidentified/unverified"
+}
