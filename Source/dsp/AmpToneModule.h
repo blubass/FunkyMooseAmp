@@ -332,6 +332,9 @@ public:
 
 private:
   void updateFilters() {
+    // Keep the existing, second-order coefficient storage. The pointer-returning
+    // Coefficients::make... factories allocate on every automated EQ update.
+    using Coefficients = juce::dsp::IIR::ArrayCoefficients<float>;
     float b = bassDbSm.getCurrentValue();
     float m = midDbSm.getCurrentValue();
     float t = trebleDbSm.getCurrentValue();
@@ -339,19 +342,19 @@ private:
 
     // Smoothed Slap additions (+5dB Bass/Treble when on)
     float finalBassDb = b + (sMix * 5.0f);
-    *bass.state = *juce::dsp::IIR::Coefficients<float>::makeLowShelf(
+    *bass.state = Coefficients::makeLowShelf(
         sampleRate, 85.0, 0.7, juce::Decibels::decibelsToGain(finalBassDb));
 
-    *mid.state = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(
+    *mid.state = Coefficients::makePeakFilter(
         sampleRate, 550.0, 0.7, juce::Decibels::decibelsToGain(m));
 
     // Slap Scoop: Keep filter active at target setting, mix handled in
     // process()
-    *slap.state = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(
+    *slap.state = Coefficients::makePeakFilter(
         sampleRate, 500.0f, 1.0f, juce::Decibels::decibelsToGain(-12.0f));
 
     float finalTrebleDb = t + (sMix * 5.0f);
-    *treble.state = *juce::dsp::IIR::Coefficients<float>::makeHighShelf(
+    *treble.state = Coefficients::makeHighShelf(
         sampleRate, 4000.0, 0.7, juce::Decibels::decibelsToGain(finalTrebleDb));
 
     lastB = b;

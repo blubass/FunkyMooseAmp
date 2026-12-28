@@ -212,15 +212,18 @@ public:
 
 private:
   void updatePunchFilters() {
+    // setPunch may run in processBlock; update the existing coefficients
+    // without creating temporary reference-counted heap objects.
+    using Coefficients = juce::dsp::IIR::ArrayCoefficients<float>;
     if (sr <= 0)
       return;
 
     // Low-End Grip: 85Hz Low Shelf +2.5dB
-    *punchLowShelf.state = *juce::dsp::IIR::Coefficients<float>::makeLowShelf(
+    *punchLowShelf.state = Coefficients::makeLowShelf(
         sr, 85.0f, 0.7f, juce::Decibels::decibelsToGain(2.5f));
 
     // Presence: 2.8kHz Peak +2.2dB
-    *punchPresence.state = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(
+    *punchPresence.state = Coefficients::makePeakFilter(
         sr, 2800.0f, 0.8f, juce::Decibels::decibelsToGain(2.2f));
   }
 

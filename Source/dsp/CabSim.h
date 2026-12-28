@@ -105,23 +105,23 @@ private:
       return;
     lastType = type;
 
+    // Fixed-size arrays reuse the prepared coefficient storage when switching
+    // cabinet profiles on the audio thread.
+    using Coefficients = juce::dsp::IIR::ArrayCoefficients<float>;
+
     if (type == Cab4x10) {
       // 4x10: Deep Mid Scoop for 'Modern' clarity
-      *hp.state =
-          *juce::dsp::IIR::Coefficients<float>::makeHighPass(sampleRate, 65.0f);
-      *lp.state = *juce::dsp::IIR::Coefficients<float>::makeLowPass(sampleRate,
-                                                                    6500.0f);
+      *hp.state = Coefficients::makeHighPass(sampleRate, 65.0f);
+      *lp.state = Coefficients::makeLowPass(sampleRate, 6500.0f);
       // Deeper scoop at 400Hz to remove 'mittig' boxiness
-      *mid.state = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(
+      *mid.state = Coefficients::makePeakFilter(
           sampleRate, 400.0f, 0.7f, 0.5f); // Deeper scoop (-6dB)
     } else if (type == Cab1x15) {
       // 1x15: Solid Bass, controlled Low-Mids
-      *hp.state =
-          *juce::dsp::IIR::Coefficients<float>::makeHighPass(sampleRate, 40.0f);
-      *lp.state = *juce::dsp::IIR::Coefficients<float>::makeLowPass(sampleRate,
-                                                                    4200.0f);
+      *hp.state = Coefficients::makeHighPass(sampleRate, 40.0f);
+      *lp.state = Coefficients::makeLowPass(sampleRate, 4200.0f);
       // Reduced Low-Mid Bump to avoid muddiness
-      *mid.state = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(
+      *mid.state = Coefficients::makePeakFilter(
           sampleRate, 160.0f, 1.0f, 1.4f); // +3dB approx
     }
   }
