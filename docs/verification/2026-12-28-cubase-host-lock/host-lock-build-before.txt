@@ -1,0 +1,5 @@
+[ 27%] Built target FUNKY_MOOSE_AMPData
+[ 94%] Built target FUNKY_MOOSE_AMP
+[ 97%] Building CXX object tests/CMakeFiles/FunkyMooseLiveTests.dir/LiveTests.cpp.o
+[100%] Linking CXX executable FunkyMooseLiveTests
+[100%] Built target FunkyMooseLiveTests

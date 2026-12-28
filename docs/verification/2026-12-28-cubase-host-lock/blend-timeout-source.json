@@ -1,0 +1,6 @@
+{
+  "source_sha256": "6d63db796ed6a5357c78e31cd79b72264740b117ef4405f78d44a5f47af704ee",
+  "bytes": 692084,
+  "observation": "Main-thread paint/CoreGraphics activity; previous latency-notification lock wait not present in this sample",
+  "no_dsp_deadlock_claim": true
+}

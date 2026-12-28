@@ -159,3 +159,14 @@ Actual Cubase recording/PDC/DI/bypass validation remains blocked by native app
 control after initial synthetic 32-sample monitoring setup. See
 [explicit status and recovery](../docs/CUBASE_MONITORING_2026-12-28.md) and
 [records](../docs/verification/2026-12-28-cubase-preflight/).
+
+## Cubase latency-notification lock regression (2026-12-28)
+
+`FunkyMooseLiveTests --mode-host-lock` runs the focused synchronous-host-listener
+regression. It also runs in the regular LiveMode suite. During both mode-change
+notifications, another thread must acquire the callback lock, and the prepared
+mode must already agree with the reported latency. A cross-thread tryEnter makes
+the old lock-order failure report assertions instead of deadlocking the test.
+The original implementation fails two assertions (exit 1); the corrected one
+passes (exit 0). Current CTest: 5/5, exit 0. This test is not a full host graph or
+an audio-device deadline test. See [Cubase diagnosis and limits](../docs/CUBASE_HOST_LOCK_2026-12-28.md).

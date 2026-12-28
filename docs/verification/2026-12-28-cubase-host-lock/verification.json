@@ -1,0 +1,52 @@
+{
+  "baseline": "f2e1a61312d6cd5df8f6f357abde80098b8bf00b",
+  "juce": "8.0.10",
+  "checks": [
+    {
+      "command": "build FunkyMooseLiveTests before fix",
+      "exit_code": 0
+    },
+    {
+      "command": "FunkyMooseLiveTests --mode-host-lock before fix",
+      "exit_code": 1,
+      "failed_assertions": 2
+    },
+    {
+      "command": "build all Release universal targets after fix",
+      "exit_code": 0
+    },
+    {
+      "command": "FunkyMooseLiveTests --mode-host-lock after fix",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --output-on-failure",
+      "exit_code": 0,
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "command": "pluginval-cli --strictness-level 5 --skip-gui-tests --random-seed 0x384f10 --validate VST3",
+      "exit_code": 0,
+      "result": "SUCCESS"
+    },
+    {
+      "command": "codesign --verify --deep --strict built and installed VST3",
+      "exit_code": 0
+    }
+  ],
+  "runtime_architecture": "arm64",
+  "gui_observation": "Cubase stopped mode changes LIVE 0.38 ms -> STUDIO 21.58 ms -> LIVE 0.38 ms; no observed hang on these two changes",
+  "independent_host_pdc_measurement": false,
+  "callback_audio_math_changed": false,
+  "buffer_final_readback": 128,
+  "temporary_shortcut": "Unassigned after restart, visually checked in key-command settings",
+  "saved_recovered_project": "/private/tmp/fm-cubase-check/Ohne Titel-01.cpr",
+  "post_amp_print": "SECURED: FM Capture_01.wav, mono PCM24/48k, 18.3950208 seconds, nonzero processed spectrum; hash in post-amp-first-print.json",
+  "small_buffer_overload_cause": "UNRESOLVED; do not equate historical 32-sample overload with later stopped-mode deadlock",
+  "parameter_test_attempt": "Continuous capture02: DI0 -> Wet100 confirmed; Blend50 request timed out, outcome not yet verified; manual Stop/Save/CloseEditor requested",
+  "source_sha256": {
+    "Source/PluginProcessor.cpp": "07b88c6c9042eb2d8274d6e5c270a2cb1eb32dfb0d46ad335009657c024da12d",
+    "tests/LiveTests.cpp": "6d43365f0cdbe17bb6644fed8edada3475090e9b53d87a4abffcc3462bc64d95"
+  }
+}

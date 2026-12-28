@@ -4,6 +4,89 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — 2026-12-28 — Fix synchronous latency-notification lock inversion
+
+Request: clean up Cubase, secure a Post-Amp print, test DI/bypass/mode changes,
+find the 32-sample overload cause and return to 128. Full host acceptance is open.
+
+History reconciliation
+- Before changes, freshly fetched GitHub tree and all known text records matched
+  the independently read local baseline `f2e1a61312d6cd5df8f6f357abde80098b8bf00b`:
+  121 tracked paths/blob IDs and 42 history/documentation/verification contents
+  and SHA-256 values. Separate internal/other-machine copies remain unverified.
+- Historical entries, source-specific evidence and failed attempts are retained.
+
+Diagnosis and code changes
+- Two read-only samples of the old Cubase test process consistently showed the
+  main thread in applyPendingProcessingMode -> setLatencySamples -> host semaphore
+  wait, while BAIOS waited for the JUCE callback lock. Our mode function held that
+  lock while synchronously notifying the host: a lock inversion when host graph
+  reconfiguration waits for audio work. This is separate from the earlier
+  unexplained 32-sample overload indicator and from noWindowsAvailable errors.
+- Added a bounded cross-thread listener regression before repairing production:
+  original code fails two assertions, exit 1. It checks lock availability and
+  prepared-mode publication during synchronous latency notification.
+- Keep stopped-mode Octaver/DI/bypass reinitialization under the existing lock,
+  publish prepared mode, restore suspension, release lock, then notify host.
+  No new audio-callback operation, audio arithmetic or parameter-ID change.
+
+Recovery, actual host checks and remaining tool limits
+- Copied the separate test project/files to a dedicated recovery directory and
+  independently hashed every copy before ending only our blocked Cubase instance.
+  Verified the previously task-installed user VST3 against its receipt, backed it
+  up and updated it with the signed fix. No foreign plugin installation replaced.
+- Uwe confirmed Cubase's modal restart dialog. Explicit transport Stop followed
+  by actual editor changes LIVE 0.38 -> STUDIO 21.58 -> LIVE 0.38ms completed
+  without the previous hang. This is not an independent sample-accurate PDC test.
+- Recovered test project saved as Ohne Titel-01.cpr; original CPR preserved.
+  Temporary channel shortcut was unassigned after recovery, visually checked.
+  Reopened CoreAudio settings and independently read 128 samples; no later buffer
+  change. Stereo Out stays -infinity; system volume unchanged.
+- Coordinate control of several Cubase windows still fails. A window-overview
+  attempt also exceeded the requested tool timeout and returned an expired
+  continuation. Do not equate these independent tool faults with DSP defects.
+- Uwe manually completed group/capture routing and helped open the channel.
+  Secured a genuine 18.395-second mono PCM24/48k Post-Amp print. Independent read
+  found processed level/harmonics; original/hash plus checked local copy retained.
+  Actual audio folder is Music/Cubase Songs/Try/Audio, CPR remains in the temporary
+  test folder. Do not silently relocate or discard either source.
+- Prepared a continuous DI/Wet/50% reference run with automatic gain corrections,
+  comp, gate and MonoMaker off, master 0dB. Capture armed/recording red and Amp
+  Monitor On verified. DI0 and Wet100 AX values confirmed; the 50% request timed
+  out before verification. New sample showed GUI painting, not the previous
+  latency-notification wait. Manual Stop/Save/CloseEditor was requested; current
+  transport and last parameter value remain unverified until that is done.
+- No passing numerical DI/blend/bypass result is claimed from the incomplete
+  take. 32/64 rechecks and the overload cause remain open. Next compare closed
+  versus open editor and fully deactivated plugin; bypass keeps DSP warm and is
+  not an empty CPU control. No speculative rendering/DSP optimization applied.
+
+Verification / two-part review
+- Exact JUCE 8.0.10, Release universal VST3/AU/Standalone build: exit 0. Strict
+  signature and lipo checks pass for all three; runtime checks remain arm64 only.
+- New focused regression after fix: exit 0. CTest 5/5, exit 0. VST3 pluginval
+  1.0.4 strictness 5 without GUI, seed 0x384f10: SUCCESS, exit 0.
+- Requirements: the reproduced mode-lock path is repaired and two stopped Cubase
+  mode changes observed; a real Post-Amp capture is saved. Complete requested
+  monitoring/DI/bypass/PDC/32-sample diagnosis remains blocked, not fulfilled.
+- Quality: foreign synchronous host notification no longer spans callbackLock;
+  ready state is published first, suspension is restored, and existing numeric,
+  allocation, timing, state and tracking checks pass. No general realtime or
+  multihost guarantee. Full records: docs/verification/2026-12-28-cubase-host-lock/.
+
+Was hätte ich besser machen können?
+- A recursive same-thread lock test would have missed the host's cross-thread
+  dependency. Future notification/reconfiguration checks include a synchronous
+  host listener probing from another thread before host testing. On a new UI
+  timeout, sample both main/audio threads promptly; do not classify every timeout
+  as the same tool fault or assume a short requested tool timeout will be honored.
+
+Known repository copies are independently read back after push, comparing full
+file lists/blob IDs and all history contents/SHA-256 in the adjacent receipt.
+Unidentified internal copies remain unverified; the Cubase task is incomplete.
+
+---
+
 ## Unreleased — 2026-12-28 — Cubase input recordings; buffer restored to 128
 
 Request: resume Cubase tests, save first, test monitoring at 32/64 samples,

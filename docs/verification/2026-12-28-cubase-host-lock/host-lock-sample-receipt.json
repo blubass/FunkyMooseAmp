@@ -1,0 +1,14 @@
+{
+  "cubase-cleanup-sample.txt": {
+    "sha256": "2d2d3bf7b23a3f3d699a43f5b5ba2227b6ed976007368a63047376edf074f95e",
+    "bytes": 377178
+  },
+  "cubase-cleanup-sample-confirm.txt": {
+    "sha256": "deda599d81bf9b97d9c8e78797d6f47ba392f64ae22144d2c9af50d73e801807",
+    "bytes": 370185
+  },
+  "cubase-restarted-sample.txt": {
+    "sha256": "35b4ecf9fae851cd0f663a9b2ac6c095d90e78a6044ad747fe0c52d17fbc68ed",
+    "bytes": 298562
+  }
+}

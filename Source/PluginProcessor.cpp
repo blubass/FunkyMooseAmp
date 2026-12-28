@@ -79,20 +79,27 @@ bool FunkyMooseAudioProcessor::applyPendingProcessingMode() {
   // JUCE's VST3/AU/Standalone wrappers take this lock around processBlock.
   // This is a deliberate stopped-transport reconfiguration on the message
   // thread. No callback allocates, posts a mode message or changes latency.
-  const juce::ScopedLock lock(getCallbackLock());
-  if (!modePrepared.load() || (transportPlaying.load() && callbackRecent())) return false;
-  const bool wasSuspended = isSuspended();
-  suspendProcessing(true);
-  const bool live = requestedLive.load();
-  dspChain.getOctEnv().setLiveMode(live);
-  dspChain.getOctEnv().reset();
-  const int latency = (int)std::lround(dspChain.getLatency());
-  diMix.prepare(mState.spec, latency);
-  bypassMix.prepare(mState.spec, latency);
+  int latency = 0;
+  {
+    const juce::ScopedLock lock(getCallbackLock());
+    if (!modePrepared.load() || (transportPlaying.load() && callbackRecent())) return false;
+    const bool wasSuspended = isSuspended();
+    suspendProcessing(true);
+    const bool live = requestedLive.load();
+    dspChain.getOctEnv().setLiveMode(live);
+    dspChain.getOctEnv().reset();
+    latency = (int)std::lround(dspChain.getLatency());
+    diMix.prepare(mState.spec, latency);
+    bypassMix.prepare(mState.spec, latency);
+    activeLive.store(live);
+    processingLatencyMs.store((float)(1000.0 * latency / mState.spec.sampleRate));
+    suspendProcessing(wasSuspended);
+  }
+  // This synchronously calls host listeners. Cubase may wait for its audio
+  // callback when rebuilding PDC; that callback must be able to acquire the
+  // JUCE wrapper's callback lock. Publish the ready state and release the lock
+  // before notifying, otherwise the message and audio threads can deadlock.
   setLatencySamples(latency);
-  activeLive.store(live);
-  processingLatencyMs.store((float)(1000.0 * latency / mState.spec.sampleRate));
-  suspendProcessing(wasSuspended);
   return true;
 }
 

@@ -1,0 +1,23 @@
+[ 11%] Built target FUNKY_MOOSE_AMPData
+[ 13%] Built target FUNKY_MOOSE_AMP_vst3_helper
+[ 41%] Built target FUNKY_MOOSE_AMP
+[ 44%] Linking CXX executable FunkyMooseDSPTests
+[ 44%] Linking CXX executable "FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/Funky Moose Amp"
+[ 59%] Built target FUNKY_MOOSE_AMP_VST3
+[ 60%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/Funky Moose Amp"
+[ 61%] Linking CXX executable FunkyMooseTimingTests
+[ 62%] Built target FunkyMooseDSPTests
+Enforcing Elch icon over dummy Icon.icns and refreshing bundle...
+[ 63%] Linking CXX executable FunkyMooseEngineTests
+[ 77%] Built target FUNKY_MOOSE_AMP_Standalone
+[ 91%] Built target FUNKY_MOOSE_AMP_AU
+[ 93%] Built target FunkyMooseTimingTests
+[ 95%] Built target FunkyMooseLiveTests
+[ 96%] Linking CXX executable FunkyMooseTrackingTests
+[ 97%] Signing macOS bundles after resources are copied...
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/../..: replacing existing signature
+[ 97%] Built target FUNKY_MOOSE_AMP_macos_ad_hoc_sign
+[ 98%] Built target FunkyMooseEngineTests
+[100%] Built target FunkyMooseTrackingTests

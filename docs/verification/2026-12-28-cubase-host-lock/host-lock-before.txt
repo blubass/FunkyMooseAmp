@@ -1,0 +1,5 @@
+PASS Stopped mode request applies with synchronous host listener: 0
+PASS Stopped mode request applies with synchronous host listener: 0
+PASS Both mode changes notify latency exactly once: 2
+FAIL Host latency notification releases callback lock for another thread: 0
+FAIL Prepared mode is published before host latency notification: 0

@@ -1,6 +1,7 @@
 #include "../Source/PluginProcessor.h"
 #include <iostream>
 #include <complex>
+#include <thread>
 #include <vector>
 
 namespace {
@@ -217,6 +218,43 @@ struct TestPlayHead : juce::AudioPlayHead {
   }
 };
 
+// VST3 latency notifications can synchronously ask the host to restart its
+// graph. A host may wait for an audio callback, which also needs callbackLock.
+// Probe from another thread: recursive acquisition on this thread would hide
+// the lock inversion. tryEnter keeps a failing test bounded instead of hanging.
+void latencyNotificationReentry() {
+  FunkyMooseAudioProcessor p;
+  setup(p, true, 0, 100.0f);
+  struct Listener : juce::AudioProcessorListener {
+    int notifications = 0;
+    bool callbackLockAvailable = true, stateReady = true;
+    void audioProcessorParameterChanged(juce::AudioProcessor*, int, float) override {}
+    void audioProcessorChanged(juce::AudioProcessor* processor,
+                               const ChangeDetails& details) override {
+      if (!details.latencyChanged) return;
+      ++notifications;
+      auto& amp = *static_cast<FunkyMooseAudioProcessor*>(processor);
+      stateReady &= amp.isLiveMode() == (amp.getLatencySamples() == 18);
+      bool acquired = false;
+      std::thread callback([&] {
+        acquired = amp.getCallbackLock().tryEnter();
+        if (acquired) amp.getCallbackLock().exit();
+      });
+      callback.join();
+      callbackLockAvailable &= acquired;
+    }
+  } listener;
+  p.addListener(&listener);
+  for (bool live : {false, true}) {
+    p.requestLiveMode(live);
+    check(p.applyPendingProcessingMode(), "Stopped mode request applies with synchronous host listener");
+  }
+  p.removeListener(&listener);
+  check(listener.notifications == 2, "Both mode changes notify latency exactly once", listener.notifications);
+  check(listener.callbackLockAvailable, "Host latency notification releases callback lock for another thread");
+  check(listener.stateReady, "Prepared mode is published before host latency notification");
+}
+
 // A direct-processor timing probe on an ordinary test thread. These statistics
 // are not Cubase audio-device deadlines, xruns, or realtime scheduling evidence.
 void smallBufferProbe() {
@@ -319,6 +357,10 @@ void modesAndState() {
 
 int main(int argc, char** argv) {
   juce::ScopedJuceInitialiser_GUI juce;
+  if (argc == 2 && juce::String(argv[1]) == "--mode-host-lock") {
+    latencyNotificationReentry();
+    return failures == 0 ? 0 : 1;
+  }
   if (argc == 2 && juce::String(argv[1]) == "--benchmark") {
     std::vector<double> live, studio;
     for (int i = 0; i < 3; ++i) { studio.push_back(benchmark(false)); live.push_back(benchmark(true)); }
@@ -333,6 +375,7 @@ int main(int argc, char** argv) {
     smallBufferProbe();
     return failures == 0 ? 0 : 1;
   }
+  latencyNotificationReentry();
   modesAndState();
   aliasRejection();
   integratedVoices();

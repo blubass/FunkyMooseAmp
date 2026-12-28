@@ -1,0 +1,16 @@
+[ 27%] Built target FUNKY_MOOSE_AMPData
+[ 30%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginProcessor.cpp.o
+[ 33%] Linking CXX static library "FUNKY_MOOSE_AMP_artefacts/Release/libFunky Moose Amp_SharedCode.a"
+[ 94%] Built target FUNKY_MOOSE_AMP
+[ 97%] Linking CXX executable FunkyMooseLiveTests
+[100%] Built target FunkyMooseLiveTests
+[ 20%] Built target FUNKY_MOOSE_AMPData
+[ 24%] Built target FUNKY_MOOSE_AMP_vst3_helper
+[ 73%] Built target FUNKY_MOOSE_AMP
+[ 75%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp"
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: code object is not signed at all
+-- Replacing invalid signature with ad-hoc signature
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: replacing existing signature
+removing moduleinfo.json
+creating /private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3
+[100%] Built target FUNKY_MOOSE_AMP_VST3
