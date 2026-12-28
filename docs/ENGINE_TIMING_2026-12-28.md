@@ -1,5 +1,9 @@
 # Timing, DI-Blend und Effektblenden
 
+Diese Bestandsaufnahme beschreibt den vorangegangenen Studio-Schritt. Der neue
+[Live-Modus mit eigenem Octaver](LIVE_MODE_2026-12-28.md) ergänzt ihn um einen
+Pfad mit 18 Samples Latenz; Studio bleibt erhalten.
+
 Entwicklungsstand auf `codex/bassamp-foundation-review`, aufbauend auf
 `854471f3e52a2f593810b62f7a6722cb219b071a`.
 

@@ -2,6 +2,7 @@
 
 #include "../JuceIncludes.h"
 #include "PitchShifter.h"
+#include "LiveOctaver.h"
 #include <cmath>
 #include <vector>
 
@@ -20,6 +21,14 @@ public:
 
     shifter.prepare(sampleRate);
     shifterUp.prepare(sampleRate);
+    // Keep the new nonlinear octave voices oversampled too. Two internal
+    // channels carry sub/up, not stereo; the unprocessed instrument is delayed
+    // separately so its punch is unchanged when the octave blend is zero.
+    liveOS = std::make_unique<juce::dsp::Oversampling<float>>(2, 2,
+        juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true, true);
+    liveOS->initProcessing(spec.maximumBlockSize);
+    liveVoiceBuffer.setSize(2, (int)spec.maximumBlockSize);
+    liveOctaver.prepare(sampleRate * liveOS->getOversamplingFactor());
 
     envFilter.reset();
     envFilter.prepare(spec);
@@ -56,6 +65,8 @@ public:
     envFilter.reset();
     shifter.reset();
     shifterUp.reset();
+    liveOctaver.reset();
+    if (liveOS) liveOS->reset();
     preShifterHPF.reset();
     std::fill(dryDelayLine.begin(), dryDelayLine.end(), 0.0f);
     delayPtr = 0;
@@ -77,7 +88,13 @@ public:
   void setEnvDecay(float v) noexcept { envDecay01 = v; }
   void setEnvRange(float v) noexcept { envRange01 = v; }
 
-  int getLatencyInSamples() const { return shifter.getLatency(); }
+  // Change only while the processor is suspended/preparing, never via an
+  // ordinary effect toggle. The host and DI delays must change with this mode.
+  void setLiveMode(bool live) noexcept { liveMode = live; }
+  int getLatencyInSamples() const {
+    return liveMode ? (liveOS ? (int)std::lround(liveOS->getLatencyInSamples()) : 0)
+                    : shifter.getLatency();
+  }
 
   void process(const juce::dsp::ProcessContextReplacing<float> &ctx) {
     if (!prepared)
@@ -98,10 +115,27 @@ public:
     auto* left = buffer.getChannelPointer(0);
     for (int i = 0; i < nSamp; ++i) {
       const float mono = chs > 1 ? 0.5f * (left[i] + buffer.getSample(1, i)) : left[i];
-      dryScratch[(size_t)i] = preShifterHPF.processSample(mono);
+      if (liveMode) {
+        liveVoiceBuffer.setSample(0, i, mono);
+        liveVoiceBuffer.setSample(1, i, mono);
+      } else {
+        dryScratch[(size_t)i] = preShifterHPF.processSample(mono);
+      }
     }
-    shifter.process(0.5f, nSamp, dryScratch.data(), subScratch.data());
-    shifterUp.process(2.0f, nSamp, dryScratch.data(), upScratch.data());
+    if (liveMode) {
+      auto voices = juce::dsp::AudioBlock<float>(liveVoiceBuffer).getSubBlock(0, (size_t)nSamp);
+      auto oversampled = liveOS->processSamplesUp(voices);
+      auto* sub = oversampled.getChannelPointer(0);
+      auto* up = oversampled.getChannelPointer(1);
+      for (size_t i = 0; i < oversampled.getNumSamples(); ++i)
+        liveOctaver.processSample(sub[i], sub[i], up[i]);
+      liveOS->processSamplesDown(voices);
+      juce::FloatVectorOperations::copy(subScratch.data(), voices.getChannelPointer(0), nSamp);
+      juce::FloatVectorOperations::copy(upScratch.data(), voices.getChannelPointer(1), nSamp);
+    } else {
+      shifter.process(0.5f, nSamp, dryScratch.data(), subScratch.data());
+      shifterUp.process(2.0f, nSamp, dryScratch.data(), upScratch.data());
+    }
 
     const float attackCoef = std::exp(-1.0f / (sampleRate * (0.005f + envAttack01 * 0.05f)));
     const float releaseCoef = std::exp(-1.0f / (sampleRate * (0.05f + envDecay01 * 0.5f)));
@@ -150,6 +184,10 @@ private:
 
   PitchShifter shifter;
   PitchShifter shifterUp;
+  LiveOctaver liveOctaver;
+  std::unique_ptr<juce::dsp::Oversampling<float>> liveOS;
+  juce::AudioBuffer<float> liveVoiceBuffer;
+  bool liveMode = false;
   std::vector<float> dryScratch;
   std::vector<float> subScratch;
   std::vector<float> upScratch;

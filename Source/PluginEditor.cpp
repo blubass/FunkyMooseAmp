@@ -252,6 +252,15 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
   auto skinNames = processor.apvts.getParameter("skin")->getAllValueStrings();
   skinButton.setButtonText("Skin: " + skinNames[currentSkin]); 
   content.addAndMakeVisible(skinButton);
+  content.addAndMakeVisible(processingModeButton);
+  processingModeButton.setName("tooltipToggle");
+  processingModeButton.setTooltip("Live: fast monophonic octaver. Studio: original FFT octaver. Switch between performances; applying the mode briefly restarts the delay paths. Wait for stopped transport. Saved with the session, not sound presets.");
+  processingModeButton.onClick = [this] {
+    processor.requestLiveMode(!processor.getRequestedLiveMode());
+  };
+  if (processor.getProcessingLatencyMs() > 0.0f)
+    processingModeButton.setButtonText(juce::String(processor.isLiveMode() ? "LIVE " : "STUDIO ")
+        + juce::String(processor.getProcessingLatencyMs(), 2) + " ms");
   skinButton.setName("tooltipToggle"); // Same sleek black style
   skinButton.onClick = [this, skinNames] {
       juce::PopupMenu m;
@@ -2300,6 +2309,7 @@ void FunkyMooseAudioProcessorEditor::layoutContent() {
   // Wider for readability, and placed exactly to the left
   skinButton.setBounds(midiIndicator.getX() - 170, (int)(topY - 3.0f), 165,
                        (int)boxH);
+  processingModeButton.setBounds(skinButton.getX() - 190, (int)(topY - 3.0f), 180, (int)boxH);
   
   // Ensure visibility
   presetSelector.toFront(false);
@@ -2309,6 +2319,7 @@ void FunkyMooseAudioProcessorEditor::layoutContent() {
   statsHUD.toFront(false);
   midiLearnBtn.toFront(false);
   skinButton.toFront(false);
+  processingModeButton.toFront(false);
   midiIndicator.toFront(false); 
   monoInputButton.toFront(false);
 
@@ -2719,6 +2730,13 @@ void FunkyMooseAudioProcessorEditor::openIrChooser() {
 }
 
 void FunkyMooseAudioProcessorEditor::timerCallback() {
+  const auto modeName = processor.getRequestedLiveMode() ? "LIVE" : "STUDIO";
+  const juce::String modeText = processor.isModeChangePending()
+      ? juce::String(modeName) + " (pending)"
+      : juce::String(modeName) + (processor.getProcessingLatencyMs() > 0.0f
+          ? " " + juce::String(processor.getProcessingLatencyMs(), 2) + " ms" : "");
+  if (processingModeButton.getButtonText() != modeText)
+    processingModeButton.setButtonText(modeText);
   inVu.setLevel(processor.getInRms());
   outVu.setLevel(processor.getOutRms());
   

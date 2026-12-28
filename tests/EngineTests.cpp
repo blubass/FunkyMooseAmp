@@ -27,6 +27,7 @@ void parameter(FunkyMooseAudioProcessor& p, const char* id, float value) {
   parameter->setValueNotifyingHost(parameter->convertTo0to1(value));
 }
 void clean(FunkyMooseAudioProcessor& p) {
+  p.requestLiveMode(false); // Preserve this suite's original Studio reference.
   for (const char* id : {"ampOn", "tubeOn", "compOn", "octOn", "envOn", "chorusOn", "phaserOn",
                           "autoGate", "monoMakerOn", "lowCutOn", "bypass", "autoGain"})
     parameter(p, id, 0.0f);
@@ -39,13 +40,14 @@ float signal(int sample, int ch) {
   return sample < 0 ? 0.0f : 0.12f * std::sin((float)sample * (0.017f + ch * 0.003f));
 }
 
-void dryPath(double rate, int inputs, int outputs, int mode) {
+void dryPath(double rate, int inputs, int outputs, int mode, bool live = false) {
   FunkyMooseAudioProcessor p;
   auto layout = p.getBusesLayout();
   layout.inputBuses.set(0, inputs == 1 ? juce::AudioChannelSet::mono() : juce::AudioChannelSet::stereo());
   layout.outputBuses.set(0, outputs == 1 ? juce::AudioChannelSet::mono() : juce::AudioChannelSet::stereo());
   expect(p.setBusesLayout(layout), "Supported bus layout");
   clean(p);
+  p.requestLiveMode(live);
   parameter(p, "masterOut", -6.0f);
   if (mode == 1) parameter(p, "bypass", 1.0f);
   if (mode == 3) parameter(p, "masterOn", 0.0f);
@@ -54,7 +56,7 @@ void dryPath(double rate, int inputs, int outputs, int mode) {
   const int latency = p.getLatencySamples();
   std::cout << "Rate=" << rate << " input/output=" << inputs << '/' << outputs
             << " mode=" << mode << " latency=" << latency << '\n';
-  expect(latency >= 1024, "Fixed latency includes complete FFT delay", latency);
+  expect(latency == (live ? 18 : 1036), "Mode reports the measured algorithmic delay", latency);
   const int channels = std::max(inputs, outputs);
   const float gain = mode == 0 ? juce::Decibels::decibelsToGain(-6.0f) : 1.0f;
   juce::AudioBuffer<float> buffer(channels, 2048);
@@ -213,11 +215,13 @@ void bypassTransition() {
 
 int main() {
   juce::ScopedJuceInitialiser_GUI juce;
-  for (double rate : {44100.0, 48000.0, 96000.0, 192000.0})
-    for (int mode = 0; mode < 4; ++mode)
-      dryPath(rate, mode % 2 == 0 ? 1 : 2, 2, mode);
-  dryPath(48000.0, 1, 1, 0);
-  dryPath(48000.0, 2, 1, 0);
+  for (bool live : {false, true}) {
+    for (double rate : {44100.0, 48000.0, 96000.0, 192000.0})
+      for (int mode = 0; mode < 4; ++mode)
+        dryPath(rate, mode % 2 == 0 ? 1 : 2, 2, mode, live);
+    dryPath(48000.0, 1, 1, 0, live);
+    dryPath(48000.0, 2, 1, 0, live);
+  }
   correlatedBlend();
   blendTransitionAndPeakGuard();
   bypassTransition();

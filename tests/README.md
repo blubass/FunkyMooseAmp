@@ -105,3 +105,26 @@ no remote CI result is claimed.
 Complete final outputs: [verification records](../docs/verification/2026-12-28-timing/).
 Architecture, deliberate sound changes and the 21.58-ms-at-48-kHz trade-off:
 [engine timing](../docs/ENGINE_TIMING_2026-12-28.md).
+
+
+## Follow-up: Live / Studio modes (2026-12-28)
+
+The preceding results are historical Studio-mode records. The current root build
+adds `FunkyMooseLiveTests`; add that target to the root build command above to
+build all four suites. Latest result: **4/4 passed, exit 0**, JUCE 8.0.10.
+Engine tests now explicitly exercise both Live (18 samples) and Studio (1,036
+samples), including aligned DI, bypass and neutral wet impulses. The standalone
+tests project remains the two module suites.
+
+Live tests cover session migration, pending transport changes, preset independence,
+causal octave spectra/decay, four rates, integrated oversampling and block-size
+invariance. Selected time-aligned amp/Punch configurations have maximum sample
+error 1.16415e-10 against Studio with octave voices disabled. A selected alias-stress
+component is reduced about 76 dB by the new voice oversampling. These checks do
+not replace listening with real bass recordings or testing host latency updates.
+
+`FunkyMooseLiveTests --benchmark` runs an optional median-of-means timing probe;
+`--screenshot /absolute/path/editor.png` exports the actual JUCE editor after the
+suite. Neither option opens an audio device. The benchmark is not a deadline test.
+See [Live architecture and limits](../docs/LIVE_MODE_2026-12-28.md) and
+[complete verification records](../docs/verification/2026-12-28-live/).

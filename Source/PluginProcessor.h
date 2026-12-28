@@ -11,17 +11,31 @@
 class FunkyMooseAudioProcessor
     : public juce::AudioProcessor,
       public juce::AudioProcessorValueTreeState::Listener,
-      private juce::AsyncUpdater {
+      private juce::AsyncUpdater,
+      private juce::Timer {
 public:
-  static constexpr int projectVersion = 131;
+  static constexpr int projectVersion = 132;
   static constexpr int defaultEditorWidth = 1024;
   static constexpr int defaultEditorHeight = 576;
 
   FunkyMooseAudioProcessor();
-  ~FunkyMooseAudioProcessor() override = default;
+  ~FunkyMooseAudioProcessor() override { stopTimer(); }
 
   void prepareToPlay(double sampleRate, int samplesPerBlock) override;
-  void releaseResources() override {}
+  void releaseResources() override {
+    const juce::ScopedLock lock(getCallbackLock());
+    modePrepared.store(false);
+    mState.prepared = false;
+  }
+
+  // Session setting, not a sound preset/automatable parameter. Applying a mode
+  // restarts the delay paths between performances, never inside processBlock.
+  void requestLiveMode(bool live) noexcept { requestedLive.store(live); }
+  bool getRequestedLiveMode() const noexcept { return requestedLive.load(); }
+  bool isLiveMode() const noexcept { return activeLive.load(); }
+  bool isModeChangePending() const noexcept { return requestedLive.load() != activeLive.load(); }
+  float getProcessingLatencyMs() const noexcept { return processingLatencyMs.load(); }
+  bool applyPendingProcessingMode(); // message thread only
 
   bool isBusesLayoutSupported(const BusesLayout &layouts) const override;
 
@@ -230,6 +244,11 @@ public:
   std::atomic<float> *outThicknessParam = nullptr;
 
 private:
+  void timerCallback() override { applyPendingProcessingMode(); }
+  std::atomic<bool> requestedLive{true}, activeLive{true}, modePrepared{false};
+  std::atomic<bool> transportPlaying{false};
+  std::atomic<juce::uint32> lastAudioCallbackMs{0};
+  std::atomic<float> processingLatencyMs{0.0f};
   void handleAsyncUpdate() override;
 
   int findParameterIndexByID(const juce::String &parameterID) const;

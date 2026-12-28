@@ -1,0 +1,2 @@
+Stereo 48kHz / 64 samples, active amp/drive/comp/Punch/cab/octave, 1000 blocks per run, median of 3
+Mean block time incl. identical input fill: Live=71.4691 us; Studio=79.3568 us; ratio=0.900605

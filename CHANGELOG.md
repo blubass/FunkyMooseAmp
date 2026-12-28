@@ -4,6 +4,86 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — 2026-12-28 — 18-sample Live mode and causal octave voices
+
+Request: reduce the 21.6-ms Studio delay while retaining amp quality and punch.
+Uwe explicitly chose developing a new fast octaver with a different character.
+
+History reconciliation before implementation
+- Complete GitHub review-branch tree at
+  `638cdd87dc502810047b8b8dc7d1cc0fb7129787`: 85 files, not truncated.
+  All 12 known Markdown/history/verification text files matched the local
+  baseline by content and SHA-256. Existing entries and receipts are preserved.
+- Separate internal FunkyMoose logbook and copies on other machines remain
+  unidentified/unverified; no global or cross-machine agreement is claimed.
+
+Decisions and changes
+- New instances default to Live: 18 samples, 0.375 ms at 48 kHz, about 98.3%
+  less plugin delay than Studio's 1,036 samples. Interface/host buffering is extra.
+- New original monophonic LiveOctaver: hysteretic sub-divider, envelope-shaped
+  filtering, normalized square-law upper octave, DC removal and 4x oversampling.
+  Six samples for octave antialias filtering are retained alongside six each
+  for the unchanged oversampled amp and Mojo paths. DI/bypass remain aligned.
+  Tracking can differ on attacks, harmonics or chords; no polyphonic claim.
+- Studio retains the FFT octaver. Older session states migrate to Studio.
+  State schema 132 saves the mode outside APVTS sound parameters, preserving
+  existing parameter IDs/MIDI indices and mode choice across sound presets.
+- Toolbar exposes mode and measured prepared latency, with pending feedback.
+  Message-thread reconfiguration uses JUCE callback lock/suspension and waits
+  while transport is playing/recording with callbacks in the last 500 ms.
+  Missing transport information requires switching between performances.
+  This is a brief reinitialization, not seamless performance-time automation.
+- Four-suite root test build; engine references explicitly cover both modes.
+  CI documentation template includes the fourth target. Executable workflow
+  remains inactive because the existing OAuth connection lacks workflow scope.
+- Architecture, full test/pluginval output, benchmark and actual editor snapshot:
+  `docs/LIVE_MODE_2026-12-28.md` and `docs/verification/2026-12-28-live/`.
+  Local development ZIP is under ignored `build/live-dev/`; no installed plugin
+  is replaced, and no public release is published.
+
+Verification of the current code
+- JUCE 8.0.10 pinned at `3af3ce009f6a02f6fa651008fffb5b41743a9fab`.
+  Universal VST3/AU/Standalone build and strict codesign verification: exit 0.
+- CTest 4/4 passed, exit 0. Four sample rates, layouts, variable/oversized blocks,
+  DI/master/bypasses, migration, transport deferral and octave spectra/decay.
+  Ordinary C++ heap requests counted in exercised normal processor calls: zero;
+  reconfiguration, C allocation and background threads are outside that count.
+- Selected time-aligned amp/drive/Punch/Cab cases without octave voices:
+  maximum sample error 1.16415e-10, peak difference zero. This does not establish
+  equality for every modulation/envelope preset or subjective sound quality.
+- Selected 14-kHz/48-kHz alias stress: folded 20-kHz component reduced from
+  2.75237e-05 to 4.21421e-09, about 76 dB; no universal alias-free claim.
+- Optional stereo 48-kHz/64-sample workload, median of three mean block times:
+  Live 71.47 us, Studio 79.36 us. Not worst-case/deadline validation.
+- VST3 pluginval 1.0.4 strictness 5, GUI tests disabled: SUCCESS, exit 0,
+  seed 0x3691902. Actual editor snapshot inspected; no interactive host test.
+- Open: real DI listening, DAW latency/transport updates, concurrency/load,
+  interface roundtrip latency, AU runtime/auval, Windows and Intel runtime.
+
+Requirements review
+- Low plugin delay is achieved without removing amp/Mojo oversampling. User's
+  chosen different Live octave character is implemented; Studio remains available.
+  Selected punch-preservation cases and host-neutral delay are measured. Real
+  performance quality and host behavior still require the open checks above.
+
+Code-quality review
+- No FFT or allocation in the normal Live processing path; buffers and oversampling
+  are prepared ahead. Control updates use persistent sample counters. Mode changes
+  occur outside normal callbacks; JUCE 8.0.10 native wrapper locking was inspected.
+  No broad multihost thread-safety claim follows from that inspection.
+
+Was hätte ich besser machen können?
+- The first causal prototype omitted voice oversampling to minimize delay. Adding
+  it exposed the useful trade-off: six samples buy a large measured reduction of
+  the selected alias component. For future nonlinear paths, evaluate antialiasing
+  and time-aligned transient preservation together before fixing the latency target.
+
+Known local/GitHub history is independently read back after pushing and recorded
+with file-list/blob and SHA-256 checks in the adjacent reconciliation receipt.
+Separate internal history remains explicitly unverified.
+
+---
+
 ## Unreleased — 2026-12-28 — JUCE 8.0.10, fixed timing and complete bypass fades
 
 Request: continue with JUCE 8.0.10 and repair latency, DI blend, bypass and effect

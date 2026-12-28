@@ -503,6 +503,7 @@ private:
   juce::ToggleButton autoGainToggle{"AUTO"};    // New
   juce::ToggleButton monoMakerToggle;
   juce::TextButton skinButton{"Skins"};
+  juce::TextButton processingModeButton{"LIVE"};
   juce::TextButton cabButton{"OFF"};
 
   juce::ToggleButton tunerToggle, monoInputButton;

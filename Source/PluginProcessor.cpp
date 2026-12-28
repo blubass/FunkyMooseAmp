@@ -62,6 +62,38 @@ FunkyMooseAudioProcessor::FunkyMooseAudioProcessor()
   }
   loadPreset("Default");
   loadMidiMap();
+  startTimerHz(20);
+}
+
+bool FunkyMooseAudioProcessor::applyPendingProcessingMode() {
+  jassert(juce::MessageManager::getInstanceWithoutCreating() != nullptr
+      && juce::MessageManager::getInstanceWithoutCreating()->isThisTheMessageThread());
+  if (!modePrepared.load() || !isModeChangePending()) return false;
+  // The host may stop calling processBlock when transport stops. A stale
+  // playing flag must not leave the UI pending forever after rendering stops.
+  const auto callbackRecent = [this] {
+    return juce::Time::getMillisecondCounter() - lastAudioCallbackMs.load() < 500;
+  };
+  if (transportPlaying.load() && callbackRecent()) return false;
+
+  // JUCE's VST3/AU/Standalone wrappers take this lock around processBlock.
+  // This is a deliberate stopped-transport reconfiguration on the message
+  // thread. No callback allocates, posts a mode message or changes latency.
+  const juce::ScopedLock lock(getCallbackLock());
+  if (!modePrepared.load() || (transportPlaying.load() && callbackRecent())) return false;
+  const bool wasSuspended = isSuspended();
+  suspendProcessing(true);
+  const bool live = requestedLive.load();
+  dspChain.getOctEnv().setLiveMode(live);
+  dspChain.getOctEnv().reset();
+  const int latency = (int)std::lround(dspChain.getLatency());
+  diMix.prepare(mState.spec, latency);
+  bypassMix.prepare(mState.spec, latency);
+  setLatencySamples(latency);
+  activeLive.store(live);
+  processingLatencyMs.store((float)(1000.0 * latency / mState.spec.sampleRate));
+  suspendProcessing(wasSuspended);
+  return true;
 }
 
 juce::AudioProcessorEditor *FunkyMooseAudioProcessor::createEditor() {
@@ -210,6 +242,8 @@ FunkyMooseAudioProcessor::createParams() {
 //==============================================================================
 void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
                                              int samplesPerBlock) {
+  const juce::ScopedLock lock(getCallbackLock());
+  modePrepared.store(false);
   mState.prepared = false;
   sampleRate = sampleRate > 0.0 ? sampleRate : 44100.0;
   samplesPerBlock = juce::jmax(1, samplesPerBlock);
@@ -286,6 +320,8 @@ void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
   dspChain.getOctEnv().setEnvelopeOn(envOnParam->load() > 0.5f);
   dspChain.getModFX().setPhaserOn(phaserOnParam->load() > 0.5f);
   dspChain.getModFX().setChorusOn(chorusOnParam->load() > 0.5f);
+  const bool live = requestedLive.load();
+  dspChain.getOctEnv().setLiveMode(live);
   dspChain.prepare(mState.spec);
 
   const int latency = (int)std::lround(dspChain.getLatency());
@@ -304,6 +340,9 @@ void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
   tunerFifo.prepare(1, 16384);
   tunerMuteSmoothed.reset(sampleRate, 0.05); // 50ms fade
   tunerMuteSmoothed.setCurrentAndTargetValue(1.0f);
+  activeLive.store(live);
+  processingLatencyMs.store((float)(1000.0 * latency / sampleRate));
+  modePrepared.store(true);
 }
 
 bool FunkyMooseAudioProcessor::isBusesLayoutSupported(
@@ -349,6 +388,12 @@ void FunkyMooseAudioProcessor::processBlockBypassed(juce::AudioBuffer<float>& bu
 void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& buffer,
     juce::MidiBuffer& midiMessages, bool hostBypassed) {
   juce::ScopedNoDenormals noDenormals;
+  bool playing = false;
+  if (auto* playHead = getPlayHead())
+    if (const auto position = playHead->getPosition())
+      playing = position->getIsPlaying() || position->getIsRecording();
+  transportPlaying.store(playing);
+  lastAudioCallbackMs.store(juce::Time::getMillisecondCounter());
 
   // MIDI REMOTE CONTROL: Handle incoming CC messages
   bool hasMidi = false;
@@ -691,6 +736,7 @@ void FunkyMooseAudioProcessor::getStateInformation(
     juce::MemoryBlock &destData) {
   auto state = apvts.copyState();
   state.setProperty("version", projectVersion, nullptr);
+  state.setProperty("liveMode", requestedLive.load(), nullptr);
   state.setProperty("customIrPath", dspChain.getCabSim().customIrPath, nullptr);
   state.setProperty("editorWidth",
                     lastEditorWidth.load(std::memory_order_relaxed), nullptr);
@@ -707,6 +753,9 @@ void FunkyMooseAudioProcessor::setStateInformation(const void *data,
   if (xmlState.get() != nullptr) {
     if (xmlState->hasTagName(apvts.state.getType())) {
       auto vt = juce::ValueTree::fromXml(*xmlState);
+      // Old sessions keep their Studio sound and timing. New instances start
+      // in Live; factory sound presets deliberately do not change this setting.
+      requestedLive.store((bool)vt.getProperty("liveMode", false));
       juce::ignoreUnused(vt.getProperty("version", 0));
       const bool needsChorusCrossoverMigration =
           !stateHasParameter(vt, "chCrossover");
