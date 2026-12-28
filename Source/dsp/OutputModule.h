@@ -19,13 +19,12 @@ class OutputModule {
 public:
   void prepare(const juce::dsp::ProcessSpec &spec) {
     sampleRate = spec.sampleRate;
-    limiter.prepare(spec);
-    limiter.setThreshold(0.0f);
-    limiter.setRelease(25.0f);
 
     outGain.reset();
     outGain.prepare(spec);
     outGain.setRampDurationSeconds(0.05);
+    outGain.setGainDecibels(outDb);
+    outGain.reset();
 
     // Mono Maker (high-pass on the side channel only)
     auto sideSpec = spec;
@@ -36,6 +35,7 @@ public:
     sideHighPass.reset();
 
     sampleRate = spec.sampleRate;
+    lastMonoMakerFreq = -1.0f;
     prepared = true;
   }
 
@@ -45,6 +45,7 @@ public:
     inRmsSmooth = 0.0f;
     outRmsSmooth = 0.0f;
     autoGainComp = 1.0f;
+    lastMonoMakerFreq = -1.0f;
   }
 
   void setMonoMakerFreq(float freq) noexcept {
@@ -111,22 +112,13 @@ public:
       }
     }
 
-    // Output gain + Auto Gain Compensation is removed because it causes
-    // positive feedback runaway
-    float finalDb = outDb;
-    if (autoGainEnabled) {
-      // Safe fallback if ever enabled
-    }
-
-    outGain.setGainDecibels(finalDb);
-    outGain.process(ctx);
-
+    // Character processing belongs to the wet path; common master gain and
+    // peak protection run only after the global DI blend via processMaster().
     auto &buffer = ctx.getOutputBlock();
 
     const int n = (int)buffer.getNumSamples();
     const int chs = (int)buffer.getNumChannels();
     float inSum = 0.0f;
-    float outSum = 0.0f;
 
     // --- GLOBAL OUTPUT SOFT CLIPPER ("Dicker Bass" Fix) ---
     for (int ch = 0; ch < chs; ++ch) {
@@ -140,28 +132,40 @@ public:
         v = v / (1.0f + std::abs(v));
 
         x[i] = v;
-        outSum += v * v;
       }
     }
 
     // RMS
     const float denom = float(juce::jmax(1, n * chs));
     const float inRms = std::sqrt(inSum / denom);
-    const float outRms = std::sqrt(outSum / denom);
     const float tau = 0.02f; // Faster RMS for snappier meters
     const float alpha = (sampleRate > 0.0)
                             ? (1.0f - std::exp(-float(n) /
                                                 float(sampleRate * tau)))
                             : 0.1f;
     inRmsSmooth += alpha * (inRms - inRmsSmooth);
-    outRmsSmooth += alpha * (outRms - outRmsSmooth);
     inRmsAtomic.store(inRmsSmooth, std::memory_order_relaxed);
-    outRmsAtomic.store(outRmsSmooth, std::memory_order_relaxed);
 
-    // Hard Brickwall Limiter (Last Resort)
-    juce::dsp::AudioBlock<float> finalBlock(buffer);
-    juce::dsp::ProcessContextReplacing<float> finalCtx(finalBlock);
-    limiter.process(finalCtx);
+  }
+
+  void processMaster(const juce::dsp::ProcessContextReplacing<float>& ctx) {
+    outGain.setGainDecibels(outDb);
+    outGain.process(ctx);
+    auto block = ctx.getOutputBlock();
+    double sum = 0.0;
+    for (size_t ch = 0; ch < block.getNumChannels(); ++ch) {
+      auto* samples = block.getChannelPointer(ch);
+      for (size_t i = 0; i < block.getNumSamples(); ++i) {
+        const float value = std::isfinite(samples[i]) ? samples[i] : 0.0f;
+        samples[i] = juce::jlimit(-safetyClipThreshold, safetyClipThreshold, value);
+        sum += (double)samples[i] * samples[i];
+      }
+    }
+    const auto count = block.getNumSamples() * block.getNumChannels();
+    const float rms = count > 0 ? (float)std::sqrt(sum / (double)count) : 0.0f;
+    const float alpha = 1.0f - std::exp(-(float)block.getNumSamples() / (float)(sampleRate * 0.02));
+    outRmsSmooth += alpha * (rms - outRmsSmooth);
+    outRmsAtomic.store(outRmsSmooth, std::memory_order_relaxed);
   }
 
 private:
@@ -196,5 +200,5 @@ private:
     lastMonoMakerFreq = monoMakerFreq;
   }
 
-  juce::dsp::Limiter<float> limiter;
+
 };

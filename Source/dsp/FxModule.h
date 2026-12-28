@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../JuceIncludes.h"
+#include "LatencyMix.h"
 #include <cmath>
 #include <memory>
 #include <vector>
@@ -13,11 +14,12 @@ public:
     mojoOS = std::make_unique<juce::dsp::Oversampling<float>>(
         (int)spec.numChannels,
         2, // 4x oversampling
-        juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true);
+        juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true, true);
     mojoOS->reset();
     mojoOS->initProcessing((size_t)spec.maximumBlockSize);
 
-    mojoDrive01.reset(spec.sampleRate, 0.05);
+    bypassMix.prepare(spec, (int)std::lround(mojoOS->getLatencyInSamples()));
+    mojoDrive01.reset(spec.sampleRate * mojoOS->getOversamplingFactor(), 0.05);
 
     juce::dsp::ProcessSpec osSpec = spec;
     osSpec.sampleRate = spec.sampleRate * 4.0;
@@ -49,6 +51,7 @@ public:
   }
 
   void reset() {
+    bypassMix.reset();
     if (mojoOS)
       mojoOS->reset();
     for (int i = 0; i < 2; ++i) {
@@ -63,6 +66,8 @@ public:
     mojoDrive01.setTargetValue(juce::jlimit(0.0f, 1.0f, d01));
   }
 
+  void setEnabled(bool value) noexcept { enabled = value; }
+
   void setCrossoverFreq(float freq) {
     targetLoFreq = juce::jlimit(80.0f, 400.0f, freq);
   }
@@ -76,6 +81,8 @@ public:
       return;
 
     auto &buffer = ctx.getOutputBlock();
+    bypassMix.setMix(enabled ? 1.0f : 0.0f);
+    bypassMix.capture(buffer);
     // Always oversample to avoid latency jumps (prevents clicks)
     juce::dsp::AudioBlock<float> mainBlock = buffer;
     auto osBlock = mojoOS->processSamplesUp(mainBlock);
@@ -163,6 +170,7 @@ public:
         else ptr[i] = s * (27.0f + s * s) / (27.0f + 9.0f * s * s);
       }
     }
+    bypassMix.blend(mainBlock);
   }
 
   float getLatencyInSamples() const {
@@ -170,6 +178,8 @@ public:
   }
 
 private:
+  LatencyMix bypassMix;
+  bool enabled = true;
   juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> mojoDrive01{
       0.25f};
   std::unique_ptr<juce::dsp::Oversampling<float>> mojoOS;

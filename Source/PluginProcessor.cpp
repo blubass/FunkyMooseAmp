@@ -210,6 +210,9 @@ FunkyMooseAudioProcessor::createParams() {
 //==============================================================================
 void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
                                              int samplesPerBlock) {
+  mState.prepared = false;
+  sampleRate = sampleRate > 0.0 ? sampleRate : 44100.0;
+  samplesPerBlock = juce::jmax(1, samplesPerBlock);
   mState.spec.sampleRate = sampleRate;
   mState.spec.maximumBlockSize = (juce::uint32)juce::jmax(1, samplesPerBlock);
   mState.spec.numChannels = (juce::uint32)juce::jmax(
@@ -225,6 +228,7 @@ void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
   oct2Param = apvts.getRawParameterValue("oct2");
   octMixParam = apvts.getRawParameterValue("octMix");
   envOnParam = apvts.getRawParameterValue("envOn");
+  envAttackParam = apvts.getRawParameterValue("envAttack");
   envDecayParam = apvts.getRawParameterValue("envDecay");
   envRangeParam = apvts.getRawParameterValue("envRange");
   ampOnParam = apvts.getRawParameterValue("ampOn");
@@ -272,9 +276,21 @@ void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
   ampSagParam = apvts.getRawParameterValue("ampSag");
   outThicknessParam = apvts.getRawParameterValue("outThickness");
 
+  dspChain.getOutputGain().setGainDecibels(masterOutParam->load());
+  // Initial presets must define the starting states, not trigger bypass fades
+  // from a module's C++ defaults on the first audio callback.
+  dspChain.getCompressor().setCompOn(compOnParam->load() > 0.5f);
+  dspChain.getAmpTone().setAmpOn(ampOnParam->load() > 0.5f);
+  dspChain.getAmpTone().setTubeOn(tubeOnParam->load() > 0.5f);
+  dspChain.getOctEnv().setOctaveOn(octOnParam->load() > 0.5f);
+  dspChain.getOctEnv().setEnvelopeOn(envOnParam->load() > 0.5f);
+  dspChain.getModFX().setPhaserOn(phaserOnParam->load() > 0.5f);
+  dspChain.getModFX().setChorusOn(chorusOnParam->load() > 0.5f);
   dspChain.prepare(mState.spec);
 
-  dryBuffer.setSize(mState.spec.numChannels, mState.spec.maximumBlockSize);
+  const int latency = (int)std::lround(dspChain.getLatency());
+  diMix.prepare(mState.spec, latency);
+  bypassMix.prepare(mState.spec, latency);
 
   // Report Latency (Oversampling)
   setLatencySamples((int)std::round(dspChain.getLatency()));
@@ -301,7 +317,8 @@ bool FunkyMooseAudioProcessor::isBusesLayoutSupported(
     if (out.isDisabled())
       return false;
     // Input can be disabled (e.g., output-only mode or input not configured)
-    return true;
+    return (out == juce::AudioChannelSet::mono() || out == juce::AudioChannelSet::stereo())
+        && (in.isDisabled() || in == juce::AudioChannelSet::mono() || in == juce::AudioChannelSet::stereo());
   }
 
   // Plugin mode: Both buses must be enabled
@@ -319,8 +336,18 @@ bool FunkyMooseAudioProcessor::isBusesLayoutSupported(
   return inputIsMonoOrStereo && outputIsMonoOrStereo;
 }
 
-void FunkyMooseAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer,
-                                            juce::MidiBuffer &midiMessages) {
+void FunkyMooseAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer,
+                                            juce::MidiBuffer& midiMessages) {
+  processBlockInternal(buffer, midiMessages, false);
+}
+
+void FunkyMooseAudioProcessor::processBlockBypassed(juce::AudioBuffer<float>& buffer,
+                                                    juce::MidiBuffer& midiMessages) {
+  processBlockInternal(buffer, midiMessages, true);
+}
+
+void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& buffer,
+    juce::MidiBuffer& midiMessages, bool hostBypassed) {
   juce::ScopedNoDenormals noDenormals;
 
   // MIDI REMOTE CONTROL: Handle incoming CC messages
@@ -386,18 +413,24 @@ void FunkyMooseAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer,
   const int bufferChannels = buffer.getNumChannels();
   const int numSamples = buffer.getNumSamples();
 
-  // Safety: If the host changed channel counts or sample rate without calling
-  // prepareToPlay, we MUST re-prepare now to avoid crashes (especially with
-  // dryBuffer and oversampling).
-  if (!mState.prepared || (int)mState.spec.numChannels < bufferChannels ||
-      mState.spec.maximumBlockSize < (juce::uint32)numSamples) {
-    prepareToPlay(getSampleRate() > 0.0 ? getSampleRate() : 44100.0,
-                  numSamples);
-  }
-
-  // Safety check to ensure we don't process with 0 channels (MSVC robustness)
-  if (bufferChannels == 0 || numSamples == 0)
+  if (bufferChannels == 0 || numSamples == 0) return;
+  // A changed layout requires prepareToPlay from the host, never an allocation
+  // on the audio thread. Larger legal buffers are split into prepared chunks.
+  if (!mState.prepared || bufferChannels > (int)mState.spec.numChannels) {
+    buffer.clear();
     return;
+  }
+  if (numSamples > (int)mState.spec.maximumBlockSize) {
+    juce::MidiBuffer noMidi;
+    for (int offset = 0; offset < numSamples;) {
+      const int count = std::min((int)mState.spec.maximumBlockSize, numSamples - offset);
+      juce::AudioBuffer<float> chunk(buffer.getArrayOfWritePointers(), bufferChannels, offset, count);
+      processBlockInternal(chunk, noMidi, hostBypassed);
+      offset += count;
+    }
+    return;
+  }
+  if (totalIns == 0) buffer.clear();
 
   // 1. Mono-to-Stereo and Standalone Summing
   // We want to ensure that no matter what, we have a signal in both L and R if
@@ -469,16 +502,8 @@ void FunkyMooseAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer,
     }
   }
 
-  if (!mState.prepared) {
-      updateLatency(); // Ensure latency is correct before processing
-      return; // Not ready
-  }
-
-  // HARD DSP BYPASS OR MASTER OFF
-  if ((bypassParam && bypassParam->load() > 0.5f) ||
-      (masterOnParam && masterOnParam->load() < 0.5f)) {
-    return;
-  }
+  const bool active = !hostBypassed && !(bypassParam && bypassParam->load() > 0.5f)
+      && !(masterOnParam && masterOnParam->load() < 0.5f);
 
   // ===== UPDATE PARAMETERS =====
 
@@ -488,15 +513,13 @@ void FunkyMooseAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer,
     const bool octOn = octOnParam->load() > 0.5f;
     const bool envOn = envOnParam->load() > 0.5f;
 
-    const bool anyActive = octOn || envOn;
-    dspChain.setBypassedAndReset<3>(!anyActive);
-
     octEnv.setOctaveOn(octOn);
     octEnv.setEnvelopeOn(envOn);
 
     octEnv.setOctave1(oct1Param->load() / 100.0f);
     octEnv.setOctave2(oct2Param->load() / 100.0f);
     octEnv.setOctaveMix(octMixParam->load() / 100.0f);
+    octEnv.setEnvAttack(envAttackParam->load());
     octEnv.setEnvDecay(envDecayParam->load());
     octEnv.setEnvRange(envRangeParam->load() / 100.0f);
   }
@@ -546,7 +569,6 @@ void FunkyMooseAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer,
     auto &comp = dspChain.getCompressor();
     const bool compOn = compOnParam->load() > 0.5f;
 
-    dspChain.setBypassedAndReset<2>(!compOn);
 
     comp.setCompOn(compOn);
     comp.setThresholdDb(compThreshParam->load());
@@ -568,9 +590,6 @@ void FunkyMooseAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer,
     const bool phOn = phaserOnParam->load() > 0.5f;
     const bool chOn = chorusOnParam->load() > 0.5f;
 
-    const bool anyModActive = phOn || chOn;
-    dspChain.setBypassedAndReset<7>(!anyModActive);
-
     mod.setPhaserOn(phOn);
     mod.setPhaserRate(phRateParam->load());
     mod.setPhaserMix(phMixParam->load() / 100.0f);
@@ -591,7 +610,7 @@ void FunkyMooseAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer,
     const bool mojoTargetActive =
         (ampOnParam->load() > 0.5f) && (tubeOnParam->load() > 0.5f);
 
-    dspChain.setBypassedAndReset<6>(!mojoTargetActive);
+    mojo.setEnabled(mojoTargetActive);
     
     if (mojoTargetActive) {
       float g01 = (ampGainParam->load() + compInputParam->load()) / 24.0f;
@@ -631,12 +650,10 @@ void FunkyMooseAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer,
   juce::dsp::AudioBlock<float> block(buffer);
   juce::dsp::ProcessContextReplacing<float> ctx(block);
 
-  // Capture Dry for Mix (only if needed)
-  const float mixVal =
-      masterMixParam != nullptr ? masterMixParam->load() / 100.0f : 1.0f;
-  if (mixVal < 0.995f) {
-    dryBuffer.makeCopyOf(buffer, true);
-  }
+  diMix.setMix(masterMixParam->load() / 100.0f);
+  bypassMix.setMix(active ? 1.0f : 0.0f);
+  diMix.capture(block);
+  bypassMix.capture(block);
 
   // Central DSP Chain
   {
@@ -658,23 +675,13 @@ void FunkyMooseAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer,
     }
   }
 
-  // Apply Mix (Dry/Wet)
-  // Note: OutputGain is already applied in dspChain.process (at end).
-  // Dry signal is totally dry (pre OutputGain).
-  // Wet signal is processed (with OutputGain).
-  // Blending them effectively means "Dry" is unaffected by Master Volume.
-  // This is acceptable behavior for "Mix".
-
-  if (mixVal < 0.995f &&
-      dryBuffer.getNumChannels() >= buffer.getNumChannels()) {
-    const float wetGain = std::sqrt(mixVal);
-    const float dryGain = std::sqrt(1.0f - mixVal); // Equal power crossfade
-
-    for (int ch = 0; ch < buffer.getNumChannels(); ++ch) {
-      buffer.applyGain(ch, 0, buffer.getNumSamples(), wetGain);
-      buffer.addFrom(ch, 0, dryBuffer, ch, 0, buffer.getNumSamples(), dryGain);
-    }
-  }
+  // DI and processed audio have the same fixed algorithmic latency. The
+  // master and final peak guard control their sum, including at 0% wet.
+  diMix.blend(block);
+  dspChain.getOutputGain().processMaster(ctx);
+  // Bypass is the delayed original input, with a 20ms transition. Keep the
+  // processing history warm so re-enabling does not replay stale tails.
+  bypassMix.blend(block);
 
   // Tuner is visual only (no mute)
 }
@@ -1744,8 +1751,6 @@ void FunkyMooseAudioProcessor::handleAsyncUpdate() {
   if (midiMapDirty.exchange(false))
     saveMidiMap();
 
-  if (latencyDirty.exchange(false))
-    updateLatency();
 }
 
 void FunkyMooseAudioProcessor::parameterChanged(const juce::String &parameterID,
@@ -1759,12 +1764,9 @@ void FunkyMooseAudioProcessor::parameterChanged(const juce::String &parameterID,
     learningParamIndex.store(idx);
   }
 
-  // Latency changes if Mojo or other modules with latency toggle
-  if (parameterID == "ampOn" || parameterID == "tubeOn" ||
-      parameterID == "octOn" || parameterID == "envOn") {
-    latencyDirty.store(true);
-    triggerAsyncUpdate();
-  }
+  // Latency is fixed at preparation, including all disabled paths. No host
+  // latency update or message posting is needed for effect enable automation.
+
 }
 
 void FunkyMooseAudioProcessor::clearMidiMapping(const juce::String &paramID) {
@@ -1883,11 +1885,4 @@ void FunkyMooseAudioProcessor::handleAkaiMpkMiniToggles(
     }
   } else if (noteNum == 51)
     toggleParam("bypass");
-}
-
-void FunkyMooseAudioProcessor::updateLatency() {
-  int samples = (int)std::round(dspChain.getLatency());
-  if (samples != getLatencySamples()) {
-    setLatencySamples(samples);
-  }
 }

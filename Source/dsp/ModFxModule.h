@@ -12,16 +12,15 @@
 class ModFxModule {
 public:
   void prepare(const juce::dsp::ProcessSpec &spec) {
-    phaser.reset();
-    chorus.reset();
-
+    phaser.setMix(1.0f);
+    chorus.setMix(1.0f);
     phaser.prepare(spec);
     chorus.prepare(spec);
     chorusCrossover.prepare(spec);
 
     // Chorus defaults (TC-ish fast)
     chorus.setCentreDelay(15.0f);
-    chorus.setMix(0.5f);
+    chorus.setMix(1.0f);
     chorus.setFeedback(0.0f);
     chorusCrossover.setCutoffFrequency(chCrossoverHz);
 
@@ -35,6 +34,9 @@ public:
 
     // Prepare temp buffer for parallel processing
     tempBuffer.setSize((int)spec.numChannels, (int)spec.maximumBlockSize);
+    phaserBuffer.setSize((int)spec.numChannels, (int)spec.maximumBlockSize);
+    dryBuffer.setSize((int)spec.numChannels, (int)spec.maximumBlockSize);
+    lastPhRate = lastPhCol = lastChRate = lastChDepth = lastChCrossoverHz = -1.0f;
     chorusLowBuffer.setSize((int)spec.numChannels, (int)spec.maximumBlockSize);
 
     prepared = true;
@@ -47,79 +49,50 @@ public:
   }
 
   void process(const juce::dsp::ProcessContextReplacing<float> &ctx) {
-    if (!prepared)
-      return;
-
-    const float phOnLevel = phOnSm.getNextValue();
-    const float chOnLevel = chOnSm.getNextValue();
-    const bool isPhActuallyOn = phOnLevel > 0.001f || phOnSm.isSmoothing();
-    const bool isChActuallyOn = chOnLevel > 0.001f || chOnSm.isSmoothing();
-
-    if (!isPhActuallyOn && !isChActuallyOn) {
-      phMixSm.skip(ctx.getOutputBlock().getNumSamples());
-      chMixSm.skip(ctx.getOutputBlock().getNumSamples());
-      return;
-    }
-
+    auto main = ctx.getOutputBlock();
+    const auto n = main.getNumSamples();
+    const auto channels = main.getNumChannels();
+    if (!prepared || n == 0) return;
     updateParams();
+    auto dry = juce::dsp::AudioBlock<float>(dryBuffer).getSubsetChannelBlock(0, channels).getSubBlock(0, n);
+    auto ph = juce::dsp::AudioBlock<float>(phaserBuffer).getSubsetChannelBlock(0, channels).getSubBlock(0, n);
+    auto chBlock = juce::dsp::AudioBlock<float>(tempBuffer).getSubsetChannelBlock(0, channels).getSubBlock(0, n);
+    dry.copyFrom(main);
+    ph.copyFrom(main);
+    juce::dsp::ProcessContextReplacing<float> phContext(ph);
+    phaser.process(phContext);
 
-    // PARALLEL VS SERIAL
-    if (isParallel && isPhActuallyOn && isChActuallyOn) {
-      auto mainBlock = ctx.getOutputBlock();
-      juce::dsp::AudioBlock<float> tempBlock(tempBuffer);
-      auto tempSub = tempBlock.getSubBlock(0, mainBlock.getNumSamples());
-      tempSub.copyFrom(mainBlock);
-
-      phaser.process(ctx);
-      mainBlock.multiplyBy(phOnLevel);
-
-      processChorusBand(tempSub);
-      tempSub.multiplyBy(chOnLevel);
-
-      mainBlock.add(tempSub);
-      mainBlock.multiplyBy(0.5f);
+    if (isParallel) {
+      chBlock.copyFrom(dry);
     } else {
-      if (isPhActuallyOn) {
-        auto mainBlock = ctx.getOutputBlock();
-        tempBuffer.clear();
-        juce::dsp::AudioBlock<float> tempBlock(tempBuffer);
-        auto sub = tempBlock.getSubBlock(0, mainBlock.getNumSamples());
-        sub.copyFrom(mainBlock);
-
-        phaser.process(ctx);
-
-        for (int ch = 0; ch < (int)mainBlock.getNumChannels(); ++ch) {
-          auto *out = mainBlock.getChannelPointer(ch);
-          auto *dry = sub.getChannelPointer(ch);
-          for (int i = 0; i < (int)mainBlock.getNumSamples(); ++i) {
-            out[i] = dry[i] + (out[i] - dry[i]) * phOnLevel;
-          }
+      for (size_t i = 0; i < n; ++i) {
+        const float amount = phOnSm.getNextValue() * phMixSm.getNextValue();
+        for (size_t ch = 0; ch < channels; ++ch) {
+          const float d = dry.getSample((int)ch, (int)i);
+          chBlock.setSample((int)ch, (int)i, d + amount * (ph.getSample((int)ch, (int)i) - d));
         }
       }
-
-      if (isChActuallyOn) {
-        auto mainBlock = ctx.getOutputBlock();
-        tempBuffer.clear();
-        juce::dsp::AudioBlock<float> tempBlock(tempBuffer);
-        auto sub = tempBlock.getSubBlock(0, mainBlock.getNumSamples());
-        sub.copyFrom(mainBlock);
-
-        processChorusBand(mainBlock);
-
-        for (int ch = 0; ch < (int)mainBlock.getNumChannels(); ++ch) {
-          auto *out = mainBlock.getChannelPointer(ch);
-          auto *dry = sub.getChannelPointer(ch);
-          for (int i = 0; i < (int)mainBlock.getNumSamples(); ++i) {
-            out[i] = dry[i] + (out[i] - dry[i]) * chOnLevel;
-          }
-        }
+      // In serial mode the chorus blends against the phaser's result.
+      dry.copyFrom(chBlock);
+    }
+    processChorusBand(chBlock);
+    for (size_t i = 0; i < n; ++i) {
+      const float chorusOn = chOnSm.getNextValue();
+      const float chorusMix = chMixSm.getNextValue() * chorusOn;
+      const float phaserOn = isParallel ? phOnSm.getNextValue() : 0.0f;
+      const float phaserMix = isParallel ? phMixSm.getNextValue() * phaserOn : 0.0f;
+      const float norm = std::max(1.0f, phaserOn + chorusOn);
+      for (size_t ch = 0; ch < channels; ++ch) {
+        const float d = dry.getSample((int)ch, (int)i);
+        const float chorusDelta = chorusMix * (chBlock.getSample((int)ch, (int)i) - d);
+        const float phaserDelta = phaserMix * (ph.getSample((int)ch, (int)i) - d);
+        main.setSample((int)ch, (int)i, d + (isParallel ? (chorusDelta + phaserDelta) / norm : chorusDelta));
       }
     }
   }
 
   void updateParams() {
-    float phMix = phMixSm.getNextValue();
-    float chMix = chMixSm.getNextValue();
+    // Mix and enable ramps advance once per audio frame in process().
 
     // Only update Rate/Feedback if they haven't been set recently or changed
     // These maps are fast, but the underlying dsp classes might do re-allocs or
@@ -131,7 +104,6 @@ public:
       lastPhRate = phRate01;
       lastPhCol = phColour01;
     }
-    phaser.setMix(phMix);
 
     if (std::abs(chRate01 - lastChRate) > 0.001f ||
         std::abs(chDepth01 - lastChDepth) > 0.001f) {
@@ -140,7 +112,7 @@ public:
       lastChRate = chRate01;
       lastChDepth = chDepth01;
     }
-    chorus.setMix(chMix);
+
   }
 
   void setPhaserOn(bool on) noexcept {
@@ -174,7 +146,7 @@ private:
     updateChorusCrossover();
 
     juce::dsp::AudioBlock<float> lowBlock(chorusLowBuffer);
-    auto lowSub = lowBlock.getSubBlock(0, block.getNumSamples());
+    auto lowSub = lowBlock.getSubsetChannelBlock(0, block.getNumChannels()).getSubBlock(0, block.getNumSamples());
 
     for (size_t ch = 0; ch < block.getNumChannels(); ++ch) {
       auto *samples = block.getChannelPointer(ch);
@@ -222,6 +194,6 @@ private:
   float lastChCrossoverHz = -1.0f;
 
   bool isParallel = false;
-  juce::AudioBuffer<float> tempBuffer;
+  juce::AudioBuffer<float> tempBuffer, phaserBuffer, dryBuffer;
   juce::AudioBuffer<float> chorusLowBuffer;
 };

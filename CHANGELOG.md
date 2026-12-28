@@ -4,6 +4,100 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — 2026-12-28 — JUCE 8.0.10, fixed timing and complete bypass fades
+
+Request: continue with JUCE 8.0.10 and repair latency, DI blend, bypass and effect
+smoothing. Work continues on `codex/bassamp-foundation-review`, PR #1.
+
+History reconciliation before implementation
+- The complete review-branch tree at `854471f3e52a2f593810b62f7a6722cb219b071a`
+  was inspected. All eight project/history Markdown files were independently
+  fetched from GitHub and matched local contents by SHA-256, including the
+  preceding log entry, historical audit, beta guides and research document.
+- No separate internal logbook location has been supplied. That history and
+  copies on other machines remain explicitly **unverified**. The previously
+  recorded search limitations still apply; no full cross-machine agreement is
+  claimed. The GitHub main branch remains the historical baseline.
+
+Decisions and implementation
+- Downloaded and built JUCE 8.0.10, tag commit
+  `3af3ce009f6a02f6fa651008fffb5b41743a9fab`, in task-specific temporary paths.
+- Fixed latency is 1,036 samples after preparation: the full 1,024-sample FFT
+  path plus two integer-latency oversamplers. Disabled Octaver/Amp/Mojo paths
+  preserve delay, keeping their histories running. This costs about 21.58 ms at
+  48 kHz plus interface buffering; it is not a low-latency live mode.
+- Added preallocated LatencyMix for sample-clocked, linear correlated-signal
+  blending. Global DI history is always captured and aligned. Master gain and
+  a transparent-below-threshold sample-peak guard now follow the global blend.
+  Internal/host bypass and master-off crossfade to delayed original input.
+- Corrected FFT phase wrapping and real-FFT/overlap-add gain, complete FFT delay,
+  sample-clocked Sag detection, Chorus/Phaser ramps, oversampled Mojo smoothing,
+  double advancement of Amp/Slap smoothers, and missing envAttack wiring.
+- Compressor bypass now fades Punch, makeup and ceiling together with gain
+  reduction. Initial preset enable states are applied before preparation.
+  Larger host blocks are processed as preallocated chunks instead of allocating
+  by calling prepareToPlay inside processBlock; invalid/unprepared layouts mute.
+- Added full processor and timing suites, an opt-in parent CMake test build,
+  a switch to prevent automatic plugin installation, and a non-executing macOS/Windows CI
+  template using JUCE 8.0.10. Nested test configuration reuses the
+  parent's JUCE package instead of importing it a second time.
+- Added engine architecture/limits documentation and preserved complete final
+  test and pluginval output under `docs/verification/2026-12-28-timing/`.
+  Existing IDs and preset data are preserved, but these sound/timing repairs are
+  intentionally not audio-identical to the earlier milestone. No versioned
+  release or installed plugin was replaced.
+
+Reproduction and verification
+- With JUCE 8.0.10 before repair, the timing suite reproduced six failures:
+  Sag block-size/polarity differences, undeferred disabled Octaver, incorrect
+  FFT delay, and serial/parallel modulation-disable ramps. The additional
+  wet-to-DI transition check exposed the compressor's incorrect startup state;
+  complete compressor bypass received its own regression test.
+- Final CTest: **3/3 passed, exit 0** (DSPRealtime, DSPTiming, ProcessorTiming).
+  Processor coverage includes 44.1/48/96/192 kHz, all mono/stereo input/output
+  combinations, 0/1/7/64/127/512/2048 sample blocks, switches and repeated prepare.
+- Neutral wet impulse peaks and delayed DI match the 1,036-sample host latency.
+  Exercised DI/master/bypass references have maximum error 0. Linear 25/50/75%
+  blend error is at most 7.45058e-09. FFT unity-pitch error over one second is
+  1.81142e-07. Sag block-size/polarity error is 0. Final boosted DI is bounded to
+  0.99. Complete ModFX/Compressor and global bypass transitions pass their tests.
+- Ordinary C++ heap requests during exercised processor callbacks, including
+  oversized buffers and switches at fully dry: **0**. Module allocation test:
+  Amp=0, Cab=0, Punch=0 across 498,528 rendered samples. This does not cover C
+  allocations, aligned allocations, MIDI workloads, locks or other threads.
+- VST3, AU and Standalone universal macOS builds succeeded, exit 0; all three
+  bundles passed `codesign --verify --deep --strict`, each exit 0. Runtime tests
+  executed on arm64; Intel runtime was not tested. Dependency/SDK warnings remain.
+- Current VST3: pluginval 1.0.4 strictness 5, GUI tests disabled, seed 0x5bc626e,
+  **SUCCESS, exit 0**. Complete output retains macOS XPC diagnostics. The VST3 SDK
+  validator was skipped and AU runtime/auval was not run. No Windows/DAW/GUI,
+  blind listening or complete realtime-performance validation is claimed.
+- CI template YAML parses with macOS/Windows matrix. The first upload was
+  rejected by GitHub because the existing OAuth connection lacks `workflow`
+  scope. No workflow was activated. The template is preserved at
+  `docs/ci/dsp-checks.yml.example`; engine/docs upload proceeds without changing
+  executable workflows. Local checks do not imply remote CI success. Known local/review-branch files are checked
+  again after push using independent API readback, file lists and SHA-256; a
+  separate reconciliation receipt records hashes and unverified sources.
+
+Two-step self-review
+- Requirements: the originally failing timing/ramp cases are covered; actual
+  AudioProcessor tests distinguish DI mix, master, internal and host bypass.
+  Preset sound changes and the fixed-latency monitoring trade-off are explicit.
+- Quality: delay storage is prepared outside audio processing, transitions use
+  the sample clock, bypass retains history, and parameter changes no longer post
+  latency updates. IR thread handoff, Output Auto Gain, gain range, Gate/Low-Cut/
+  routing automation and MIDI realtime safety remain open rather than being
+  inferred safe from passing tests.
+
+**Was hätte ich besser machen können?**
+Testing only the gain-reduction bypass missed Punch/makeup and the initial preset
+state. The extra whole-path transition test caught that gap. For the next DSP
+change, include complete-module transitions with secondary stages active and
+initial preset states in the first regression set, before host validation.
+
+---
+
 ## Unreleased — 2026-12-28 — Bassamp review and realtime filter refactoring
 
 Request: review the bass-plugin market and establish a concrete path toward a

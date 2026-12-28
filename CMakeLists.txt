@@ -15,6 +15,8 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 # ------------------------------
 option(FUNKY_RELEASE "Enable release presets (fast + clean log)" ON)
 option(FUNKY_CLEAN_LOG "Suppress known JUCE deprecation warnings in release builds" ON)
+option(FUNKY_COPY_PLUGIN_AFTER_BUILD "Install built plugins into user plugin folders" ON)
+option(FUNKY_BUILD_TESTS "Build DSP and processor regression checks" OFF)
 
 # Silence JUCE warning triggered by -ffast-math (Clang only)
 if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -72,7 +74,7 @@ juce_add_plugin(FUNKY_MOOSE_AMP
 
     ${FUNKY_ICON_ARG}
 
-    COPY_PLUGIN_AFTER_BUILD TRUE
+    COPY_PLUGIN_AFTER_BUILD ${FUNKY_COPY_PLUGIN_AFTER_BUILD}
     FORMATS VST3 AU Standalone
 )
 
@@ -179,6 +181,11 @@ if (FUNKY_RELEASE)
 endif()
 
 # ---- System-wide Plugin Install (macOS) ----
+if (FUNKY_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
 # Usage: sudo cmake --install build
 # VST3 -> /Library/Audio/Plug-Ins/VST3/
 # AU   -> /Library/Audio/Plug-Ins/Components/

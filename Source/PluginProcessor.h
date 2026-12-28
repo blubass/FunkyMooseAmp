@@ -26,6 +26,7 @@ public:
   bool isBusesLayoutSupported(const BusesLayout &layouts) const override;
 
   void processBlock(juce::AudioBuffer<float> &, juce::MidiBuffer &) override;
+  void processBlockBypassed(juce::AudioBuffer<float> &, juce::MidiBuffer &) override;
 
   juce::AudioProcessorEditor *createEditor() override;
   bool hasEditor() const override { return true; }
@@ -72,7 +73,6 @@ public:
 
   // Marks that mapping changed; triggers AsyncUpdater to save on message thread
   std::atomic<bool> midiMapDirty{false};
-  std::atomic<bool> latencyDirty{false};
 
   // O(1) CC->Param mapping: -1 means unmapped (Realtime-Safe)
   std::atomic<int> ccToParamIndex[128];
@@ -85,7 +85,6 @@ public:
   void saveMidiMap();
   void loadMidiMap();
 
-  void updateLatency();
 
   void setLastEditorSize(int width, int height) noexcept {
     lastEditorWidth.store(juce::jlimit(1024, 3072, width),
@@ -182,6 +181,7 @@ public:
   std::atomic<float> *oct2Param = nullptr;
   std::atomic<float> *octMixParam = nullptr;
   std::atomic<float> *envOnParam = nullptr;
+  std::atomic<float> *envAttackParam = nullptr;
   std::atomic<float> *envDecayParam = nullptr;
   std::atomic<float> *envRangeParam = nullptr;
   std::atomic<float> *ampOnParam = nullptr;
@@ -245,7 +245,8 @@ private:
   std::atomic<int> lastEditorWidth{defaultEditorWidth};
   std::atomic<int> lastEditorHeight{defaultEditorHeight};
 
-  juce::AudioBuffer<float> dryBuffer;
+  void processBlockInternal(juce::AudioBuffer<float>&, juce::MidiBuffer&, bool hostBypassed);
+  LatencyMix diMix, bypassMix;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FunkyMooseAudioProcessor)
 };

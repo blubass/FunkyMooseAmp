@@ -1,5 +1,9 @@
 # FunkyMooseAmp: Marktvergleich und erste Überarbeitung
 
+Fortsetzung am 28.12.2026: Die folgende Bestandsaufnahme bleibt historisch erhalten.
+Den aktuellen Timing-/Blend-Schritt mit JUCE 8.0.10 beschreibt
+[ENGINE_TIMING_2026-12-28.md](ENGINE_TIMING_2026-12-28.md).
+
 Stand: 28.12.2026. Untersuchte Codebasis: `d16f2d15c18a96a8ada105e5e9eba3eb2d89473a`.
 
 Ziel: Ein eigenständiger Bassamp mit schnellem Zugang zu überzeugenden Clean-,

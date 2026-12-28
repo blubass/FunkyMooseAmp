@@ -89,7 +89,8 @@ public:
           float real = fftWorksp[(size_t)(2 * k)];
           float imag = fftWorksp[(size_t)(2 * k + 1)];
 
-          double magn = 2.0 * sqrt(real * real + imag * imag);
+          // JUCE's real FFT inverse reconstructs both halves of the spectrum.
+          double magn = sqrt(real * real + imag * imag);
           double phase = atan2(imag, real);
 
           if (!std::isfinite(magn))
@@ -134,15 +135,11 @@ public:
           tmp /= freqPerBin;
           tmp = 2.0 * juce::MathConstants<double>::pi * tmp / (double)osamp;
           tmp += (double)k * expct;
-          gSumPhase[(size_t)k] += (float)tmp;
-
-          // Phase normalization to prevent overflow/buzzing
-          if (gSumPhase[(size_t)k] > 1000.0f)
-            gSumPhase[(size_t)k] -= 2000.0f;
-          if (gSumPhase[(size_t)k] < -1000.0f)
-            gSumPhase[(size_t)k] += 2000.0f;
-
-          double phase = gSumPhase[(size_t)k];
+          // Wrapping by an arbitrary 2000 radians changes phase. Use whole
+          // rotations and keep accumulation small even during long sessions.
+          const double phase = std::remainder((double)gSumPhase[(size_t)k] + tmp,
+                                              juce::MathConstants<double>::twoPi);
+          gSumPhase[(size_t)k] = (float)phase;
 
           fftWorksp[(size_t)(2 * k)] = (float)(magn * cos(phase));
           fftWorksp[(size_t)(2 * k + 1)] = (float)(magn * sin(phase));
@@ -158,7 +155,8 @@ public:
                           0.5;
           // JUCE Inverse Transform already scales by 1/N.
           // Redundant division here made the signal inaudible.
-          float outSample = (float)(2.0 * window * fftWorksp[(size_t)k]);
+          // Squared Hann windows sum to 3*osamp/8 at this hop size.
+          float outSample = (float)((8.0 / (3.0 * osamp)) * window * fftWorksp[(size_t)k]);
           if (!std::isfinite(outSample))
             outSample = 0.0f;
           gOutputAccum[(size_t)k] += outSample;
@@ -178,7 +176,8 @@ public:
     }
   }
 
-  int getLatency() const { return inFifoLatency; }
+  // FIFO prefill is not the full analysis/synthesis overlap-add delay.
+  int getLatency() const { return fftFrameSize; }
 
 private:
   juce::dsp::FFT fft;

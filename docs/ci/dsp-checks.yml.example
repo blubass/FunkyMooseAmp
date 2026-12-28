@@ -1,0 +1,35 @@
+name: DSP and processor regressions
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  dsp:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache JUCE 8.0.10
+        id: juce-cache
+        uses: actions/cache@v4
+        with:
+          path: juce_install
+          key: juce-8.0.10-${{ runner.os }}-dsp
+      - name: Build JUCE
+        if: steps.juce-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          git clone --depth 1 --branch 8.0.10 https://github.com/juce-framework/JUCE.git juce_src
+          cmake -S juce_src -B juce_build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="${GITHUB_WORKSPACE}/juce_install" -DJUCE_BUILD_EXTRAS=OFF -DJUCE_BUILD_EXAMPLES=OFF
+          cmake --build juce_build --config Release --target install --parallel 4
+      - name: Configure regression build
+        shell: bash
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="${GITHUB_WORKSPACE}/juce_install" -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
+      - name: Build regression executables
+        run: cmake --build build --config Release --target FunkyMooseDSPTests FunkyMooseTimingTests FunkyMooseEngineTests --parallel 4
+      - name: Run regressions
+        run: ctest --test-dir build -C Release --output-on-failure

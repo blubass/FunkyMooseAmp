@@ -59,3 +59,49 @@ sounding than another plugin. The broader open findings are in
 
 The initial test build emitted warnings in JUCE 8.0.6/Harfbuzz and the current
 macOS SDK. They are dependency/compiler warnings, not a warning-free build claim.
+
+## Follow-up: JUCE 8.0.10 and full processor timing
+
+The statements above describe the earlier filter-only milestone. The follow-up
+uses the exact JUCE 8.0.10 release dependency, tag commit
+`3af3ce009f6a02f6fa651008fffb5b41743a9fab`, and intentionally changes sound/timing.
+The original filter-only audio reference is therefore not a golden reference for
+the repaired Sag, Octaver and master path.
+
+To run all three suites, configure from the repository root:
+
+```sh
+cmake -S . -B build/timing -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/path/to/juce-8.0.10-install -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
+cmake --build build/timing --config Release --target FunkyMooseDSPTests FunkyMooseTimingTests FunkyMooseEngineTests --parallel 4
+ctest --test-dir build/timing -C Release --output-on-failure
+```
+
+The standalone tests project still builds the two module suites. The root build
+also exercises the actual AudioProcessor. Its tests cover 44.1/48/96/192 kHz,
+mono, stereo, mono→stereo and stereo→mono; variable 0/1/7/64/127/512/2048 sample
+blocks against a 256-sample preparation; internal bypass, host bypass, master-off,
+master gain at fully dry, stable latency under switches, repeated preparation,
+wet-to-DI transition, linear 25/50/75% blends and final boosted-DI peak protection.
+The direct DI reference has zero maximum error in the exercised cases; neutral
+wet-path impulse peaks equal the reported 1,036 samples. This does not claim that
+filter phase or all shifted-pitch transients equal a simple delay.
+
+`DSPTiming` checks the complete FFT latency, unity-pitch phase/gain, Sag block-size
+and polarity invariance, 20-ms modulation disable ramps, and complete compressor
+disable including Punch/makeup. It initially reproduced six old timing failures;
+the additional processor transition check exposed the compressor's wrong startup
+state. These tests are separate from the C++ allocation regression.
+
+Final local result: **3/3 passed, exit 0**. Ordinary C++ heap requests in exercised
+processor calls, including oversized blocks and effect switches at 0% wet: **0**.
+All three universal macOS bundles built and passed codesign verification;
+VST3 passed pluginval 1.0.4 strictness 5 with GUI tests disabled. Runtime execution
+was on arm64. AU runtime validation, Windows, DAW/listening tests and latency/CPU
+under live hardware load remain open. A non-executing CI template at `docs/ci/dsp-checks.yml.example` defines macOS and
+Windows regression jobs. GitHub rejected the executable workflow upload because
+the OAuth connection lacks `workflow` scope. The template has not been activated;
+no remote CI result is claimed.
+
+Complete final outputs: [verification records](../docs/verification/2026-12-28-timing/).
+Architecture, deliberate sound changes and the 21.58-ms-at-48-kHz trade-off:
+[engine timing](../docs/ENGINE_TIMING_2026-12-28.md).

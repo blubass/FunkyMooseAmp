@@ -37,6 +37,8 @@ public:
     mixSm.reset(sr, 0.08); // 80ms transition for mix
     mixSm.setCurrentAndTargetValue(1.0f);
 
+    dryBuffer.setSize((int)spec.numChannels, (int)spec.maximumBlockSize);
+
     prepared = true;
   }
 
@@ -121,6 +123,9 @@ public:
     if (numSamples <= 0 || numCh <= 0)
       return;
 
+    for (int ch = 0; ch < numCh; ++ch)
+      dryBuffer.copyFrom(ch, 0, block.getChannelPointer((size_t)ch), numSamples);
+
     float meterGrDb = grDbMeter.load();
 
     const float makeupL = makeupLin;
@@ -162,7 +167,7 @@ public:
       if (!std::isfinite(gr)) gr = 1.0f;
 
       const float totalGain = gr * makeupL;
-      const float mix = enableSm.getNextValue() * mixSm.getNextValue();
+      const float mix = mixSm.getNextValue();
 
       for (int ch = 0; ch < std::min(numCh, 2); ++ch) {
         float* ptr = writePtrsC[ch];
@@ -208,6 +213,17 @@ public:
     }
 
     grDbMeter.store(meterGrDb);
+
+    // Fade the complete module, including Punch, level match and ceiling.
+    // Fading only compression leaves the other stages jumping at bypass.
+    for (int i = 0; i < numSamples; ++i) {
+      const float amount = enableSm.getNextValue();
+      for (int ch = 0; ch < numCh; ++ch) {
+        const float dry = dryBuffer.getSample(ch, i);
+        auto* wet = block.getChannelPointer((size_t)ch);
+        wet[i] = dry + amount * (wet[i] - dry);
+      }
+    }
   }
 
 private:
@@ -277,4 +293,5 @@ private:
   std::atomic<float> grDbMeter{0.0f};
   juce::SmoothedValue<float> enableSm;
   juce::SmoothedValue<float> mixSm;
+  juce::AudioBuffer<float> dryBuffer;
 };
