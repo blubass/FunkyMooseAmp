@@ -1,5 +1,6 @@
 #pragma once
 #include "../JuceIncludes.h"
+#include "LivePitchTracker.h"
 
 // Monophonic, causal octave effect. No analysis frames or audio lookahead:
 // a hysteretic divider supplies the sub voice, a band-limited square-law
@@ -9,6 +10,7 @@ class LiveOctaver {
 public:
   void prepare(double rate) {
     sampleRate = rate;
+    pitchTracker.prepare(rate);
     const juce::dsp::ProcessSpec spec{rate, 1, 1};
     for (auto* filter : {&inputHighPass, &trackingLowPass, &upperLowPass, &subLowPass})
       filter->prepare(spec);
@@ -27,6 +29,7 @@ public:
   void reset() noexcept {
     for (auto* filter : {&inputHighPass, &trackingLowPass, &upperLowPass, &subLowPass})
       filter->reset();
+    pitchTracker.reset();
     envelope = trackerEnvelope = upperDC = subDC = 0.0f;
     sign = 1.0f;
     armed = true;
@@ -43,6 +46,8 @@ public:
     input = juce::jlimit(-4.0f, 4.0f, input);
     const float filtered = inputHighPass.processSample(0, input);
     const float tracker = trackingLowPass.processSample(0, filtered);
+    if (pitchTracker.processSample(filtered))
+      frequency.setTargetValue(pitchTracker.getPitch());
     const float upper = upperLowPass.processSample(0, filtered);
     const float level = std::abs(filtered);
     envelope += (level > envelope ? attack : release) * (level - envelope);
@@ -51,12 +56,13 @@ public:
                        * (trackerLevel - trackerEnvelope);
 
     const float threshold = std::max(1.0e-5f, trackerEnvelope * 0.04f);
-    const int minimumPeriod = std::max(1, (int)(sampleRate / 600.0));
+    const int minimumPeriod = std::max(1, (int)(pitchTracker.hasPitch()
+        ? sampleRate * 0.75 / pitchTracker.getPitch() : sampleRate / 600.0));
     const int timeout = std::max(1, (int)(sampleRate / 15.0));
     samplesSinceCrossing = std::min(timeout + 1, samplesSinceCrossing + 1);
     if (tracker < -threshold) armed = true;
     if (armed && tracker > threshold && samplesSinceCrossing >= minimumPeriod) {
-      if (crossingSeen && samplesSinceCrossing <= timeout)
+      if (!pitchTracker.hasPitch() && crossingSeen && samplesSinceCrossing <= timeout)
         frequency.setTargetValue(juce::jlimit(20.0f, 600.0f,
                                     (float)(sampleRate / samplesSinceCrossing)));
       crossingSeen = true;
@@ -86,6 +92,7 @@ public:
 private:
   juce::dsp::StateVariableTPTFilter<float> inputHighPass, trackingLowPass,
       upperLowPass, subLowPass;
+  LivePitchTracker pitchTracker;
   juce::SmoothedValue<float> frequency{55.0f};
   double sampleRate = 48000.0;
   float attack = 0.01f, release = 0.001f, dcCoefficient = 0.001f;

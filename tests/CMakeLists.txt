@@ -26,3 +26,5 @@ if (TARGET FUNKY_MOOSE_AMP)
     funky_add_regression(FunkyMooseEngineTests EngineTests.cpp ProcessorTiming)
     funky_add_regression(FunkyMooseLiveTests LiveTests.cpp LiveMode)
 endif()
+
+funky_add_regression(FunkyMooseTrackingTests OctaverTrackingTests.cpp OctaverTracking)

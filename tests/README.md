@@ -128,3 +128,18 @@ not replace listening with real bass recordings or testing host latency updates.
 suite. Neither option opens an audio device. The benchmark is not a deadline test.
 See [Live architecture and limits](../docs/LIVE_MODE_2026-12-28.md) and
 [complete verification records](../docs/verification/2026-12-28-live/).
+
+
+## Follow-up: DAW and harmonic tracking (2026-12-28)
+
+Root build now adds `FunkyMooseTrackingTests` (OctaverTracking); build all five
+targets before CTest. The standalone tests project also includes the new module
+suite, so it now has three suites. Latest root result: **5/5, exit 0**.
+The original 60 harmonic cases reproduced 36 failures before the repair and all
+pass afterwards. Twenty quiet/noisy integrated cases, 16 confidence transitions
+and four silence checks extend that coverage.
+
+REAPER 7.86 actual VST3 checks and 26 passing native renders are separate from
+CTest. See [host reproduction](host/README.md),
+[architecture and limits](../docs/DAW_TRACKING_2026-12-28.md) and
+[full records](../docs/verification/2026-12-28-daw-tracking/).

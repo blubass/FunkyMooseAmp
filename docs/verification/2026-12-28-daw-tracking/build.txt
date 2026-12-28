@@ -1,0 +1,39 @@
+[ 27%] Built target FUNKY_MOOSE_AMPData
+[ 94%] Built target FUNKY_MOOSE_AMP
+[ 97%] Linking CXX executable FunkyMooseDSPTests
+[100%] Built target FunkyMooseDSPTests
+[ 27%] Built target FUNKY_MOOSE_AMPData
+[ 94%] Built target FUNKY_MOOSE_AMP
+[ 97%] Building CXX object tests/CMakeFiles/FunkyMooseTimingTests.dir/TimingTests.cpp.o
+[100%] Linking CXX executable FunkyMooseTimingTests
+[100%] Built target FunkyMooseTimingTests
+[ 27%] Built target FUNKY_MOOSE_AMPData
+[ 94%] Built target FUNKY_MOOSE_AMP
+[ 97%] Building CXX object tests/CMakeFiles/FunkyMooseEngineTests.dir/EngineTests.cpp.o
+[100%] Linking CXX executable FunkyMooseEngineTests
+[100%] Built target FunkyMooseEngineTests
+[ 27%] Built target FUNKY_MOOSE_AMPData
+[ 94%] Built target FUNKY_MOOSE_AMP
+[ 97%] Building CXX object tests/CMakeFiles/FunkyMooseLiveTests.dir/LiveTests.cpp.o
+[100%] Linking CXX executable FunkyMooseLiveTests
+[100%] Built target FunkyMooseLiveTests
+[ 13%] Built target FUNKY_MOOSE_AMPData
+[ 15%] Built target FUNKY_MOOSE_AMP_vst3_helper
+[ 47%] Built target FUNKY_MOOSE_AMP
+[ 48%] Linking CXX executable "FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/Funky Moose Amp"
+[ 50%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp"
+[ 51%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/Funky Moose Amp"
+Enforcing Elch icon over dummy Icon.icns and refreshing bundle...
+[ 67%] Built target FUNKY_MOOSE_AMP_Standalone
+[ 82%] Built target FUNKY_MOOSE_AMP_AU
+<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: code object is not signed at all
+-- Replacing invalid signature with ad-hoc signature
+<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: replacing existing signature
+removing moduleinfo.json
+creating <local-build>/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3
+[ 98%] Built target FUNKY_MOOSE_AMP_VST3
+[100%] Signing macOS bundles after resources are copied...
+<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/../..: replacing existing signature
+<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/../..: replacing existing signature
+<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/../..: replacing existing signature
+[100%] Built target FUNKY_MOOSE_AMP_macos_ad_hoc_sign

@@ -1,0 +1,160 @@
+{
+  "passed": true,
+  "rate": 48000,
+  "renders": {
+    "live": {
+      "neutral": {
+        "sha256": "21b59a1c5444b11fc0d02510c9b7356a98bcf7e4f143dec6d7b9aee713112362",
+        "frames": 192000,
+        "compensated_impulse": 48000
+      },
+      "dry": {
+        "sha256": "7bde5c8f22395c1148ce075b5c547ed7fa217729f52da3678839fd0f55c7feb5",
+        "frames": 192000,
+        "input_error": 1.1920928955078125e-07,
+        "compensated_impulse": 48000
+      },
+      "wet": {
+        "sha256": "15c9b63f83ff07b980087ac7812c8c27efeba6cde108a8cf93dad781a0a23fcc",
+        "frames": 192000
+      },
+      "blend25": {
+        "sha256": "17dfb0f8be940b6148997c1415221020253bdde715ea43f91ae518426a9ff3eb",
+        "frames": 192000,
+        "linear_error": 8.940696716308594e-08
+      },
+      "blend50": {
+        "sha256": "75b3563d8059e7ac616c5b6661431d6c92fafb342027105372fc8228779c8907",
+        "frames": 192000,
+        "linear_error": 5.960464477539063e-08
+      },
+      "blend75": {
+        "sha256": "d8df2bdf63d81e56d535e1305cdf324b2cf4f7ffdbf754e4fca5c61d8dd4b26d",
+        "frames": 192000,
+        "linear_error": 1.1920928955078125e-07
+      },
+      "internal_bypass": {
+        "sha256": "4bc2396b1342e8b7e2e681d3677fbed305d1b939be0df6d96470070b2b8bfdd9",
+        "frames": 192000,
+        "input_error": 0.0,
+        "compensated_impulse": 48000
+      },
+      "wrapper_bypass": {
+        "sha256": "4bc2396b1342e8b7e2e681d3677fbed305d1b939be0df6d96470070b2b8bfdd9",
+        "frames": 192000,
+        "input_error": 0.0,
+        "compensated_impulse": 48000
+      },
+      "host_bypass": {
+        "sha256": "396ac4c793aa0f856549fa6dde81a0c47a3d44d23fd94a3f5e56efd8ea795cf2",
+        "frames": 192000,
+        "input_error": 0.0,
+        "compensated_impulse": 48000
+      },
+      "master_off": {
+        "sha256": "396ac4c793aa0f856549fa6dde81a0c47a3d44d23fd94a3f5e56efd8ea795cf2",
+        "frames": 192000,
+        "input_error": 0.0,
+        "compensated_impulse": 48000
+      },
+      "internal_toggle": {
+        "sha256": "fbcacc137fe86694116ec014fc3db5505db781087c1e55774e65641b1a34aae0",
+        "frames": 192000,
+        "dry_error": 0.0,
+        "resumed_wet_error": 0.0,
+        "maximum_step": 0.0017238855361938477
+      },
+      "wrapper_toggle": {
+        "sha256": "1044c634ed1c9964304ee578880362a6f70a711f71cbda528b4063630b8f0a4e",
+        "frames": 192000,
+        "dry_error": 0.0,
+        "resumed_wet_error": 0.0,
+        "maximum_step": 0.0017238855361938477
+      },
+      "blend_toggle": {
+        "sha256": "fd57e81205ff5bcc550bd4c3680a7d3a892030363505049cb0619f69dbe6056f",
+        "frames": 192000,
+        "dry_error": 0.0,
+        "resumed_wet_error": 0.0,
+        "maximum_step": 0.0017238855361938477
+      }
+    },
+    "studio": {
+      "neutral": {
+        "sha256": "cc72704225f8c806743fd4627375707fa6f31182a31483499b48825791aaa395",
+        "frames": 192000,
+        "compensated_impulse": 48000
+      },
+      "dry": {
+        "sha256": "36d4bbc525d95d4a76973f71948bc3b936c35b394c89845a738d54b9029b3b80",
+        "frames": 192000,
+        "input_error": 1.1920928955078125e-07,
+        "compensated_impulse": 48000
+      },
+      "wet": {
+        "sha256": "6a631156b38070b1d056688c7af151e20742af967cb217db868c0490024dbb70",
+        "frames": 192000
+      },
+      "blend25": {
+        "sha256": "7a56923dc597d2342a096f4ae968d6cc388b8e7c7d00991d8e921c6f4d8c04ad",
+        "frames": 192000,
+        "linear_error": 8.940696716308594e-08
+      },
+      "blend50": {
+        "sha256": "d53138a11e1ab10c0a84d2776b7d287b8ead902543e79c3516bcfbb2cc6752f4",
+        "frames": 192000,
+        "linear_error": 5.960464477539063e-08
+      },
+      "blend75": {
+        "sha256": "5bb86ae0de26830af7e5971c3ee7f992eb8c9b6cda28ea96ef5bc071182654ec",
+        "frames": 192000,
+        "linear_error": 1.1920928955078125e-07
+      },
+      "internal_bypass": {
+        "sha256": "7f1e4a3637d8f2d75ad610def3ae5018848c7fa4282f202763522aaea23eb0f7",
+        "frames": 192000,
+        "input_error": 0.0,
+        "compensated_impulse": 48000
+      },
+      "wrapper_bypass": {
+        "sha256": "7f1e4a3637d8f2d75ad610def3ae5018848c7fa4282f202763522aaea23eb0f7",
+        "frames": 192000,
+        "input_error": 0.0,
+        "compensated_impulse": 48000
+      },
+      "host_bypass": {
+        "sha256": "fb6649b71da4d1be9e7609d8d0db65a6a767ba0ccaa54f6b7fdf92cb618e2b81",
+        "frames": 192000,
+        "input_error": 0.0,
+        "compensated_impulse": 48000
+      },
+      "master_off": {
+        "sha256": "fb6649b71da4d1be9e7609d8d0db65a6a767ba0ccaa54f6b7fdf92cb618e2b81",
+        "frames": 192000,
+        "input_error": 0.0,
+        "compensated_impulse": 48000
+      },
+      "internal_toggle": {
+        "sha256": "c56f4a1e12f367fbd290de714425f12b2ac3954117bbaf5674cd115161d5153a",
+        "frames": 192000,
+        "dry_error": 0.0,
+        "resumed_wet_error": 0.0,
+        "maximum_step": 0.0017238855361938477
+      },
+      "wrapper_toggle": {
+        "sha256": "6ab4db3051e7f392f96f9b40a0a57f7ecc0ab1c36b2f893bc5b3477aa2849535",
+        "frames": 192000,
+        "dry_error": 0.0,
+        "resumed_wet_error": 0.0,
+        "maximum_step": 0.0017238855361938477
+      },
+      "blend_toggle": {
+        "sha256": "6debbb1ca098cc6eec4d4862dfed577d296fad48625686d49309dee23810eb08",
+        "frames": 192000,
+        "dry_error": 0.0,
+        "resumed_wet_error": 0.0,
+        "maximum_step": 0.0017238855361938477
+      }
+    }
+  }
+}

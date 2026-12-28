@@ -4,6 +4,89 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — 2026-12-28 — REAPER host checks and harmonic-safe Live tracking
+
+Request: test Live mode in a DAW, especially latency switching, DI blend and
+bypass, then improve octave tracking/sound using concrete evidence.
+
+History reconciliation before implementation
+- Complete GitHub review tree at `8bdb40962b53423c70258668ca21a2abcd2c7513`:
+  all 93 file paths/blob IDs and all 18 known documentation/verification text
+  contents matched local files; SHA-256 values were independently checked.
+- Existing history remains preserved. Separate internal FunkyMoose logbook and
+  other-machine copies remain unidentified/unverified; no global sync claim.
+
+Diagnosis and changes
+- New harmonic-rich regression initially reproduced 36 failures out of 60:
+  the Schmitt divider tracked the second harmonic instead of the fundamental.
+- Added fixed-storage LivePitchTracker: causal low-rate correlation, near-best
+  periodic-peak selection with interpolated peak scores, and a fundamental-period
+  holdoff for the existing divider. Pure zero-crossing fallback remains during
+  initial uncertainty. No new audio buffering or host latency; Live remains 18
+  samples and Studio 1,036. Amp/Mojo and voice oversampling remain enabled.
+- Added a fifth CTest suite, 60 steady harmonic cases, 20 quiet/noisy integrated
+  oversampled cases, 16 note changes and four silence-confidence checks. Updated
+  the non-executable CI template only; workflow OAuth scope is still missing.
+- Added isolated REAPER ReaScript, synthetic input generator and assertion-based
+  PCM24 render analyzer. Full results and limits are under
+  `docs/verification/2026-12-28-daw-tracking/` and
+  `docs/DAW_TRACKING_2026-12-28.md`.
+
+Verification and limits
+- JUCE 8.0.10: universal VST3/AU/Standalone build and strict signature checks
+  exit 0. Final CTest 5/5, exit 0. VST3 pluginval 1.0.4 strictness 5 without
+  GUI tests: SUCCESS, exit 0, seed 0x2cdd36b. Runtime arm64 only.
+- REAPER 7.86/macOS-arm64: stopped UI mode switches update host PDC 18 -> 1036;
+  a playing Live request remains pending at 1036, then stop restores 18.
+  The updated build was freshly loaded for the final native DAW renders.
+- 26 final host renders at project 48 kHz: both modes, DI/wet, 25/50/75% mixes,
+  internal/Wrapper/REAPER bypass, master-off and three automation transitions.
+  DI/blend maximum error 1.1920929e-07, compensated impulse at original sample
+  48,000. Stationary bypass/master-off errors zero; automated dry/resumed-wet
+  windows match references exactly. Maximum tested transition-region step
+  0.00172389 (<0.006 limit). No general click-free or hardware-latency claim.
+- Initial Studio renders were invalid because test envelopes overrode static
+  parameters. Fixed the harness to deactivate prior curves, then repeated.
+  A subsequent app-control timeout and premature wrong-mode render request
+  triggered a modal ReaScript error. Stack sampling identified ReaScriptErr/modal
+  dialog, not a demonstrated plugin deadlock. The disposable host was restarted;
+  final Studio renders used its previously GUI-selected, saved Studio state.
+  All attempts are retained separately from the passing 26-render receipt.
+- Original harmonic field now 60/60 passes; integrated cases 20/20 pass.
+  Tested pitch-confidence stabilization 35.98-75.99 ms. This is control-path
+  acquisition, not plugin delay or complete acoustic settling. Initial fallback,
+  missing fundamentals, chords, slides/noise and real DI listening remain limits.
+- Optional matched Live/Studio workload: 81.16/86.63 us median mean block time;
+  not worst-case timing or a directly paired pre-change CPU comparison.
+- Cubase/other DAWs, recording/record-arm monitoring, real bass DI listening,
+  hardware roundtrip, load/thread stress, AU runtime, Windows/Intel runtime remain
+  open. No global installation, installed plugin replacement or public release.
+  A new local tracking development ZIP is prepared under ignored build/live-dev/.
+
+Requirements review
+- Actual DAW PDC, numerical DI blend and bypass/automation cases are checked.
+  A reproducible octave error was fixed without raising monitoring delay. This
+  supports the measured behavior, not a claim of best sound or universal tracking.
+
+Code-quality review
+- New processing uses bounded loops/fixed arrays, a sample-clocked analysis cadence,
+  guarded correlation normalization and no heap growth or new callback locks/I/O.
+  Existing allocation/block/timing checks pass. No unrelated processor routing
+  or parameter IDs were changed. Low-rate analysis is for control only; voice
+  antialias filtering remains separate. Broader thread/host guarantees stay open.
+
+Was hätte ich besser machen können?
+- Both pure-sine tracking tests and static host cases missed important conditions:
+  harmonic dominance and residual automation. Future octave work starts with
+  harmonic-rich low-level/noisy signals; every host case explicitly resets its
+  automation state before changing parameters. This avoids trusting an invalid
+  reference or a technically passing pure-tone result.
+
+Known copies are independently read back after pushing and recorded with full
+file-list/blob and SHA-256 comparisons in the adjacent reconciliation receipt.
+
+---
+
 ## Unreleased — 2026-12-28 — 18-sample Live mode and causal octave voices
 
 Request: reduce the 21.6-ms Studio delay while retaining amp quality and punch.

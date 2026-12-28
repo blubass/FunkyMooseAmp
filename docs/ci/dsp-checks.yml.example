@@ -30,6 +30,6 @@ jobs:
         shell: bash
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="${GITHUB_WORKSPACE}/juce_install" -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
       - name: Build regression executables
-        run: cmake --build build --config Release --target FunkyMooseDSPTests FunkyMooseTimingTests FunkyMooseEngineTests FunkyMooseLiveTests --parallel 4
+        run: cmake --build build --config Release --target FunkyMooseDSPTests FunkyMooseTimingTests FunkyMooseEngineTests FunkyMooseLiveTests FunkyMooseTrackingTests --parallel 4
       - name: Run regressions
         run: ctest --test-dir build -C Release --output-on-failure
