@@ -15,8 +15,8 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
   const int skinIndex = (int)p.apvts.getRawParameterValue("skin")->load();
   currentPalette = Skins::getPalette(skinIndex);
   setLookAndFeel(&lookAndFeel);
-  lookAndFeel.setColors(currentPalette.accent, currentPalette.knob,
-                        currentPalette.knobIndicator);
+  lookAndFeel.setColors(currentPalette.accent, currentPalette.secondaryAccent,
+                        currentPalette.knob, currentPalette.knobIndicator);
 
   inVu.meterLabel = "INPUT";
   outVu.meterLabel = "OUTPUT";
@@ -282,6 +282,9 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
               skinButton.setButtonText("Skin: " + skinNames[idx]);
               ensureCachedTextures(idx);
               currentPalette = Skins::getPalette(idx);
+              lookAndFeel.setColors(currentPalette.accent, currentPalette.secondaryAccent,
+                                    currentPalette.knob, currentPalette.knobIndicator);
+              elch.setColors(currentPalette.elchEye, currentPalette.elchGlow);
               updateStaticBackground();
               updateGlowCaches();
               repaint();
@@ -595,9 +598,13 @@ void FunkyMooseAudioProcessorEditor::parameterChanged(const juce::String &parame
                 skinButton.setButtonText("Skin: " + skinNames[idx]);
                 ensureCachedTextures(idx);
                 currentPalette = Skins::getPalette(idx);
+              lookAndFeel.setColors(currentPalette.accent, currentPalette.secondaryAccent,
+                                    currentPalette.knob, currentPalette.knobIndicator);
+              elch.setColors(currentPalette.elchEye, currentPalette.elchGlow);
                 
                 // Update LookAndFeel as well
-                lookAndFeel.setColors(currentPalette.accent, currentPalette.knob, currentPalette.knobIndicator);
+                lookAndFeel.setColors(currentPalette.accent, currentPalette.secondaryAccent,
+                                      currentPalette.knob, currentPalette.knobIndicator);
                 elch.setColors(currentPalette.elchEye, currentPalette.elchGlow);
                 
                 updateStaticBackground();
@@ -806,13 +813,13 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
   juce::Graphics g(cachedContentBackground);
 
   const auto L = getLayout();
-  const juce::Colour kBg(0xff0b0e13);
-  const juce::Colour kPanelTop(0xff232a36);
-  const juce::Colour kPanelBot(0xff161b23);
-  const juce::Colour kCyan(0xff2dd4f5);
-  const juce::Colour kAmber(0xfff5a623);
-  const juce::Colour kText(0xffeef1f6);
-  const juce::Colour kMuted(0xff8e99ad);
+  const juce::Colour kBg = currentPalette.background;
+  const juce::Colour kPanelTop = currentPalette.panel.brighter(0.14f);
+  const juce::Colour kPanelBot = currentPalette.plate;
+  const juce::Colour kCyan = currentPalette.accent;
+  const juce::Colour kAmber = currentPalette.secondaryAccent;
+  const juce::Colour kText = currentPalette.labelText;
+  const juce::Colour kMuted = currentPalette.labelText.withAlpha(0.60f);
 
   // 1. Anodized brushed aluminum chassis background
   auto full = juce::Rectangle<float>(0.0f, 0.0f, (float)designW, (float)designH);
@@ -1113,8 +1120,8 @@ void FunkyMooseAudioProcessorEditor::paintContent(juce::Graphics &g) {
     g.drawImageAt(cachedContentBackground, 0, 0);
 
   const auto L = getLayout();
-  const juce::Colour kCyan(0xff2dd4f5);
-  const juce::Colour kAmber(0xfff5a623);
+  const juce::Colour kCyan = currentPalette.accent;
+  const juce::Colour kAmber = currentPalette.secondaryAccent;
 
   // 1. Live Signal-Flow Chain Strip
   {
@@ -1463,12 +1470,14 @@ void FunkyMooseAudioProcessorEditor::layoutComp(const juce::Rectangle<float> &r)
   compGr.setBounds((int)(r.getX() + 26.0f), (int)(r.getY() + 52.0f), 32,
                    (int)(r.getHeight() - 88.0f));
 
-  // Single clean horizontal row of 6 large knobs
-  const float k = 96.0f;
-  const float availW = r.getWidth() - 320.0f;
-  const float gap = juce::jlimit(18.0f, 68.0f, (availW - k * 6.0f) / 5.0f);
-  float x = r.getX() + 94.0f;
-  const float y = r.getY() + 62.0f;
+  // Evenly distribute 6 large knobs across the full Compressor width
+  const float k = 100.0f;
+  const float leftX = r.getX() + 92.0f;
+  const float rightEdge = r.getRight() - 210.0f;
+  const float availW = rightEdge - leftX;
+  const float gap = juce::jlimit(24.0f, 180.0f, (availW - k * 6.0f) / 5.0f);
+  float x = leftX;
+  const float y = r.getY() + 60.0f;
 
   for (auto *knob : {&compInKnob, &compThreshKnob, &compMakeKnob,
                      &compAtkKnob, &compRelKnob, &compMixKnob}) {

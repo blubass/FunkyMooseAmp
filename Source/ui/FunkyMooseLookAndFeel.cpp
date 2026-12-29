@@ -1,13 +1,9 @@
 #include "FunkyMooseLookAndFeel.h"
 
 namespace {
-const juce::Colour kCyan(0xff2dd4f5);
-const juce::Colour kAmber(0xfff5a623);
-const juce::Colour kBodyTop(0xff3a4252);
-const juce::Colour kBodyBottom(0xff101318);
+const juce::Colour kBodyTop(0xff475062);
+const juce::Colour kBodyBottom(0xff12161d);
 const juce::Colour kWellDark(0xff0b0e13);
-const juce::Colour kBevelLight(0x28ffffff);
-const juce::Colour kBevelDark(0xcc000000);
 } // namespace
 
 FunkyMooseLookAndFeel::FunkyMooseLookAndFeel() {
@@ -15,7 +11,7 @@ FunkyMooseLookAndFeel::FunkyMooseLookAndFeel() {
   setColour(juce::PopupMenu::textColourId, juce::Colour(0xffeef1f6));
   setColour(juce::PopupMenu::headerTextColourId, juce::Colour(0xff8b95a8));
   setColour(juce::PopupMenu::highlightedBackgroundColourId,
-            kCyan.withAlpha(0.22f));
+            accentColor.withAlpha(0.22f));
   setColour(juce::PopupMenu::highlightedTextColourId, juce::Colours::white);
 }
 
@@ -28,25 +24,43 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
   const juce::String name = slider.getName();
   const bool isMaster = id.equalsIgnoreCase("MASTER") && name == "MASTER_OUT";
 
-  // Unified Cyan / Amber studio palette (no chaotic rainbow candy knobs)
-  const bool useAmber =
+  // Dynamic skin-driven primary/secondary accent duo
+  const bool useSecondary =
       id.equalsIgnoreCase("AMP") || id.equalsIgnoreCase("OCT") ||
       id.equalsIgnoreCase("PH") || isMaster;
-  const juce::Colour ledCol = useAmber ? kAmber : kCyan;
+  const juce::Colour ledCol =
+      useSecondary ? secondaryAccentColor : accentColor;
 
   const juce::Rectangle<float> fullBounds(
       (float)x, (float)y, (float)width, (float)height);
   const float minDim = juce::jmin(fullBounds.getWidth(), fullBounds.getHeight());
   const float cx = fullBounds.getCentreX();
   const float cy = fullBounds.getCentreY();
-  const float outerR = minDim * 0.5f - 3.0f;
-  const float arcR = outerR - 2.5f;
-  const float bodyR = outerR - (isMaster ? 9.5f : 7.5f);
+  const float outerR = minDim * 0.5f - 4.0f;
+  const float arcR = outerR - 3.0f;
+  const float bodyR = outerR - (isMaster ? 10.0f : 8.0f);
 
   const float startAngle = juce::MathConstants<float>::pi * 0.75f;
   const float endAngle = juce::MathConstants<float>::pi * 2.25f;
   const float angle = startAngle + juce::jlimit(0.0f, 1.0f, sliderPos) *
                                        (endAngle - startAngle);
+
+  // 0. Crisp radial tick marks around knob for instant readability
+  {
+    constexpr int numTicks = 11;
+    const float tIn = outerR + 0.5f;
+    const float tOut = outerR + 3.2f;
+    for (int i = 0; i < numTicks; ++i) {
+      const float frac = (float)i / (float)(numTicks - 1);
+      const float a = startAngle + frac * (endAngle - startAngle);
+      const bool lit = frac <= sliderPos + 0.01f;
+      g.setColour(lit ? ledCol.withAlpha(0.75f)
+                      : juce::Colours::white.withAlpha(i % 5 == 0 ? 0.28f : 0.14f));
+      g.drawLine(cx + std::sin(a) * tIn, cy - std::cos(a) * tIn,
+                 cx + std::sin(a) * tOut, cy - std::cos(a) * tOut,
+                 (i % 5 == 0) ? 1.4f : 1.0f);
+    }
+  }
 
   // 1. Recessed milled well + subtle outer collar
   {
@@ -234,7 +248,7 @@ void FunkyMooseLookAndFeel::drawToggleButton(
   auto r =
       button.getLocalBounds().toFloat().withSizeKeepingCentre(targetW, targetH);
   const float rad = 6.0f;
-  const juce::Colour accentCol = isAmber ? kAmber : kCyan;
+  const juce::Colour accentCol = isAmber ? secondaryAccentColor : accentColor;
 
   // Raised 3D cast shadow
   if (!down) {
@@ -341,7 +355,7 @@ void FunkyMooseLookAndFeel::drawButtonBackground(
   g.setGradientFill(grad);
   g.fillRoundedRectangle(area, rad);
 
-  g.setColour(hover ? kCyan.withAlpha(0.65f) : juce::Colour(0xff333c4d));
+  g.setColour(hover ? accentColor.withAlpha(0.65f) : juce::Colour(0xff333c4d));
   g.drawRoundedRectangle(area, rad, 1.0f);
 
   g.setColour(juce::Colours::white.withAlpha(down ? 0.04f : 0.12f));
@@ -377,7 +391,7 @@ void FunkyMooseLookAndFeel::drawBubble(juce::Graphics &g,
   juce::ignoreUnused(bubble, tip);
   g.setColour(juce::Colour(0xf011151d));
   g.fillRoundedRectangle(body, 6.0f);
-  g.setColour(kCyan.withAlpha(0.45f));
+  g.setColour(accentColor.withAlpha(0.45f));
   g.drawRoundedRectangle(body.reduced(0.5f), 6.0f, 1.1f);
 }
 
@@ -401,9 +415,9 @@ void FunkyMooseLookAndFeel::drawPopupMenuItem(
 
   auto r = area.toFloat();
   if (isHighlighted && isActive) {
-    g.setColour(kCyan.withAlpha(0.20f));
+    g.setColour(accentColor.withAlpha(0.20f));
     g.fillRoundedRectangle(r.reduced(3.0f, 1.0f), 5.0f);
-    g.setColour(kCyan.withAlpha(0.55f));
+    g.setColour(accentColor.withAlpha(0.55f));
     g.drawRoundedRectangle(r.reduced(3.0f, 1.0f), 5.0f, 1.0f);
   }
 
@@ -417,7 +431,7 @@ void FunkyMooseLookAndFeel::drawPopupMenuItem(
 
   if (isTicked) {
     auto tickRect = r.removeFromLeft(20.0f);
-    g.setColour(kCyan);
+    g.setColour(accentColor);
     g.fillEllipse(tickRect.getCentreX() - 3.0f, tickRect.getCentreY() - 3.0f,
                   6.0f, 6.0f);
   }
@@ -426,7 +440,7 @@ void FunkyMooseLookAndFeel::drawPopupMenuItem(
 void FunkyMooseLookAndFeel::drawPopupMenuSectionHeader(
     juce::Graphics &g, const juce::Rectangle<int> &area,
     const juce::String &sectionName) {
-  g.setColour(kCyan.withAlpha(0.75f));
+  g.setColour(accentColor.withAlpha(0.75f));
   const float fontSize =
       juce::jlimit(11.0f, 14.0f, (float)area.getHeight() * 0.45f);
   g.setFont(juce::FontOptions(fontSize, juce::Font::bold));
@@ -453,7 +467,7 @@ void FunkyMooseLookAndFeel::drawComboBox(juce::Graphics &g, int width,
   g.setGradientFill(bg);
   g.fillRoundedRectangle(bounds, 6.0f);
 
-  g.setColour(isButtonDown ? kCyan : juce::Colour(0xff384254));
+  g.setColour(isButtonDown ? accentColor : juce::Colour(0xff384254));
   g.drawRoundedRectangle(bounds, 6.0f, 1.1f);
 
   juce::Path arrow;
@@ -462,6 +476,6 @@ void FunkyMooseLookAndFeel::drawComboBox(juce::Graphics &g, int width,
   const float as = buttonH * 0.18f;
   arrow.addTriangle(ax - as, ay - as * 0.45f, ax + as, ay - as * 0.45f, ax,
                     ay + as * 0.65f);
-  g.setColour(kCyan.withAlpha(isButtonDown ? 1.0f : 0.85f));
+  g.setColour(accentColor.withAlpha(isButtonDown ? 1.0f : 0.85f));
   g.fillPath(arrow);
 }

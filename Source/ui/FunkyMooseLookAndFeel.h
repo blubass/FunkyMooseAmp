@@ -16,13 +16,22 @@ public:
   void setKnobSmall(juce::Image img) { knobSmall = img; }
 
   // Theme (can be updated by skins)
-  juce::Colour accentColor = juce::Colour(0xFFFFB000);
-  juce::Colour knobColor = juce::Colour(0xFFE67E22);
+  juce::Colour accentColor = juce::Colour(0xff2dd4f5);
+  juce::Colour secondaryAccentColor = juce::Colour(0xfff5a623);
+  juce::Colour knobColor = juce::Colour(0xff2a313e);
   juce::Colour indicatorColor = juce::Colours::white;
 
   void setColors(juce::Colour accent, juce::Colour knob,
                  juce::Colour indicator) {
     accentColor = accent;
+    knobColor = knob;
+    indicatorColor = indicator;
+  }
+
+  void setColors(juce::Colour accent, juce::Colour secondaryAccent,
+                 juce::Colour knob, juce::Colour indicator) {
+    accentColor = accent;
+    secondaryAccentColor = secondaryAccent;
     knobColor = knob;
     indicatorColor = indicator;
   }
