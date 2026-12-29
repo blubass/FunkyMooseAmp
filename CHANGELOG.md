@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Design review — 1.41.1 — 2026-12-29
+
+- Reviewed the user's new hardware UI using screenshot_v141.png and current
+  source at890f2d3. The screenshot precedes the1.41.1 tick-mark/compressor-spacing
+  fixes; those existing improvements were accounted for, not proposed as missing.
+  No plugin was running for a fresh visual check; no audio/GUI state was changed.
+- Suggestions, not implementation: larger/brighter labels at normal window size;
+  readable value/unit badges; restrained, consistent highlights; clearer small
+  switches and disabled-state legibility; a quieter header and more visible brand.
+  Preserve the graphite/cyan/amber hardware character. Prioritize typography and
+  switch readability before decorative detail. All skin variants remain unreviewed.
+- Before review,210 tracked paths and130 full history/docs/evidence contents
+  matched fresh GitHub readback. User README changes and all history preserved.
+  Known-copy tree/content/SHA-256 reconciliation is retained beside the repository;
+  other internal/other-machine logs remain unidentified and UNVERIFIED.
+- Documentation only; no implementation, build or runtime acceptance claimed.
+- Was hätte ich besser machen können? Distinguish the dated screenshot from newer
+  source changes before suggesting layout changes; next visual pass should use a
+  fresh1.41.1 capture at the user's normal editor size.
+
 ## Unreleased — 1.40.0 — 2026-12-29 — Version build
 
 - User explicitly selected version1.40.0 (not1.4.0). Updated the CMake project
