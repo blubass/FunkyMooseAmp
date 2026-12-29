@@ -4,6 +4,38 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — 2026-12-29 — Cubase transitions, CDC and profiler-free controls
+
+- Reconciled all159 known tracked paths and81 full history/docs/verification
+  contents with GitHub at25e3b3a before work; unrelated internal copies remain
+  unidentified and UNVERIFIED. Preserved historical entries and original takes.
+- Found CDC ON host-deactivating the Amp when armed. Turning CDC OFF restored
+  active processed monitoring; intentionally kept OFF in the saved test project.
+- Recorded seven Live/128 DI/internal-bypass/host-bypass changes and three
+  Studio/32 DI changes. Dated PCM24 analyzer exit0: all ten ramps have16ms10–90%
+  duration, consistent with20ms smoothing; no diagnostic abrupt step/flat1ms gap.
+  Stationary50Hz criteria do not prove subjective inaudibility or hardware timing.
+- Verified recording defers Live/Studio both directions until Stop, displaying
+  0.38/21.58ms afterward. Actual stopped restart audio remains UNVERIFIED: system
+  loopback start rejected by the tool's audio-input-model requirement.
+- One32-sample Octaver stress xrun coincides with native sample start. Two further
+  120s no-profiler control recordings (editor closed/open) had no logged dropouts
+  at observed reset/end checkpoints. Earlier overload cause remains unproven;
+  substantial GUI drawing is a candidate cost, not a confirmed cause. No
+  speculative production-code change or new build/CTest/pluginval claimed.
+- Secured13 independently hash-verified short WAV/project copies. Restored128,
+  Stereo Out -infinity/mute OFF, Live/OctOff/Mix0, stopped/unarmed, closed editor,
+  disabled Punch-Out, restored locators and saved project. A fader double-click
+  briefly reset0dB during the blocked loopback preparation; safely restored and
+  documented. System volume/mute unchanged.
+- Added dated evidence, numerical analyzer and Cubase monitoring notes to the beta
+  guide. Requirement and quality reviews distinguish covered/open cases in
+  docs/CUBASE_TRANSITIONS_2026-12-29.md. Final known-copy reconciliation is recorded
+  beside the repository; separate unidentified histories remain UNVERIFIED.
+- Was hätte ich besser machen können? Check CDC and processed output before
+  armed tests; establish profiler-free baselines before intrusive sampling, and
+  verify fader values using proven controls before unmuting.
+
 ## Unreleased — 2026-12-29 — Cubase DI/bypass plateaus; 32-sample comparison
 
 Request: continue DI blend, both bypass paths and the 32-sample overload diagnosis;

@@ -1,0 +1,135 @@
+{
+  "baseline": {
+    "commit": "25e3b3a436ec79f2419231368001a7b4207142e9",
+    "tracked_paths_compared": 159,
+    "history_docs_verification_contents_compared": 81,
+    "other_internal_copies": "UNVERIFIED: unidentified"
+  },
+  "environment": {
+    "host": "Cubase Pro 16.0.10.208 arm64",
+    "os": "macOS 27.3.1",
+    "sample_rate": 48000,
+    "driver": "Integrated Core Audio 5.3.0.2; built-in Mic/Speakers",
+    "project": "/private/tmp/fm-cubase-check/Ohne Titel-02.cpr",
+    "input": "TestGenerator sine 50Hz -18dBFS, Input Gain OFF"
+  },
+  "cdc": {
+    "initial": "ON; arming audio deactivated Amp insert; DI output instead",
+    "change": "OFF; armed Amp active and processed output returned",
+    "final": "OFF intentionally",
+    "threshold_preference": "Not inspected or changed"
+  },
+  "cases": [
+    {
+      "capture": 13,
+      "meaning": "CDC-on preflight, Amp host-deactivated, 20s event duration cap proved; not Amp acceptance"
+    },
+    {
+      "capture": 14,
+      "mode": "Live",
+      "buffer": 128,
+      "transitions": [
+        "Wet100->DI0",
+        "DI0->Blend50",
+        "Blend50->Wet100",
+        "MasterOff",
+        "MasterOn",
+        "CubaseInsertBypassOn",
+        "CubaseInsertBypassOff"
+      ],
+      "request_Studio": "After punch-out, still playing; pending until explicit Stop"
+    },
+    {
+      "capture": 15,
+      "mode": "Studio",
+      "buffer": 32,
+      "transitions": [
+        "Wet100->DI0",
+        "DI0->Blend50",
+        "Blend50->Wet100"
+      ],
+      "request_Live": "During active recording, pending until Stop; Live0.38ms then observed"
+    },
+    {
+      "capture": 16,
+      "mode": "Live",
+      "buffer": 32,
+      "octaver": "ON mix50, levels40/40",
+      "editor": "open; Performance Monitor partly occludes",
+      "profiling": "top + native sample",
+      "xrun": "One logged at 1:28.897 and overload latch; near sample start"
+    },
+    {
+      "capture": 17,
+      "mode": "Live",
+      "buffer": 32,
+      "octaver": "ON mix50, levels40/40",
+      "editor": "closed",
+      "profiling": "none",
+      "xrun": "Reset baseline and full 120s recording endpoint: none, overload dark"
+    },
+    {
+      "capture": 18,
+      "mode": "Live",
+      "buffer": 32,
+      "octaver": "ON mix50, levels40/40",
+      "editor": "open; Performance Monitor partly occludes",
+      "profiling": "none",
+      "xrun": "Reset at about17s and checks69.843/127.167s: none, overload dark",
+      "request_Studio": "During active recording; pending until Stop"
+    }
+  ],
+  "xrun_correlation": {
+    "record_request_wall_ms": [
+      1798528847232,
+      1798528847748
+    ],
+    "xrun_transport_seconds": 88.897,
+    "estimated_xrun_wall_ms": [
+      1798528936129,
+      1798528936645
+    ],
+    "sample_header_wall_ms": 1798528936263,
+    "sample_header_in_estimated_interval": true,
+    "interpretation": "Temporal coincidence only. Sampling may perturb the 0.667ms deadline; historical cause remains unproven."
+  },
+  "mode_checks": {
+    "playing_defers_Studio": true,
+    "recording_defers_Live": true,
+    "recording_defers_Studio": true,
+    "stopped_UI_applies_both": true,
+    "displayed_Live_ms": 0.38,
+    "displayed_Studio_ms": 21.58,
+    "independent_PDC": "not measured",
+    "actual_stopped_handoff_audio": "UNVERIFIED; internal print stops with global transport; loopback tool rejected start"
+  },
+  "loopback_attempt": {
+    "tool_error": "Computer audio recording requires a model that supports audio input",
+    "recording_started": false,
+    "mode_changed_during_attempt": false,
+    "stereo_out": "Double-click unexpectedly reset to0dB; immediately attempted reduction, muted, then used wheel to set -34.9dB before unmuting. Finally restored -infinity and verified. System volume/mute untouched."
+  },
+  "final_state": {
+    "buffer": 128,
+    "buffer_readback": "Core Audio popup displayed128 and selected128 after32 runs; unchanged during blocked loopback attempt",
+    "transport": "stopped",
+    "record_arms": "both OFF visually confirmed after channel navigation",
+    "source_monitor": "ON",
+    "capture_monitor": "OFF",
+    "amp": "Live0.38ms, MasterON, Wet100, OctOff/Mix0",
+    "stereo_out_fader": "-infinity verified after attempted loopback",
+    "stereo_out_mute": "OFF",
+    "punch_out": "OFF",
+    "locators": "both1.1.1.0",
+    "CDC": "OFF",
+    "editor": "closed",
+    "saved": true
+  },
+  "limits": [
+    "Synthetic stationary50Hz only; no real bass/interface acceptance",
+    "Waveform periodicity cannot exclude hardware time discontinuities or prove absolute PDC",
+    "No new production build/CTest/pluginval run because production unchanged",
+    "Two no-profiler control runs do not establish32-sample reliability",
+    "Separate internal logbook copies remain unidentified and UNVERIFIED"
+  ]
+}

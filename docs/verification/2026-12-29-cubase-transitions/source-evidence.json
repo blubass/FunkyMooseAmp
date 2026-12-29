@@ -1,0 +1,17 @@
+{
+  "sources": [
+    {
+      "path": "/private/tmp/fm-cubase-check/transitions-32-octaver-sample.txt",
+      "sha256": "9a555cf874a7d7f7cee03c4448792dbc3a29c827c91363bc7ce3fae0480c1276"
+    },
+    {
+      "path": "/private/tmp/fm-cubase-check/transitions-32-octaver-top.txt",
+      "sha256": "3729fff99df281866de7b2d985eed226b3d5598e5c6d95a1868cfbdce4fc09cd"
+    }
+  ],
+  "excerpt": "First 115 lines of native sample; complete original retained locally. Addresses/process-local paths are incidental, not profiling percentages.",
+  "source_editor_sha256": "975f1e533aeeb0e86d7b46545a42dd145516e53eee947a82dbfcf4b06b3444e2",
+  "native_sample_exit_code": 0,
+  "analyzer_exit_code": 0,
+  "production_unchanged": true
+}

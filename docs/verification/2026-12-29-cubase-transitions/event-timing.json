@@ -1,0 +1,47 @@
+{
+  "record_Live128_ms": [
+    1798528522518,
+    1798528522935
+  ],
+  "record_Studio32_ms": [
+    1798528744268,
+    1798528744694
+  ],
+  "Live_pending_during_Studio_record_ms": [
+    1798528751387,
+    1798528751908
+  ],
+  "Studio_record_Stop_ms": [
+    1798528794837,
+    1798528795335
+  ],
+  "record_Live32_profiled_ms": [
+    1798528847232,
+    1798528847748
+  ],
+  "record_Live32_closed_no_profiler_ms": [
+    1798529069665,
+    1798529070097
+  ],
+  "record_Live32_open_no_profiler_ms": [
+    1798529216650,
+    1798529217200
+  ],
+  "Studio_pending_open_no_profiler_ms": [
+    1798529217366,
+    1798529217900
+  ],
+  "open_no_profiler_Stop_ms": [
+    1798529345431,
+    1798529346047
+  ],
+  "restore_Live_ms": [
+    1798529371725,
+    1798529372245
+  ],
+  "punch_out_off_ms": [
+    1798529409781,
+    1798529410206
+  ],
+  "note": "CUA request intervals, not sample-accurate host timestamps. Capture ramps are measured separately in transitions-analysis.json."
+}

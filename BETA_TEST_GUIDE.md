@@ -39,6 +39,23 @@ In der DMG findest du Verknüpfungen zu deinen Plugin-Ordnern.
 2.  Ziehe die Datei `Funky Moose Amp.vst3` in den Ordner **VST3**.
 3.  Die Standalone-App kannst du einfach in deinen **Programme** (Applications) Ordner ziehen.
 
+## Cubase: Aufnahme-Monitoring und Live/Studio
+
+Wenn der Amp beim Scharfschalten deaktiviert wird, prüfe **Verzögerungsausgleich
+einschränken (CDC)**. Im Testprojekt musste CDC ausgeschaltet werden, damit der
+Insert beim Monitoring aktiv bleibt. Alternativ die zugehörige Aufnahmeschwelle
+prüfen; die lokale Schwelle wurde im Test nicht geändert. Kontrolliere den
+aktiven Insert und den bearbeiteten Pegel vor dem Vergleich mit DI oder Bypass.
+
+Live/Studio zwischen den Performances bei gestopptem Transport umschalten.
+Während Wiedergabe oder Aufnahme bleibt die Auswahl als „pending“ vorgemerkt;
+Stop übernimmt sie und startet die Verzögerungspfade kurz neu. Live zeigt bei48kHz
+0,38ms Plugin-Latenz, Studio21,58ms; Interface- und Host-Latenz kommen hinzu.
+Ein lückenloser Moduswechsel ist nicht zugesichert.32 Samples sind mit dieser
+Messreihe noch nicht als dauerhaft zuverlässig freigegeben; nach Tests128 wählen.
+Die [Cubase-Prüfung vom29.12.2026](docs/CUBASE_TRANSITIONS_2026-12-29.md) enthält
+Messwerte und Grenzen der bisherigen Tests.
+
 ## 📝 Feedback
 Bitte achte besonders auf:
 - Das Tracking des Octavers bei tiefen Saiten (B-Saite).
