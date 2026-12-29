@@ -200,6 +200,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: "FunkyMoose Amp ${{ github.ref_name }}"
+          # Publish after independent package verification, not just compilation.
+          draft: true
           prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') }}
           body: |
             ## FunkyMoose Amp ${{ github.ref_name }}
