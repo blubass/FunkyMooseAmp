@@ -21,6 +21,11 @@ All notable changes to this project will be documented in this file.
 - Next: build/validate the1.40.0 metadata and dispatch the existing GitHub release
   workflow on the development branch for macOS/Windows artifacts. No tag or
   public release is created by this branch dispatch. Final results will follow.
+- First dispatch52522821561 exposed a retired macos-14 runner before compilation
+  (unsupported macos-14-arm64-us-default). Updated only the macOS label to macos-15
+  via the GitHub connector, commit3adf2b2; independently fetched and fast-forwarded
+  locally. GitHub's retirement notice confirms the replacement label:
+  https://blog.github.com/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/
 - Requirement review: exact user-selected version is the single source for JUCE
   metadata. Quality review: minimal CMake change; existing production logic intact.
 - Was hätte ich besser machen können? Confirm the exact three-part version before
