@@ -8,11 +8,9 @@ Funky Moose Amp verbindet Verstärker, Kompressor, Cabinet-Sounds und Basseffekt
 in einem Plugin. Mische dein DI-Signal mit dem bearbeiteten Sound, ergänze Octaver
 oder Modulation und forme deinen Bass über eine übersichtliche Oberfläche.
 
-![Funky Moose Amp — Vorschau der Entwicklungsoberfläche](docs/verification/2026-12-29-ui-polish/classic-1440.png)
+![Funky Moose Amp — Oberfläche von v1.41.2](docs/verification/2026-12-29-release-1.41.2/classic-1440.png)
 
-*Vorschau der Entwicklungsversion: Die bessere Lesbarkeit und die sechs neuen
-Genre-Skins gehören zu [PR #2](https://github.com/blubass/FunkyMooseAmp/pull/2).
-Der veröffentlichte Download v1.41.1 enthält diese Erweiterungen noch nicht.*
+*Funky Moose Amp v1.41.2: verfeinerter Hardware-Look und sechs Genre-Skins.*
 
 ## Deinen Sound formen
 
@@ -41,7 +39,7 @@ Eine Auswahl während Wiedergabe oder Aufnahme wird erst nach Stop übernommen.
 
 ## Ein Look für deine Musik
 
-Die Entwicklungsoberfläche behält den Metalllook mit Cyan und Bernstein.
+Die Oberfläche behält den Metalllook mit Cyan und Bernstein.
 Größere Beschriftungen, klar erkennbare ON/OFF-Schalter und Werteanzeigen mit
 Einheiten verbessern die Bedienung auch in kleineren Fenstern.
 
@@ -64,16 +62,14 @@ Klangparameter bleiben davon unberührt.
 ## Downloads und Formate
 
 Die [aktuell veröffentlichte Version](https://github.com/blubass/FunkyMooseAmp/releases/latest)
-ist **v1.41.1**. Lade das passende Paket für dein System:
+ist **v1.41.2**. Lade das passende Paket für dein System:
 
 | Plattform | Formate |
 | --- | --- |
 | macOS | VST3, AU und Standalone; Universal-Builds für Apple Silicon und Intel |
 | Windows | VST3 und Standalone |
 
-Den neuen UI-/Genre-Build findest du unter den Artefakten des erfolgreichen
-[Entwicklungsbuilds](https://github.com/blubass/FunkyMooseAmp/actions/runs/52605144773).
-Er ist vom veröffentlichten Release getrennt.
+[Release-Notizen und alle fünf Downloads](https://github.com/blubass/FunkyMooseAmp/releases/tag/v1.41.2).
 
 ## Installation
 
@@ -91,8 +87,7 @@ Weitere Hinweise stehen in der [deutschen](INSTALL_GUIDE_DE.txt) und
 ## Selbst bauen und testen
 
 Benötigt werden **JUCE 8.0.10**, C++17 und CMake ab 3.22. Beispiel für macOS mit
-installiertem JUCE-Paket. Für diese UI-Vorschau nach dem Klonen und vor der
-Konfiguration den Branch `codex/ui-polish-1.41.1` auswählen:
+installiertem JUCE-Paket:
 
 ```bash
 git clone https://github.com/blubass/FunkyMooseAmp.git
@@ -102,7 +97,7 @@ cmake --build build --config Release --parallel 2
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-Der UI-Entwicklungsbuild besteht sechs lokale Tests einschließlich Editor-Rendering
+Der Release-Stand besteht sechs lokale Tests einschließlich Editor-Rendering
 und Session-Kompatibilität sowie VST3-pluginval auf Stufe 5. Ergänzend gelten die
 [dokumentierten DAW-Prüfungen und offenen Grenzen](docs/CUBASE_TRANSITIONS_2026-12-29.md).
 

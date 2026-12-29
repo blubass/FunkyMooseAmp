@@ -1,0 +1,17 @@
+Test project /private/tmp/fm810-engine
+    Start 1: DSPRealtime
+1/6 Test #1: DSPRealtime ......................   Passed    0.82 sec
+    Start 2: DSPTiming
+2/6 Test #2: DSPTiming ........................   Passed    0.55 sec
+    Start 3: ProcessorTiming
+3/6 Test #3: ProcessorTiming ..................   Passed    1.97 sec
+    Start 4: LiveMode
+4/6 Test #4: LiveMode .........................   Passed    3.08 sec
+    Start 5: EditorPresentation
+5/6 Test #5: EditorPresentation ...............   Passed   16.33 sec
+    Start 6: OctaverTracking
+6/6 Test #6: OctaverTracking ..................   Passed    2.36 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =  25.11 sec

@@ -4,6 +4,32 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 1.41.2 — 2026-12-29 — Release preparation
+
+- User explicitly authorized merging PR#2 into main and publishing a new GitHub
+  version with macOS/Windows downloads. Selected next patch1.41.2 after confirming
+  publishedv1.41.1, clean source and mergeable PR head5c2025f.
+- Before edits, freshly read main's210-path/130-content and PR branch's245-path/
+  164-content history/docs/evidence sets; complete contents match prior readbacks
+  and independent local SHA-256 checks. All unique prior entries retained.
+  Separate internal/other-machine logs remain unidentified and UNVERIFIED.
+- Updated CMake's single version source to1.41.2; header branding derives from it.
+  Homepage copy now targets the release. Historical1.41.1 verification retained;
+  new version renders and build receipts will be recorded separately.
+- Updated workflow release highlights for the actual UI/genre changes. Tag builds
+  now stage a draft release so its five packages can be independently verified
+  before publication. This is a package-check stage, not an extra user approval.
+- Local1.41.2 universal build exit0, CTest6/6 exit0,37 actual editor renders,
+  VST3 pluginval strict5 SUCCESS/exit0; all three signatures and architectures pass.
+  Preserved37 previous1.41.1 renders and its raw LastTest.log, independently hashed,
+  before rerunning the shared build tree. New release preview images are separate.
+- Pending: guarded merge preserving commit history,
+  tagged CI builds, package version/CRC/signature/hash checks, publication and
+  final main/tag/logbook readback. No publication claimed at preparation time.
+- Was hätte ich besser machen können? Keep version metadata, screenshots and
+  release notes together before tagging; check the packaged binaries rather
+  than inferring a release version from its filename.
+
 ## Unreleased — 1.41.1 development — 2026-12-29 — UI polish and music-style skins
 
 - Implemented the five approved presentation changes: larger/brighter labels,
