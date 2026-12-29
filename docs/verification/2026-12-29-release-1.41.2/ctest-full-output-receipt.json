@@ -1,0 +1,6 @@
+{
+  "path": "/private/tmp/fm-release-1.41.2/ctest-full-output.txt",
+  "sha256": "dde9c6f7f609b2ecd4ca9f454a5ae72b1a69f538c7f72e079d5d940cc16719bd",
+  "bytes": 238036,
+  "purpose": "Raw full CTest log retained separately; committed ctest.txt contains complete command result. Current 37 renders retained at paths in render-preservation.json."
+}

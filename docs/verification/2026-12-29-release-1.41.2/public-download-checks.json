@@ -1,0 +1,38 @@
+[
+  {
+    "file": "FunkyMooseAmp-macOS-AU.zip",
+    "public_http_status": 200,
+    "bytes": 19616845,
+    "url": "https://github.com/blubass/FunkyMooseAmp/releases/download/v1.41.2/FunkyMooseAmp-macOS-AU.zip"
+  },
+  {
+    "file": "FunkyMooseAmp-macOS-Standalone.zip",
+    "public_http_status": 200,
+    "bytes": 22299611,
+    "url": "https://github.com/blubass/FunkyMooseAmp/releases/download/v1.41.2/FunkyMooseAmp-macOS-Standalone.zip"
+  },
+  {
+    "file": "FunkyMooseAmp-macOS-VST3.zip",
+    "public_http_status": 200,
+    "bytes": 19807524,
+    "url": "https://github.com/blubass/FunkyMooseAmp/releases/download/v1.41.2/FunkyMooseAmp-macOS-VST3.zip"
+  },
+  {
+    "file": "FunkyMooseAmp-Windows-Standalone.zip",
+    "public_http_status": 200,
+    "bytes": 8258397,
+    "url": "https://github.com/blubass/FunkyMooseAmp/releases/download/v1.41.2/FunkyMooseAmp-Windows-Standalone.zip"
+  },
+  {
+    "file": "FunkyMooseAmp-Windows-VST3.zip",
+    "public_http_status": 200,
+    "bytes": 8244112,
+    "url": "https://github.com/blubass/FunkyMooseAmp/releases/download/v1.41.2/FunkyMooseAmp-Windows-VST3.zip"
+  },
+  {
+    "file": "SHA256SUMS.txt",
+    "public_http_status": 200,
+    "bytes": 489,
+    "url": "https://github.com/blubass/FunkyMooseAmp/releases/download/v1.41.2/SHA256SUMS.txt"
+  }
+]

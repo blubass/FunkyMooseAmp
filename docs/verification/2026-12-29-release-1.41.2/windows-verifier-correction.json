@@ -1,0 +1,23 @@
+{
+  "initial_check": {
+    "exit_code": 1,
+    "error": "AssertionError: ((1, 41, 2, 0), (0, 0, 0, 0))",
+    "cause": "Verifier incorrectly required numeric PRODUCTVERSION. JUCE 8.0.10 emits numeric FILEVERSION and string FileVersion/ProductVersion, omitting numeric PRODUCTVERSION."
+  },
+  "source": {
+    "path": "/private/tmp/funkymoose-juce-8.0.10-src/extras/Build/juce_build_tools/utils/juce_ResourceRc.cpp",
+    "sha256": "cac63a07502d5f4757e0ca084dc8d2bf92932255ace1c65e52ec43667cf99143",
+    "lines": [
+      64,
+      82,
+      83
+    ]
+  },
+  "correction": "Parse actual StringFileInfo tree. Require numeric FILEVERSION 1.41.2 and both string versions 1.41.2. Record zero fixed PRODUCTVERSION explicitly. Preserve original verifier in release-tag evidence.",
+  "recheck": {
+    "exit_code": 0,
+    "packages": 2,
+    "evidence": "windows-artifact-checks.json"
+  },
+  "full_release_archive_check": "Pending all five draft-release downloads."
+}

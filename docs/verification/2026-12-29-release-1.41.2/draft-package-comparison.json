@@ -1,0 +1,8 @@
+{
+  "packages": 5,
+  "draft_upload_download_sha256_match": true,
+  "github_asset_digests_match": true,
+  "checksum_file_digest_match": true,
+  "release_notes_match": true,
+  "independent_package_check_exit_code": 0
+}

@@ -1,0 +1,435 @@
+﻿2026-12-29T20:46:39.9087520Z Current runner version: '2.338.2'
+2026-12-29T20:46:39.9113724Z ##[group]Runner Image Provisioner
+2026-12-29T20:46:39.9114535Z Hosted Compute Agent
+2026-12-29T20:46:39.9115117Z Version: 20261207.648
+2026-12-29T20:46:39.9115686Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-29T20:46:39.9116378Z Build Date: 2026-12-07T12:11:09Z
+2026-12-29T20:46:39.9117131Z Worker ID: {f636dc36-1efc-49a0-afdf-fb3c26e6a686}
+2026-12-29T20:46:39.9117794Z Region: westus2
+2026-12-29T20:46:39.9118322Z Cloud: Azure
+2026-12-29T20:46:39.9118818Z ##[endgroup]
+2026-12-29T20:46:39.9120192Z ##[group]Operating System
+2026-12-29T20:46:39.9120872Z Microsoft Windows Server 2025
+2026-12-29T20:46:39.9121516Z 10.0.26100
+2026-12-29T20:46:39.9122032Z Datacenter
+2026-12-29T20:46:39.9122519Z ##[endgroup]
+2026-12-29T20:46:39.9123046Z ##[group]Runner Image
+2026-12-29T20:46:39.9123617Z Image: windows-2025-vs2026
+2026-12-29T20:46:39.9124166Z Version: 20261213.340.1
+2026-12-29T20:46:39.9125635Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-29T20:46:39.9127270Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-29T20:46:39.9128247Z ##[endgroup]
+2026-12-29T20:46:39.9129901Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T20:46:39.9131944Z Contents: read
+2026-12-29T20:46:39.9132506Z Metadata: read
+2026-12-29T20:46:39.9133087Z Packages: read
+2026-12-29T20:46:39.9133663Z ##[endgroup]
+2026-12-29T20:46:39.9135901Z Secret source: Actions
+2026-12-29T20:46:39.9136786Z Cache mode: write
+2026-12-29T20:46:39.9137610Z Prepare workflow directory
+2026-12-29T20:46:39.9546303Z Prepare all required actions
+2026-12-29T20:46:39.9617853Z Getting action download info
+2026-12-29T20:46:40.4056517Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-29T20:46:40.5309156Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-29T20:46:40.6762418Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-29T20:46:41.0303224Z Complete job name: Windows (VST3 + Standalone)
+2026-12-29T20:46:41.1889687Z ##[group]Run actions/checkout@v4
+2026-12-29T20:46:41.1891167Z with:
+2026-12-29T20:46:41.1891994Z   repository: blubass/FunkyMooseAmp
+2026-12-29T20:46:41.1900928Z   token: ***
+2026-12-29T20:46:41.1901746Z   ssh-strict: true
+2026-12-29T20:46:41.1902565Z   ssh-user: git
+2026-12-29T20:46:41.1903399Z   persist-credentials: true
+2026-12-29T20:46:41.1904312Z   clean: true
+2026-12-29T20:46:41.1905143Z   sparse-checkout-cone-mode: true
+2026-12-29T20:46:41.1906117Z   fetch-depth: 1
+2026-12-29T20:46:41.1906932Z   fetch-tags: false
+2026-12-29T20:46:41.1907786Z   show-progress: true
+2026-12-29T20:46:41.1908633Z   lfs: false
+2026-12-29T20:46:41.1909617Z   submodules: false
+2026-12-29T20:46:41.1910487Z   set-safe-directory: true
+2026-12-29T20:46:41.1911440Z   allow-unsafe-pr-checkout: false
+2026-12-29T20:46:41.1912784Z ##[endgroup]
+2026-12-29T20:46:41.3450506Z Syncing repository: blubass/FunkyMooseAmp
+2026-12-29T20:46:41.3453061Z ##[group]Getting Git version info
+2026-12-29T20:46:41.3454380Z Working directory is 'D:\a\FunkyMooseAmp\FunkyMooseAmp'
+2026-12-29T20:46:41.4389906Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-29T20:46:41.7654689Z git version 2.56.1.windows.2
+2026-12-29T20:46:41.7777620Z ##[endgroup]
+2026-12-29T20:46:41.7833656Z Temporarily overriding HOME='D:\a\_temp\4a88e3b8-b81f-4120-a84f-9d67e89ad394' before making global git config changes
+2026-12-29T20:46:41.7836070Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T20:46:41.7844733Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\FunkyMooseAmp\FunkyMooseAmp
+2026-12-29T20:46:41.8587500Z Deleting the contents of 'D:\a\FunkyMooseAmp\FunkyMooseAmp'
+2026-12-29T20:46:41.8593897Z ##[group]Initializing the repository
+2026-12-29T20:46:41.8605742Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\FunkyMooseAmp\FunkyMooseAmp
+2026-12-29T20:46:41.9496351Z Initialized empty Git repository in D:/a/FunkyMooseAmp/FunkyMooseAmp/.git/
+2026-12-29T20:46:41.9544486Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/blubass/FunkyMooseAmp
+2026-12-29T20:46:42.0248822Z ##[endgroup]
+2026-12-29T20:46:42.0251280Z ##[group]Disabling automatic garbage collection
+2026-12-29T20:46:42.0259247Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-29T20:46:42.0662877Z ##[endgroup]
+2026-12-29T20:46:42.0664201Z ##[group]Setting up auth
+2026-12-29T20:46:42.0675250Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T20:46:42.1025968Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-29T20:46:43.5869104Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T20:46:43.6240132Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-29T20:46:44.1708541Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T20:46:44.2078756Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-29T20:46:44.7470084Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-29T20:46:44.7857818Z ##[endgroup]
+2026-12-29T20:46:44.7858573Z ##[group]Fetching the repository
+2026-12-29T20:46:44.7880184Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +65687793ba3c2f78a1649cfa5902f49d0c640797:refs/tags/v1.41.2
+2026-12-29T20:46:46.9900099Z From https://github.com/blubass/FunkyMooseAmp
+2026-12-29T20:46:46.9900988Z  * [new ref]         65687793ba3c2f78a1649cfa5902f49d0c640797 -> v1.41.2
+2026-12-29T20:46:46.9936139Z ##[endgroup]
+2026-12-29T20:46:46.9936795Z ##[group]Determining the checkout info
+2026-12-29T20:46:46.9939033Z ##[endgroup]
+2026-12-29T20:46:46.9949410Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-29T20:46:47.0462204Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-29T20:46:47.0854346Z ##[group]Checking out the ref
+2026-12-29T20:46:47.0864185Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/tags/v1.41.2
+2026-12-29T20:46:47.3345546Z Note: switching to 'refs/tags/v1.41.2'.
+2026-12-29T20:46:47.3345939Z 
+2026-12-29T20:46:47.3346339Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-29T20:46:47.3348149Z changes and commit them, and you can discard any commits you make in this
+2026-12-29T20:46:47.3349791Z state without impacting any branches by switching back to a branch.
+2026-12-29T20:46:47.3350323Z 
+2026-12-29T20:46:47.3350662Z If you want to create a new branch to retain commits you create, you may
+2026-12-29T20:46:47.3351448Z do so (now or later) by using -c with the switch command. Example:
+2026-12-29T20:46:47.3351900Z 
+2026-12-29T20:46:47.3352080Z   git switch -c <new-branch-name>
+2026-12-29T20:46:47.3352386Z 
+2026-12-29T20:46:47.3352550Z Or undo this operation with:
+2026-12-29T20:46:47.3352860Z 
+2026-12-29T20:46:47.3353017Z   git switch -
+2026-12-29T20:46:47.3353216Z 
+2026-12-29T20:46:47.3353558Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-29T20:46:47.3354112Z 
+2026-12-29T20:46:47.3359757Z HEAD is now at 6568779 Merge PR #2: UI polish and genre skins for release 1.41.2
+2026-12-29T20:46:47.3552744Z ##[endgroup]
+2026-12-29T20:46:47.4010100Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-29T20:46:47.4344190Z 65687793ba3c2f78a1649cfa5902f49d0c640797
+2026-12-29T20:46:47.4851504Z ##[group]Run actions/cache@v4
+2026-12-29T20:46:47.4851801Z with:
+2026-12-29T20:46:47.4851991Z   path: juce_install
+2026-12-29T20:46:47.4852205Z   key: juce-8.0.10-windows
+2026-12-29T20:46:47.4852453Z   enableCrossOsArchive: false
+2026-12-29T20:46:47.4852699Z   fail-on-cache-miss: false
+2026-12-29T20:46:47.4852923Z   lookup-only: false
+2026-12-29T20:46:47.4853114Z   save-always: false
+2026-12-29T20:46:47.4853304Z ##[endgroup]
+2026-12-29T20:46:47.6212196Z (node:5748) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T20:46:47.6213305Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T20:46:48.0270806Z Cache hit for: juce-8.0.10-windows
+2026-12-29T20:46:48.0432599Z (node:5748) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-29T20:46:49.1471246Z Received 12804965 of 12804965 (100.0%), 14.4 MBs/sec
+2026-12-29T20:46:49.1473275Z Cache Size: ~12 MB (12804965 B)
+2026-12-29T20:46:49.1588815Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/b16ef1c9-3d2c-4910-bcca-51768b064203/cache.tzst -P -C D:/a/FunkyMooseAmp/FunkyMooseAmp --force-local --use-compress-program "zstd -d"
+2026-12-29T20:46:50.4284102Z Cache restored successfully
+2026-12-29T20:46:50.4404815Z Cache restored from key: juce-8.0.10-windows
+2026-12-29T20:46:50.4718518Z ##[group]Run cmake -S . -B build `
+2026-12-29T20:46:50.4718893Z [36;1mcmake -S . -B build `[0m
+2026-12-29T20:46:50.4719181Z [36;1m  -DCMAKE_BUILD_TYPE=Release `[0m
+2026-12-29T20:46:50.4719609Z [36;1m  -DCMAKE_PREFIX_PATH="${env:GITHUB_WORKSPACE}/juce_install"[0m
+2026-12-29T20:46:50.5271414Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T20:46:50.5271858Z ##[endgroup]
+2026-12-29T20:47:03.9332055Z -- Building for: Visual Studio 18 2026
+2026-12-29T20:47:03.9332850Z -- The C compiler identification is MSVC 19.52.37032.0
+2026-12-29T20:47:05.5481607Z -- The CXX compiler identification is MSVC 19.52.37032.0
+2026-12-29T20:47:05.6607690Z -- Detecting C compiler ABI info
+2026-12-29T20:47:06.8628060Z -- Detecting C compiler ABI info - done
+2026-12-29T20:47:06.8903901Z -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-29T20:47:06.8949773Z -- Detecting C compile features
+2026-12-29T20:47:06.8997985Z -- Detecting C compile features - done
+2026-12-29T20:47:06.9588906Z -- Detecting CXX compiler ABI info
+2026-12-29T20:47:07.7699473Z -- Detecting CXX compiler ABI info - done
+2026-12-29T20:47:07.7856558Z -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-29T20:47:07.7862368Z -- Detecting CXX compile features
+2026-12-29T20:47:07.7871087Z -- Detecting CXX compile features - done
+2026-12-29T20:47:08.9208750Z -- Configuring done (17.4s)
+2026-12-29T20:47:09.0385742Z -- Generating done (0.1s)
+2026-12-29T20:47:09.0421770Z CMake Warning (unused-cli):
+2026-12-29T20:47:09.0422340Z   Manually-specified variables were not used by the project:
+2026-12-29T20:47:09.0422772Z 
+2026-12-29T20:47:09.0422925Z     CMAKE_BUILD_TYPE
+2026-12-29T20:47:09.0423057Z 
+2026-12-29T20:47:09.0423063Z 
+2026-12-29T20:47:09.0437043Z -- Build files have been written to: D:/a/FunkyMooseAmp/FunkyMooseAmp/build
+2026-12-29T20:47:09.1759711Z ##[group]Run cmake --build build --config Release --parallel
+2026-12-29T20:47:09.1760232Z [36;1mcmake --build build --config Release --parallel[0m
+2026-12-29T20:47:09.1829698Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T20:47:09.1830051Z ##[endgroup]
+2026-12-29T20:47:09.6319856Z MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
+2026-12-29T20:47:09.6751194Z 
+2026-12-29T20:47:09.9152844Z   Checking File Globs
+2026-12-29T20:47:10.1709567Z   1>Checking Build System
+2026-12-29T20:47:10.4071015Z   Generating FUNKY_MOOSE_AMP_artefacts/JuceLibraryCode/FUNKY_MOOSE_AMP_resources.rc
+2026-12-29T20:47:10.4340437Z   Building Custom Rule D:/a/FunkyMooseAmp/FunkyMooseAmp/CMakeLists.txt
+2026-12-29T20:47:10.9294265Z   FUNKY_MOOSE_AMP_rc_lib.vcxproj -> D:\a\FunkyMooseAmp\FunkyMooseAmp\build\FUNKY_MOOSE_AMP_rc_lib.dir\Release\FUNKY_MOOSE_AMP_rc_lib.lib
+2026-12-29T20:47:11.0800847Z   Building Custom Rule D:/a/FunkyMooseAmp/FunkyMooseAmp/CMakeLists.txt
+2026-12-29T20:47:11.0816133Z   Generating juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData.h
+2026-12-29T20:47:11.2205295Z   juce_VST3ManifestHelper.cpp
+2026-12-29T20:47:11.3244385Z   Building Custom Rule D:/a/FunkyMooseAmp/FunkyMooseAmp/CMakeLists.txt
+2026-12-29T20:47:11.4706652Z   BinaryData1.cpp
+2026-12-29T20:47:11.7338474Z   BinaryData2.cpp
+2026-12-29T20:47:11.7712731Z   BinaryData3.cpp
+2026-12-29T20:47:11.8054440Z   BinaryData4.cpp
+2026-12-29T20:47:11.8970362Z   BinaryData5.cpp
+2026-12-29T20:47:11.9610396Z   BinaryData6.cpp
+2026-12-29T20:47:13.4512948Z   BinaryData7.cpp
+2026-12-29T20:47:15.0521781Z   BinaryData8.cpp
+2026-12-29T20:47:15.1804143Z   Generating Code...
+2026-12-29T20:47:15.8834101Z   FUNKY_MOOSE_AMPData.vcxproj -> D:\a\FunkyMooseAmp\FunkyMooseAmp\build\Release\FUNKY_MOOSE_AMPData.lib
+2026-12-29T20:47:16.0294634Z   Building Custom Rule D:/a/FunkyMooseAmp/FunkyMooseAmp/CMakeLists.txt
+2026-12-29T20:47:16.4171013Z   PluginProcessor.cpp
+2026-12-29T20:47:18.7900161Z   FUNKY_MOOSE_AMP_vst3_helper.vcxproj -> D:\a\FunkyMooseAmp\FunkyMooseAmp\build\Release\FUNKY_MOOSE_AMP_vst3_helper.exe
+2026-12-29T20:47:22.6189508Z   PluginEditor.cpp
+2026-12-29T20:47:27.9411835Z   FunkyMooseLookAndFeel.cpp
+2026-12-29T20:47:32.6826015Z   ElchComponent.cpp
+2026-12-29T20:47:37.4380978Z   TunerComponent.cpp
+2026-12-29T20:47:42.2170856Z   PluginEntry.cpp
+2026-12-29T20:47:47.2421586Z   juce_audio_processors.cpp
+2026-12-29T20:47:54.7630147Z   juce_audio_processors_ara.cpp
+2026-12-29T20:47:54.7826427Z   juce_audio_processors_lv2_libs.cpp
+2026-12-29T20:47:54.8013024Z   juce_gui_extra.cpp
+2026-12-29T20:48:00.3275844Z   juce_gui_basics.cpp
+2026-12-29T20:48:13.1221322Z   juce_graphics.cpp
+2026-12-29T20:48:21.0230307Z   juce_graphics_Harfbuzz.cpp
+2026-12-29T20:48:30.5974910Z   juce_events.cpp
+2026-12-29T20:48:33.0847873Z   juce_core.cpp
+2026-12-29T20:48:36.5946648Z   juce_core_CompilationTime.cpp
+2026-12-29T20:48:36.6137545Z   juce_data_structures.cpp
+2026-12-29T20:48:38.4098062Z   juce_audio_basics.cpp
+2026-12-29T20:48:41.2735902Z   juce_dsp.cpp
+2026-12-29T20:48:44.2594166Z   juce_audio_formats.cpp
+2026-12-29T20:48:48.0839913Z   Generating Code...
+2026-12-29T20:50:40.4006380Z   Compiling...
+2026-12-29T20:50:40.4006887Z   juce_audio_utils.cpp
+2026-12-29T20:50:46.5045686Z   juce_audio_devices.cpp
+2026-12-29T20:50:51.3679019Z   Generating Code...
+2026-12-29T20:50:56.1504601Z   juce_graphics_Sheenbidi.c
+2026-12-29T20:50:57.0335008Z   FUNKY_MOOSE_AMP.vcxproj -> D:\a\FunkyMooseAmp\FunkyMooseAmp\build\FUNKY_MOOSE_AMP_artefacts\Release\Funky Moose Amp_SharedCode.lib
+2026-12-29T20:50:57.1359444Z   Building Custom Rule D:/a/FunkyMooseAmp/FunkyMooseAmp/CMakeLists.txt
+2026-12-29T20:50:57.2278487Z   juce_audio_plugin_client_AAX.cpp
+2026-12-29T20:50:57.2552597Z   juce_audio_plugin_client_AAX_utils.cpp
+2026-12-29T20:50:57.2751498Z   juce_audio_plugin_client_ARA.cpp
+2026-12-29T20:50:57.2949386Z   juce_audio_plugin_client_LV2.cpp
+2026-12-29T20:50:57.3151060Z   juce_audio_plugin_client_Standalone.cpp
+2026-12-29T20:50:57.3356621Z   juce_audio_plugin_client_Unity.cpp
+2026-12-29T20:50:57.3555841Z   juce_audio_plugin_client_VST2.cpp
+2026-12-29T20:50:57.3761075Z   juce_audio_plugin_client_VST3.cpp
+2026-12-29T20:51:04.7133439Z   Generating Code...
+2026-12-29T20:51:12.0551172Z      Creating library D:/a/FunkyMooseAmp/FunkyMooseAmp/build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.lib and object D:/a/FunkyMooseAmp/FunkyMooseAmp/build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.exp
+2026-12-29T20:51:12.4959891Z   FUNKY_MOOSE_AMP_VST3.vcxproj -> D:\a\FunkyMooseAmp\FunkyMooseAmp\build\FUNKY_MOOSE_AMP_artefacts\Release\VST3\Funky Moose Amp.vst3\Contents\x86_64-win\Funky Moose Amp.vst3
+2026-12-29T20:51:12.6449487Z   removing moduleinfo.json
+2026-12-29T20:51:12.6896037Z   creating D:/a/FunkyMooseAmp/FunkyMooseAmp/build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3
+2026-12-29T20:51:12.7647285Z   -- Installing: C:\Program Files\Common Files/VST3/Funky Moose Amp.vst3
+2026-12-29T20:51:12.7654427Z   -- Installing: C:\Program Files\Common Files/VST3/Funky Moose Amp.vst3/Contents
+2026-12-29T20:51:12.7664699Z   -- Installing: C:\Program Files\Common Files/VST3/Funky Moose Amp.vst3/Contents/Resources
+2026-12-29T20:51:12.7674173Z   -- Installing: C:\Program Files\Common Files/VST3/Funky Moose Amp.vst3/Contents/Resources/moduleinfo.json
+2026-12-29T20:51:12.7686375Z   -- Installing: C:\Program Files\Common Files/VST3/Funky Moose Amp.vst3/Contents/x86_64-win
+2026-12-29T20:51:12.7696628Z   -- Installing: C:\Program Files\Common Files/VST3/Funky Moose Amp.vst3/Contents/x86_64-win/Funky Moose Amp.vst3
+2026-12-29T20:51:12.7753168Z   -- Installing: C:\Program Files\Common Files/VST3/Funky Moose Amp.vst3/desktop.ini
+2026-12-29T20:51:12.7762566Z   -- Installing: C:\Program Files\Common Files/VST3/Funky Moose Amp.vst3/Plugin.ico
+2026-12-29T20:51:12.8803490Z   Building Custom Rule D:/a/FunkyMooseAmp/FunkyMooseAmp/CMakeLists.txt
+2026-12-29T20:51:12.9677759Z   juce_audio_plugin_client_AAX.cpp
+2026-12-29T20:51:12.9950708Z   juce_audio_plugin_client_AAX_utils.cpp
+2026-12-29T20:51:13.0152942Z   juce_audio_plugin_client_ARA.cpp
+2026-12-29T20:51:13.0363166Z   juce_audio_plugin_client_LV2.cpp
+2026-12-29T20:51:13.0560577Z   juce_audio_plugin_client_Standalone.cpp
+2026-12-29T20:51:18.4477592Z   juce_audio_plugin_client_Unity.cpp
+2026-12-29T20:51:18.4677603Z   juce_audio_plugin_client_VST2.cpp
+2026-12-29T20:51:18.4879385Z   juce_audio_plugin_client_VST3.cpp
+2026-12-29T20:51:18.5085072Z   Generating Code...
+2026-12-29T20:51:20.0337967Z   FUNKY_MOOSE_AMP_Standalone.vcxproj -> D:\a\FunkyMooseAmp\FunkyMooseAmp\build\FUNKY_MOOSE_AMP_artefacts\Release\Standalone\Funky Moose Amp.exe
+2026-12-29T20:51:20.1048599Z   Building Custom Rule D:/a/FunkyMooseAmp/FunkyMooseAmp/CMakeLists.txt
+2026-12-29T20:51:20.3520944Z ##[group]Run $rel = "build/FUNKY_MOOSE_AMP_artefacts/Release"
+2026-12-29T20:51:20.3521633Z [36;1m$rel = "build/FUNKY_MOOSE_AMP_artefacts/Release"[0m
+2026-12-29T20:51:20.3522088Z [36;1mif (!(Test-Path "$rel/VST3/Funky Moose Amp.vst3")) {[0m
+2026-12-29T20:51:20.3522531Z [36;1m  throw "Missing Windows VST3 bundle"[0m
+2026-12-29T20:51:20.3522891Z [36;1m}[0m
+2026-12-29T20:51:20.3523365Z [36;1m$standalone = Get-ChildItem "$rel/Standalone" -Recurse -Filter "*.exe" | Select-Object -First 1[0m
+2026-12-29T20:51:20.3523924Z [36;1mif ($null -eq $standalone) {[0m
+2026-12-29T20:51:20.3524295Z [36;1m  throw "Missing Windows Standalone executable"[0m
+2026-12-29T20:51:20.3524684Z [36;1m}[0m
+2026-12-29T20:51:20.3600648Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T20:51:20.3601819Z ##[endgroup]
+2026-12-29T20:51:20.8573245Z ##[group]Run Invoke-WebRequest -Uri "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip" -OutFile "pluginval.zip"
+2026-12-29T20:51:20.8574548Z [36;1mInvoke-WebRequest -Uri "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip" -OutFile "pluginval.zip"[0m
+2026-12-29T20:51:20.8575402Z [36;1mExpand-Archive -Force "pluginval.zip" -DestinationPath "pluginval"[0m
+2026-12-29T20:51:20.8647275Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T20:51:20.8647716Z ##[endgroup]
+2026-12-29T20:51:22.2477583Z ##[group]Run New-Item -ItemType Directory -Force "pluginval-logs" | Out-Null
+2026-12-29T20:51:22.2478629Z [36;1mNew-Item -ItemType Directory -Force "pluginval-logs" | Out-Null[0m
+2026-12-29T20:51:22.2479422Z [36;1m& ".\pluginval\pluginval.exe" `[0m
+2026-12-29T20:51:22.2479940Z [36;1m  --strictness-level 5 `[0m
+2026-12-29T20:51:22.2480475Z [36;1m  --skip-gui-tests `[0m
+2026-12-29T20:51:22.2480909Z [36;1m  --timeout-ms 60000 `[0m
+2026-12-29T20:51:22.2481387Z [36;1m  --output-dir "pluginval-logs" `[0m
+2026-12-29T20:51:22.2482449Z [36;1m  --validate "build\FUNKY_MOOSE_AMP_artefacts\Release\VST3\Funky Moose Amp.vst3"[0m
+2026-12-29T20:51:22.2552594Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T20:51:22.2553045Z ##[endgroup]
+2026-12-29T20:51:22.6717212Z Started validating: D:\a\FunkyMooseAmp\FunkyMooseAmp\build\FUNKY_MOOSE_AMP_artefacts\Release\VST3\Funky Moose Amp.vst3
+2026-12-29T20:51:22.8130498Z Random seed: 0x33a9b44
+2026-12-29T20:51:22.8131323Z Validation started
+2026-12-29T20:51:22.8132272Z Strictness level: 5
+2026-12-29T20:51:22.8133859Z -----------------------------------------------------------------
+2026-12-29T20:51:22.8136897Z Starting tests in: pluginval / Scan for plugins located in: D:\a\FunkyMooseAmp\FunkyMooseAmp\build\FUNKY_MOOSE_AMP_artefacts\Release\VST3\Funky Moose Amp.vst3...
+2026-12-29T20:51:22.8139103Z Num plugins found: 1
+2026-12-29T20:51:22.8139310Z 
+2026-12-29T20:51:22.8139486Z Testing plugin: VST3-Funky Moose Amp-7dcf601e-181267b9
+2026-12-29T20:51:22.8139920Z Funky Moose Audio: Funky Moose Amp v1.41.2
+2026-12-29T20:51:22.8140682Z Completed tests in pluginval / Scan for plugins located in: D:\a\FunkyMooseAmp\FunkyMooseAmp\build\FUNKY_MOOSE_AMP_artefacts\Release\VST3\Funky Moose Amp.vst3
+2026-12-29T20:51:22.8141456Z -----------------------------------------------------------------
+2026-12-29T20:51:22.8141882Z Starting tests in: pluginval / Open plugin (cold)...
+2026-12-29T20:51:22.9992311Z Completed tests in pluginval / Open plugin (cold)
+2026-12-29T20:51:22.9993634Z -----------------------------------------------------------------
+2026-12-29T20:51:22.9994420Z Starting tests in: pluginval / Open plugin (warm)...
+2026-12-29T20:51:23.0091750Z Running tests 1 times
+2026-12-29T20:51:23.1596296Z Completed tests in pluginval / Open plugin (warm)
+2026-12-29T20:51:23.1597207Z -----------------------------------------------------------------
+2026-12-29T20:51:23.1597725Z Starting tests in: pluginval / Plugin info...
+2026-12-29T20:51:23.1598017Z 
+2026-12-29T20:51:23.1598140Z Plugin name: Funky Moose Amp
+2026-12-29T20:51:23.1598460Z Alternative names: Funky Moose Amp
+2026-12-29T20:51:23.1598824Z SupportsDoublePrecision: no
+2026-12-29T20:51:23.1599133Z Reported latency: 0
+2026-12-29T20:51:23.1599414Z Reported taillength: 0
+2026-12-29T20:51:23.1599743Z Completed tests in pluginval / Plugin info
+2026-12-29T20:51:23.1600188Z -----------------------------------------------------------------
+2026-12-29T20:51:23.1600659Z Starting tests in: pluginval / Plugin programs...
+2026-12-29T20:51:23.1601057Z Num programs: 0
+2026-12-29T20:51:23.1601346Z All program names checked
+2026-12-29T20:51:23.1601702Z Completed tests in pluginval / Plugin programs
+2026-12-29T20:51:23.1602142Z -----------------------------------------------------------------
+2026-12-29T20:51:23.1602753Z Starting tests in: pluginval / Audio processing...
+2026-12-29T20:51:23.1605120Z Testing with sample rate [44100] and block size [64]
+2026-12-29T20:51:23.1619658Z Testing with sample rate [44100] and block size [128]
+2026-12-29T20:51:23.1642084Z Testing with sample rate [44100] and block size [256]
+2026-12-29T20:51:23.1681441Z Testing with sample rate [44100] and block size [512]
+2026-12-29T20:51:23.1761221Z Testing with sample rate [44100] and block size [1024]
+2026-12-29T20:51:23.1923275Z Testing with sample rate [48000] and block size [64]
+2026-12-29T20:51:23.1938186Z Testing with sample rate [48000] and block size [128]
+2026-12-29T20:51:23.1963512Z Testing with sample rate [48000] and block size [256]
+2026-12-29T20:51:23.2000586Z Testing with sample rate [48000] and block size [512]
+2026-12-29T20:51:23.2073712Z Testing with sample rate [48000] and block size [1024]
+2026-12-29T20:51:23.2220812Z Testing with sample rate [96000] and block size [64]
+2026-12-29T20:51:23.2236790Z Testing with sample rate [96000] and block size [128]
+2026-12-29T20:51:23.2260504Z Testing with sample rate [96000] and block size [256]
+2026-12-29T20:51:23.2299544Z Testing with sample rate [96000] and block size [512]
+2026-12-29T20:51:23.2372828Z Testing with sample rate [96000] and block size [1024]
+2026-12-29T20:51:23.2513063Z Completed tests in pluginval / Audio processing
+2026-12-29T20:51:23.2513711Z -----------------------------------------------------------------
+2026-12-29T20:51:23.2514200Z Starting tests in: pluginval / Plugin state...
+2026-12-29T20:51:23.2525239Z Completed tests in pluginval / Plugin state
+2026-12-29T20:51:23.2526097Z -----------------------------------------------------------------
+2026-12-29T20:51:23.2526623Z Starting tests in: pluginval / Automation...
+2026-12-29T20:51:23.2531379Z Testing with sample rate [44100] and block size [64] and sub-block size [32]
+2026-12-29T20:51:23.2537925Z Testing with sample rate [44100] and block size [128] and sub-block size [32]
+2026-12-29T20:51:23.2545342Z Testing with sample rate [44100] and block size [256] and sub-block size [32]
+2026-12-29T20:51:23.2555713Z Testing with sample rate [44100] and block size [512] and sub-block size [32]
+2026-12-29T20:51:23.2569821Z Testing with sample rate [44100] and block size [1024] and sub-block size [32]
+2026-12-29T20:51:23.2592032Z Testing with sample rate [48000] and block size [64] and sub-block size [32]
+2026-12-29T20:51:23.2598881Z Testing with sample rate [48000] and block size [128] and sub-block size [32]
+2026-12-29T20:51:23.2605605Z Testing with sample rate [48000] and block size [256] and sub-block size [32]
+2026-12-29T20:51:23.2614535Z Testing with sample rate [48000] and block size [512] and sub-block size [32]
+2026-12-29T20:51:23.2627132Z Testing with sample rate [48000] and block size [1024] and sub-block size [32]
+2026-12-29T20:51:23.2651563Z Testing with sample rate [96000] and block size [64] and sub-block size [32]
+2026-12-29T20:51:23.2658296Z Testing with sample rate [96000] and block size [128] and sub-block size [32]
+2026-12-29T20:51:23.2666503Z Testing with sample rate [96000] and block size [256] and sub-block size [32]
+2026-12-29T20:51:23.2675117Z Testing with sample rate [96000] and block size [512] and sub-block size [32]
+2026-12-29T20:51:23.2688652Z Testing with sample rate [96000] and block size [1024] and sub-block size [32]
+2026-12-29T20:51:23.2713754Z Completed tests in pluginval / Automation
+2026-12-29T20:51:23.2714612Z -----------------------------------------------------------------
+2026-12-29T20:51:23.2715354Z Starting tests in: pluginval / Automatable Parameters...
+2026-12-29T20:51:23.2784783Z Completed tests in pluginval / Automatable Parameters
+2026-12-29T20:51:23.2785451Z -----------------------------------------------------------------
+2026-12-29T20:51:23.2786288Z Starting tests in: pluginval / auval...
+2026-12-29T20:51:23.2787018Z Completed tests in pluginval / auval
+2026-12-29T20:51:23.2787477Z -----------------------------------------------------------------
+2026-12-29T20:51:23.2788502Z Starting tests in: pluginval / vst3 validator...
+2026-12-29T20:51:23.2789104Z INFO: Skipping vst3 validator as validator path hasn't been set
+2026-12-29T20:51:23.2789707Z Completed tests in pluginval / vst3 validator
+2026-12-29T20:51:23.2790248Z -----------------------------------------------------------------
+2026-12-29T20:51:23.2790612Z Starting tests in: pluginval / Basic bus...
+2026-12-29T20:51:23.2790902Z Completed tests in pluginval / Basic bus
+2026-12-29T20:51:23.2791221Z -----------------------------------------------------------------
+2026-12-29T20:51:23.2792545Z Starting tests in: pluginval / Listing available buses...
+2026-12-29T20:51:23.2812417Z Inputs:
+2026-12-29T20:51:23.2812724Z 	Named layouts: Mono, Stereo
+2026-12-29T20:51:23.2813092Z 	Discrete layouts: Discrete #1
+2026-12-29T20:51:23.2837201Z Outputs:
+2026-12-29T20:51:23.2837628Z 	Named layouts: Mono, Stereo
+2026-12-29T20:51:23.2838035Z 	Discrete layouts: Discrete #1
+2026-12-29T20:51:23.2838388Z Main bus num input channels: 2
+2026-12-29T20:51:23.2838650Z Main bus num output channels: 2
+2026-12-29T20:51:23.2838944Z Completed tests in pluginval / Listing available buses
+2026-12-29T20:51:23.2839307Z -----------------------------------------------------------------
+2026-12-29T20:51:23.2839682Z Starting tests in: pluginval / Enabling all buses...
+2026-12-29T20:51:23.2840017Z Completed tests in pluginval / Enabling all buses
+2026-12-29T20:51:23.2840349Z -----------------------------------------------------------------
+2026-12-29T20:51:23.2840717Z Starting tests in: pluginval / Disabling non-main busses...
+2026-12-29T20:51:23.2841110Z Completed tests in pluginval / Disabling non-main busses
+2026-12-29T20:51:23.2841468Z -----------------------------------------------------------------
+2026-12-29T20:51:23.2841837Z Starting tests in: pluginval / Restoring default layout...
+2026-12-29T20:51:23.2842159Z Main bus num input channels: 2
+2026-12-29T20:51:23.2842405Z Main bus num output channels: 2
+2026-12-29T20:51:23.4477221Z Completed tests in pluginval / Restoring default layout
+2026-12-29T20:51:23.4478311Z SUCCESS
+2026-12-29T20:51:23.6631729Z ##[group]Run $rel = "build/FUNKY_MOOSE_AMP_artefacts/Release"
+2026-12-29T20:51:23.6632249Z [36;1m$rel = "build/FUNKY_MOOSE_AMP_artefacts/Release"[0m
+2026-12-29T20:51:23.6632797Z [36;1mCompress-Archive -Path "$rel/VST3/*"       -DestinationPath "FunkyMooseAmp-Windows-VST3.zip"[0m
+2026-12-29T20:51:23.6633539Z [36;1mCompress-Archive -Path "$rel/Standalone/*" -DestinationPath "FunkyMooseAmp-Windows-Standalone.zip"[0m
+2026-12-29T20:51:23.6705692Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-29T20:51:23.6706080Z ##[endgroup]
+2026-12-29T20:51:25.2171860Z ##[group]Run actions/upload-artifact@v4
+2026-12-29T20:51:25.2172334Z with:
+2026-12-29T20:51:25.2172598Z   name: release-windows
+2026-12-29T20:51:25.2173091Z   path: FunkyMooseAmp-Windows-VST3.zip
+FunkyMooseAmp-Windows-Standalone.zip
+
+2026-12-29T20:51:25.2173581Z   if-no-files-found: warn
+2026-12-29T20:51:25.2173918Z   compression-level: 6
+2026-12-29T20:51:25.2174175Z   overwrite: false
+2026-12-29T20:51:25.2174433Z   include-hidden-files: false
+2026-12-29T20:51:25.2174731Z ##[endgroup]
+2026-12-29T20:51:25.4152222Z (node:2388) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T20:51:25.4153491Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T20:51:25.4236659Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-29T20:51:25.4240945Z The least common ancestor is D:\a\FunkyMooseAmp\FunkyMooseAmp. This will be the root directory of the artifact
+2026-12-29T20:51:25.4241995Z With the provided path, there will be 2 files uploaded
+2026-12-29T20:51:25.4248839Z Artifact name is valid!
+2026-12-29T20:51:25.4251069Z Root directory input is valid!
+2026-12-29T20:51:25.8048724Z Beginning upload of artifact content to blob storage
+2026-12-29T20:51:26.0959349Z (node:2388) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-29T20:51:27.3538790Z Uploaded bytes 8388608
+2026-12-29T20:51:27.6263772Z Uploaded bytes 16496471
+2026-12-29T20:51:27.7016597Z Finished uploading artifact content to blob storage!
+2026-12-29T20:51:27.7018715Z SHA256 digest of uploaded artifact zip is 5ec44893eebba349fed319309631b9d84d5d8486f1e7bcff93107d0f72efec84
+2026-12-29T20:51:27.7020979Z Finalizing artifact upload
+2026-12-29T20:51:28.0821073Z Artifact release-windows.zip successfully finalized. Artifact ID 18183770692
+2026-12-29T20:51:28.0822406Z Artifact release-windows has been successfully uploaded! Final size is 16496471 bytes. Artifact ID is 18183770692
+2026-12-29T20:51:28.0832974Z Artifact download URL: https://github.com/blubass/FunkyMooseAmp/actions/runs/52610395636/artifacts/18183770692
+2026-12-29T20:51:28.1264640Z Post job cleanup.
+2026-12-29T20:51:28.2744778Z Cache hit occurred on the primary key juce-8.0.10-windows, not saving cache.
+2026-12-29T20:51:28.2747332Z (node:4616) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T20:51:28.2748490Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T20:51:28.3083761Z Post job cleanup.
+2026-12-29T20:51:28.5329072Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-29T20:51:28.5732925Z git version 2.56.1.windows.2
+2026-12-29T20:51:28.5799292Z Temporarily overriding HOME='D:\a\_temp\3d7bbde1-078b-4ae0-adde-9c10a208ef32' before making global git config changes
+2026-12-29T20:51:28.5800339Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T20:51:28.5811075Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\FunkyMooseAmp\FunkyMooseAmp
+2026-12-29T20:51:28.6207500Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T20:51:28.6596482Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-29T20:51:29.2126085Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T20:51:29.2469118Z http.https://github.com/.extraheader
+2026-12-29T20:51:29.2517210Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-29T20:51:29.2897638Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-29T20:51:29.8570798Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T20:51:29.8943467Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-29T20:51:30.4541977Z Cleaning up orphan processes
+2026-12-29T20:51:30.4820699Z Terminate orphan process: pid (4820) (vctip)
+2026-12-29T20:51:30.4871506Z Terminate orphan process: pid (5468) (MSBuild)
+2026-12-29T20:51:30.4942316Z Terminate orphan process: pid (3688) (MSBuild)
+2026-12-29T20:51:30.5110302Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

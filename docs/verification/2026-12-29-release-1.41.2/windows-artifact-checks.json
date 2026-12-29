@@ -1,0 +1,46 @@
+[
+  {
+    "file": "FunkyMooseAmp-Windows-Standalone.zip",
+    "sha256": "9e7dae327948d3bbcc642caabb538a908c79b34cef900a10762080b2de82be19",
+    "CRC": "pass",
+    "architecture": "x86_64",
+    "file_version": [
+      1,
+      41,
+      2,
+      0
+    ],
+    "fixed_product_version": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "string_versions": {
+      "FileVersion": "1.41.2",
+      "ProductVersion": "1.41.2"
+    }
+  },
+  {
+    "file": "FunkyMooseAmp-Windows-VST3.zip",
+    "sha256": "accf4544b61799395f6e95ba7491f0f7712aa5bef5f90b5643a35d082832ae61",
+    "CRC": "pass",
+    "architecture": "x86_64",
+    "file_version": [
+      1,
+      41,
+      2,
+      0
+    ],
+    "fixed_product_version": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "string_versions": {
+      "FileVersion": "1.41.2",
+      "ProductVersion": "1.41.2"
+    }
+  }
+]

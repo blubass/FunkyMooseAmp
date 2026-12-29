@@ -1,0 +1,396 @@
+{
+  "run": {
+    "id": 52610395636,
+    "name": "Release FunkyMoose Amp",
+    "node_id": "WFR_kwLORYbt988AAAAMP9Lt9A",
+    "head_branch": "v1.41.2",
+    "head_sha": "65687793ba3c2f78a1649cfa5902f49d0c640797",
+    "path": ".github/workflows/release.yml",
+    "display_title": "Merge PR #2: UI polish and genre skins for release 1.41.2",
+    "run_number": 52,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_id": 238481463,
+    "check_suite_id": 142280718471,
+    "check_suite_node_id": "CS_kwDORYbt988AAAAhIJd4hw",
+    "url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/runs/52610395636",
+    "html_url": "https://github.com/blubass/FunkyMooseAmp/actions/runs/52610395636",
+    "pull_requests": [],
+    "created_at": "2026-12-29T20:46:35Z",
+    "updated_at": "2026-12-29T21:01:38Z",
+    "actor": {
+      "login": "blubass",
+      "id": 56936266,
+      "node_id": "MDQ6VXNlcjU2OTM2MjY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/56936266?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/blubass",
+      "html_url": "https://github.com/blubass",
+      "followers_url": "https://api.github.com/users/blubass/followers",
+      "following_url": "https://api.github.com/users/blubass/following{/other_user}",
+      "gists_url": "https://api.github.com/users/blubass/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/blubass/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/blubass/subscriptions",
+      "organizations_url": "https://api.github.com/users/blubass/orgs",
+      "repos_url": "https://api.github.com/users/blubass/repos",
+      "events_url": "https://api.github.com/users/blubass/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/blubass/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-29T20:46:35Z",
+    "triggering_actor": {
+      "login": "blubass",
+      "id": 56936266,
+      "node_id": "MDQ6VXNlcjU2OTM2MjY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/56936266?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/blubass",
+      "html_url": "https://github.com/blubass",
+      "followers_url": "https://api.github.com/users/blubass/followers",
+      "following_url": "https://api.github.com/users/blubass/following{/other_user}",
+      "gists_url": "https://api.github.com/users/blubass/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/blubass/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/blubass/subscriptions",
+      "organizations_url": "https://api.github.com/users/blubass/orgs",
+      "repos_url": "https://api.github.com/users/blubass/repos",
+      "events_url": "https://api.github.com/users/blubass/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/blubass/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/runs/52610395636/jobs",
+    "logs_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/runs/52610395636/logs",
+    "check_suite_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/check-suites/142280718471",
+    "artifacts_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/runs/52610395636/artifacts",
+    "cancel_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/runs/52610395636/cancel",
+    "rerun_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/runs/52610395636/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/workflows/238481463",
+    "head_commit": {
+      "id": "65687793ba3c2f78a1649cfa5902f49d0c640797",
+      "tree_id": "21191b930cd4c49c06a43473808c7ed71a619117",
+      "message": "Merge PR #2: UI polish and genre skins for release 1.41.2\n\nMerge explicitly authorized by the repository owner. Preserve UI, review and release preparation commit history.",
+      "timestamp": "2026-12-29T20:45:54Z",
+      "author": {
+        "name": "Uwe Arthur Felchle",
+        "email": "56936266+blubass@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com"
+      }
+    },
+    "repository": {
+      "id": 1166470647,
+      "node_id": "R_kgDORYbt9w",
+      "name": "FunkyMooseAmp",
+      "full_name": "blubass/FunkyMooseAmp",
+      "private": false,
+      "owner": {
+        "login": "blubass",
+        "id": 56936266,
+        "node_id": "MDQ6VXNlcjU2OTM2MjY2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56936266?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blubass",
+        "html_url": "https://github.com/blubass",
+        "followers_url": "https://api.github.com/users/blubass/followers",
+        "following_url": "https://api.github.com/users/blubass/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blubass/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blubass/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blubass/subscriptions",
+        "organizations_url": "https://api.github.com/users/blubass/orgs",
+        "repos_url": "https://api.github.com/users/blubass/repos",
+        "events_url": "https://api.github.com/users/blubass/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blubass/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/blubass/FunkyMooseAmp",
+      "description": "funky Moose Amp — a clean, punchy bass amp plugin for funk, groove and modern bass tone. Built with JUCE.",
+      "fork": false,
+      "url": "https://api.github.com/repos/blubass/FunkyMooseAmp",
+      "forks_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/forks",
+      "keys_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/teams",
+      "hooks_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/hooks",
+      "issue_events_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/events",
+      "assignees_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/tags",
+      "blobs_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/languages",
+      "stargazers_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/stargazers",
+      "contributors_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/contributors",
+      "subscribers_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/subscribers",
+      "subscription_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/subscription",
+      "commits_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/merges",
+      "archive_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/downloads",
+      "issues_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/labels{/name}",
+      "releases_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/deployments"
+    },
+    "head_repository": {
+      "id": 1166470647,
+      "node_id": "R_kgDORYbt9w",
+      "name": "FunkyMooseAmp",
+      "full_name": "blubass/FunkyMooseAmp",
+      "private": false,
+      "owner": {
+        "login": "blubass",
+        "id": 56936266,
+        "node_id": "MDQ6VXNlcjU2OTM2MjY2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/56936266?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/blubass",
+        "html_url": "https://github.com/blubass",
+        "followers_url": "https://api.github.com/users/blubass/followers",
+        "following_url": "https://api.github.com/users/blubass/following{/other_user}",
+        "gists_url": "https://api.github.com/users/blubass/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/blubass/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/blubass/subscriptions",
+        "organizations_url": "https://api.github.com/users/blubass/orgs",
+        "repos_url": "https://api.github.com/users/blubass/repos",
+        "events_url": "https://api.github.com/users/blubass/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/blubass/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/blubass/FunkyMooseAmp",
+      "description": "funky Moose Amp — a clean, punchy bass amp plugin for funk, groove and modern bass tone. Built with JUCE.",
+      "fork": false,
+      "url": "https://api.github.com/repos/blubass/FunkyMooseAmp",
+      "forks_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/forks",
+      "keys_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/teams",
+      "hooks_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/hooks",
+      "issue_events_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/events",
+      "assignees_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/tags",
+      "blobs_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/languages",
+      "stargazers_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/stargazers",
+      "contributors_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/contributors",
+      "subscribers_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/subscribers",
+      "subscription_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/subscription",
+      "commits_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/merges",
+      "archive_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/downloads",
+      "issues_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/labels{/name}",
+      "releases_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/deployments"
+    }
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 162798816567,
+        "name": "macOS (VST3 + AU + Standalone)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_id": 52610395636,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 162798817023,
+        "name": "Windows (VST3 + Standalone)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52610395636,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Cache JUCE",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Download & Install JUCE",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4
+          },
+          {
+            "name": "Configure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Build",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Verify Windows artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Download pluginval",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Validate Windows VST3 with pluginval",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Zip Windows Plugins",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Upload Windows artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Cache JUCE",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          },
+          {
+            "name": "Post Checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          }
+        ]
+      },
+      {
+        "id": 162807688412,
+        "name": "Publish GitHub Release",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 52610395636,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 18183770692,
+        "name": "release-windows",
+        "size_in_bytes": 16496471,
+        "url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18183770692",
+        "archive_download_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18183770692/zip",
+        "expired": false,
+        "created_at": "2026-12-29T20:51:27Z",
+        "expires_at": "2027-03-29T20:46:35Z",
+        "updated_at": "2026-12-29T20:51:27Z",
+        "digest": "sha256:5ec44893eebba349fed319309631b9d84d5d8486f1e7bcff93107d0f72efec84",
+        "workflow_run": {
+          "id": 52610395636,
+          "repository_id": 1166470647,
+          "head_repository_id": 1166470647,
+          "head_branch": "v1.41.2",
+          "head_sha": "65687793ba3c2f78a1649cfa5902f49d0c640797"
+        }
+      }
+    ]
+  },
+  "tag": {
+    "node_id": "TA_kwDORYbt99oAKDcxMzdlMDMzOTJlYTA5YjM1NWZlMzczNjFjOGY5ODg4YzhlNGFjMDQ",
+    "sha": "7137e03392ea09b355fe37361c8f9888c8e4ac04",
+    "url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/tags/7137e03392ea09b355fe37361c8f9888c8e4ac04",
+    "tagger": {
+      "name": "Uwe Arthur Felchle",
+      "email": "uwearthurfelchle@MacBook-Air-von-Uwe.local",
+      "date": "2026-12-29T20:46:27Z"
+    },
+    "object": {
+      "sha": "65687793ba3c2f78a1649cfa5902f49d0c640797",
+      "type": "commit",
+      "url": "https://api.github.com/repos/blubass/FunkyMooseAmp/git/commits/65687793ba3c2f78a1649cfa5902f49d0c640797"
+    },
+    "tag": "v1.41.2",
+    "message": "Funky Moose Amp 1.41.2: polished hardware UI and six genre skins\n",
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "mergedPR": {
+    "number": 2,
+    "merged": true,
+    "merge_commit_sha": "65687793ba3c2f78a1649cfa5902f49d0c640797",
+    "merged_at": "2026-12-29T20:45:55Z",
+    "html_url": "https://github.com/blubass/FunkyMooseAmp/pull/2"
+  }
+}

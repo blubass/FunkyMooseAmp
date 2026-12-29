@@ -4,6 +4,45 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 1.41.2 — 2026-12-29 — Published
+
+- Merged PR #2 with history preserved at `65687793ba3c2f78a1649cfa5902f49d0c640797`.
+  The annotated `v1.41.2` tag points to that exact merge. Independent tree comparison
+  confirms the merge has the same contents as the locally tested release head.
+- Published GitHub release v1.41.2 at 21:04:50 UTC and marked it latest. Independent
+  API readback confirms public/non-prerelease status, five ZIP downloads and
+  SHA256SUMS.txt. All six public download URLs return HTTP 200 with correct sizes.
+- Windows tag CI build, artifact checks and VST3 pluginval strictness 5 succeeded
+  and report 1.41.2. GitHub could not acquire a macOS hosted runner after repeated
+  attempts; its annotations cite macOS ARM runner capacity constraints. The run
+  ended failure with macOS cancelled and the automatic release job skipped.
+  A subsequent cancellation request found it already completed; no retry is active.
+- Published the independently verified local macOS universal build of the same
+  source and the unchanged successful Windows CI packages. All five uploaded ZIPs
+  were downloaded again: CRC, real binary versions/architectures, macOS extracted
+  signatures and SHA-256 checks pass; hashes match original ZIPs and GitHub digests.
+  Windows numeric FILEVERSION and string FileVersion/ProductVersion are 1.41.2.
+  Corrected the package checker after inspecting JUCE's ResourceRc generator:
+  JUCE omits numeric PRODUCTVERSION (zero), rather than emitting the assumed value.
+  Original checker and the failed assertion/correction receipt are preserved.
+- Local checks remain build exit 0, CTest 6/6, 37 editor renders, VST3 pluginval
+  SUCCESS and all three deep/strict signatures plus arm64/x86_64 inspection.
+  Current AU validation in CI did not run. No fresh Cubase/Intel DAW or 32-sample
+  monitoring verification was performed; previous limits remain open. macOS
+  packages are ad-hoc signed, not Developer ID signed/notarized. Release notes
+  disclose build provenance and the CI limitation.
+- Re-read the immutable tag's complete 267-path tree and 186 history/docs/evidence
+  contents; local/GitHub contents and SHA-256 agree. Final main evidence is reconciled
+  after this documentation-only commit through the adjacent release reconciliation
+  receipt. Separate internal/other-machine logs remain unidentified and UNVERIFIED.
+  Historical entries, older proof files, tags and release assets are retained.
+- Evidence and separate requirement/quality reviews: docs/RELEASE_1.41.2_2026-12-29.md
+  and docs/verification/2026-12-29-release-1.41.2/. Final documentation changes do not
+  change the released source or move its tag; their push skips a redundant build.
+- Was hätte ich besser machen können? Check runner allocation early and prepare
+  the verified local package fallback while CI builds Windows, so a capacity queue
+  does not hold up an otherwise verified release.
+
 ## 1.41.2 — 2026-12-29 — Release preparation
 
 - User explicitly authorized merging PR#2 into main and publishing a new GitHub

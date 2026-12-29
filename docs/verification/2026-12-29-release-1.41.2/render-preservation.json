@@ -1,0 +1,187 @@
+[
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/genre-switch-live.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/genre-switch-live.png",
+    "sha256": "b6c2f35703b0798eb6ae6f0f40277d98ef38111eb1cc72098a0fa70a5565f560"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-0-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-0-1024.png",
+    "sha256": "7dc6afc879214c247db4c4d639b1bba1192081826965ce15dbd7f2dce2d67f1d"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-0-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-0-1440.png",
+    "sha256": "6a7a322bbfc999b6f7443bde4145be50d4a6b17cd3a0958f5898dc83870406b4"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-1-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-1-1024.png",
+    "sha256": "6e5713ad067a45d326220efcaa6a5fced3bea1b778712e8f18e473cac410c871"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-1-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-1-1440.png",
+    "sha256": "c6506249bc8492527c1690bb53156435dda9f84bbef481515a97eab557e96c4e"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-10-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-10-1024.png",
+    "sha256": "d8bbad37d49d1c8998eaeba89bb8b5fc5504f0777caa06a8c4e8cda0d989e607"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-10-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-10-1440.png",
+    "sha256": "bc85e990e9c5b76f4f172899753965b0bc228fec3c282f32b1a9083835a6e35c"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-11-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-11-1024.png",
+    "sha256": "9c10987caba2cd4f34883d2e4fba46309520db416d2ecbe25f8034d54bac3de6"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-11-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-11-1440.png",
+    "sha256": "221e00fc69849293c14416e870181787c9eebe2eeb4ee3b3f273afcac799b301"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-12-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-12-1024.png",
+    "sha256": "37b52965d90a9f471b33401693e5366d9913524b3627f1e1427d3f92cee7ced9"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-12-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-12-1440.png",
+    "sha256": "86dc6ab67e59914f96a1a672f9fae66433146b1f59b9831255d442622c4ce50b"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-13-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-13-1024.png",
+    "sha256": "07d52ddfd3c65fbd94f24ef826240f4f1ef7462cd79fc2ce484d27767f3f462e"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-13-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-13-1440.png",
+    "sha256": "3abbb23fa51bfd12c097d8bf2664dcc4a18639acefbcba5cedba253890a057a1"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-14-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-14-1024.png",
+    "sha256": "c13a6aa0528f6ac43d9fc7c581c3de17578076527b3511ba4c24493c7cfc8d27"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-14-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-14-1440.png",
+    "sha256": "7d20af182bb0fee4e8a950c53d910f1d9f169dc8d185e5674541b07067c5b11f"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-15-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-15-1024.png",
+    "sha256": "b1ce69408d19b052bd7b8e6690ed7011dc4fb3eb311d25e7a97ead2018d1d2cc"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-15-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-15-1440.png",
+    "sha256": "ba24b6e4857722e001e72b2907716b5aed242fac498b453e298452ab22074813"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-16-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-16-1024.png",
+    "sha256": "83109c08c07b099ca89102e8b98a1f638238afe322b0f31398604aed0f9c59ad"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-16-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-16-1440.png",
+    "sha256": "c0fbcece77bf404c234698e306e260ba6d34cfad299bc2fcd977883cec817452"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-17-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-17-1024.png",
+    "sha256": "55454eb1cf4bdc7e79cf45704e284d4b94c6342bf10dd57cb2f6d705a98df6f6"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-17-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-17-1440.png",
+    "sha256": "96e7e464ced14cd63071769b6465432b30f875bdb6807652f1521c8cd2dc2443"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-2-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-2-1024.png",
+    "sha256": "b0eb477aad17123275c87c6ed5ed225a6b5d48fd354336f9b376c7c0f00729ec"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-2-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-2-1440.png",
+    "sha256": "d751f5d544f8c62f1bd2fd6ed4d8d7d45bb6b73ec77c3a41580619714fcb2a16"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-3-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-3-1024.png",
+    "sha256": "d2a34cc29cbac6a8fd3a61774731b73cf8e6e7eee9acfd3b9701d31d18ebb1c9"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-3-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-3-1440.png",
+    "sha256": "c7d0a4d763c7751711e5a92b5d2e588028ff3893c4620cb7708d07a1de00702e"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-4-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-4-1024.png",
+    "sha256": "45e6023786364b260aead50ed85f3d957be232c43eb2326476aa715425a1346c"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-4-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-4-1440.png",
+    "sha256": "aab9377c82013156318c892436d74ee9f420bfc03ea987cc3ea8ccbca0cee556"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-5-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-5-1024.png",
+    "sha256": "6dd2c763d570a5b769c96b65d1dfb3b375399f8b3f4329f57a09949de945c337"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-5-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-5-1440.png",
+    "sha256": "0660b746d02a82d07f1de1a9afb614f616514e87d49ea4e8c3378d62424fcf2f"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-6-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-6-1024.png",
+    "sha256": "126db5c308f045389ee2f315a60282e356d659724cd85b50f9ecc847cdfd0ad5"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-6-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-6-1440.png",
+    "sha256": "8d756c10188c44688b155d6d5bd7a49ba6f96f56c42d18dd66887cef6d940114"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-7-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-7-1024.png",
+    "sha256": "de85676190e22d32579c52f06faa71720c0fe2a9fbd04a124f4c9b81ac671061"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-7-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-7-1440.png",
+    "sha256": "485c62d7913bda726f1208e71f7c790ce9d7dbc83d9d55341b11030df05a7b06"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-8-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-8-1024.png",
+    "sha256": "173a73c52837ddc951f5e003ae2c5e3b32c8bc9a4392338a8c21a00baf8f54b9"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-8-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-8-1440.png",
+    "sha256": "cd4b6f3129f44428bc8866ce8596409d29429d326307b3511e61edfccb1e65d4"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-9-1024.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-9-1024.png",
+    "sha256": "46025805a8d25e244b6714aeb8b8117d8a05485924cb2b1841d26f66a837f33b"
+  },
+  {
+    "original": "/private/tmp/fm810-engine/tests/ui-renders/skin-9-1440.png",
+    "backup": "/private/tmp/fm-release-1.41.2/preserved-current-renders/skin-9-1440.png",
+    "sha256": "42ef0a7dc47b4403ad445a47ee73fd7f21cd28f1afd42d1a59419327d1af19d9"
+  }
+]
