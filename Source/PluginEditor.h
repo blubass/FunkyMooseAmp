@@ -57,181 +57,99 @@ private:
     void paint(juce::Graphics &g) override {
       auto r = getLocalBounds().toFloat();
 
-      // 1. Meter Housing / Glass (Deeper & more 3D)
-      juce::ColourGradient housingGrad(juce::Colour(0xff080808), r.getX(),
-                                       r.getY(), juce::Colour(0xff121212),
+      // 1. Deeply recessed smoked-glass housing
+      juce::ColourGradient housingGrad(juce::Colour(0xff06080b), r.getX(),
+                                       r.getY(), juce::Colour(0xff0f131a),
                                        r.getX(), r.getBottom(), false);
       g.setGradientFill(housingGrad);
-      g.fillRoundedRectangle(r, 4.0f);
+      g.fillRoundedRectangle(r, 6.0f);
 
-      // --- GLASS SPECULAR REFLECTION ---
-      g.setColour(juce::Colours::white.withAlpha(0.04f));
-      juce::Path glassPath;
-      glassPath.addTriangle(r.getX(), r.getY(), r.getRight(), r.getY(), r.getX(), r.getBottom());
-      g.fillPath(glassPath);
+      // Top inner shadow + bottom rim catch-light
+      g.setColour(juce::Colours::black.withAlpha(0.92f));
+      g.drawRoundedRectangle(r.reduced(0.5f), 6.0f, 1.8f);
+      g.setColour(juce::Colours::white.withAlpha(0.10f));
+      g.drawLine(r.getX() + 6.0f, r.getBottom() - 0.8f, r.getRight() - 6.0f,
+                 r.getBottom() - 0.8f, 1.0f);
 
-      // Deep Inner shadow for recessed feeling
-      g.setColour(juce::Colours::black.withAlpha(0.9f));
-      g.drawRoundedRectangle(r.reduced(0.5f), 4.0f, 1.8f);
+      // 2. Precision 3D LED Segments (Green -> Amber -> Red; NO overlapping text!)
+      auto inner = r.reduced(5.0f, 5.0f);
+      const int numSegments = isVertical ? 20 : 40;
+      const float gap = isVertical ? 2.2f : 2.0f;
+      const float vuMapping =
+          juce::jlimit(0.0f, 1.0f, std::pow(level, isGR ? 0.45f : 0.50f));
 
-      // --- METALLIC RIM / INNER GLOW ---
-      g.setColour(juce::Colours::white.withAlpha(0.12f));
-      g.drawRoundedRectangle(r.reduced(1.0f), 3.5f, 0.6f);
-
-      // 2. LED Segments
-      auto inner = r.reduced(4.5f, 4.5f);
-
-      const int numSegments = 48;
-      const float gap = 0.8f;
-      const float vuMapping = std::pow(
-          level, isGR ? 0.35f : 0.45f); // Slightly more aggressive curve
-
-      // --- CYBER-SUNSET MULTI-STOP PALETTE ---
-      auto getSegCol = [](float pos) {
-        if (pos < 0.5f)
-          return juce::Colour(0xff4b0082).interpolatedWith(juce::Colour(0xffff00ff), pos * 2.0f);
-        if (pos < 0.85f)
-          return juce::Colour(0xffff00ff).interpolatedWith(juce::Colour(0xffffd700), (pos - 0.5f) / 0.35f);
-        return juce::Colour(0xffffd700).interpolatedWith(juce::Colours::white, (pos - 0.85f) / 0.15f);
+      auto getSegCol = [this](float pos) {
+        if (isGR) {
+          if (pos < 0.55f)
+            return juce::Colour(0xff2dd4f5);
+          if (pos < 0.82f)
+            return juce::Colour(0xfff5a623);
+          return juce::Colour(0xffef4444);
+        }
+        if (pos < 0.62f)
+          return juce::Colour(0xff22c55e);
+        if (pos < 0.84f)
+          return juce::Colour(0xfff5a623);
+        return juce::Colour(0xffef4444);
       };
 
       for (int i = 0; i < numSegments; ++i) {
-        float pos = (float)i / (float)(numSegments - 1);
-        juce::Colour segCol = getSegCol(pos);
-
-        bool active = (pos <= vuMapping);
-        if (isGR) active = ((1.0f - pos) <= (1.0f - level));
+        const float pos = (float)i / (float)(numSegments - 1);
+        const juce::Colour segCol = getSegCol(pos);
+        const bool active = isGR ? ((1.0f - pos) <= (1.0f - level) && level < 0.99f)
+                                 : (pos <= vuMapping && level > 0.004f);
 
         juce::Rectangle<float> segRect;
         if (isVertical) {
-          float segH = (inner.getHeight() - (float)(numSegments - 1) * gap) /
-                       numSegments;
-          float y = inner.getBottom() - (i + 1) * (segH + gap) + gap;
-          segRect = {inner.getX(), y, inner.getWidth(), segH};
+          const float segH =
+              (inner.getHeight() - (float)(numSegments - 1) * gap) /
+              (float)numSegments;
+          const float sy = inner.getY() + (float)i * (segH + gap);
+          segRect = {inner.getX(), sy, inner.getWidth(), segH};
         } else {
-          float segW =
-              (inner.getWidth() - (float)(numSegments - 1) * gap) / numSegments;
-          float x = inner.getX() + i * (segW + gap);
-          segRect = {x, inner.getY(), segW, inner.getHeight()};
+          const float segW =
+              (inner.getWidth() - (float)(numSegments - 1) * gap) /
+              (float)numSegments;
+          const float sx = inner.getX() + (float)i * (segW + gap);
+          segRect = {sx, inner.getY(), segW, inner.getHeight()};
         }
 
         if (active) {
-          // Main Glow Core
-          g.setColour(segCol.withAlpha(0.85f));
-          g.fillRect(segRect);
-          
-          // High-Intensity core highlight
-          g.setColour(juce::Colours::white.withAlpha(0.6f + (pos * 0.4f)));
-          g.fillRect(segRect.reduced(isVertical ? 2.5f : 0.5f,
-                                     isVertical ? 0.5f : 2.5f));
+          g.setColour(segCol.withAlpha(0.24f));
+          g.fillRoundedRectangle(segRect.expanded(1.2f), 2.0f);
+          g.setColour(segCol.withAlpha(0.95f));
+          g.fillRoundedRectangle(segRect, 1.5f);
+          g.setColour(juce::Colours::white.withAlpha(0.30f));
+          g.fillRoundedRectangle(segRect.withHeight(juce::jmax(1.0f, segRect.getHeight() * 0.35f)), 1.0f);
         } else {
-          float distanceFromLevel = std::abs(vuMapping - pos);
-          if (distanceFromLevel < 0.15f) {
-            float glowAmount = 1.0f - (distanceFromLevel / 0.15f);
-            g.setColour(segCol.withAlpha(0.35f * glowAmount));
-            g.fillRect(segRect);
-          } else {
-            g.setColour(segCol.darker(0.95f).withAlpha(0.08f));
-            g.fillRect(segRect);
-          }
+          g.setColour(segCol.darker(0.8f).withAlpha(0.14f));
+          g.fillRoundedRectangle(segRect, 1.5f);
         }
       }
 
-      // 3. PEAK HOLD INDICATOR (Stronger & Glowing)
-      if (peak > 0.001f) {
-        float peakVu = std::pow(peak, isGR ? 0.35f : 0.45f);
-        int peakIdx =
-            juce::jlimit(0, numSegments - 1, (int)(peakVu * (numSegments - 1)));
-
-        juce::Rectangle<float> pRect;
-        if (isVertical) {
-          float segH = (inner.getHeight() - (float)(numSegments - 1) * gap) /
-                       numSegments;
-          float y = inner.getBottom() - (peakIdx + 1) * (segH + gap) + gap;
-          pRect = {inner.getX(), y, inner.getWidth(), segH};
-        } else {
-          float segW =
-              (inner.getWidth() - (float)(numSegments - 1) * gap) / numSegments;
-          float x = inner.getX() + peakIdx * (segW + gap);
-          pRect = {x, inner.getY(), segW, inner.getHeight()};
-        }
-
-        // --- PEAK GLOW ---
-        g.setColour(juce::Colours::white.withAlpha(0.15f));
-        g.fillRoundedRectangle(pRect.expanded(2.0f), 1.0f);
-        g.setColour(juce::Colours::white.withAlpha(0.10f));
-        g.fillRoundedRectangle(pRect.expanded(4.0f), 2.0f);
-
-        g.setColour(
-            juce::Colours::white.withAlpha(0.98f)); // Screaming White peak
-        g.fillRect(pRect);
+      // 3. Crisp Peak Hold Indicator
+      if (!isGR && peak > 0.01f) {
+        const float peakVu =
+            juce::jlimit(0.0f, 1.0f, std::pow(peak, 0.50f));
+        const int peakIdx = juce::jlimit(
+            0, numSegments - 1, (int)(peakVu * (float)(numSegments - 1)));
+        const float segW =
+            (inner.getWidth() - (float)(numSegments - 1) * gap) /
+            (float)numSegments;
+        const float sx = inner.getX() + (float)peakIdx * (segW + gap);
+        const juce::Rectangle<float> pRect(sx, inner.getY(), segW,
+                                           inner.getHeight());
+        g.setColour(juce::Colours::white.withAlpha(0.92f));
+        g.fillRoundedRectangle(pRect, 1.5f);
       }
 
-      // 4. Labels (Unified 3D Look)
-      if (meterLabel.isNotEmpty()) {
-        juce::Font f(20.0f, juce::Font::bold);
-        g.setFont(f);
-
-        // Shadow for depth
-        g.setColour(juce::Colours::black.withAlpha(0.9f));
-        g.drawText(meterLabel, r.translated(1.5f, 1.8f).toNearestInt(),
-                   juce::Justification::centred, false);
-
-        // Emboss highlight
-        g.setColour(juce::Colours::white.withAlpha(0.25f));
-        g.drawText(meterLabel, r.translated(0.0f, 1.0f).toNearestInt(),
-                   juce::Justification::centred, false);
-
-        // White face
-        g.setColour(juce::Colours::white.withAlpha(0.6f));
-        g.drawText(meterLabel, r.toNearestInt(), juce::Justification::centred,
-                   false);
-      }
-
-      // Draw numbering scale subtly along the bottom/right edge
-      g.setFont(juce::FontOptions(12.0f, juce::Font::bold));
-      int numLabels = 5;
-      for (int i = 0; i < numLabels; ++i) {
-        float frac = (float)i / (float)(numLabels - 1);
-        juce::String numText;
-        if (isGR) {
-          numText = juce::String(-(int)((1.0f - frac) * 24.0f)); // 0 to -24
-        } else {
-          numText = juce::String((int)(frac * 60.0f) - 60); // -60 to 0
-        }
-
-        if (isVertical) {
-          float ly = inner.getBottom() - frac * inner.getHeight();
-          g.setColour(juce::Colours::black.withAlpha(0.8f));
-          g.drawText(numText, (int)(inner.getX()), (int)(ly - 6),
-                     (int)inner.getWidth(), 12, juce::Justification::centred,
-                     false);
-          g.setColour(juce::Colour(0xffa0a0a0).withAlpha(0.6f));
-          g.drawText(numText, (int)(inner.getX()), (int)(ly - 7),
-                     (int)inner.getWidth(), 12, juce::Justification::centred,
-                     false);
-        } else {
-          float lx = inner.getX() + frac * inner.getWidth();
-
-          // Shift labels slightly: -60 moves a bit right, 0 moves a bit left.
-          // Corrected to keep -60 OUTSIDE the bar, not on top of it.
-          float xShift = (i == 0) ? 1.5f : (i == numLabels - 1 ? -3.5f : 0.0f);
-
-          g.setColour(juce::Colours::black.withAlpha(0.8f));
-          g.drawText(numText, (int)(lx - 15 + xShift), (int)(inner.getY() + 2),
-                     30, 12, juce::Justification::centred, false);
-          g.setColour(juce::Colour(0xffa0a0a0).withAlpha(0.6f));
-          g.drawText(numText, (int)(lx - 16 + xShift), (int)(inner.getY() + 1),
-                     30, 12, juce::Justification::centred, false);
-        }
-      }
-
-      // 4. Glass reflection (Final Layer)
+      // 4. Subtle anti-reflective smoked glass sheen (top half)
       juce::ColourGradient glassG(
-          juce::Colours::white.withAlpha(0.12f), r.getX(), r.getY(),
-          juce::Colours::transparentWhite, r.getX(), r.getBottom(), false);
+          juce::Colours::white.withAlpha(0.10f), r.getX(), r.getY(),
+          juce::Colours::transparentWhite, r.getX(), r.getCentreY(), false);
       g.setGradientFill(glassG);
-      g.fillRoundedRectangle(r, 4.0f);
+      g.fillRoundedRectangle(r.reduced(1.0f).withHeight(r.getHeight() * 0.48f),
+                             5.0f);
     }
 
     float level = 0.0f;
@@ -245,45 +163,28 @@ private:
 
   struct StatsHUD : public juce::Component {
     void paint(juce::Graphics &g) override {
-      auto area = getLocalBounds().toFloat();
+      auto area = getLocalBounds().toFloat().reduced(0.5f);
+      const juce::Colour dotCol =
+          cpuUsage > 0.45f ? juce::Colour(0xfff5a623) : juce::Colour(0xff22c55e);
 
-      // Map CPU usage to color: Yellow (low) -> Cyan (high)
-      juce::Colour cpuCol =
-          juce::Colour(0xfff0e040)
-              .interpolatedWith(juce::Colour(0xff00ffff),
-                                juce::jlimit(0.0f, 1.0f, cpuUsage * 3.0f));
+      g.setColour(juce::Colour(0xff0b0e13));
+      g.fillRoundedRectangle(area, 6.0f);
+      g.setColour(juce::Colour(0xff2a3242));
+      g.drawRoundedRectangle(area, 6.0f, 1.0f);
 
-      float pulse =
-          0.6f +
-          0.4f * std::sin((float)juce::Time::getMillisecondCounterHiRes() *
-                          0.006f);
-      float glowAlpha = 0.2f + 0.3f * pulse;
+      const float dotR = 3.5f;
+      g.setColour(dotCol.withAlpha(0.35f));
+      g.fillEllipse(area.getX() + 10.0f - dotR, area.getCentreY() - dotR - 1.0f,
+                    (dotR + 1.0f) * 2.0f, (dotR + 1.0f) * 2.0f);
+      g.setColour(dotCol);
+      g.fillEllipse(area.getX() + 11.0f - dotR, area.getCentreY() - dotR,
+                    dotR * 2.0f, dotR * 2.0f);
 
-      // 1. Background (Darker "Screen")
-      g.setColour(juce::Colours::black.withAlpha(0.7f));
-      g.fillRoundedRectangle(area, 4.0f);
-
-      // 2. Inner Glow (stays inside the box)
-      for (float inset = 0.0f; inset <= 4.0f; inset += 1.2f) {
-        g.setColour(cpuCol.withAlpha(glowAlpha / (inset + 1.0f)));
-        g.drawRoundedRectangle(area.reduced(inset + 1.0f), 4.0f, 1.5f);
-      }
-
-      // 3. Crisp Rim (Matching CPU Intensity)
-      g.setColour(cpuCol.withAlpha(0.4f));
-      g.drawRoundedRectangle(area.reduced(0.5f), 4.0f, 1.2f);
-
-      // 4. Text (with subtle glow)
       g.setFont(juce::FontOptions(13.0f, juce::Font::bold));
-      g.setColour(cpuCol.withAlpha(0.3f * pulse));
-
-      juce::String text = "CPU: " + juce::String(cpuUsage * 100.0f, 1) + "%";
-
-      g.drawText(text, area.translated(1.0f, 1.0f),
-                 juce::Justification::centred);
-
-      g.setColour(juce::Colours::white.withAlpha(0.9f));
-      g.drawText(text, area, juce::Justification::centred);
+      g.setColour(juce::Colour(0xffcfd6e4));
+      const juce::String text =
+          "CPU " + juce::String(cpuUsage * 100.0f, 1) + "%";
+      g.drawText(text, area.withTrimmedLeft(16.0f), juce::Justification::centred);
     }
 
     void update(float cpu) {
@@ -326,53 +227,24 @@ private:
     }
     void paint(juce::Graphics &g) override {
       auto area = getLocalBounds().toFloat();
-
-      // Let's create a bounding box for the LED at the bottom half of the
-      // component
-      float ledW = 22.0f;
-      float ledH = 14.0f;
-      auto ledR =
-          juce::Rectangle<float>((area.getWidth() - ledW) * 0.5f,
-                                 area.getHeight() - ledH - 4.0f, ledW, ledH);
-
-      // 1. Label (MIDI) on top
-      g.setFont(juce::Font(10.0f, juce::Font::bold));
-      g.setColour(juce::Colour(0xff44ff44)); // Bright stand-out green
-      g.drawText("MIDI", area.withHeight(12).translated(0, 4),
-                 juce::Justification::centred, false);
-
-      // 2. Base/Frame for LED
-      g.setColour(juce::Colours::black.withAlpha(0.8f)); // Dark background
-      g.fillRoundedRectangle(ledR, 3.0f);
-
-      // Frame (Rahmen)
-      g.setColour(juce::Colours::white.withAlpha(0.2f));
-      g.drawRoundedRectangle(ledR, 3.0f, 1.2f);
-
-      // Inner shadow/emboss
-      g.setColour(juce::Colours::black.withAlpha(0.6f));
-      g.drawRoundedRectangle(ledR.reduced(1.0f), 2.0f, 1.0f);
-
-      // 3. LED Colors (Darker green: 0xff00bb22)
-      juce::Colour baseGreen = juce::Colour(0xff00bb22);
-
-      if (level > 0.001f) {
-        // Main Glow
-        g.setColour(baseGreen.withAlpha(level));
-        g.fillRoundedRectangle(ledR.reduced(1.5f), 2.0f);
-
-        // Licht-Einschuss (Bright center) = HIGHLIGHT
-        g.setColour(juce::Colour(0xffddffdd).withAlpha(level * 0.95f));
-        g.fillRoundedRectangle(ledR.reduced(4.0f, 3.0f), 1.0f);
-
-        // Outer Glow
-        g.setColour(juce::Colours::lime.withAlpha(level * 0.5f));
-        g.drawRoundedRectangle(ledR.expanded(1.5f * level), 4.0f, 2.0f);
+      const float r = 5.5f;
+      const auto led =
+          juce::Rectangle<float>(r * 2.0f, r * 2.0f)
+              .withCentre({area.getCentreX(), area.getCentreY()});
+      g.setColour(juce::Colour(0xff0b0e13));
+      g.fillEllipse(led.expanded(2.0f));
+      if (level > 0.02f) {
+        const juce::Colour c(0xff2dd4f5);
+        g.setColour(c.withAlpha(0.32f * level));
+        g.fillEllipse(led.expanded(4.0f));
+        g.setColour(c.withAlpha(0.3f + 0.7f * level));
+        g.fillEllipse(led);
       } else {
-        // Off State - just very dark green
-        g.setColour(baseGreen.withAlpha(0.15f));
-        g.fillRoundedRectangle(ledR.reduced(1.5f), 2.0f);
+        g.setColour(juce::Colour(0xff26303d));
+        g.fillEllipse(led);
       }
+      g.setColour(juce::Colours::white.withAlpha(0.14f));
+      g.drawEllipse(led.expanded(2.0f), 0.9f);
     }
     float level = 0.0f;
   };

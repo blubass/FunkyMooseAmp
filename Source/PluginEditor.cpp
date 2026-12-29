@@ -472,32 +472,9 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
       BinaryData::elch_vintage_png, BinaryData::elch_vintage_pngSize);
   elch.setElchImage(elchImg);
 
-  {
-    auto rawFrame = juce::ImageCache::getFromMemory(
-        BinaryData::FrameOverlay_png, BinaryData::FrameOverlay_pngSize);
-
-    if (rawFrame.isValid()) {
-      // Convert to ARGB so we can write alpha values
-      juce::Image frameImg = rawFrame.convertedToFormat(juce::Image::ARGB);
-      {
-        juce::Image::BitmapData data(frameImg,
-                                     juce::Image::BitmapData::readWrite);
-        for (int y = 0; y < data.height; ++y) {
-          for (int x = 0; x < data.width; ++x) {
-            auto c = data.getPixelColour(x, y);
-            // Make white/near-white interior pixels transparent
-            // Keep dark frame pixels opaque
-            if (c.getBrightness() > 0.85f) {
-              data.setPixelColour(x, y, juce::Colours::transparentBlack);
-            }
-          }
-        }
-      }
-      overlayComp.setImage(frameImg);
-    } else {
-      overlayComp.setImage(juce::Image());
-    }
-  }
+  // Modern v3 chassis draws its own beveled anodized frame — hide legacy tolex overlay
+  overlayComp.setImage(juce::Image());
+  overlayComp.setVisible(false);
 
   // Amp
   slapAtt = std::make_unique<BA>(ts, "slap", slapToggle);
@@ -634,9 +611,11 @@ void FunkyMooseAudioProcessorEditor::parameterChanged(const juce::String &parame
 struct FunkyMooseAudioProcessorEditor::LayoutRects {
   juce::Rectangle<float> plate;
   juce::Rectangle<float> topBar;
+  juce::Rectangle<float> chainBar;
 
   juce::Rectangle<float> meter;
   juce::Rectangle<float> amp;
+  juce::Rectangle<float> cab;
   juce::Rectangle<float> comp;
   juce::Rectangle<float> fx;
   juce::Rectangle<float> master;
@@ -826,1028 +805,265 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
       juce::Image(juce::Image::ARGB, designW, designH, true);
   juce::Graphics g(cachedContentBackground);
 
-  // ===== Brushed Metal Base =====
-  auto area = juce::Rectangle<float>(0, 0, (float)designW, (float)designH);
-
-  // 0. PHYSICAL OUTER TOLEX ENCLOSURE (The "Amp Case")
-  auto outerCase = area;
-  g.setColour(juce::Colour(0xff080808));
-  g.fillRect(outerCase);
-
-  // Tolex Texture (Rough Leather feel)
-  juce::Random rTolex(42);
-  g.setColour(juce::Colours::white.withAlpha(0.015f));
-  for (int i = 0; i < 2000; ++i) {
-    g.fillRect(rTolex.nextFloat() * designW, rTolex.nextFloat() * designH, 1.5f,
-               1.0f);
-  }
-
-  // Deep Corner Vignette for enclosure
-  juce::ColourGradient caseV(juce::Colours::transparentBlack, area.getCentreX(),
-                             area.getCentreY(),
-                             juce::Colours::black.withAlpha(0.85f), 0, 0, true);
-  g.setGradientFill(caseV);
-  g.fillRect(area);
-
-  // Subtle Ambient Glow behind the whole plate
-  juce::ColourGradient ambientGlow(currentPalette.accent.withAlpha(0.06f),
-                                   area.getCentreX(), area.getCentreY(),
-                                   juce::Colours::transparentBlack, 0, 0, true);
-  g.setGradientFill(ambientGlow);
-  g.fillRect(area);
-
-  // 1. RECESSED PLATE AREA
-  auto plateArea = area.reduced(15.0f);
-  g.setColour(currentPalette.background);
-  g.fillRect(plateArea);
-
-  // Inner Plate Bevel (Shadow inside the tolex)
-  for (float i = 15.0f; i < 22.0f; i += 1.0f) {
-    g.setColour(juce::Colours::black.withAlpha(0.6f / (i - 14.0f)));
-    g.drawRect(area.reduced(i), 1.0f);
-  }
-
-  // Metal Texture & Gradients (ONLY ON PLATE)
-  juce::ColourGradient metalGrad(
-      currentPalette.background.brighter(0.1f), 0, plateArea.getY(),
-      currentPalette.background.darker(0.1f), 0, plateArea.getBottom(), false);
-
-  g.setGradientFill(metalGrad);
-  g.fillRect(plateArea);
-
-  juce::ColourGradient vignette(
-      juce::Colours::transparentBlack, plateArea.getCentreX(),
-      plateArea.getCentreY(),
-      juce::Colours::black.withAlpha(0.75f), // Darker vignette for global depth
-      plateArea.getX(), plateArea.getY(), true);
-
-  g.setGradientFill(vignette);
-  g.fillRect(plateArea);
-
-  // Subtle noise & Studio Scanline
-  g.saveState();
-  g.setColour(juce::Colours::white.withAlpha(0.04f));
-  for (int i = 0; i < designH; i += 2)
-    g.fillRect(0, i, designW, 1);
-
-  // GLOBAL LIGHTING SWIPE (Studio Beam)
-  juce::Path swipe;
-  swipe.addRectangle(0, 0, designW, designH);
-  juce::ColourGradient beam(juce::Colours::white.withAlpha(0.06f), 0, 0,
-                            juce::Colours::transparentWhite, designW * 0.4f,
-                            designH * 0.4f, true);
-  g.setGradientFill(beam);
-  g.fillPath(swipe);
-  g.restoreState();
-
   const auto L = getLayout();
+  const juce::Colour kBg(0xff0b0e13);
+  const juce::Colour kPanelTop(0xff232a36);
+  const juce::Colour kPanelBot(0xff161b23);
+  const juce::Colour kCyan(0xff2dd4f5);
+  const juce::Colour kAmber(0xfff5a623);
+  const juce::Colour kText(0xffeef1f6);
+  const juce::Colour kMuted(0xff8e99ad);
 
-  // Main plate - Heavy Brushed Industrial Metal
-  {
-    g.saveState();
-    auto plate = L.plate;
+  // 1. Anodized brushed aluminum chassis background
+  auto full = juce::Rectangle<float>(0.0f, 0.0f, (float)designW, (float)designH);
+  juce::ColourGradient chassisGrad(juce::Colour(0xff161b24), 0.0f, 0.0f,
+                                   kBg, 0.0f, (float)designH, false);
+  g.setGradientFill(chassisGrad);
+  g.fillRect(full);
 
-    // 1. Base Metal: Physical Plate (Now dynamic via Palette)
-    juce::Colour c1 = currentPalette.plate.brighter(0.18f);
-    juce::Colour c2 = currentPalette.plate.darker(0.18f);
-
-    juce::ColourGradient cg(c1, plate.getX(), plate.getY(), c2,
-                            plate.getRight(), plate.getBottom(), false);
-
-    // Dynamic highlights based on palette
-    cg.addColour(0.3f, currentPalette.plate.brighter(0.24f));
-    cg.addColour(0.7f, currentPalette.plate.darker(0.10f));
-
-    g.setGradientFill(cg);
-    g.fillRoundedRectangle(plate, currentPalette.cornerRadius);
-
-    // 2. Heavy Brushed Texture (Horizontal Grain)
-    // Render expensive noise/scratch layers from a cached image when
-    // available. This reduces per-frame CPU during continuous repaint.
-    // Ensure cache exists for current skin
-    {
-      // Determine skin index safely
-      int skinIdx = 0;
-      if (auto *raw = processor.apvts.getRawParameterValue("skin"))
-        skinIdx = (int)std::round(raw->load());
-
-      ensureCachedTextures(skinIdx);
-
-      if (!cachedPlateTexture.isNull()) {
-        // Draw cached overlay (which is full-screen size)
-        g.drawImageAt(cachedPlateTexture, 0, 0, false);
-      }
-    }
-
-    // 3. 3D Beveled Edge - Crisp Industrial
-    float cr = currentPalette.cornerRadius;
-
-    // INDUSTRIAL RIVETS (Extra Detail)
-    auto drawRivet = [&](float rx, float ry) {
-      float rs = 6.0f;
-      juce::Rectangle<float> rr(rx - rs * 0.5f, ry - rs * 0.5f, rs, rs);
-      g.setColour(juce::Colours::black.withAlpha(0.8f));
-      g.fillEllipse(rr.translated(1, 1));
-      juce::ColourGradient rg(juce::Colours::white.withAlpha(0.4f), rx, ry,
-                              juce::Colours::black, rx + rs, ry + rs, true);
-      g.setGradientFill(rg);
-      g.fillEllipse(rr);
-    };
-    float rivM = 10.0f;
-    drawRivet(plate.getX() + rivM, plate.getY() + plate.getHeight() * 0.5f);
-    drawRivet(plate.getRight() - rivM, plate.getY() + plate.getHeight() * 0.5f);
-
-    // Top Highlight (Sharp Chrome Edge)
-    g.setColour(juce::Colours::white.withAlpha(0.8f));
-    g.drawRoundedRectangle(plate.expanded(1.0f), cr, 2.0f);
-
-    // Bottom Shadow (Drop Shadow)
-    for (int i = 0; i < 8; ++i) {
-      float d = 2.0f + i * 1.5f;
-      float a = 0.5f - i * 0.05f;
-      g.setColour(juce::Colours::black.withAlpha(a));
-      g.drawRoundedRectangle(plate.translated(d * 0.5f, d * 0.5f), cr, 2.0f);
-    }
-
-    // 4. Corner Screws (Keep as is, they look good on lighter metal too)
-    auto drawScrew = [&](juce::Point<float> p) {
-      float s = 30.0f; // Increased from 28
-      float r = s / 2.0f;
-      juce::Rectangle<float> sr(p.x - r, p.y - r, s, s);
-
-      // Deep Hole Shadow (Darker & Larger)
-      g.setColour(juce::Colours::black.withAlpha(0.95f));
-      g.fillEllipse(sr.translated(1.0f, 1.0f).expanded(1.5f));
-
-      // Screw Body (Silver/Chrome) - Ampeg Style
-      juce::ColourGradient sg(juce::Colour(0xffe0e0e0), sr.getX(), sr.getY(),
-                              juce::Colour(0xff202020), sr.getRight(),
-                              sr.getBottom(), false);
-      sg.addColour(0.3f, juce::Colour(0xffffffff)); // Hot Specular
-      g.setGradientFill(sg);
-      g.fillEllipse(sr);
-
-      // Radial polish distortion
-      g.setColour(juce::Colours::white.withAlpha(0.3f));
-      g.drawEllipse(sr.reduced(0.5f), 0.5f);
-
-      // --- Stronger Inner Shadow for Depth ---
-      g.setColour(juce::Colours::black.withAlpha(0.85f));
-      g.drawEllipse(sr.reduced(1.0f), 2.5f);
-
-      // Inner Ring Texture
-      g.setColour(juce::Colours::black.withAlpha(0.4f));
-      g.drawEllipse(sr.reduced(3.5f), 1.5f);
-
-      // Cross Slot - Deeply cut
-      auto slot1 = sr.reduced(6.0f, 11.0f);
-      auto slot2 = sr.reduced(11.0f, 6.0f);
-
-      g.setColour(juce::Colours::black.withAlpha(0.95f));
-      g.fillRoundedRectangle(slot1, 2.0f);
-      g.fillRoundedRectangle(slot2, 2.0f);
-
-      // Edge Highlights on slot
-      g.setColour(juce::Colours::white.withAlpha(0.8f));
-      g.drawRoundedRectangle(slot1.translated(0.8f, 0.8f), 2.0f, 1.0f);
-    };
-
-    // Increased inset margin for screws to prevent clipping
-    float m = 24.0f;
-    drawScrew(plate.getTopLeft().translated(m, m));
-    drawScrew(plate.getTopRight().translated(-m, m));
-    drawScrew(plate.getBottomLeft().translated(m, -m));
-    drawScrew(plate.getBottomRight().translated(-m, -m));
-
-    g.restoreState();
+  // Subtle horizontal brushed-metal micro-grain
+  for (int y = 0; y < designH; y += 2) {
+    g.setColour(juce::Colours::white.withAlpha((y % 4 == 0) ? 0.014f : 0.005f));
+    g.fillRect(0, y, designW, 1);
   }
 
-  // Frame style
-  const auto frameCol = currentPalette.accent.withAlpha(0.5f);
-  const auto txt = currentPalette.labelText;
-  const auto sub = currentPalette.labelText.withAlpha(0.6f);
-
-  auto drawFrame = [&](juce::Rectangle<float> r, float radius = -1.0f,
-                       float stroke = -1.0f,
-                       juce::Colour colOverride =
-                           juce::Colours::transparentBlack,
-                       bool fill = false, float depthBias = 0.0f,
-                       float darkenFactor = 1.0f,
-                       juce::Colour colorTint = juce::Colours::transparentBlack,
-                       int surfaceType =
-                           0) { // 0=brushed, 1=anodized, 2=polished
-    const float curRadius = (radius < 0) ? currentPalette.cornerRadius : radius;
-    const float curStroke = (stroke < 0) ? currentPalette.frameWidth : stroke;
-    const auto baseCol =
-        colOverride.isTransparent() ? currentPalette.accent : colOverride;
-
-    // Recessed Panel Background -> NOW UNIFIED FLAT METAL
-    if (fill) {
-      g.saveState();
-      g.reduceClipRegion(r.expanded(2.0f).toNearestInt());
-
-      // 1. RECESSED PANEL (Now dynamic via Palette)
-      juce::Colour c1 = currentPalette.panel.brighter(0.1f * darkenFactor);
-      juce::Colour c2 = currentPalette.panel.darker(0.1f * darkenFactor);
-
-      // Gradient: Smooth vertical/radial feel (top lighter, bottom darker)
-      juce::ColourGradient panG(c1, r.getCentreX(), r.getY(), c2,
-                                r.getCentreX(), r.getBottom(), false);
-      panG.addColour(
-          0.3f, juce::Colour::fromRGB(
-                    (int)(60 * darkenFactor), (int)(62 * darkenFactor),
-                    (int)(68 * darkenFactor))); // Steel highlight (Neutral)
-
-      g.setGradientFill(panG);
-      g.fillRoundedRectangle(r, curRadius);
-
-      // Apply subtle color temperature tint (studio lighting feel)
-      if (!colorTint.isTransparent()) {
-        g.setColour(colorTint.withAlpha(0.04f)); // Extremely subtle
-        g.fillRoundedRectangle(r, curRadius);
-      }
-
-      // Subtle surface texture variations (5% difference)
-      if (surfaceType == 0) {
-        // Brushed metal (AMP & COMP) - horizontal lines
-        for (float yy = r.getY(); yy < r.getBottom(); yy += 3.0f) {
-          g.setColour(juce::Colours::white.withAlpha(0.015f));
-          g.drawLine(r.getX(), yy, r.getRight(), yy, 0.5f);
-        }
-      } else if (surfaceType == 1) {
-        // Dark anodized (FX) - High-end sandblasted texture
-        for (int i = 0; i < 200; ++i) {
-          float rx = r.getX() +
-                     juce::Random::getSystemRandom().nextFloat() * r.getWidth();
-          float ry = r.getY() + juce::Random::getSystemRandom().nextFloat() *
-                                    r.getHeight();
-          float s = juce::Random::getSystemRandom().nextFloat() * 1.2f + 0.5f;
-          g.setColour(juce::Colours::white.withAlpha(0.04f));
-          g.fillRect(rx, ry, s, s);
-          g.setColour(juce::Colours::black.withAlpha(0.06f));
-          g.fillRect(rx + 0.5f, ry + 0.5f, s, s);
-        }
-      } else if (surfaceType == 2) {
-        // --- POLISHED STEEL (Master Out) - Neutral Steel
-        juce::ColourGradient polish(juce::Colour(0xff2a2a2a), r.getX(),
-                                    r.getY(), juce::Colour(0xff0a0a0a),
-                                    r.getRight(), r.getBottom(), false);
-        polish.addColour(0.3f, juce::Colour(0xff4a4a4f)); // Steel highlight
-        polish.addColour(0.5f, juce::Colour(0xff181818)); // Mid-tone
-        polish.addColour(0.7f, juce::Colour(0xff25252a)); // Lower reflection
-        g.setGradientFill(polish);
-        g.fillRoundedRectangle(r, curRadius);
-
-        // Very subtle horizontal polish streak
-        juce::Path streak;
-        streak.addRectangle(r.getX(), r.getCentreY() - 2.0f, r.getWidth(),
-                            4.0f);
-        g.setColour(juce::Colours::white.withAlpha(0.08f)); // Much more subtle
-        g.fillPath(streak);
-
-        // Minimal neutral highlight rim
-        g.setColour(juce::Colour(0xff707075).withAlpha(0.2f)); // Steel rim
-        g.drawRoundedRectangle(r.reduced(0.5f), curRadius, 1.5f);
-      }
-
-      // --- HYPER-REALISTIC METER GLASS ---
-      if (r == L.meter || r == L.outVuArea) {
-        juce::Path glass;
-        glass.addRoundedRectangle(r.getX(), r.getY(), r.getWidth(),
-                                  r.getHeight() * 0.45f, curRadius, curRadius,
-                                  true, true, false, false);
-        juce::ColourGradient gg(juce::Colours::white.withAlpha(0.15f), r.getX(),
-                                r.getY(), juce::Colours::transparentWhite,
-                                r.getX(), r.getBottom(), false);
-        g.setGradientFill(gg);
-        g.fillPath(glass);
-
-        // Smudges & Fingerprints (Very subtle)
-        juce::Random rnd(555);
-        g.setColour(juce::Colours::black.withAlpha(0.03f));
-        for (int i = 0; i < 4; ++i) {
-          g.fillEllipse(r.getX() + rnd.nextFloat() * r.getWidth(),
-                        r.getY() + rnd.nextFloat() * r.getHeight(), 35, 35);
-        }
-
-        // Edge light catching dust
-        g.setColour(juce::Colours::white.withAlpha(0.08f));
-        g.drawRoundedRectangle(r.reduced(0.8f), curRadius, 0.4f);
-      }
-
-      // (Hyper-realistic glass logic follows above)
-
-      // Subtle Inner Shadow for Depth (Intensity ramped up for 3D)
-      float innerShadowAlpha =
-          (depthBias < 0.0f) ? 0.75f : 0.60f;      // Deeper inner shadow
-      for (float i = 0.5f; i <= 6.5f; i += 1.0f) { // Wider spread
-        g.setColour(juce::Colours::black.withAlpha(innerShadowAlpha / i));
-        g.drawRoundedRectangle(r.reduced(i), curRadius, 1.0f);
-      }
-
-      // Grunge/Dust in corners
-      g.setColour(juce::Colours::black.withAlpha(0.12f));
-      g.fillEllipse(r.getX() - 2, r.getY() - 2, 10, 10);
-      g.fillEllipse(r.getRight() - 8, r.getBottom() - 8, 10, 10);
-
-      // 2. DOUBLE BLACK FRAME (Groove)
-      // Outer groove line
-      g.setColour(juce::Colours::black.withAlpha(0.9f));
-      g.drawRoundedRectangle(r, curRadius, 1.5f);
-
-      // Inner groove line (slightly inset)
-      g.setColour(juce::Colours::black.withAlpha(0.6f));
-      g.drawRoundedRectangle(r.reduced(2.5f), curRadius, 1.0f);
-
-      // Highlight between the double lines (The Ridge) - Darkened by 15% &
-      // Desaturated
-      g.setColour(juce::Colour(0xff7a756a)
-                      .darker(0.15f)
-                      .withMultipliedSaturation(0.92f)
-                      .withAlpha(0.6f));
-      g.drawRoundedRectangle(r.reduced(1.5f), curRadius, 1.5f);
-
-      g.restoreState();
-    }
-
-    // --- INSANE 3D HYPER-INDUSTRIAL BEZEL ---
-
-    // 1. Foundation Gap (Where the frame sits on tolex/plate)
-    // A sharp dark groove all around to ground it
-    g.setColour(juce::Colours::black.withAlpha(0.9f));
-    g.drawRoundedRectangle(r.expanded(1.5f), curRadius, 1.5f);
-
-    // 2. Ambient Occlusion (Soft layered shadow for weight - Modulated by
-    // bias)
-    float aoBase =
-        (depthBias > 0.0f)
-            ? 0.8f
-            : ((depthBias < 0.0f) ? 0.25f
-                                  : 0.6f); // Stronger shadows under modules
-    g.setColour(juce::Colours::black.withAlpha(aoBase));
-    for (int i = 1; i <= 10; i += 2) { // Increased spread
-      float ext = (depthBias > 0.0f) ? (i * 0.7f) : (i * 0.5f);
-      g.drawRoundedRectangle(r.expanded(ext).translated(i, i), curRadius,
-                             3.0f); // Heavier shadow blur
-    }
-
-    // 3. Sculpted Frame Body (12px Heavy Metal) - Neutral Silver/Steel
-    // Bottom/Shadow side (Deep metal)
-    g.setColour(juce::Colour(0xff0a0a0a));
-    g.drawRoundedRectangle(r.translated(1.5f, 1.5f), curRadius, 12.0f);
-    // Top/Light side (Steel highlight)
-    float hiMod =
-        (depthBias > 0.0f) ? 0.15f : ((depthBias < 0.0f) ? -0.25f : 0.0f);
-    g.setColour(juce::Colour(0xff808080).darker(0.15f - hiMod));
-    g.drawRoundedRectangle(r.translated(-0.8f, -0.8f), curRadius, 12.0f);
-
-    // 4. Anodized Accent Layer (The "tint")
-    g.setColour(baseCol.darker(0.25f).withAlpha(0.35f));
-    g.drawRoundedRectangle(r, curRadius, 10.0f);
-
-    // Extra Bevel Layer for thickness
-    g.setColour(juce::Colours::black.withAlpha(0.4f));
-    g.drawRoundedRectangle(r.reduced(1.2f), curRadius, 1.0f);
-    g.setColour(juce::Colours::white.withAlpha(0.15f));
-    g.drawRoundedRectangle(r.reduced(0.8f), curRadius, 0.5f);
-
-    // 5. Polished Ridge (Sharp peak edge)
-    g.setColour(juce::Colours::white.withAlpha(0.65f));
-    g.drawRoundedRectangle(r.reduced(0.5f), curRadius, 0.8f);
-
-    // 6. Specular Sparkle (Sharp industrial glint)
-    g.setColour(juce::Colours::white.withAlpha(0.85f));
-    g.drawRoundedRectangle(r.reduced(0.2f).translated(-1.8f, -1.8f), curRadius,
-                           0.6f);
-
-    // 7. Extreme Inner Cut Cave (Deep panel recession)
-    g.setColour(juce::Colours::black.withAlpha(0.98f));
-    for (float i = 5.0f; i <= 7.0f; i += 0.5f)
-      g.drawRoundedRectangle(r.reduced(i), curRadius, 1.0f);
-
-    // 8. Outer Drop Shadow (Enhanced weight)
-    g.setColour(juce::Colours::black.withAlpha(0.5f));
-    g.drawRoundedRectangle(r.expanded(1.2f).translated(2.0f, 2.0f), curRadius,
-                           2.0f);
-
-    // 8. Bottom Rim Reflection (Light from the ground)
-    g.setColour(juce::Colours::white.withAlpha(0.12f));
-    g.drawRoundedRectangle(r.reduced(0.5f).translated(1.8f, 1.8f), curRadius,
-                           0.4f);
-  };
-  // Sections and Titles below
-  // --- 3D Screwed-On Badge ---
-  {
-    auto badge =
-        L.topBar.reduced(2.0f); // Match the exact thickness of Input Meter
-    float cr = 6.0f;            // Corner radius for badge
-
-    g.saveState();
-    // Badge Background (Dark Metal)
-    juce::Colour b1 = juce::Colour(0xff121213); // Dark Steel (minimal darker)
-    juce::Colour b2 = juce::Colour(0xff040404);
-    juce::ColourGradient bg(b1, badge.getX(), badge.getY(), b2,
-                            badge.getRight(), badge.getBottom(), false);
-    g.setGradientFill(bg);
-    g.fillRoundedRectangle(badge, cr);
-
-    // Badge Border (Bevel) - Silver/Chrome
-    g.setColour(juce::Colour(0xffd0d0d0)); // Brighter Chrome
-    g.drawRoundedRectangle(badge.expanded(0.5f), cr, 1.8f);
-    g.setColour(juce::Colours::black.withAlpha(0.9f));
-    g.drawRoundedRectangle(badge.reduced(1.0f), cr, 0.8f);
-
-    // GLASS REFLECTION LAYER
-    juce::Path glass;
-    glass.addRectangle(badge.getX(), badge.getY(), badge.getWidth(),
-                       badge.getHeight() * 0.45f);
-    juce::ColourGradient gg(juce::Colours::white.withAlpha(0.18f), badge.getX(),
-                            badge.getY(), juce::Colours::transparentWhite,
-                            badge.getX(),
-                            badge.getY() + badge.getHeight() * 0.5f, false);
-    g.setGradientFill(gg);
-    g.fillPath(glass);
-
-    // Subtle diagonal sweep
-    juce::Path sweep;
-    sweep.addRectangle(badge.getX(), badge.getY() + 10, badge.getWidth(), 2);
-    g.setColour(juce::Colours::white.withAlpha(0.05f));
-    g.fillPath(sweep);
-
-    // 4 Small Screws for the Badge (Silver)
-    auto drawSmallScrew = [&](float x, float y) {
-      float s = 10.0f;
-      juce::Rectangle<float> sr(x - s / 2, y - s / 2, s, s);
-      g.setColour(juce::Colours::black.withAlpha(0.8f));
-      g.fillEllipse(sr.translated(1, 1));
-
-      juce::ColourGradient sg(juce::Colour(0xffe0e0e0), sr.getX(), sr.getY(),
-                              juce::Colour(0xff606060), sr.getRight(),
-                              sr.getBottom(), false);
-      g.setGradientFill(sg);
-      g.fillEllipse(sr);
-
-      g.setColour(juce::Colours::black.withAlpha(0.7f));
-      g.drawLine(sr.getX() + 2, sr.getY() + s / 2, sr.getRight() - 2,
-                 sr.getBottom() - s / 2, 1.5f);
-    };
-
-    float pad = 8.0f;
-    drawSmallScrew(badge.getX() + pad, badge.getY() + pad);
-    drawSmallScrew(badge.getRight() - pad, badge.getY() + pad);
-    drawSmallScrew(badge.getX() + pad, badge.getBottom() - pad);
-    drawSmallScrew(badge.getRight() - pad, badge.getBottom() - pad);
-
-    // --- KUNTERBUNT TEXT ---
-    // "FUNKY MOOSE BASS STRATEGY"
-    // We draw char by char to color them individually.
-
-    juce::String fullText = "FUNKY MOOSE  BASS STRATEGY";
-    juce::Font mainFont(
-        juce::FontOptions("CartoonVibes", 41.0f, juce::Font::plain));
-    juce::Font subFont(
-        juce::FontOptions("CartoonVibes", 33.0f, juce::Font::plain));
-    subFont.setHorizontalScale(0.94f); // minimal thinner
-
-    float extraSpacing = 2.0f; // Tighter spacing
-
-    // Calculate total width with extra spacing to center strictly
-    float totalW = 0.0f;
-    for (int i = 0; i < fullText.length(); ++i) {
-      auto f = (i < 12) ? mainFont : subFont;
-      totalW += f.getStringWidthFloat(fullText.substring(i, i + 1));
-      if (i < fullText.length() - 1)
-        totalW += extraSpacing;
-    }
-
-    float startX = badge.getCentreX() - totalW / 2.0f;
-    float curX = startX;
-
-    for (int i = 0; i < fullText.length(); ++i) {
-      juce::String charStr = fullText.substring(i, i + 1);
-      auto f = (i < 12) ? mainFont : subFont;
-      float charW = f.getStringWidthFloat(charStr);
-      g.setFont(f);
-
-      if (charStr.trim().isNotEmpty()) {
-        juce::Colour c = juce::Colour(0xffcfc5b0); // Default Bright White
-
-        if (i < 5)
-          c = currentPalette.accent; // FUNKY -> Ampeg Blue
-        else if (i >= 6 && i <= 10)
-          c = currentPalette.labelText; // MOOSE -> Silver/White
-
-        // 1. Glow/Bloom behind - Reduced for BASS STRATEGY
-        float glowAlpha = (i < 12) ? 0.15f : 0.05f;
-        g.setColour(c.withAlpha(glowAlpha));
-        g.drawText(charStr, (int)curX, (int)(badge.getY()), (int)charW + 10,
-                   (int)badge.getHeight(), juce::Justification::centred, false);
-
-        // Randomly fade some letters for worn look
-        juce::Random textRng(fullText.hashCode() + i);
-        float wearAlpha = 0.5f + textRng.nextFloat() * 0.5f;
-        c = c.withAlpha(wearAlpha);
-
-        // 2. Drop Shadow (Deep)
-        g.setColour(juce::Colours::black.withAlpha(0.85f));
-        g.drawText(charStr, (int)(curX + 3), (int)(badge.getY() + 3),
-                   (int)charW + 4, (int)badge.getHeight(),
-                   juce::Justification::centred, false);
-
-        // 3. Main Colored Body (Solid color, no gradient)
-        g.setColour(c);
-        g.drawText(charStr, (int)curX, (int)(badge.getY()), (int)charW + 4,
-                   (int)badge.getHeight(), juce::Justification::centred, false);
-
-        // 4. Highlight/Rim (White outline simulation) - Stronger
-        g.setColour(juce::Colours::white.withAlpha(0.5f));
-        g.drawText(charStr, (int)(curX - 1), (int)(badge.getY() - 1),
-                   (int)charW + 4, (int)badge.getHeight(),
-                   juce::Justification::centred, false);
-      }
-
-      curX += charW + extraSpacing;
-    }
-
-    g.restoreState();
-  }
-
-  // Section frames
-  const auto darkFrameCol =
-      juce::Colour(0xff0a0a0c); // Deep neutral charcoal (cool)
-
-  // Subtle color temperature tints (studio lighting feel)
-  const auto warmTint =
-      juce::Colour::fromRGB(200, 205, 215); // Neutral Steel for AMP
-  const auto coolTint =
-      juce::Colour::fromRGB(180, 200, 220); // Cool blue for COMP
-  const auto greenTint = juce::Colour::fromRGB(190, 200, 190); // Neutral for FX
-
-  // Meter / Master (Raised)
-  drawFrame(L.meter, -1.0f, -1.0f, darkFrameCol, false, 0.6f);
-
-  // AMP section frame
-  {
-    const bool isOn = ampOnToggle.getToggleState();
-    const float darken = isOn ? 1.0f : 0.65f;
-    const juce::Colour tint =
-        isOn ? juce::Colours::transparentBlack : juce::Colours::black;
-    drawFrame(L.amp, -1.0f, -1.0f, juce::Colours::transparentBlack, true, -0.4f,
-              darken, tint, 0);
-    // section label moved to left side elsewhere; avoid duplicate in centre
-    // drawLabel(g, L.amp.withHeight(32.0f).translated(0, 4),
-    // "AMPLIFIER", 20.0f);
-  }
-
-  // COMP section frame
-  {
-    const bool isOn = compOn.getToggleState();
-    const float darken = isOn ? 0.92f : 0.65f;
-    const juce::Colour tint = isOn ? coolTint : juce::Colours::black;
-    drawFrame(L.comp, -1.0f, -1.0f, juce::Colours::transparentBlack, true, 0.0f,
-              darken, tint, 0);
-    // drawLabel(g, L.comp.withHeight(32.0f).translated(0, 4), "COMPRESSOR",
-    //           20.0f);
-  }
-
-  // FX slots
-  for (int i = 0; i < 4; ++i) {
-    const juce::ToggleButton *toggles[] = {&octOn, &envOn, &phaserOn,
-                                           &chorusOn};
-    const bool isActive = toggles[i]->getToggleState();
-    const float darken = isActive ? 0.85f : 0.60f;
-    const juce::Colour tint =
-        isActive ? juce::Colours::transparentBlack : juce::Colours::black;
-
-    drawFrame(L.fxSlots[i], -1.0f, -1.0f, juce::Colours::transparentBlack, true,
-              -0.2f, darken, tint, 1);
-    // central fx slot label removed to avoid duplication with left-hand heading
-    // drawLabel(g, L.fxSlots[i].withHeight(28.0f), L.fxNames[i], 16.0f,
-    //           juce::Justification::centred);
-  }
-
-  // Master / Output Meter (Polished silver/steel Frontplate)
-  {
-    const bool isOn = masterOn.getToggleState();
-    const float darken = isOn ? 1.0f : 0.65f;
-    const juce::Colour tint =
-        isOn ? juce::Colours::transparentBlack : juce::Colours::black;
-    drawFrame(L.master, -1.0f, -1.0f, juce::Colours::transparentBlack, true,
-              0.4f, darken, tint, 2);
-  }
-
-  drawFrame(L.outVuArea, -1.0f, -1.0f, darkFrameCol, true, 0.4f, 1.1f,
-            juce::Colours::transparentBlack, 2);
-  drawFrame(L.elchArea, 0.0f, 1.5f, darkFrameCol, true, -0.2f);
-
-  // Titles disabled as requested (but header space reserved for badges)
-  auto titleAt = [&](juce::Rectangle<float> r, const juce::String &t,
-                     juce::Justification just = juce::Justification::left) {
-    auto header = r.reduced(14.0f, 5.0f).removeFromTop(26.0f);
-    drawLabel(g, header, t, 17.0f, just);
-  };
-
-  g.setColour(juce::Colour(0xffcfc5b0));
-  titleAt(L.amp.reduced(84.0f, 0.0f), "AMP", juce::Justification::centred);
-  titleAt(L.comp.reduced(84.0f, 0.0f), "COMPRESSOR",
-          juce::Justification::centred);
-
-  // FX Module Titles: Moved to bottom-left corner to avoid knob overlap
-  for (int i = 0; i < 4; ++i) {
-    auto slot = L.fxSlots[(size_t)i];
-    auto titleArea = slot.reduced(14.0f, 6.0f).removeFromBottom(24.0f);
-    // Draw in the corner with a nice 3D effect
-    drawLabel(g, titleArea, L.fxNames[i], 16.0f, juce::Justification::left);
-  }
-
-  // MASTER OUT: Perfectly centered between Auto switch and Mono Maker knob
-  {
-    auto header = L.master.reduced(14.0f, 5.0f).removeFromTop(26.0f);
-    float autoSwitchEnd = 84.0f;
-    float monoMakerStart = monoMakerKnob.getX() - L.master.getX();
-    auto titleArea = header.withLeft(header.getX() + autoSwitchEnd)
-                         .withRight(L.master.getX() + monoMakerStart);
-    drawLabel(g, titleArea, "MASTER OUT", 17.0f, juce::Justification::centred);
-  }
-
-
-
-  // --- TOP ROW / STATS ---
-  // ELCH Title - Larger, thicker, more 3D
-  drawLabel(g,
-            L.elchArea.reduced(14.0f, 5.0f)
-                .removeFromTop(32.0f)
-                .translated(75.0f, 8.0f),
-            "ELCH / VISUAL / RMS", 20.0f, juce::Justification::left, true);
-
-  // Knob labels
-  auto labelUnder = [&](juce::Component &c, const juce::String &t,
-                        float size = 16.5f,
-                        juce::Colour col = juce::Colour(0xffcfc5b0)) {
-    auto b = c.getBounds().toFloat();
-    g.setColour(col);
-    // Use the 3D drawLabel instead of raw Graphics calls for consistency
-    drawLabel(
-        g,
-        {b.getX() - 12.0f, b.getBottom() + 10.0f, b.getWidth() + 24.0f, 22.0f},
-        t, size, juce::Justification::centredTop);
-  };
-
-  // AMP
-  labelUnder(gainKnob, "GAIN");
-  labelUnder(bassKnob, "BASS");
-  labelUnder(midKnob, "MID");
-  labelUnder(trebleKnob, "TREBLE");
-  labelUnder(volumeKnob, "VOLUME");
-  
-  // SAG Label: Directly below the knob
-  {
-      auto b = sagKnob.getBounds().toFloat();
-      g.setColour(juce::Colour(0xffcfc5b0));
-      drawLabel(g, {b.getX() - 10.0f, b.getBottom() + 1.0f, b.getWidth() + 20.0f, 18.0f},
-                "SAG", 13.0f, juce::Justification::centredTop);
-  }
-
-  // SLAP label
-  {
-      // SLAP label - handled below
-  }
-
-  // TUBE & LOW CUT Section (Unified)
-  {
-    auto bLC = lowCutToggle.getBounds().toFloat();
-    auto bT = tubeToggle.getBounds().toFloat();
-    auto bS = slapToggle.getBounds().toFloat();
-
-    auto cxLC = bLC.getCentreX();
-    auto cxT = bT.getCentreX();
-    auto cxS = bS.getCentreX();
-
-    // Unified Labeling for Amp Toggles - BELOW the switches (Centered &
-    // slightly larger)
-    drawLabel(g, {cxLC - 60.0f, bLC.getBottom() + 1.0f, 120.0f, 16.0f},
-              "LOW CUT", 12.0f, juce::Justification::centredTop);
-    drawLabel(g, {cxLC - 60.0f, bLC.getBottom() + 15.0f, 120.0f, 14.0f},
-              "40 Hz", 11.0f, juce::Justification::centredTop);
-
-    drawLabel(g, {cxT - 60.0f, bT.getBottom() + 1.0f, 120.0f, 16.0f}, "TUBE",
-              12.0f, juce::Justification::centredTop);
-
-    drawLabel(g, {cxS - 60.0f, bS.getBottom() + 1.0f, 120.0f, 16.0f}, "SLAP",
-              12.0f, juce::Justification::centredTop);
-    drawLabel(g, {cxS - 60.0f, bS.getBottom() + 15.0f, 120.0f, 14.0f},
-              "+5 dB @ 8k", 10.5f, juce::Justification::centredTop);
-  }
-
-  // MASTER & CAB (Add shadow for the large knob to feel less isolated)
-  {
-    auto b = outKnob.getBounds().toFloat().reduced(6.0f);
-    g.setColour(juce::Colours::black.withAlpha(0.42f));
-    g.fillEllipse(b.translated(0, 6.0f)); // Drop shadow
-  }
-  // Removed "VOLUME" label under outKnob as requested
-
-  // COMP
-  labelUnder(compInKnob, "INPUT", 15.0f);
-  labelUnder(compThreshKnob, "THRESH", 15.0f);
-  labelUnder(compMakeKnob, "MAKEUP", 15.0f);
-  labelUnder(compAtkKnob, "ATTACK", 15.0f);
-  labelUnder(compRelKnob, "RELEASE", 15.0f);
-  labelUnder(compMixKnob, "DRY/WET", 15.0f);
-
-  g.setColour(juce::Colour(0xffcfc5b0));
-  {
-    auto b = ratioBox.getBounds().toFloat();
-    // draw label *above* the combo box instead of below
-    drawLabel(g, {b.getX(), b.getY() - 20.0f, b.getWidth(), 18.0f}, "RATIO",
-              12.0f, juce::Justification::centredBottom);
-  }
-
-  // Helper for ON/OFF labels above toggles
-  auto labelToggle = [&](juce::ToggleButton &t) {
-    auto b = t.getBounds().toFloat();
-    // Move tiefer: from -16 to -10, and wider box for perfect centering
-    drawLabel(g,
-              {b.getX() - 20.0f, b.getY() - 10.0f, b.getWidth() + 40.0f, 16.0f},
-              "ON/OFF", 11.0f, juce::Justification::centredBottom);
-  };
-
-  labelToggle(ampOnToggle);
-  labelToggle(compOn);
-  labelToggle(masterOn);
-
-  // Manual draw to move it higher
-  {
-    auto b = mixKnob.getBounds().toFloat();
-    g.setColour(currentPalette.labelText.withAlpha(0.7f));
-    drawLabel(
-        g,
-        {b.getX() - 12.0f, b.getBottom() - 1.0f, b.getWidth() + 24.0f, 20.0f},
-        "DRY/WET", 15.0f, juce::Justification::centredTop);
-  }
-
-  // MONO MAKER label
-  {
-    auto bK = monoMakerKnob.getBounds().toFloat();
-    g.setColour(currentPalette.labelText.withAlpha(0.7f));
-
-    drawLabel(g,
-              {bK.getX() - 20.0f, bK.getBottom() - 1.0f, bK.getWidth() + 40.0f,
-               20.0f},
-              "MONO MAKER", 14.5f, juce::Justification::centredTop);
-  }
-
-  // THICKNESS label
-  {
-    auto bK = thicknessKnob.getBounds().toFloat();
-    g.setColour(currentPalette.labelText.withAlpha(0.7f));
-    drawLabel(g,
-              {bK.getX() - 20.0f, bK.getBottom() - 1.0f, bK.getWidth() + 40.0f,
-               20.0f},
-              "THICKNESS", 14.5f, juce::Justification::centredTop);
-  }
-
-  // Labels for sub-toggles (Modern/Parallel/Auto)
-  auto labelSubToggle = [&](juce::ToggleButton &t, const juce::String &txt) {
-    auto b = t.getBounds().toFloat();
-    drawLabel(
-        g,
-        {b.getX() - 15.0f, b.getBottom() + 1.0f, b.getWidth() + 30.0f, 16.0f},
-        txt, 12.0f, juce::Justification::centredTop);
-  };
-
-  // POSITIONED ABOVE for Master area (to clear screws/corner elements)
-  auto labelSubToggleMaster = [&](juce::ToggleButton &t,
-                                  const juce::String &txt) {
-    auto b = t.getBounds().toFloat();
-    drawLabel(g,
-              {b.getX() - 15.0f, b.getY() - 10.0f, b.getWidth() + 30.0f, 16.0f},
-              txt, 12.0f, juce::Justification::centredBottom);
-  };
-
-  // POSITIONED ABOVE for Master area (to clear screws/corner elements)
-  auto labelSubMaster = [&](juce::Slider &s, const juce::String &txt) {
-    auto b = s.getBounds().toFloat();
-    g.setColour(juce::Colour(0xffcfc5b0).withAlpha(0.7f));
-    drawLabel(g,
-              {b.getX() - 15.0f, b.getY() - 15.0f, b.getWidth() + 30.0f, 16.0f},
-              txt, 11.0f, juce::Justification::centredBottom);
-  };
-
-  labelSubToggleMaster(ampAutoGainToggle, "AUTO");
-  labelSubToggle(autoGateToggle, "GATE");
-  labelSubToggleMaster(compAutoMakeupToggle, "AUTO");
-  labelSubToggleMaster(autoGainToggle, "AUTO");
-  labelSubToggleMaster(fxParallelToggle, "PARALLEL");
-  labelSubToggle(monoMakerToggle, "ON");
-
-  // --- CAB Button Recessed Frame (Window Style) ---
-  {
-    auto b = cabButton.getBounds().toFloat();
-    // Industrial recessed slot (The Frame) - Deeper recessed effect
-    drawFrame(b.expanded(2.0f), 4.0f, 1.8f, juce::Colour(0xff080807), true,
-              -0.6f);
-
-    // Glass/Recessed Glow inside the window
-    g.setColour(juce::Colours::black.withAlpha(0.65f));
-    g.fillRoundedRectangle(b, 3.0f);
-
-    // Inner Shadow line
-    g.setColour(juce::Colours::black.withAlpha(0.95f));
-    g.drawRoundedRectangle(b, 3.0f, 1.2f);
-
-    // Cabinet Label BELOW the slot - Position adjusted to align with knobs
-    // g.setColour(currentPalette.labelText.withAlpha(0.7f));
-    // drawLabel(g, {b.getX(), b.getBottom() + 7.0f, b.getWidth(), 20.0f},
-    //           "CABINET", 15.0f, juce::Justification::centredTop);
-  }
-
-  // IR MIX Label - Perfectly aligned BELOW the knob
-  {
-    auto b = irMixKnob.getBounds().toFloat();
-    g.setColour(currentPalette.labelText.withAlpha(0.7f));
-    drawLabel(
-        g,
-        {b.getX() - 20.0f, b.getBottom() - 1.0f, b.getWidth() + 40.0f, 20.0f},
-        "IR MIX", 14.5f, juce::Justification::centredTop);
-  }
-
-  // Mojo Labels (Harmonized with IR MIX style)
-  for (auto *k : {&mojoLoKnob, &mojoHiKnob}) {
-    auto b = k->getBounds().toFloat();
-    bool isHi = (k == &mojoHiKnob);
-    g.setColour(currentPalette.labelText.withAlpha(0.7f));
-    drawLabel(g,
-              {b.getX() - 20.0f, b.getBottom() - 1.0f, b.getWidth() + 40.0f,
-               20.0f},
-              isHi ? "MOJO HI" : "MOJO LO", 14.5f, juce::Justification::centredTop);
-  }
-
-  // FX parameter labels
-  g.setColour(sub);
-  labelUnder(oct1Knob, "-1 OCT", 15.0f, sub);
-  labelUnder(oct2Knob, "+1 OCT", 15.0f, sub);
-  labelUnder(octMixKnob, "MIX", 15.0f, sub);
-
-  labelToggle(octOn);
-  labelToggle(envOn);
-  labelToggle(phaserOn);
-  labelToggle(chorusOn);
-
-  labelUnder(envAtkKnob, "ATTACK", 15.0f, sub);
-  labelUnder(envDecKnob, "DECAY", 15.0f, sub);
-  labelUnder(envRangeKnob, "RANGE", 15.0f, sub);
-
-  labelUnder(phRateKnob, "RATE", 15.0f, sub);
-  labelUnder(phColKnob, "COLOUR", 15.0f, sub);
-  labelUnder(phMixKnob, "MIX", 15.0f, sub);
-
-  labelUnder(chRateKnob, "RATE", 15.0f, sub);
-  labelUnder(chDepthKnob, "DEPTH", 15.0f, sub);
-  labelUnder(chMixKnob, "MIX", 15.0f, sub);
-  labelUnder(chCrossoverKnob, "XOVER", 14.0f, sub);
-
-  // MASTER - Overlay
-  // If a pre-rendered skin overlay exists, draw it; otherwise nothing.
-  if (!cachedSkinOverlay.isNull()) {
-    g.drawImage(cachedSkinOverlay, 0, 0, (float)designW, (float)designH, 0, 0,
-                cachedSkinOverlay.getWidth(), cachedSkinOverlay.getHeight(),
-                false);
-  }
-
-  // --- Module Mounting Screws (Rusty & Abused) ---
-  auto drawModScrew = [&](juce::Point<float> p) {
-    float s = 13.0f;
-    juce::Rectangle<float> sr(p.x - s / 2, p.y - s / 2, s, s);
-
-    // Hole shadow / deep dirt
-    g.setColour(juce::Colours::black.withAlpha(0.95f));
-    g.fillEllipse(sr.translated(0.0f, 1.0f).expanded(2.0f)); // Thick grime ring
-
-    // Screw Head (Dark metal, clean black)
-    juce::ColourGradient sg(juce::Colour(0xff252528), sr.getX(), sr.getY(),
-                            juce::Colours::black, sr.getRight(), sr.getBottom(),
-                            false);
-    g.setGradientFill(sg);
-    g.fillEllipse(sr.reduced(0.5f));
-
-    // Stronger Inner Shadow
-    g.setColour(juce::Colours::black.withAlpha(0.7f));
-    g.drawEllipse(sr.reduced(1.2f), 1.2f);
-
-    // Cross Slot (Regular)
-    g.saveState();
-    g.addTransform(juce::AffineTransform::rotation(
-        p.x * 0.05f + p.y * 0.1f, sr.getCentreX(),
-        sr.getCentreY())); // Random rotation
-
-    float slotW = 3.5f;
-    float slotH = 5.0f;
-    g.setColour(juce::Colours::black);
-    g.fillRect(sr.reduced(slotW, slotH));
-    g.fillRect(sr.reduced(slotH, slotW));
-    g.restoreState();
-
-    // Tiny rim highlight (Muted because of dirt)
-    g.setColour(juce::Colours::white.withAlpha(0.1f));
-    g.drawEllipse(sr.reduced(0.5f), 0.8f);
-  };
-
-  auto addScrews = [&](juce::Rectangle<float> r, float inset) {
-    drawModScrew(r.getTopLeft().translated(inset, inset));
-    drawModScrew(r.getTopRight().translated(-inset, inset));
-    drawModScrew(r.getBottomLeft().translated(inset, -inset));
-    drawModScrew(r.getBottomRight().translated(-inset, -inset));
-  };
-
-  // Apply screws
-  float modInset = 6.0f;
-  addScrews(L.meter, modInset);
-  addScrews(L.amp, modInset);
-  addScrews(L.comp, modInset);
-  addScrews(L.master, modInset);
-  addScrews(L.outVuArea, modInset);
-  addScrews(L.elchArea, modInset);
-
-  for (size_t i = 0; i < 4; ++i) {
-    addScrews(L.fxSlots[i], 5.0f);
-  }
-
-  // --- ORGANIC DYNAMIC WEAR (LAYERED AT THE FRONT, HAND-RUBBED LOOK) ---
-  juce::Random rng(99); 
-  auto plate = L.plate;
-
-  // 1. Organic Grime Clouds (Radial fades, not hard circles)
-  for (int i = 0; i < 180; ++i) { 
-    float y = plate.getY() + rng.nextFloat() * plate.getHeight();
-    float x = plate.getX() + rng.nextFloat() * plate.getWidth();
-    float s = 30.0f + rng.nextFloat() * 180.0f;
-    float a = 0.03f + rng.nextFloat() * 0.08f; 
-    
-    juce::ColourGradient cg(juce::Colour(0xff0a0805).withAlpha(a), x, y,
-                            juce::Colours::transparentBlack, x + s * 0.5f, y + s * 0.5f, true);
-    g.setGradientFill(cg);
-    g.fillEllipse(x - s / 2, y - s / 2, s, s);
-  }
-
-  // 2. Focused "Finger Smudge" Areas (Gradients around knobs)
-  auto addOrganicWear = [&](float cx, float cy, float rBase) {
-    // Main contact smudge (Offset slightly to the right/top where grip happens)
-    float ox = cx + 15.0f;
-    float oy = cy - 10.0f;
-    float sMain = rBase * 2.8f;
-    juce::ColourGradient smudgeG(juce::Colour(0xff000000).withAlpha(0.25f), ox, oy,
-                                 juce::Colours::transparentBlack, ox + sMain * 0.5f, oy + sMain * 0.5f, true);
-    g.setGradientFill(smudgeG);
-    g.fillEllipse(ox - sMain * 0.5f, oy - sMain * 0.5f, sMain, sMain);
-
-    // Scattered deeper "pitting" spots
-    for (int i = 0; i < 25; ++i) { 
-      float angle = rng.nextFloat() * juce::MathConstants<float>::twoPi;
-      float dist = rBase * (0.85f + rng.nextFloat() * 0.5f);
-      float px = cx + std::cos(angle) * dist;
-      float py = cy + std::sin(angle) * dist;
-      float ps = 3.0f + rng.nextFloat() * 15.0f;
-      g.setColour(juce::Colour(0xff080808).withAlpha(0.1f + rng.nextFloat() * 0.15f)); 
-      g.fillEllipse(px - ps / 2, py - ps / 2, ps, ps);
+  // Soft top-down studio key light
+  juce::ColourGradient studioLight(juce::Colours::white.withAlpha(0.055f),
+                                   full.getCentreX(), 0.0f,
+                                   juce::Colours::transparentWhite,
+                                   full.getCentreX(), full.getHeight() * 0.55f,
+                                   false);
+  g.setGradientFill(studioLight);
+  g.fillRect(full);
+
+  // Outer chamfered chassis rim
+  g.setColour(juce::Colours::white.withAlpha(0.10f));
+  g.drawRoundedRectangle(full.reduced(1.5f), 12.0f, 1.5f);
+  g.setColour(juce::Colours::black.withAlpha(0.85f));
+  g.drawRoundedRectangle(full.reduced(0.5f), 12.0f, 1.2f);
+
+  // Helper: Draw a raised 3D milled anodized aluminum bay
+  auto drawBay = [&](juce::Rectangle<float> r, const juce::String &title,
+                     juce::Colour dotCol) {
+    const float rad = 12.0f;
+    // Ambient cast shadow
+    juce::Path p;
+    p.addRoundedRectangle(r, rad);
+    juce::DropShadow ds(juce::Colours::black.withAlpha(0.62f), 18, {0, 6});
+    ds.drawForPath(g, p);
+
+    // Beveled panel gradient
+    juce::ColourGradient grad(kPanelTop, r.getX(), r.getY(),
+                              kPanelBot, r.getX(), r.getBottom(), false);
+    g.setGradientFill(grad);
+    g.fillRoundedRectangle(r, rad);
+
+    // Top specular catch-light & dark bottom rim
+    g.setColour(juce::Colours::white.withAlpha(0.13f));
+    g.drawLine(r.getX() + rad, r.getY() + 1.0f,
+               r.getRight() - rad, r.getY() + 1.0f, 1.2f);
+    g.setColour(juce::Colour(0xff2c3444));
+    g.drawRoundedRectangle(r.reduced(0.5f), rad, 1.1f);
+    g.setColour(juce::Colours::black.withAlpha(0.75f));
+    g.drawLine(r.getX() + rad, r.getBottom() - 0.8f,
+               r.getRight() - rad, r.getBottom() - 0.8f, 1.2f);
+
+    // Subtle header divider & title
+    if (title.isNotEmpty()) {
+      const float titleY = r.getY() + 8.0f;
+      const float dotX = r.getX() + 18.0f;
+      const float dotY = titleY + 11.0f;
+      g.setColour(dotCol.withAlpha(0.24f));
+      g.fillEllipse(dotX - 7.0f, dotY - 7.0f, 14.0f, 14.0f);
+      g.setColour(dotCol);
+      g.fillEllipse(dotX - 4.0f, dotY - 4.0f, 8.0f, 8.0f);
+
+      g.setFont(juce::FontOptions(14.0f, juce::Font::bold));
+      g.setColour(kText.withAlpha(0.92f));
+      g.drawText(title,
+                 juce::Rectangle<float>(r.getX() + 32.0f, titleY, 260.0f, 22.0f),
+                 juce::Justification::centredLeft, false);
+
+      g.setColour(juce::Colours::white.withAlpha(0.05f));
+      g.drawLine(r.getX() + 14.0f, r.getY() + 38.0f,
+                 r.getRight() - 14.0f, r.getY() + 38.0f, 1.0f);
     }
   };
 
-  addOrganicWear(plate.getX() + 180, plate.getY() + 220, 90.0f);      // Gain
-  addOrganicWear(plate.getX() + 180, plate.getBottom() - 180, 75.0f); // Volume
-  addOrganicWear(plate.getRight() - 320, plate.getBottom() - 240, 110.0f); // Master
+  // Helper: Draw a recessed smoked-glass well
+  auto drawRecessedWell = [&](juce::Rectangle<float> r, float rad) {
+    juce::ColourGradient wellGrad(juce::Colour(0xff07090d), r.getX(), r.getY(),
+                                  juce::Colour(0xff10141c), r.getX(), r.getBottom(),
+                                  false);
+    g.setGradientFill(wellGrad);
+    g.fillRoundedRectangle(r, rad);
+    g.setColour(juce::Colours::black.withAlpha(0.90f));
+    g.drawRoundedRectangle(r.reduced(0.5f), rad, 1.6f);
+    g.setColour(juce::Colours::white.withAlpha(0.09f));
+    g.drawLine(r.getX() + rad, r.getBottom() - 0.8f,
+               r.getRight() - rad, r.getBottom() - 0.8f, 1.0f);
+    // Faint glass sheen
+    juce::ColourGradient sheen(juce::Colours::white.withAlpha(0.055f),
+                               r.getX(), r.getY(),
+                               juce::Colours::transparentWhite,
+                               r.getX(), r.getCentreY(), false);
+    g.setGradientFill(sheen);
+    g.fillRoundedRectangle(r.reduced(1.0f).withHeight(r.getHeight() * 0.45f),
+                           rad - 1.0f);
+  };
 
-  // 3. Hand-Rubbed "Wipe" Streaks (Long, subtle marks)
-  for (int i = 0; i < 15; ++i) {
-    float y = plate.getY() + rng.nextFloat() * plate.getHeight();
-    float x = plate.getX() + rng.nextFloat() * plate.getWidth();
-    float w = 200.0f + rng.nextFloat() * 400.0f;
-    float h = 10.0f + rng.nextFloat() * 40.0f;
-    float rot = (rng.nextFloat() - 0.5f) * 0.2f;
-
-    g.saveState();
-    g.addTransform(juce::AffineTransform::rotation(rot, x, y));
-    juce::ColourGradient streakG(juce::Colours::transparentBlack, x, y,
-                                 juce::Colour(0xff000000).withAlpha(0.06f), x + w * 0.5f, y, false);
-    streakG.addColour(0.5f, juce::Colour(0xff000000).withAlpha(0.08f));
-    streakG.addColour(1.0f, juce::Colours::transparentBlack);
-    g.setGradientFill(streakG);
-    g.fillRect(x - w * 0.5f, y - h * 0.5f, w, h);
-    g.restoreState();
-  }
-
-  // 4. Fine Pitting (Metal exposure)
-  for (int i = 0; i < 80; ++i) { 
-    float y = plate.getY() + rng.nextFloat() * plate.getHeight();
-    float x = plate.getX() + rng.nextFloat() * plate.getWidth();
-    float w = 6.0f + rng.nextFloat() * 40.0f;
-    float h = 1.0f + rng.nextFloat() * 1.5f;
-
-    g.setColour(juce::Colours::black.withAlpha(0.5f));
-    g.fillRect(x, y, w, h);
+  // 2. Top Header Bar
+  {
+    juce::ColourGradient hdrGrad(juce::Colour(0xff1a202b), L.topBar.getX(), L.topBar.getY(),
+                                 juce::Colour(0xff11151d), L.topBar.getX(), L.topBar.getBottom(), false);
+    g.setGradientFill(hdrGrad);
+    g.fillRoundedRectangle(L.topBar, 10.0f);
+    g.setColour(juce::Colour(0xff2c3444));
+    g.drawRoundedRectangle(L.topBar.reduced(0.5f), 10.0f, 1.0f);
     g.setColour(juce::Colours::white.withAlpha(0.08f));
-    g.fillRect(x, y + h, w, 0.6f);
+    g.drawLine(L.topBar.getX() + 12.0f, L.topBar.getY() + 1.0f,
+               L.topBar.getRight() - 12.0f, L.topBar.getY() + 1.0f, 1.0f);
+
+    // Brand Wordmark right next to compact Elch badge
+    const float bx = L.elchArea.getRight() + 16.0f;
+    g.setFont(juce::FontOptions(28.0f, juce::Font::bold));
+    g.setColour(kCyan);
+    g.drawText("FUNKY", juce::Rectangle<float>(bx, L.topBar.getY() + 14.0f, 108.0f, 30.0f),
+               juce::Justification::centredLeft, false);
+    g.setColour(kText);
+    g.drawText("MOOSE", juce::Rectangle<float>(bx + 102.0f, L.topBar.getY() + 14.0f, 125.0f, 30.0f),
+               juce::Justification::centredLeft, false);
+    g.setFont(juce::FontOptions(12.0f, juce::Font::bold));
+    g.setColour(kMuted);
+    g.drawText("BASS STRATEGY  ·  v1.41",
+               juce::Rectangle<float>(bx + 1.0f, L.topBar.getY() + 44.0f, 230.0f, 16.0f),
+               juce::Justification::centredLeft, false);
   }
+
+  // 3. Recessed Signal-Flow Chain Strip
+  drawRecessedWell(L.chainBar, 9.0f);
+
+  // 4. Main Module Bays
+  drawBay(L.amp, "AMP", kAmber);
+  drawBay(L.cab, "CABINET / IR", kCyan);
+  drawBay(L.comp, "COMPRESSOR", kCyan);
+  drawBay(L.fxSlots[0], "OCTAVER", kAmber);
+  drawBay(L.fxSlots[1], "ENVELOPE", kCyan);
+  drawBay(L.fxSlots[2], "PHASER", kAmber);
+  drawBay(L.fxSlots[3], "CHORUS", kCyan);
+
+  // Bottom Master Bar Bay
+  drawBay(L.master, "", kAmber);
+
+  // Recessed Cabinet Curve Screen
+  {
+    auto screen = juce::Rectangle<float>(L.cab.getX() + 18.0f, L.cab.getY() + 50.0f,
+                                         L.cab.getWidth() - 180.0f, L.cab.getHeight() - 72.0f);
+    drawRecessedWell(screen, 8.0f);
+    // Subtle EQ grid lines
+    g.setColour(juce::Colours::white.withAlpha(0.06f));
+    for (int i = 1; i < 4; ++i) {
+      float gx = screen.getX() + screen.getWidth() * ((float)i / 4.0f);
+      g.drawLine(gx, screen.getY() + 6.0f, gx, screen.getBottom() - 6.0f, 1.0f);
+    }
+    g.drawLine(screen.getX() + 8.0f, screen.getCentreY(),
+               screen.getRight() - 8.0f, screen.getCentreY(), 1.0f);
+  }
+
+  // 5. Crisp Under-Knob & Under-Switch Labels
+  auto drawUnder = [&](juce::Component &comp, const juce::String &txt, float dy = 3.0f, float w = 110.0f) {
+    if (!comp.isVisible())
+      return;
+    auto b = comp.getBounds().toFloat();
+    g.setFont(juce::FontOptions(11.5f, juce::Font::bold));
+    g.setColour(juce::Colours::black.withAlpha(0.65f));
+    g.drawText(txt, juce::Rectangle<float>(b.getCentreX() - w * 0.5f, b.getBottom() + dy + 1.0f, w, 16.0f),
+               juce::Justification::centred, false);
+    g.setColour(kMuted);
+    g.drawText(txt, juce::Rectangle<float>(b.getCentreX() - w * 0.5f, b.getBottom() + dy, w, 16.0f),
+               juce::Justification::centred, false);
+  };
+
+  // AMP labels
+  drawUnder(gainKnob, "GAIN", 4.0f);
+  drawUnder(bassKnob, "BASS", 4.0f);
+  drawUnder(midKnob, "MID", 4.0f);
+  drawUnder(trebleKnob, "TREBLE", 4.0f);
+  drawUnder(volumeKnob, "VOLUME", 4.0f);
+  drawUnder(sagKnob, "SAG", 2.0f, 64.0f);
+  drawUnder(lowCutToggle, "LOW CUT", 1.0f, 84.0f);
+  drawUnder(tubeToggle, "TUBE", 1.0f, 64.0f);
+  drawUnder(slapToggle, "SLAP", 1.0f, 64.0f);
+  drawUnder(autoGateToggle, "GATE", 1.0f, 64.0f);
+
+  // CAB label
+  drawUnder(irMixKnob, "IR MIX", 4.0f, 96.0f);
+
+  // COMPRESSOR labels
+  drawUnder(compInKnob, "INPUT", 4.0f);
+  drawUnder(compThreshKnob, "THRESH", 4.0f);
+  drawUnder(compMakeKnob, "MAKEUP", 4.0f);
+  drawUnder(compAtkKnob, "ATTACK", 4.0f);
+  drawUnder(compRelKnob, "RELEASE", 4.0f);
+  drawUnder(compMixKnob, "DRY/WET", 4.0f);
+  drawUnder(compGr, "GR", 4.0f, 44.0f);
+  drawUnder(ratioBox, "RATIO", 3.0f, 96.0f);
+
+  // FX labels
+  drawUnder(oct1Knob, "-1 OCT", 4.0f);
+  drawUnder(oct2Knob, "+1 OCT", 4.0f);
+  drawUnder(octMixKnob, "MIX", 4.0f);
+  drawUnder(envAtkKnob, "ATTACK", 4.0f);
+  drawUnder(envDecKnob, "DECAY", 4.0f);
+  drawUnder(envRangeKnob, "RANGE", 4.0f);
+  drawUnder(phRateKnob, "RATE", 4.0f);
+  drawUnder(phColKnob, "COLOUR", 4.0f);
+  drawUnder(phMixKnob, "MIX", 4.0f);
+  drawUnder(chRateKnob, "RATE", 4.0f);
+  drawUnder(chDepthKnob, "DEPTH", 4.0f);
+  drawUnder(chMixKnob, "MIX", 4.0f);
+  drawUnder(chCrossoverKnob, "X-OVER", 4.0f);
+
+  // Bottom Master Bar labels
+  drawUnder(thicknessKnob, "THICK", 4.0f, 80.0f);
+  drawUnder(monoMakerKnob, "MONO <", 4.0f, 80.0f);
+  drawUnder(mixKnob, "DRY/WET", 4.0f, 84.0f);
+  drawUnder(outKnob, "MASTER", 4.0f, 110.0f);
+  drawUnder(mojoLoKnob, "MOJO LO", 4.0f, 84.0f);
+  drawUnder(mojoHiKnob, "MOJO HI", 4.0f, 84.0f);
+
+  // Meter labels OUTSIDE the LED bars (ZERO overlap!)
+  auto drawMeterCaption = [&](juce::Component &m, const juce::String &title) {
+    auto b = m.getBounds().toFloat();
+    g.setFont(juce::FontOptions(12.0f, juce::Font::bold));
+    g.setColour(kMuted);
+    g.drawText(title, juce::Rectangle<float>(b.getX(), b.getY() - 20.0f, 100.0f, 16.0f),
+               juce::Justification::centredLeft, false);
+    const char *ticks[5] = {"-60", "-45", "-30", "-15", "0"};
+    g.setFont(juce::FontOptions(10.5f, juce::Font::plain));
+    for (int i = 0; i < 5; ++i) {
+      float fx = b.getX() + b.getWidth() * ((float)i / 4.0f);
+      auto just = (i == 0) ? juce::Justification::centredLeft
+                           : (i == 4 ? juce::Justification::centredRight
+                                     : juce::Justification::centred);
+      g.drawText(ticks[i], juce::Rectangle<float>(fx - 18.0f, b.getBottom() + 4.0f, 36.0f, 14.0f),
+                 just, false);
+    }
+  };
+  drawMeterCaption(inVu, "INPUT");
+  drawMeterCaption(outVu, "OUTPUT");
+
+  // Tiny inline labels for header/power pills
+  auto drawTinyHeaderTag = [&](juce::Component &c, const juce::String &txt) {
+    auto b = c.getBounds().toFloat();
+    g.setFont(juce::FontOptions(10.0f, juce::Font::bold));
+    g.setColour(kMuted);
+    g.drawText(txt, juce::Rectangle<float>(b.getX() - 48.0f, b.getY(), 46.0f, b.getHeight()),
+               juce::Justification::centredRight, false);
+  };
+  drawTinyHeaderTag(ampAutoGainToggle, "AUTO");
+  drawTinyHeaderTag(compAutoMakeupToggle, "AUTO");
+  drawTinyHeaderTag(fxParallelToggle, "PAR");
 }
 
 void FunkyMooseAudioProcessorEditor::updateGlowCaches() {
@@ -1890,211 +1106,128 @@ void FunkyMooseAudioProcessorEditor::updateGlowCaches() {
 }
 
 void FunkyMooseAudioProcessorEditor::paintContent(juce::Graphics &g) {
-  // 1. Draw Cached Static Background
-  if (cachedContentBackground.isValid() && !cachedContentBackground.isNull()) {
-    g.drawImageAt(cachedContentBackground, 0, 0);
-  } else {
+  if (cachedContentBackground.isNull() || !cachedContentBackground.isValid()) {
     updateStaticBackground();
-    if (cachedContentBackground.isValid())
-      g.drawImageAt(cachedContentBackground, 0, 0);
   }
+  if (cachedContentBackground.isValid())
+    g.drawImageAt(cachedContentBackground, 0, 0);
 
-  // 2. Draw Dynamic Elements (Animations & Status)
-  const float time = (float)juce::Time::getMillisecondCounterHiRes() * 0.001f;
   const auto L = getLayout();
+  const juce::Colour kCyan(0xff2dd4f5);
+  const juce::Colour kAmber(0xfff5a623);
 
-  // --- SIGNAL FLOW STATUS BADGES (1-8) ---
-  auto drawStatusBadge = [&](juce::Rectangle<float> r, int num, bool active) {
-    auto header = r.reduced(14.0f, 5.0f).removeFromTop(26.0f);
-    auto badge = header.removeFromLeft(20.0f)
-                     .withSize(20.0f, 20.0f)
-                     .translated(-2.0f, 2.0f);
-
-    // 1. Badge Background (Physical Effect)
-    if (active) {
-      // Glowing Active State
-      auto glowCol = currentPalette.accent.brighter(0.2f);
-      float pulse = 0.85f + 0.15f * std::sin(time * 3.0f + (float)num * 0.5f);
-
-      // Outer Glow
-      g.setColour(glowCol.withAlpha(0.2f * pulse));
-      g.fillEllipse(badge.expanded(2.0f));
-
-      // Main Body
-      g.setColour(glowCol);
-      g.fillEllipse(badge);
-
-      // Text (Contrast)
-      g.setColour(juce::Colours::black.withAlpha(0.8f));
-    } else {
-      // Recessed Bypass State
-      g.setColour(juce::Colours::black.withAlpha(0.3f));
-      g.fillEllipse(badge);
-      g.setColour(juce::Colours::white.withAlpha(0.1f));
-      g.drawEllipse(badge, 1.0f);
-
-      // Text (Dimmed)
-      g.setColour(juce::Colours::white.withAlpha(0.3f));
-    }
-
-    g.setFont(juce::FontOptions(11.0f).withStyle("Bold"));
-    g.drawText(juce::String(num), badge.toNearestInt(),
-               juce::Justification::centred);
-  };
-
-  // Module numbering disabled as requested
-  /*
-  drawStatusBadge(L.meter, 1, true); // Input always "on"
-  drawStatusBadge(L.amp, 2, ampOnToggle.getToggleState());
-  drawStatusBadge(L.comp, 3, compOn.getToggleState());
-  drawStatusBadge(L.fxSlots[0], 4, octOn.getToggleState());
-  drawStatusBadge(L.fxSlots[1], 5, envOn.getToggleState());
-  drawStatusBadge(L.fxSlots[2], 6, phaserOn.getToggleState());
-  drawStatusBadge(L.fxSlots[3], 7, chorusOn.getToggleState());
-  drawStatusBadge(L.master, 8, masterOn.getToggleState());
-  */
-
-  // --- MASTER OUT KNOB GLOW (Output Level Feedback) ---
+  // 1. Live Signal-Flow Chain Strip
   {
-    auto bOut = outKnob.getBounds().toFloat();
-    if (masterOn.getToggleState()) {
-      if (cachedMasterGlow.isNull())
-        updateGlowCaches();
+    struct ChainNode {
+      const char *name;
+      bool active;
+      bool amber;
+    };
+    const int cabIdx = (int)processor.apvts.getRawParameterValue("cabType")->load();
+    const ChainNode nodes[] = {
+        {"IN", true, false},
+        {"GATE", autoGateToggle.getToggleState(), false},
+        {"COMP", compOn.getToggleState(), false},
+        {"OCT", octOn.getToggleState(), true},
+        {"ENV", envOn.getToggleState(), false},
+        {"AMP", ampOnToggle.getToggleState(), true},
+        {"PHASER", phaserOn.getToggleState(), true},
+        {"CHORUS", chorusOn.getToggleState(), false},
+        {cabIdx == 0 ? "CAB OFF" : (cabIdx == 1 ? "CAB 4x10" : (cabIdx == 2 ? "CAB 1x15" : "USER IR")),
+         cabIdx != 0, false},
+        {"OUT", masterOn.getToggleState(), false},
+    };
+    constexpr int count = 10;
+    const float padX = 28.0f;
+    const float totalW = L.chainBar.getWidth() - padX * 2.0f;
+    const float arrowW = 28.0f;
+    const float chipW = (totalW - arrowW * (count - 1)) / (float)count;
+    const float chipH = 30.0f;
+    const float cy = L.chainBar.getCentreY();
+    float cx = L.chainBar.getX() + padX;
 
-      // Dynamic glow based on output level
-      float outLevel = outVu.level; // Use actual output meter level
-      float pulse = 0.5f + 0.5f * std::sin(time * 3.5f);
-      float baseAlpha =
-          0.45f + 0.45f * outLevel + 0.12f * pulse; // Slightly boosted
+    g.setFont(juce::FontOptions(12.0f, juce::Font::bold));
+    for (int i = 0; i < count; ++i) {
+      const auto &n = nodes[i];
+      const juce::Rectangle<float> chip(cx, cy - chipH * 0.5f, chipW, chipH);
+      const juce::Colour c = n.amber ? kAmber : kCyan;
 
-      juce::Colour glowCol =
-          juce::Colour(0xff44ccff); // Cool cyan/blue for output
-
-      // Draw pre-rendered bloom
-      g.setColour(glowCol.withAlpha(baseAlpha));
-      g.drawImage(cachedMasterGlow,
-                  (int)(bOut.getCentreX() - cachedMasterGlow.getWidth() / 2),
-                  (int)(bOut.getCentreY() - cachedMasterGlow.getHeight() / 2),
-                  cachedMasterGlow.getWidth(), cachedMasterGlow.getHeight(), 0,
-                  0, cachedMasterGlow.getWidth(), cachedMasterGlow.getHeight(),
-                  true); // TINT with current color
-
-      // Sharp inner ring
-      g.setColour(glowCol.withAlpha(0.75f * baseAlpha)); // Sharper inner ring
-      g.drawEllipse(bOut.expanded(2.5f), 2.8f);
-    }
-  }
-
-  // FX Slots: Pulsing Outer Glows
-  const juce::ToggleButton *fxToggles[] = {&octOn, &envOn, &phaserOn,
-                                           &chorusOn};
-
-  for (int i = 0; i < 4; ++i) {
-    const bool isActive = fxToggles[i]->getToggleState();
-    if (isActive) {
-      if (cachedFxGlow.isNull())
-        updateGlowCaches();
-
-      auto col = currentPalette.accent.withRotatedHue((float)i * 0.05f)
-                     .brighter((float)i * 0.1f - 0.15f);
-      const float pulse = 0.5f + 0.5f * std::sin(time * 2.0f + (float)i * 0.5f);
-      const float glowAlpha = 0.15f + 0.25f * pulse;
-
-      float margin = 12.0f;
-      auto r = L.fxSlots[(size_t)i].reduced(4.0f);
-
-      g.setColour(col.withAlpha(glowAlpha));
-      g.drawImage(cachedFxGlow, (int)(r.getX() - margin),
-                  (int)(r.getY() - margin), cachedFxGlow.getWidth(),
-                  cachedFxGlow.getHeight(), 0, 0, cachedFxGlow.getWidth(),
-                  cachedFxGlow.getHeight(),
-                  true); // TINT with current color
-    }
-  }
-
-  // --- TUBE SAT LAMP (Between GAIN and BASS) ---
-  {
-    auto bG = gainKnob.getBounds().toFloat();
-    auto bB = bassKnob.getBounds().toFloat();
-
-    // Center the lamp in the first gap, same height as toggles
-    float lx = (bG.getRight() + bB.getX()) / 2.0f;
-    float ly = lowCutToggle.getBounds().getCentreY();
-    float s = 14.0f;
-    juce::Rectangle<float> r(lx - s / 2, ly - s / 2, s, s);
-
-    // More sensitive mapping for visibility and color shift
-    float vis = juce::jlimit(0.0f, 1.0f, tubeSatVisual * 3.0f);
-    float colorShift = juce::jlimit(0.0f, 1.0f, tubeSatVisual * 5.0f);
-
-    // Color: Yellow -> Cyan
-    juce::Colour lampCol =
-        juce::Colour(0xfff0e040)
-            .interpolatedWith(juce::Colour(0xff00ffff), colorShift);
-
-    if (vis > 0.02f) {
-      // Stronger surrounding glow (Outer Glow)
-      for (float expand = 2.0f; expand <= 12.0f; expand += 3.0f) {
-        g.setColour(lampCol.withAlpha((0.3f * vis) / (expand / 2.0f)));
-        g.fillEllipse(r.expanded(expand * vis));
-      }
-
-      g.setColour(lampCol.withAlpha(0.4f + 0.6f * vis));
-      g.fillEllipse(r);
-
-      // Spark/Highlight
-      g.setColour(juce::Colours::white.withAlpha(0.8f * vis));
-      g.fillEllipse(r.reduced(s * 0.35f));
-    } else {
-      g.setColour(juce::Colours::black.withAlpha(0.4f));
-      g.fillEllipse(r);
-
-      // Rim for the inactive glass
-      g.setColour(juce::Colours::white.withAlpha(0.05f));
-      g.drawEllipse(r, 1.0f);
-    }
-  }
-
-  // --- SMART GATE Lamp & Toggle (top/left) ---
-  {
-    auto bG = gainKnob.getBounds().toFloat();
-    auto bB = bassKnob.getBounds().toFloat();
-    auto headerRect = L.amp.reduced(10.0f).withHeight(32.0f);
-
-    // Position at Gap 1 (between Gain and Bass) - User's Plan A (blue dot)
-    float x0 = bG.getCentreX();
-    float step = bB.getCentreX() - bG.getCentreX();
-    float lx = x0 + step * 0.5f; // Center of Gap 1
-
-    // Height: Moved significantly further DOWN to 46.0f to clear centered title
-    float ly = headerRect.getY() + 46.0f;
-    float s = 12.0f;
-    juce::Rectangle<float> r(lx - s / 2.0f, ly - s / 2.0f, s, s);
-
-    bool isOn = autoGateToggle.getToggleState();
-    float activity = isOn ? smartGateVisual : 0.0f;
-    juce::Colour gateCol = juce::Colour(0xffff00ff); // Magenta/Pink
-
-    // diiode draw
-    if (isOn) {
-      if (activity < 0.05f) {
-        g.setColour(juce::Colours::green.withAlpha(0.3f));
-        g.fillEllipse(r);
+      if (n.active) {
+        g.setColour(c.withAlpha(0.14f));
+        g.fillRoundedRectangle(chip, 7.0f);
+        g.setColour(c.withAlpha(0.75f));
+        g.drawRoundedRectangle(chip, 7.0f, 1.2f);
+        g.setColour(juce::Colours::white.withAlpha(0.95f));
       } else {
-        for (float expand = 1.0f; expand <= 8.0f; expand += 2.5f) {
-          g.setColour(gateCol.withAlpha((0.35f * activity) / (expand / 1.8f)));
-          g.fillEllipse(r.expanded(expand * activity));
-        }
-        g.setColour(gateCol.withAlpha(0.5f + 0.5f * activity));
-        g.fillEllipse(r);
-        g.setColour(juce::Colours::white.withAlpha(0.7f * activity));
-        g.fillEllipse(r.reduced(s * 0.35f));
+        g.setColour(juce::Colour(0xff141820));
+        g.fillRoundedRectangle(chip, 7.0f);
+        g.setColour(juce::Colour(0xff2c3444));
+        g.drawRoundedRectangle(chip, 7.0f, 1.0f);
+        g.setColour(juce::Colour(0xff6b7588));
       }
-    } else {
-      g.setColour(juce::Colours::black.withAlpha(0.6f));
-      g.fillEllipse(r);
-      g.setColour(juce::Colours::white.withAlpha(0.1f));
-      g.drawEllipse(r, 1.0f);
+      g.drawText(n.name, chip, juce::Justification::centred, false);
+
+      if (i < count - 1) {
+        const float ax1 = chip.getRight() + 5.0f;
+        const float ax2 = chip.getRight() + arrowW - 5.0f;
+        g.setColour(n.active ? c.withAlpha(0.65f) : juce::Colour(0xff394252));
+        g.drawLine(ax1, cy, ax2, cy, 1.5f);
+        g.drawLine(ax2 - 4.0f, cy - 3.5f, ax2, cy, 1.5f);
+        g.drawLine(ax2 - 4.0f, cy + 3.5f, ax2, cy, 1.5f);
+      }
+      cx += chipW + arrowW;
+    }
+  }
+
+  // 2. Live Cabinet Frequency Curve inside recessed screen
+  {
+    const auto screen = juce::Rectangle<float>(L.cab.getX() + 18.0f, L.cab.getY() + 50.0f,
+                                               L.cab.getWidth() - 180.0f, L.cab.getHeight() - 72.0f)
+                            .reduced(10.0f, 14.0f);
+    const int cabIdx = (int)processor.apvts.getRawParameterValue("cabType")->load();
+    juce::Path curve;
+    const int steps = 48;
+    for (int i = 0; i <= steps; ++i) {
+      const float t = (float)i / (float)steps;
+      float yNorm = 0.5f;
+      if (cabIdx == 1) { // 4x10 punchy
+        yNorm = 0.85f - 0.58f * std::exp(-std::pow((t - 0.24f) / 0.16f, 2.0f))
+                - 0.36f * std::exp(-std::pow((t - 0.72f) / 0.22f, 2.0f));
+      } else if (cabIdx == 2) { // 1x15 warm sub
+        yNorm = 0.82f - 0.64f * std::exp(-std::pow((t - 0.20f) / 0.18f, 2.0f))
+                - 0.18f * std::exp(-std::pow((t - 0.55f) / 0.24f, 2.0f));
+      } else if (cabIdx == 3) { // User IR
+        yNorm = 0.80f - 0.52f * std::exp(-std::pow((t - 0.28f) / 0.15f, 2.0f))
+                - 0.48f * std::exp(-std::pow((t - 0.68f) / 0.14f, 2.0f));
+      } else { // OFF flat DI
+        yNorm = 0.50f;
+      }
+      const float px = screen.getX() + t * screen.getWidth();
+      const float py = screen.getY() + juce::jlimit(0.06f, 0.94f, yNorm) * screen.getHeight();
+      if (i == 0)
+        curve.startNewSubPath(px, py);
+      else
+        curve.lineTo(px, py);
+    }
+
+    juce::ColourGradient strokeGrad(kCyan, screen.getX(), screen.getCentreY(),
+                                    kAmber, screen.getRight(), screen.getCentreY(), false);
+    g.setGradientFill(strokeGrad);
+    g.strokePath(curve, juce::PathStrokeType(2.8f, juce::PathStrokeType::curved,
+                                             juce::PathStrokeType::rounded));
+    g.setColour(kCyan.withAlpha(0.18f));
+    g.strokePath(curve, juce::PathStrokeType(7.5f, juce::PathStrokeType::curved,
+                                             juce::PathStrokeType::rounded));
+  }
+
+  // 3. Subtle Tube Sat reactive LED in AMP panel
+  {
+    const float vis = juce::jlimit(0.0f, 1.0f, tubeSatVisual * 3.0f);
+    if (vis > 0.03f) {
+      const auto b = tubeToggle.getBounds().toFloat();
+      const juce::Colour glowCol = kAmber.interpolatedWith(kCyan, vis * 0.35f);
+      g.setColour(glowCol.withAlpha(0.28f * vis));
+      g.fillEllipse(b.withSizeKeepingCentre(28.0f, 28.0f));
     }
   }
 }
@@ -2169,87 +1302,57 @@ FunkyMooseAudioProcessorEditor::LayoutRects
 FunkyMooseAudioProcessorEditor::getLayout() const {
   LayoutRects L;
 
-  // Adjusted margin to fit back into the frame overlay
-  // "noch kleiner" -> Increase margin further.
-  const float OM = 130.0f;
-  const float M = 42.0f;
+  const float M = 24.0f;
   const float G = 16.0f;
-  const float topBarH = 54.0f;
+  L.plate = juce::Rectangle<float>(M, M, (float)designW - 2.0f * M,
+                                   (float)designH - 2.0f * M);
+  auto work = L.plate;
 
-  L.plate = juce::Rectangle<float>(OM, OM, (float)designW - 2.0f * OM,
-                                   (float)designH - 2.0f * OM);
+  // 1. Slim Top Header Bar
+  L.topBar = work.removeFromTop(76.0f);
+  work.removeFromTop(12.0f);
+  L.elchArea = juce::Rectangle<float>(L.topBar.getX() + 10.0f, L.topBar.getY() + 6.0f,
+                                      64.0f, 64.0f);
 
-  auto content = L.plate.reduced(M);
+  // 2. Horizontal Signal-Flow Chain Strip
+  L.chainBar = work.removeFromTop(52.0f);
+  work.removeFromTop(14.0f);
 
-  // Pre-calculate common column widths to perfectly align sections vertically
-  const float wRight = std::floor(content.getWidth() * 0.28f); // Elch Width
-  const float wLeftCol = content.getWidth() - wRight - G;
-  const float wAmp = std::floor(wLeftCol * 0.55f); // Amp is 55% of LeftCol
+  // 3. Bottom Master Bar (clean full width)
+  L.master = work.removeFromBottom(146.0f);
+  work.removeFromBottom(14.0f);
+  L.meter = juce::Rectangle<float>(L.master.getX() + 24.0f, L.master.getY() + 44.0f,
+                                   520.0f, 38.0f);
+  L.outVuArea = juce::Rectangle<float>(L.master.getRight() - 544.0f, L.master.getY() + 44.0f,
+                                       520.0f, 38.0f);
 
-  // 1. Top Row (Input Meter | Title)
-  const float hTop = std::floor(content.getHeight() * 0.16f);
-  auto topRow = content.removeFromTop(hTop);
-  content.removeFromTop(G);
+  // 4. Main Center Rows (3 balanced rows)
+  const float row1H = std::floor(work.getHeight() * 0.37f);
+  const float row2H = std::floor(work.getHeight() * 0.32f);
+  auto row1 = work.removeFromTop(row1H);
+  work.removeFromTop(G);
+  auto row2 = work.removeFromTop(row2H);
+  work.removeFromTop(G);
+  auto row3 = work;
 
-  // Meter is explicitly wAmp to match Output Meter
-  L.meter = topRow.removeFromLeft(wAmp);
-  topRow.removeFromLeft(G);
-  // Title takes the remaining space on the top row
-  L.topBar = topRow;
+  // Row 1: AMP (60%) | CABINET / IR (40%)
+  const float wAmp = std::floor((row1.getWidth() - G) * 0.60f);
+  L.amp = row1.removeFromLeft(wAmp);
+  row1.removeFromLeft(G);
+  L.cab = row1;
 
-  // 2. Bottom Row (Output Meter | Master Knob)
-  const float hBottom = std::floor(content.getHeight() * 0.14f);
-  auto bottomRow = content.removeFromBottom(hBottom);
-  content.removeFromBottom(G);
+  // Row 2: Full-width COMPRESSOR
+  L.comp = row2;
 
-  // Bottom row split identically to Top row to match Meter sizes
-  L.outVuArea = bottomRow.removeFromLeft(wAmp); // Match Amp width exactly
-  bottomRow.removeFromLeft(G);
-  L.master = bottomRow; // Rest is Master section
-
-  // 3. Center Row (Left: Controls, Right: Elch)
-  // Right Col width ~40%
-  // Right Col width ~40%
-  // wRight already defined above
-  L.elchArea = content.removeFromRight(wRight);
-  content.removeFromRight(G);
-
-  auto leftCol = content;
-
-  // Split Left Col into Amp|Comp (Top) and FX (Bottom)
-  // Split 50/50 and remove the gap 'G' entirely so they perfectly touch.
-  const float hUpper = std::floor(leftCol.getHeight() * 0.50f);
-  auto upperRow = leftCol.removeFromTop(hUpper);
-  // (Removed leftCol.removeFromTop(G) to seal the gap completely)
-  auto lowerRow = leftCol;
-
-  // Upper: Amp (55%) | Comp (45%)
-  L.amp = upperRow.removeFromLeft(wAmp); // Use pre-calculated width
-  upperRow.removeFromLeft(G);
-  L.comp = upperRow;
-
-  // Lower: FX Grid 2x2
-  L.fx = lowerRow; // Container for entire FX
-
-  // We removed the title strip space so the FX slots can touch the Amp/Comp
-  // directly
-  const float hTitle = 0.0f;
-  auto grid = lowerRow;
-  grid.removeFromTop(hTitle); // reserve space for title text drawing
-
-  const float cellW = std::floor((grid.getWidth() - G) / 2.0f);
-  const float cellH = std::floor((grid.getHeight() - G) / 2.0f);
-
-  auto r1 = grid.removeFromTop(cellH);
-  grid.removeFromTop(G);
-  auto r2 = grid;
-
-  L.fxSlots[0] = r1.removeFromLeft(cellW);
-  r1.removeFromLeft(G);
-  L.fxSlots[1] = r1;
-  L.fxSlots[2] = r2.removeFromLeft(cellW);
-  r2.removeFromLeft(G);
-  L.fxSlots[3] = r2;
+  // Row 3: Full-width 4-column FX Rack (OCTAVER | ENVELOPE | PHASER | CHORUS)
+  L.fx = row3;
+  const float cellW = std::floor((row3.getWidth() - 3.0f * G) / 4.0f);
+  auto rFx = row3;
+  for (int i = 0; i < 4; ++i) {
+    L.fxSlots[(size_t)i] = (i < 3) ? rFx.removeFromLeft(cellW) : rFx;
+    if (i < 3)
+      rFx.removeFromLeft(G);
+  }
 
   return L;
 }
@@ -2257,446 +1360,188 @@ FunkyMooseAudioProcessorEditor::getLayout() const {
 void FunkyMooseAudioProcessorEditor::layoutContent() {
   const auto L = getLayout();
 
-  const float P = 18.0f;       // Padding
-  const float headerH = 36.0f; // Header Height for modules
+  // --- 1. Compact Header Controls (Right-Aligned, Clean & Even) ---
+  const float h = 34.0f;
+  const float y = L.topBar.getCentreY() - h * 0.5f;
+  float rx = L.topBar.getRight() - 16.0f;
 
-  // --- 1. GLOBAL HEADER (Tolex Area) ---
-  // The user wants these REALLY "ganz oben" in the frame/tolex, totally
-  // clear of the plate. designW is 2048.
-
-  // High up in the frame area
-  float topY = 44.0f; // Adjusted to align with horizontal lines "einrasten"
-  float rightX = (float)designW - 140.0f; // Margin
-
-  // Increased sizes for top row (Box longer/wider)
-  float boxH = 34.0f; // 28 -> 34
-
-  // Fold Button
-  openFolderButton.setBounds((int)(rightX - 60.0f), (int)(topY - 3.0f), 60,
-                             (int)boxH);
-  rightX -= 65.0f;
-
-  // Save Button
-  savePresetButton.setBounds((int)(rightX - 60.0f), (int)(topY - 3.0f), 60,
-                             (int)boxH);
-  rightX -= 65.0f;
-
-  // Preset Selector
-  presetSelector.setBounds((int)(rightX - 250.0f), (int)(topY - 3.0f), 250,
-                           (int)boxH);
-
-  // Tooltips Toggle (Left of Preset Selector)
-  toggleTooltips.setBounds(presetSelector.getX() - 125, (int)(topY - 3.0f), 120,
-                           (int)boxH);
-
-  // Stats HUD (Left of Tooltips)
-  statsHUD.setBounds(toggleTooltips.getX() - 185, (int)(topY - 3.0f), 175,
-                     (int)boxH);
-
-  // Mono Toggle (Left of CPU Stats)
-  monoInputButton.setBounds(statsHUD.getX() - 100, (int)(topY - 3.0f), 95,
-                            (int)boxH);
-
-  // Midi Learn (Next to MIDI Indicator)
-  midiLearnBtn.setBounds(monoInputButton.getX() - 120, (int)(topY - 3.0f), 110,
-                         (int)boxH);
-
-  // MIDI Indicator (Genau wie Preset Menü daneben)
-  midiIndicator.setBounds(midiLearnBtn.getX() - 36, (int)(topY - 3.0f), 32,
-                          (int)boxH);
-
-  // Skin Selector (Directly adjacent to MIDI Indicator)
-  // Wider for readability, and placed exactly to the left
-  skinButton.setBounds(midiIndicator.getX() - 170, (int)(topY - 3.0f), 165,
-                       (int)boxH);
-  processingModeButton.setBounds(skinButton.getX() - 190, (int)(topY - 3.0f), 180, (int)boxH);
-  
-  // Ensure visibility
-  presetSelector.toFront(false);
-  savePresetButton.toFront(false);
-  openFolderButton.toFront(false);
-  toggleTooltips.toFront(false);
-  statsHUD.toFront(false);
-  midiLearnBtn.toFront(false);
-  skinButton.toFront(false);
-  processingModeButton.toFront(false);
-  midiIndicator.toFront(false); 
-  monoInputButton.toFront(false);
-
-  // LOGO
-  // g.drawImageWithin(logo... handled in paintContent)
-
-  // --- 2. MODULE LAYOUT (Inside Plate) ---
-  auto inner = [&](juce::Rectangle<float> r) {
-    r = r.reduced(P);
-    r.removeFromTop(headerH); // Skip module title space
-    return r;
+  auto placeRight = [&](juce::Component &c, float w, float gap = 8.0f) {
+    rx -= w;
+    c.setBounds((int)rx, (int)y, (int)w, (int)h);
+    rx -= gap;
   };
 
-  layoutAmp(inner(L.amp));
-  layoutComp(inner(L.comp));
-  layoutFx(inner(L.fx));
-  layoutMaster(inner(L.master));
+  placeRight(openFolderButton, 62.0f);
+  placeRight(savePresetButton, 66.0f);
+  placeRight(presetSelector, 250.0f, 14.0f);
+  placeRight(statsHUD, 128.0f, 10.0f);
+  placeRight(toggleTooltips, 88.0f, 8.0f);
+  placeRight(monoInputButton, 88.0f, 8.0f);
+  placeRight(midiLearnBtn, 108.0f, 6.0f);
+  placeRight(midiIndicator, 28.0f, 12.0f);
+  placeRight(tunerToggle, 114.0f, 10.0f);
+  placeRight(skinButton, 165.0f, 8.0f);
+  placeRight(processingModeButton, 185.0f, 8.0f);
 
-  // --- 3. METERING & ELCH ---
-  // Slimmer Input Meter (Centred Vertically)
-  auto inRect = L.meter.reduced(16.0f);
-  auto inVuBounds =
-      inRect.withSizeKeepingCentre(inRect.getWidth(), 56.0f).toNearestInt();
-  inVu.setBounds(inVuBounds);
-  tunerOverlay->setBounds(inVuBounds);
+  elch.setBounds(L.elchArea.toNearestInt());
+  elch.toFront(false);
 
-  // Tuner Toggle placement: Horizontal and wide, centered under the meter bar
-  tunerToggle.setBounds(L.meter.getCentreX() - 65, L.meter.getY() + 85, 130,
-                        32);
+  // --- 2. Modules ---
+  layoutAmp(L.amp);
+  layoutComp(L.comp);
+  layoutFx(L.fx);
+  layoutMaster(L.master);
 
-  // Slimmer Output Meter (Centred Vertically)
-  auto outRect = L.outVuArea.reduced(16.0f); // Match Input Meter margin
-  outVu.setBounds(
-      outRect.withSizeKeepingCentre(outRect.getWidth(), 56.0f).toNearestInt());
+  // --- 3. Bottom Meters (Clean, Zero Overlap) ---
+  inVu.setBounds(L.meter.toNearestInt());
+  tunerOverlay->setBounds(L.meter.toNearestInt());
+  outVu.setBounds(L.outVuArea.toNearestInt());
 
-  elch.setBounds(L.elchArea.reduced(16.0f).toNearestInt());
-
-  // --- 4. TOGGLES (Small Lamps) ---
-  auto placeToggle = [&](juce::ToggleButton &t, juce::Rectangle<float> frame) {
-    // Align X so the 54px button inside has exactly 15px margin from the
-    // right edge Button Right = R - 15 -> Button X = R - 15 - 54 = R - 69
-    // ToggleBox X = Button X - (84-54)/2 = R - 69 - 15 = R - 84
-    float x = frame.getRight() - 84.0f;
-    t.setBounds((int)x, (int)(frame.getY() + 10.0f), 84, 40);
+  // --- 4. Module Power Toggles ---
+  auto placePower = [&](juce::ToggleButton &t, juce::Rectangle<float> box) {
+    t.setBounds((int)(box.getRight() - 62.0f), (int)(box.getY() + 6.0f), 50, 28);
   };
+  placePower(ampOnToggle, L.amp);
+  placePower(compOn, L.comp);
+  placePower(octOn, L.fxSlots[0]);
+  placePower(envOn, L.fxSlots[1]);
+  placePower(phaserOn, L.fxSlots[2]);
+  placePower(chorusOn, L.fxSlots[3]);
+  placePower(masterOn, L.master);
 
-  auto placeToggleLeft = [&](juce::ToggleButton &t,
-                             juce::Rectangle<float> frame) {
-    float xPos = frame.getX();
-    // Shift Compressor Auto makeup right to clear the GR meter (Reduced to
-    // 24px per user request)
-    if (&t == &compAutoMakeupToggle)
-      xPos += 24.0f;
-    t.setBounds((int)xPos, (int)(frame.getY() + 10.0f), 84, 40);
-  };
+  ampAutoGainToggle.setBounds((int)(L.amp.getRight() - 134.0f), (int)(L.amp.getY() + 6.0f), 64, 28);
+  compAutoMakeupToggle.setBounds((int)(L.comp.getRight() - 134.0f), (int)(L.comp.getY() + 6.0f), 64, 28);
+  fxParallelToggle.setBounds((int)(L.fxSlots[3].getRight() - 134.0f), (int)(L.fxSlots[3].getY() + 6.0f), 64, 28);
+  autoGainToggle.setVisible(false);
 
-  placeToggle(compOn, L.comp);
-  placeToggleLeft(compAutoMakeupToggle, L.comp);
+  // CAB controls inside right panel
+  const float cabCtrlX = L.cab.getRight() - 150.0f;
+  cabButton.setBounds((int)cabCtrlX, (int)(L.cab.getY() + 58.0f), 126, 36);
+  irMixKnob.setBounds((int)(cabCtrlX + 26.0f), (int)(L.cab.getY() + 114.0f), 74, 74);
 
-  placeToggle(ampOnToggle, L.amp);
-  placeToggleLeft(ampAutoGainToggle, L.amp);
-
-  placeToggle(masterOn, L.master);
-  placeToggleLeft(autoGainToggle, L.master);
-
-  // FX toggles per slot
-  for (int i = 0; i < 4; ++i) {
-    auto frame = L.fxSlots[(size_t)i];
-
-    switch (i) {
-    case 0:
-      placeToggle(octOn, frame);
-      break;
-    case 1:
-      placeToggle(envOn, frame);
-      break;
-    case 2:
-      placeToggle(phaserOn, frame);
-      break;
-    case 3:
-      placeToggle(chorusOn, frame);
-      placeToggleLeft(fxParallelToggle, frame);
-      break;
-    }
+  for (auto *c : {static_cast<juce::Component *>(&presetSelector),
+                  static_cast<juce::Component *>(&savePresetButton),
+                  static_cast<juce::Component *>(&openFolderButton),
+                  static_cast<juce::Component *>(&toggleTooltips),
+                  static_cast<juce::Component *>(&statsHUD),
+                  static_cast<juce::Component *>(&midiLearnBtn),
+                  static_cast<juce::Component *>(&skinButton),
+                  static_cast<juce::Component *>(&processingModeButton),
+                  static_cast<juce::Component *>(&midiIndicator),
+                  static_cast<juce::Component *>(&monoInputButton),
+                  static_cast<juce::Component *>(&tunerToggle)}) {
+    c->toFront(false);
   }
-
-  // --- 5. GRID CONTENT ---
-  // ... rest of the standard logic remains unchanged ...
 }
 
-void FunkyMooseAudioProcessorEditor::layoutAmp(
-    const juce::Rectangle<float> &r) {
-  constexpr float kPrimary = 106.0f; // Increased knob size for thicker module
-  const float k = kPrimary;
-  const float G = juce::jlimit(16.0f, 30.0f, (r.getWidth() - k * 5.0f) / 4.0f);
+void FunkyMooseAudioProcessorEditor::layoutAmp(const juce::Rectangle<float> &r) {
+  const float k = 104.0f;
+  const float gap = juce::jlimit(24.0f, 70.0f, (r.getWidth() - 120.0f - k * 5.0f) / 4.0f);
+  const float totalW = k * 5.0f + gap * 4.0f;
+  float x = r.getCentreX() - totalW * 0.5f;
+  const float y = r.getY() + 56.0f;
 
-  // Work on a local copy (Rectangle::removeFromTop mutates the rectangle).
-  auto rr = r;
-  auto top = rr.removeFromTop(rr.getHeight() - 70.0f);
-  auto knobRowW = k * 5.0f + G * 4.0f;
-  auto row = top.withSizeKeepingCentre(knobRowW, k);
-
-  auto x = row.getX();
-  const float y = row.getY();
-  for (auto *knob :
-       {&gainKnob, &bassKnob, &midKnob, &trebleKnob, &volumeKnob}) {
+  for (auto *knob : {&gainKnob, &bassKnob, &midKnob, &trebleKnob, &volumeKnob}) {
     knob->setBounds((int)std::round(x), (int)std::round(y), (int)k, (int)k);
-    x += k + G;
+    x += k + gap;
   }
 
-  // AMP Toggles - Positioned at the very bottom of the module box
-  auto bottomRow = rr.removeFromBottom(38.0f);
-  float swW = 54.0f;
-  float swH = 24.0f;
-  float swY = bottomRow.getY();
-
-  // Main Toggles Row (Gap distribution for symmetry)
-  float x0 = row.getX() + k / 2.0f;
-  float step = k + G;
-
-  float gap0 = x0;               // Far left (under Gain)
-  float gap1 = x0 + step * 0.8f; // Shifted right for Sag
-  float gap2 = x0 + step * 1.6f;
-  float gap3 = x0 + step * 2.6f;
-  float gap4 = x0 + step * 3.6f; // Gate
-
-  lowCutToggle.setBounds((int)(gap1 - swW / 2.0f), (int)swY, (int)swW,
-                         (int)swH);
-  tubeToggle.setBounds((int)(gap2 - swW / 2.0f), (int)swY, (int)swW, (int)swH);
-  slapToggle.setBounds((int)(gap3 - swW / 2.0f), (int)swY, (int)swW, (int)swH);
-  autoGateToggle.setBounds((int)(gap4 - swW / 2.0f), (int)swY, (int)swW,
-                           (int)swH);
-
-  // Position Sag Knob far left
-  const float sagSize = 58.0f;
-  sagKnob.setBounds((int)(gap0 - sagSize / 2.0f), (int)(swY - 21.0f),
-                     (int)sagSize, (int)sagSize);
+  // Bottom switch row inside AMP
+  const float swY = r.getBottom() - 62.0f;
+  sagKnob.setBounds((int)(r.getX() + 42.0f), (int)(swY - 12.0f), 54, 54);
+  const float swW = 68.0f;
+  const float swH = 28.0f;
+  const float startX = r.getCentreX() - (swW * 4.0f + 56.0f * 3.0f) * 0.5f + 24.0f;
+  lowCutToggle.setBounds((int)startX, (int)swY, (int)swW, (int)swH);
+  tubeToggle.setBounds((int)(startX + (swW + 56.0f) * 1.0f), (int)swY, (int)swW, (int)swH);
+  slapToggle.setBounds((int)(startX + (swW + 56.0f) * 2.0f), (int)swY, (int)swW, (int)swH);
+  autoGateToggle.setBounds((int)(startX + (swW + 56.0f) * 3.0f), (int)swY, (int)swW, (int)swH);
 }
 
-void FunkyMooseAudioProcessorEditor::layoutComp(
-    const juce::Rectangle<float> &r) {
-  constexpr float kSecondary = 76.0f; // Matched to FX knob size (76px)
+void FunkyMooseAudioProcessorEditor::layoutComp(const juce::Rectangle<float> &r) {
+  // Recessed vertical GR Meter on the left
+  compGr.setBounds((int)(r.getX() + 26.0f), (int)(r.getY() + 52.0f), 32,
+                   (int)(r.getHeight() - 88.0f));
 
-  // User requested "2 row layout"
-  // Row 1: Input | Threshold | Ratio
-  // Row 2: Makeup | Attack | Release
+  // Single clean horizontal row of 6 large knobs
+  const float k = 96.0f;
+  const float availW = r.getWidth() - 320.0f;
+  const float gap = juce::jlimit(18.0f, 68.0f, (availW - k * 6.0f) / 5.0f);
+  float x = r.getX() + 94.0f;
+  const float y = r.getY() + 62.0f;
 
-  auto area = r;
-  // Shift controls more to the left to clear the vertical GR meter AND the
-  // ON/OFF toggle on the right
-  area.removeFromLeft(52.0f);
-  area.removeFromRight(
-      12.0f); // Extra breathing room for the right-side toggles
-
-  // Reserve space for labels on the bottom row to prevent cutoff
-  area.removeFromBottom(20.0f);
-
-  const float gridHeight = area.getHeight() - 24.0f; // minimal padding
-  const float rowH = gridHeight / 2.0f;
-  const float wSlot = area.getWidth() / 3.0f;
-
-  // Center alignment helper
-  auto placeInSlot = [&](juce::Component &c, int row, int col, float size) {
-    if (row < 0 || row > 1 || col < 0 || col > 2)
-      return;
-
-    float slotX = area.getX() + col * wSlot;
-    float slotY = area.getY() + row * rowH;
-
-    // Spread the rows significantly to get labels exactly in the middle
-    if (row == 0)
-      slotY -= 20.0f; // Give room for top labels
-    if (row == 1)
-      slotY += 26.0f; // Pull down enough so knobs don't overlap upper labels,
-                      // but keep bottom labels safe
-
-    // Center in slot
-    float cx = slotX + wSlot * 0.5f;
-    float cy = slotY + rowH * 0.5f;
-
-    // Shift the right-most column (Punch/Ratio/Release) a bit more left
-    if (col == 2)
-      cx -= 15.0f;
-
-    // For combo box (Ratio)
-    if (&c == &ratioBox) {
-      c.setBounds((int)(cx - 48.0f), (int)(cy - 26.0f), 96, 24);
-      return;
-    }
-
-    // Standard square component (knobs)
-    c.setBounds((int)(cx - size * 0.5f), (int)(cy - size * 0.5f), (int)size,
-                (int)size);
-  };
-
-  const float k = kSecondary;
-
-  // Row 1
-  placeInSlot(compInKnob, 0, 0, k);
-  placeInSlot(compThreshKnob, 0, 1, k);
-  placeInSlot(ratioBox, 0, 2, k);
-
-  // Extra: place punch button under ratio (Manual calc matching placeInSlot
-  // logic)
-  {
-    float slotX = area.getX() + 2 * wSlot;
-    // Apply same row 0 shift
-    float slotY = area.getY() + 0 * rowH - 24.0f;
-
-    float cx =
-        slotX + wSlot * 0.5f - 15.0f; // Matching the shift from placeInSlot
-    float cy = slotY + rowH * 0.5f;
-    // Position Punch button lower, below the Ratio box
-    punchButton.setBounds((int)(cx - 48.0f), (int)(cy + 8.0f), 96, 28);
+  for (auto *knob : {&compInKnob, &compThreshKnob, &compMakeKnob,
+                     &compAtkKnob, &compRelKnob, &compMixKnob}) {
+    knob->setBounds((int)std::round(x), (int)std::round(y), (int)k, (int)k);
+    x += k + gap;
   }
 
-  // Row 2
-  placeInSlot(compMakeKnob, 1, 0, k);
-  placeInSlot(compAtkKnob, 1, 1, k);
-  placeInSlot(compRelKnob, 1, 2, k);
-
-  // Comp-Mix-Knob ganz an den rechten Rand des Compressor-Moduls
-  {
-    // area ist die innere Grid-Area des Compressors (hat links und rechts
-    // spacing) Wir setzen ihn so weit rechts wie moeglich, knapp links neben
-    // den ON/OFF Toggle Bereich
-    float cx = area.getRight() - 12.0f;
-
-    // Vertikal zentriert, evt. einen Tick hoeher (0.43 statt 0.5) wie
-    // gewuenscht
-    float cy = area.getY() + area.getHeight() * 0.43f;
-
-    const float mixSize = 56.0f;
-    compMixKnob.setBounds((int)(cx - mixSize * 0.5f),
-                          (int)(cy - mixSize * 0.5f), (int)mixSize,
-                          (int)mixSize);
-  }
-
-  // GR Meter: Vertical on the Left (Maximum Analog Height)
-  {
-    const auto &L = getLayout();
-    float grW = 32.0f;
-    float grH = L.comp.getHeight() - 90.0f; // Extended 10px higher
-    float grX = L.comp.getX() + 14.0f;
-    float grY = L.comp.getY() + 50.0f; // Pulled 5px higher
-    compGr.setBounds((int)grX, (int)grY, (int)grW, (int)grH);
-  }
+  // Ratio + Punch on the right
+  const float rightX = r.getRight() - 168.0f;
+  ratioBox.setBounds((int)rightX, (int)(r.getY() + 72.0f), 124, 34);
+  punchButton.setBounds((int)rightX, (int)(r.getY() + 134.0f), 124, 34);
 }
 
 void FunkyMooseAudioProcessorEditor::layoutFx(const juce::Rectangle<float> &) {
   const auto L = getLayout();
 
-  // Each FX module = title row + 3 knobs in a single horizontal row.
-  // IMPORTANT: reserve enough space for the painted labels so they stay
-  // INSIDE the card.
-  constexpr float header = 34.0f;
-  constexpr float insetX = 20.0f;
-  constexpr float insetY = 14.0f;
-
-  constexpr float k = 76.0f;            // FX knob diameter (smaller to fit)
-  constexpr float gap = 24.0f;          // spacing between knobs
-  constexpr float labelReserve = 44.0f; // minimal space for labels
-
   auto layout3 = [&](juce::Rectangle<float> area, juce::Component &a,
                      juce::Component &b, juce::Component &c) {
-    area.removeFromTop(header);
-    area = area.reduced(insetX, insetY);
-
-    // Horizontal row of 3 knobs
+    const float k = 92.0f;
+    const float gap = juce::jlimit(16.0f, 44.0f, (area.getWidth() - 48.0f - k * 3.0f) / 2.0f);
     const float totalW = k * 3.0f + gap * 2.0f;
-    float x = area.getCentreX() - totalW / 2.0f;
-
-    // Place knobs CENTERED vertically in the FX box now that it is huge
-    // Shifted UP further to account for labels so they don't clip the bottom
-    // frame
-    float y = area.getCentreY() - k / 2.0f - 30.0f;
-
-    a.setBounds(juce::Rectangle<float>(x, y, k, k).toNearestInt());
+    float x = area.getCentreX() - totalW * 0.5f;
+    const float y = area.getY() + 68.0f;
+    a.setBounds((int)x, (int)y, (int)k, (int)k);
     x += k + gap;
-    b.setBounds(juce::Rectangle<float>(x, y, k, k).toNearestInt());
+    b.setBounds((int)x, (int)y, (int)k, (int)k);
     x += k + gap;
-    c.setBounds(juce::Rectangle<float>(x, y, k, k).toNearestInt());
+    c.setBounds((int)x, (int)y, (int)k, (int)k);
   };
 
   auto layout4 = [&](juce::Rectangle<float> area, juce::Component &a,
-                     juce::Component &b, juce::Component &c,
-                     juce::Component &d) {
-    area.removeFromTop(header);
-    area = area.reduced(14.0f, insetY);
-
-    constexpr float k4 = 62.0f;
-    constexpr float gap4 = 12.0f;
-    const float totalW = k4 * 4.0f + gap4 * 3.0f;
-    float x = area.getCentreX() - totalW / 2.0f;
-    float y = area.getCentreY() - k4 / 2.0f - 28.0f;
-
-    a.setBounds(juce::Rectangle<float>(x, y, k4, k4).toNearestInt());
-    x += k4 + gap4;
-    b.setBounds(juce::Rectangle<float>(x, y, k4, k4).toNearestInt());
-    x += k4 + gap4;
-    c.setBounds(juce::Rectangle<float>(x, y, k4, k4).toNearestInt());
-    x += k4 + gap4;
-    d.setBounds(juce::Rectangle<float>(x, y, k4, k4).toNearestInt());
+                     juce::Component &b, juce::Component &c, juce::Component &d) {
+    const float k = 80.0f;
+    const float gap = juce::jlimit(10.0f, 26.0f, (area.getWidth() - 36.0f - k * 4.0f) / 3.0f);
+    const float totalW = k * 4.0f + gap * 3.0f;
+    float x = area.getCentreX() - totalW * 0.5f;
+    const float y = area.getY() + 74.0f;
+    a.setBounds((int)x, (int)y, (int)k, (int)k);
+    x += k + gap;
+    b.setBounds((int)x, (int)y, (int)k, (int)k);
+    x += k + gap;
+    c.setBounds((int)x, (int)y, (int)k, (int)k);
+    x += k + gap;
+    d.setBounds((int)x, (int)y, (int)k, (int)k);
   };
 
   layout3(L.fxSlots[0], oct1Knob, oct2Knob, octMixKnob);
   layout3(L.fxSlots[1], envAtkKnob, envDecKnob, envRangeKnob);
   layout3(L.fxSlots[2], phRateKnob, phColKnob, phMixKnob);
-  layout4(L.fxSlots[3], chRateKnob, chDepthKnob, chMixKnob,
-          chCrossoverKnob);
+  layout4(L.fxSlots[3], chRateKnob, chDepthKnob, chMixKnob, chCrossoverKnob);
 }
 
-void FunkyMooseAudioProcessorEditor::layoutMaster(
-    const juce::Rectangle<float> &r) {
-  auto c = r.getCentre();
-  c.y -= 15.0f; // Shift UP safely: -15 preserves room for title
+void FunkyMooseAudioProcessorEditor::layoutMaster(const juce::Rectangle<float> &r) {
+  const float cx = r.getCentreX();
+  const float cy = r.getCentreY() - 8.0f;
 
-  // Global shift to the left to clear the right side (ON/OFF toggle area)
-  const float L_SHIFT = -45.0f;
+  // Center hero MASTER knob
+  outKnob.setBounds((int)(cx - 54.0f), (int)(cy - 54.0f), 108, 108);
 
-  // Master Knob (Big)
-  outKnob.setBounds(
-      juce::Rectangle<float>(c.x - 58.0f + L_SHIFT, c.y - 65.0f, 116.0f, 116.0f)
-          .toNearestInt());
+  // Clean flanking knobs between the two horizontal meters
+  const float s = 62.0f;
+  const float sy = cy - s * 0.5f;
+  mixKnob.setBounds((int)(cx - 154.0f), (int)sy, (int)s, (int)s);
+  monoMakerKnob.setBounds((int)(cx - 244.0f), (int)sy, (int)s, (int)s);
+  monoMakerToggle.setBounds((int)(cx - 282.0f), (int)(cy - 12.0f), 32, 24);
+  thicknessKnob.setBounds((int)(cx - 356.0f), (int)sy, (int)s, (int)s);
 
-  // Mix (Left of Master)
-  mixKnob.setBounds(
-      juce::Rectangle<float>(c.x - 145.0f + L_SHIFT, c.y - 25.0f, 50.0f, 50.0f)
-          .toNearestInt());
-
-  // Mono Maker Toggle (Between Mix and Mono Maker)
-  monoMakerToggle.setBounds(
-      juce::Rectangle<float>(c.x - 207.0f + L_SHIFT, c.y - 7.0f, 24.0f, 24.0f)
-          .toNearestInt());
-
-  // Thickness (Left of Mono Maker)
-  thicknessKnob.setBounds(
-      juce::Rectangle<float>(c.x - 400.0f + L_SHIFT, c.y - 25.0f, 50.0f, 50.0f)
-          .toNearestInt());
-
-  // Mono Maker (Further Left)
-  monoMakerKnob.setBounds(
-      juce::Rectangle<float>(c.x - 295.0f + L_SHIFT, c.y - 25.0f, 50.0f, 50.0f)
-          .toNearestInt());
-
-  // IR Mix (Right of Master)
-  irMixKnob.setBounds(
-      juce::Rectangle<float>(c.x + 85.0f + L_SHIFT, c.y - 25.0f, 50.0f, 50.0f)
-          .toNearestInt());
-
-  // Mojo Tuning (Right of IR Mix) - Tighter Spacing (80px instead of 90px)
-  mojoLoKnob.setBounds(
-      juce::Rectangle<float>(c.x + 165.0f + L_SHIFT, c.y - 25.0f, 50.0f, 50.0f)
-          .toNearestInt());
-  mojoHiKnob.setBounds(
-      juce::Rectangle<float>(c.x + 245.0f + L_SHIFT, c.y - 25.0f, 50.0f, 50.0f)
-          .toNearestInt());
-
-  // Cab (Rightmost)
-  cabButton.setBounds(
-      juce::Rectangle<float>(c.x + 345.0f + L_SHIFT, c.y - 20.0f, 120.0f, 40.0f)
-          .toNearestInt());
+  mojoLoKnob.setBounds((int)(cx + 96.0f), (int)sy, (int)s, (int)s);
+  mojoHiKnob.setBounds((int)(cx + 186.0f), (int)sy, (int)s, (int)s);
 }
 
-void FunkyMooseAudioProcessorEditor::layoutElchArea(
-    const juce::Rectangle<float> &r) {
-  const float G = 18.0f;
-
-  // Left: output VU meter box, Right: Elch
-  auto area = r;
-  const float wLeft = std::round(area.getWidth() * 0.42f);
-  auto vuR = area.removeFromLeft(wLeft);
-  area.removeFromLeft(G);
-  auto elR = area;
-
-  outVu.setBounds(vuR.reduced(6.0f).toNearestInt());
-  elch.setBounds(elR.toNearestInt());
+void FunkyMooseAudioProcessorEditor::layoutElchArea(const juce::Rectangle<float> &r) {
+  elch.setBounds(r.toNearestInt());
 }
 
 void FunkyMooseAudioProcessorEditor::openIrChooser() {
