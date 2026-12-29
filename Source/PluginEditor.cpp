@@ -13,7 +13,9 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
       compGr(*this) {
   // 1. Initialize Palette and LookAndFeel FIRST
   const int skinIndex = (int)p.apvts.getRawParameterValue("skin")->load();
-  currentPalette = Skins::getPalette(skinIndex);
+  currentPalette = processor.getGenreSkin() >= 0
+                       ? Skins::getGenrePalette(processor.getGenreSkin())
+                       : Skins::getPalette(skinIndex);
   setLookAndFeel(&lookAndFeel);
   lookAndFeel.setColors(currentPalette.accent, currentPalette.secondaryAccent,
                         currentPalette.knob, currentPalette.knobIndicator);
@@ -77,7 +79,7 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
                   &envRangeKnob, &phRateKnob,   &phColKnob,      &phMixKnob,
                   &chRateKnob,   &chDepthKnob,  &chMixKnob,
                   &chCrossoverKnob, &outKnob,   &mixKnob,        &monoMakerKnob,
-                  &mojoLoKnob,   &mojoHiKnob,   &sagKnob,        &thicknessKnob}) {
+                  &mojoLoKnob,   &mojoHiKnob,   &sagKnob,        &thicknessKnob, &irMixKnob}) {
     content.addAndMakeVisible(*k);
 
     // Init Logic (Inline) + POPUP ENABLED
@@ -182,6 +184,19 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
     content.addAndMakeVisible(*t);
   }
 
+  using Power = std::pair<juce::ToggleButton *, const char *>;
+  for (const auto &power : {Power{&ampOnToggle, "Amp"}, {&compOn, "Compressor"},
+                           {&octOn, "Octaver"}, {&envOn, "Envelope"},
+                           {&phaserOn, "Phaser"}, {&chorusOn, "Chorus"},
+                           {&masterOn, "Master"}}) {
+    power.first->setName(juce::String(power.second) + " ON / OFF");
+    power.first->setTitle(power.second);
+    power.first->setTooltip(juce::String(power.second) + " ON / OFF");
+  }
+  ampAutoGainToggle.setButtonText("AUTO");
+  compAutoMakeupToggle.setButtonText("AUTO");
+  fxParallelToggle.setButtonText("PAR");
+
   // Punch button (separate on purpose: it's a real button, not a tiny lamp)
   punchButton.setClickingTogglesState(true);
   punchButton.setName("punchButton");
@@ -201,7 +216,7 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
           &oct2Knob,      &octMixKnob,  &envAtkKnob,     &envDecKnob,
           &envRangeKnob,  &phRateKnob,  &phColKnob,      &phMixKnob,
           &chRateKnob,    &chDepthKnob, &chMixKnob,      &chCrossoverKnob,
-          &outKnob,       &monoMakerKnob, &irMixKnob,    &mojoLoKnob,
+          &outKnob,       &mixKnob, &monoMakerKnob, &irMixKnob,    &mojoLoKnob,
           &mojoHiKnob,    &sagKnob,     &thicknessKnob}) {
       k->setPopupDisplayEnabled(show, show, this);
     }
@@ -263,32 +278,32 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
         + juce::String(processor.getProcessingLatencyMs(), 2) + " ms");
   skinButton.setName("tooltipToggle"); // Same sleek black style
   skinButton.onClick = [this, skinNames] {
-      juce::PopupMenu m;
-      auto* p = processor.apvts.getParameter("skin");
-      int current = (int)processor.apvts.getRawParameterValue("skin")->load();
-      
-      for (int i = 0; i < skinNames.size(); ++i) {
-          m.addItem(i + 1, skinNames[i], true, i == current);
-      }
-      
-      m.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&skinButton),
-          [this, skinNames, p](int result) {
-              if (result == 0) return;
-              int idx = result - 1;
-              p->beginChangeGesture();
-              p->setValueNotifyingHost(p->getNormalisableRange().convertTo0to1((float)idx));
-              p->endChangeGesture();
-              
-              skinButton.setButtonText("Skin: " + skinNames[idx]);
-              ensureCachedTextures(idx);
-              currentPalette = Skins::getPalette(idx);
-              lookAndFeel.setColors(currentPalette.accent, currentPalette.secondaryAccent,
-                                    currentPalette.knob, currentPalette.knobIndicator);
-              elch.setColors(currentPalette.elchEye, currentPalette.elchGlow);
-              updateStaticBackground();
-              updateGlowCaches();
-              repaint();
-          });
+    juce::PopupMenu menu;
+    menu.addSectionHeader("Music styles - visual only");
+    const int genre = processor.getGenreSkin();
+    for (int i = 0; i < Skins::genreCount; ++i)
+      menu.addItem(100 + i, Skins::genreName(i), true, genre == i);
+    juce::PopupMenu originals;
+    const int base = (int)processor.apvts.getRawParameterValue("skin")->load();
+    for (int i = 0; i < skinNames.size(); ++i)
+      originals.addItem(i + 1, skinNames[i], true, genre < 0 && base == i);
+    menu.addSubMenu("Original skins", originals);
+    juce::Component::SafePointer<FunkyMooseAudioProcessorEditor> safe(this);
+    menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&skinButton),
+      [safe](int result) {
+        if (safe == nullptr || result == 0) return;
+        if (result >= 100 && result < 100 + Skins::genreCount) {
+          safe->processor.setGenreSkin(result - 100);
+        } else if (result >= 1 && result <= 12) {
+          safe->processor.setGenreSkin(-1);
+          auto *parameter = safe->processor.apvts.getParameter("skin");
+          parameter->beginChangeGesture();
+          parameter->setValueNotifyingHost(parameter->getNormalisableRange()
+                                            .convertTo0to1((float)(result - 1)));
+          parameter->endChangeGesture();
+        }
+        safe->refreshSkin();
+      });
   };
 
   tunerOverlay->prepare(processor.getSampleRate());
@@ -313,7 +328,7 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
 
   if (processor.wrapperType != juce::AudioProcessor::wrapperType_Standalone) {
     monoInputButton.setEnabled(false);
-    monoInputButton.setAlpha(0.45f);
+    monoInputButton.setAlpha(0.76f);
     monoInputButton.setTooltip(
         "MONO (Standalone Only): Mirrors Input 1 to L/R to avoid noise.");
   } else {
@@ -328,7 +343,7 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
 
   if (processor.wrapperType != juce::AudioProcessor::wrapperType_Standalone) {
     monoInputButton.setEnabled(false);
-    monoInputButton.setAlpha(0.4f);
+    monoInputButton.setAlpha(0.76f);
   }
 
   // PRESETS Header (Must be Added to Content!)
@@ -556,63 +571,78 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
   irMixAtt = std::make_unique<SA>(ts, "irMix", irMixKnob);
   monoInputAtt = std::make_unique<BA>(ts, "forceMonoInput", monoInputButton);
 
-  // Force 3 decimal places for popups (overriding attachment defaults)
-  for (auto *k : {&gainKnob,     &bassKnob,      &midKnob,        &trebleKnob,
-                  &volumeKnob,   &compInKnob,    &compThreshKnob, &compMakeKnob,
-                  &compAtkKnob,  &compRelKnob,   &compMixKnob,    &oct1Knob,
-                  &oct2Knob,     &octMixKnob,    &envAtkKnob,     &envDecKnob,
-                  &envRangeKnob, &phRateKnob,    &phColKnob,      &phMixKnob,
-                  &chRateKnob,   &chDepthKnob,   &chMixKnob,
-                  &chCrossoverKnob, &outKnob,    &mixKnob,        &monoMakerKnob,
-                  &irMixKnob,    &mojoLoKnob,    &mojoHiKnob,     &sagKnob,
-                  &thicknessKnob}) {
-    k->textFromValueFunction = [](double value) {
-      return juce::String(value, 1);
+  // Only presentation changes: parameter ranges and host automation stay intact.
+  auto display = [](juce::Slider &knob, const juce::String &title,
+                    const juce::String &unit, double scale = 1.0) {
+    knob.setTitle(title);
+    knob.textFromValueFunction = [unit, scale](double value) {
+      return juce::String(value * scale, unit == "Hz" || unit == "%" ? 0 : 1)
+             + " " + unit;
     };
-  }
-  chCrossoverKnob.textFromValueFunction = [](double value) {
-    return juce::String((int)std::round(value)) + " Hz";
+    knob.valueFromTextFunction = [scale](const juce::String &text) {
+      return text.getDoubleValue() / scale;
+    };
   };
+  // Keep the popup outside the scaled canvas; it remains a 17px value badge.
+  auto badge = [&](juce::Slider &knob, const char *title, const char *unit,
+                   double scale = 1.0) {
+    display(knob, title, unit, scale);
+    knob.setPopupDisplayEnabled(true, true, this);
+  };
+  badge(gainKnob, "Amp Gain", "dB");
+  badge(bassKnob, "Bass", "dB");
+  badge(midKnob, "Mid", "dB");
+  badge(trebleKnob, "Treble", "dB");
+  badge(volumeKnob, "Amp Volume", "dB");
+  badge(compInKnob, "Comp Input", "dB");
+  badge(compThreshKnob, "Threshold", "dB");
+  badge(compMakeKnob, "Makeup", "dB");
+  badge(outKnob, "Master Output", "dB");
+  badge(compAtkKnob, "Comp Attack", "ms");
+  badge(compRelKnob, "Comp Release", "ms");
+  badge(chCrossoverKnob, "Chorus Crossover", "Hz");
+  badge(monoMakerKnob, "Mono Frequency", "Hz");
+  badge(mojoLoKnob, "Mojo Low", "Hz");
+  badge(mojoHiKnob, "Mojo High", "Hz");
+  for (auto *knob : {&compMixKnob, &oct1Knob, &oct2Knob, &octMixKnob,
+                     &envRangeKnob, &phMixKnob, &chMixKnob, &mixKnob,
+                     &irMixKnob, &sagKnob, &thicknessKnob})
+    badge(*knob, "Amount", "%");
+  // These controls are normalized amounts, not literal seconds or hertz.
+  for (auto *knob : {&envAtkKnob, &envDecKnob, &phRateKnob, &phColKnob,
+                     &chRateKnob, &chDepthKnob})
+    badge(*knob, "Modulation", "%", 100.0);
 
   updateStaticBackground();
   updateGlowCaches();
 
   startTimerHz(30);
-  processor.apvts.addParameterListener("skin", this);
+  refreshSkin();
 }
 
 FunkyMooseAudioProcessorEditor::~FunkyMooseAudioProcessorEditor() {
-  processor.apvts.removeParameterListener("skin", this);
   stopTimer();
   setLookAndFeel(nullptr);
 }
-void FunkyMooseAudioProcessorEditor::parameterChanged(const juce::String &parameterID, float newValue) {
-    if (parameterID == "skin") {
-        // Use callAsync because this is called from the audio thread
-        juce::MessageManager::callAsync([this] {
-            auto* p = processor.apvts.getParameter("skin");
-            int idx = (int)processor.apvts.getRawParameterValue("skin")->load();
-            auto skinNames = p->getAllValueStrings();
-            
-            if (idx >= 0 && idx < skinNames.size()) {
-                skinButton.setButtonText("Skin: " + skinNames[idx]);
-                ensureCachedTextures(idx);
-                currentPalette = Skins::getPalette(idx);
-              lookAndFeel.setColors(currentPalette.accent, currentPalette.secondaryAccent,
-                                    currentPalette.knob, currentPalette.knobIndicator);
-              elch.setColors(currentPalette.elchEye, currentPalette.elchGlow);
-                
-                // Update LookAndFeel as well
-                lookAndFeel.setColors(currentPalette.accent, currentPalette.secondaryAccent,
-                                      currentPalette.knob, currentPalette.knobIndicator);
-                elch.setColors(currentPalette.elchEye, currentPalette.elchGlow);
-                
-                updateStaticBackground();
-                updateGlowCaches();
-                repaint();
-            }
-        });
-    }
+void FunkyMooseAudioProcessorEditor::refreshSkin() {
+  const int base = juce::jlimit(0, 11,
+      (int)processor.apvts.getRawParameterValue("skin")->load());
+  const int genre = processor.getGenreSkin();
+  if (base == displayedBaseSkin && genre == displayedGenreSkin) return;
+  displayedBaseSkin = base;
+  displayedGenreSkin = genre;
+  ensureCachedTextures(genre >= 0 ? 0 : base);
+  currentPalette = genre >= 0 ? Skins::getGenrePalette(genre) : Skins::getPalette(base);
+  lookAndFeel.setColors(currentPalette.accent, currentPalette.secondaryAccent,
+                       currentPalette.knob, currentPalette.knobIndicator);
+  elch.setColors(currentPalette.elchEye, currentPalette.elchGlow);
+  elch.setBackgroundColor(currentPalette.accent.darker().withAlpha(0.2f));
+  auto names = processor.apvts.getParameter("skin")->getAllValueStrings();
+  skinButton.setButtonText(genre >= 0 ? Skins::genreName(genre) : "Skin: " + names[base]);
+  skinButton.setTooltip("Visual theme only; does not change your sound");
+  updateStaticBackground();
+  updateGlowCaches();
+  content.repaint();
 }
 
 struct FunkyMooseAudioProcessorEditor::LayoutRects {
@@ -819,7 +849,7 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
   const juce::Colour kCyan = currentPalette.accent;
   const juce::Colour kAmber = currentPalette.secondaryAccent;
   const juce::Colour kText = currentPalette.labelText;
-  const juce::Colour kMuted = currentPalette.labelText.withAlpha(0.60f);
+  const juce::Colour kMuted = currentPalette.labelText.withAlpha(0.88f);
 
   // 1. Anodized brushed aluminum chassis background
   auto full = juce::Rectangle<float>(0.0f, 0.0f, (float)designW, (float)designH);
@@ -885,15 +915,15 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
       g.setColour(dotCol);
       g.fillEllipse(dotX - 4.0f, dotY - 4.0f, 8.0f, 8.0f);
 
-      g.setFont(juce::FontOptions(14.0f, juce::Font::bold));
+      g.setFont(juce::FontOptions(22.0f, juce::Font::bold));
       g.setColour(kText.withAlpha(0.92f));
       g.drawText(title,
-                 juce::Rectangle<float>(r.getX() + 32.0f, titleY, 260.0f, 22.0f),
+                 juce::Rectangle<float>(r.getX() + 32.0f, titleY - 1.0f, 260.0f, 30.0f),
                  juce::Justification::centredLeft, false);
 
       g.setColour(juce::Colours::white.withAlpha(0.05f));
-      g.drawLine(r.getX() + 14.0f, r.getY() + 38.0f,
-                 r.getRight() - 14.0f, r.getY() + 38.0f, 1.0f);
+      g.drawLine(r.getX() + 14.0f, r.getY() + 50.0f,
+                 r.getRight() - 14.0f, r.getY() + 50.0f, 1.0f);
     }
   };
 
@@ -933,17 +963,19 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
 
     // Brand Wordmark right next to compact Elch badge
     const float bx = L.elchArea.getRight() + 16.0f;
-    g.setFont(juce::FontOptions(28.0f, juce::Font::bold));
+    g.setFont(juce::FontOptions(34.0f, juce::Font::bold));
     g.setColour(kCyan);
-    g.drawText("FUNKY", juce::Rectangle<float>(bx, L.topBar.getY() + 14.0f, 108.0f, 30.0f),
+    g.drawText("FUNKY", juce::Rectangle<float>(bx, L.topBar.getY() + 14.0f, 128.0f, 36.0f),
                juce::Justification::centredLeft, false);
     g.setColour(kText);
-    g.drawText("MOOSE", juce::Rectangle<float>(bx + 102.0f, L.topBar.getY() + 14.0f, 125.0f, 30.0f),
+    g.drawText("MOOSE", juce::Rectangle<float>(bx + 126.0f, L.topBar.getY() + 14.0f, 150.0f, 36.0f),
                juce::Justification::centredLeft, false);
-    g.setFont(juce::FontOptions(12.0f, juce::Font::bold));
+    g.setFont(juce::FontOptions(20.0f, juce::Font::bold));
     g.setColour(kMuted);
-    g.drawText("BASS STRATEGY  |  v1.41.1",
-               juce::Rectangle<float>(bx + 1.0f, L.topBar.getY() + 44.0f, 230.0f, 16.0f),
+    g.drawText(juce::String(processor.getGenreSkin() >= 0
+                   ? Skins::genreName(processor.getGenreSkin()) : "BASS STRATEGY")
+                   + "  |  v" + JucePlugin_VersionString,
+               juce::Rectangle<float>(bx + 1.0f, L.topBar.getY() + 48.0f, 300.0f, 24.0f),
                juce::Justification::centredLeft, false);
   }
 
@@ -978,16 +1010,16 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
   }
 
   // 5. Crisp Under-Knob & Under-Switch Labels
-  auto drawUnder = [&](juce::Component &comp, const juce::String &txt, float dy = 3.0f, float w = 110.0f) {
+  auto drawUnder = [&](juce::Component &comp, const juce::String &txt, float dy = 3.0f, float w = 130.0f) {
     if (!comp.isVisible())
       return;
     auto b = comp.getBounds().toFloat();
-    g.setFont(juce::FontOptions(11.5f, juce::Font::bold));
+    g.setFont(juce::FontOptions(21.0f, juce::Font::bold));
     g.setColour(juce::Colours::black.withAlpha(0.65f));
-    g.drawText(txt, juce::Rectangle<float>(b.getCentreX() - w * 0.5f, b.getBottom() + dy + 1.0f, w, 16.0f),
+    g.drawText(txt, juce::Rectangle<float>(b.getCentreX() - w * 0.5f, b.getBottom() + dy + 1.0f, w, 28.0f),
                juce::Justification::centred, false);
     g.setColour(kMuted);
-    g.drawText(txt, juce::Rectangle<float>(b.getCentreX() - w * 0.5f, b.getBottom() + dy, w, 16.0f),
+    g.drawText(txt, juce::Rectangle<float>(b.getCentreX() - w * 0.5f, b.getBottom() + dy, w, 28.0f),
                juce::Justification::centred, false);
   };
 
@@ -1033,8 +1065,8 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
 
   // Bottom Master Bar labels
   drawUnder(thicknessKnob, "THICK", 4.0f, 80.0f);
-  drawUnder(monoMakerKnob, "MONO <", 4.0f, 80.0f);
-  drawUnder(mixKnob, "DRY/WET", 4.0f, 84.0f);
+  drawUnder(monoMakerKnob, "MONO", 4.0f, 72.0f);
+  drawUnder(mixKnob, "DRY/WET", 4.0f, 110.0f);
   drawUnder(outKnob, "MASTER", 4.0f, 110.0f);
   drawUnder(mojoLoKnob, "MOJO LO", 4.0f, 84.0f);
   drawUnder(mojoHiKnob, "MOJO HI", 4.0f, 84.0f);
@@ -1042,12 +1074,12 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
   // Meter labels OUTSIDE the LED bars (ZERO overlap!)
   auto drawMeterCaption = [&](juce::Component &m, const juce::String &title) {
     auto b = m.getBounds().toFloat();
-    g.setFont(juce::FontOptions(12.0f, juce::Font::bold));
+    g.setFont(juce::FontOptions(20.0f, juce::Font::bold));
     g.setColour(kMuted);
-    g.drawText(title, juce::Rectangle<float>(b.getX(), b.getY() - 20.0f, 100.0f, 16.0f),
+    g.drawText(title, juce::Rectangle<float>(b.getX(), b.getY() - 28.0f, 100.0f, 26.0f),
                juce::Justification::centredLeft, false);
     const char *ticks[5] = {"-60", "-45", "-30", "-15", "0"};
-    g.setFont(juce::FontOptions(10.5f, juce::Font::plain));
+    g.setFont(juce::FontOptions(18.0f, juce::Font::plain));
     for (int i = 0; i < 5; ++i) {
       float fx = b.getX() + b.getWidth() * ((float)i / 4.0f);
       auto just = (i == 0) ? juce::Justification::centredLeft
@@ -1060,17 +1092,7 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
   drawMeterCaption(inVu, "INPUT");
   drawMeterCaption(outVu, "OUTPUT");
 
-  // Tiny inline labels for header/power pills
-  auto drawTinyHeaderTag = [&](juce::Component &c, const juce::String &txt) {
-    auto b = c.getBounds().toFloat();
-    g.setFont(juce::FontOptions(10.0f, juce::Font::bold));
-    g.setColour(kMuted);
-    g.drawText(txt, juce::Rectangle<float>(b.getX() - 48.0f, b.getY(), 46.0f, b.getHeight()),
-               juce::Justification::centredRight, false);
-  };
-  drawTinyHeaderTag(ampAutoGainToggle, "AUTO");
-  drawTinyHeaderTag(compAutoMakeupToggle, "AUTO");
-  drawTinyHeaderTag(fxParallelToggle, "PAR");
+
 }
 
 void FunkyMooseAudioProcessorEditor::updateGlowCaches() {
@@ -1153,7 +1175,7 @@ void FunkyMooseAudioProcessorEditor::paintContent(juce::Graphics &g) {
     const float cy = L.chainBar.getCentreY();
     float cx = L.chainBar.getX() + padX;
 
-    g.setFont(juce::FontOptions(12.0f, juce::Font::bold));
+    g.setFont(juce::FontOptions(20.0f, juce::Font::bold));
     for (int i = 0; i < count; ++i) {
       const auto &n = nodes[i];
       const juce::Rectangle<float> chip(cx, cy - chipH * 0.5f, chipW, chipH);
@@ -1367,28 +1389,31 @@ FunkyMooseAudioProcessorEditor::getLayout() const {
 void FunkyMooseAudioProcessorEditor::layoutContent() {
   const auto L = getLayout();
 
-  // --- 1. Compact Header Controls (Right-Aligned, Clean & Even) ---
-  const float h = 34.0f;
-  const float y = L.topBar.getCentreY() - h * 0.5f;
+  // Primary performance controls above a quieter row of utilities.
   float rx = L.topBar.getRight() - 16.0f;
-
-  auto placeRight = [&](juce::Component &c, float w, float gap = 8.0f) {
+  auto placeRight = [&](juce::Component &c, float w, float y, float h) {
     rx -= w;
     c.setBounds((int)rx, (int)y, (int)w, (int)h);
-    rx -= gap;
+    rx -= 10.0f;
   };
-
-  placeRight(openFolderButton, 62.0f);
-  placeRight(savePresetButton, 66.0f);
-  placeRight(presetSelector, 250.0f, 14.0f);
-  placeRight(statsHUD, 128.0f, 10.0f);
-  placeRight(toggleTooltips, 88.0f, 8.0f);
-  placeRight(monoInputButton, 88.0f, 8.0f);
-  placeRight(midiLearnBtn, 108.0f, 6.0f);
-  placeRight(midiIndicator, 28.0f, 12.0f);
-  placeRight(tunerToggle, 114.0f, 10.0f);
-  placeRight(skinButton, 165.0f, 8.0f);
-  placeRight(processingModeButton, 185.0f, 8.0f);
+  const float primaryY = L.topBar.getY() + 4.0f;
+  placeRight(savePresetButton, 92.0f, primaryY, 36.0f);
+  placeRight(presetSelector, 460.0f, primaryY, 36.0f);
+  placeRight(processingModeButton, 240.0f, primaryY, 36.0f);
+  rx = L.topBar.getRight() - 16.0f;
+  const float utilityY = L.topBar.getY() + 44.0f;
+  auto utility = [&](juce::Component &c, float w) {
+    c.getProperties().set("secondaryControl", true);
+    placeRight(c, w, utilityY, 28.0f);
+  };
+  utility(openFolderButton, 84.0f);
+  utility(statsHUD, 138.0f);
+  utility(toggleTooltips, 96.0f);
+  utility(monoInputButton, 96.0f);
+  utility(midiLearnBtn, 128.0f);
+  utility(midiIndicator, 24.0f);
+  utility(tunerToggle, 116.0f);
+  utility(skinButton, 184.0f);
 
   elch.setBounds(L.elchArea.toNearestInt());
   elch.toFront(false);
@@ -1406,7 +1431,7 @@ void FunkyMooseAudioProcessorEditor::layoutContent() {
 
   // --- 4. Module Power Toggles ---
   auto placePower = [&](juce::ToggleButton &t, juce::Rectangle<float> box) {
-    t.setBounds((int)(box.getRight() - 62.0f), (int)(box.getY() + 6.0f), 50, 28);
+    t.setBounds((int)(box.getRight() - 96.0f), (int)(box.getY() + 6.0f), 84, 40);
   };
   placePower(ampOnToggle, L.amp);
   placePower(compOn, L.comp);
@@ -1416,9 +1441,9 @@ void FunkyMooseAudioProcessorEditor::layoutContent() {
   placePower(chorusOn, L.fxSlots[3]);
   placePower(masterOn, L.master);
 
-  ampAutoGainToggle.setBounds((int)(L.amp.getRight() - 134.0f), (int)(L.amp.getY() + 6.0f), 64, 28);
-  compAutoMakeupToggle.setBounds((int)(L.comp.getRight() - 134.0f), (int)(L.comp.getY() + 6.0f), 64, 28);
-  fxParallelToggle.setBounds((int)(L.fxSlots[3].getRight() - 134.0f), (int)(L.fxSlots[3].getY() + 6.0f), 64, 28);
+  ampAutoGainToggle.setBounds((int)(L.amp.getRight() - 184.0f), (int)(L.amp.getY() + 6.0f), 80, 40);
+  compAutoMakeupToggle.setBounds((int)(L.comp.getRight() - 184.0f), (int)(L.comp.getY() + 6.0f), 80, 40);
+  fxParallelToggle.setBounds((int)(L.fxSlots[3].getRight() - 184.0f), (int)(L.fxSlots[3].getY() + 6.0f), 80, 40);
   autoGainToggle.setVisible(false);
 
   // CAB controls inside right panel
@@ -1454,10 +1479,10 @@ void FunkyMooseAudioProcessorEditor::layoutAmp(const juce::Rectangle<float> &r) 
   }
 
   // Bottom switch row inside AMP
-  const float swY = r.getBottom() - 62.0f;
+  const float swY = r.getBottom() - 76.0f;
   sagKnob.setBounds((int)(r.getX() + 42.0f), (int)(swY - 12.0f), 54, 54);
-  const float swW = 68.0f;
-  const float swH = 28.0f;
+  const float swW = 88.0f;
+  const float swH = 40.0f;
   const float startX = r.getCentreX() - (swW * 4.0f + 56.0f * 3.0f) * 0.5f + 24.0f;
   lowCutToggle.setBounds((int)startX, (int)swY, (int)swW, (int)swH);
   tubeToggle.setBounds((int)(startX + (swW + 56.0f) * 1.0f), (int)swY, (int)swW, (int)swH);
@@ -1540,13 +1565,13 @@ void FunkyMooseAudioProcessorEditor::layoutMaster(const juce::Rectangle<float> &
   // Clean flanking knobs between the two horizontal meters
   const float s = 62.0f;
   const float sy = cy - s * 0.5f;
-  mixKnob.setBounds((int)(cx - 154.0f), (int)sy, (int)s, (int)s);
+  mixKnob.setBounds((int)(cx - 146.0f), (int)sy, (int)s, (int)s);
   monoMakerKnob.setBounds((int)(cx - 244.0f), (int)sy, (int)s, (int)s);
-  monoMakerToggle.setBounds((int)(cx - 282.0f), (int)(cy - 12.0f), 32, 24);
-  thicknessKnob.setBounds((int)(cx - 356.0f), (int)sy, (int)s, (int)s);
+  monoMakerToggle.setBounds((int)(cx - 294.0f), (int)(cy - 12.0f), 44, 40);
+  thicknessKnob.setBounds((int)(cx - 366.0f), (int)sy, (int)s, (int)s);
 
-  mojoLoKnob.setBounds((int)(cx + 96.0f), (int)sy, (int)s, (int)s);
-  mojoHiKnob.setBounds((int)(cx + 186.0f), (int)sy, (int)s, (int)s);
+  mojoLoKnob.setBounds((int)(cx + 114.0f), (int)sy, (int)s, (int)s);
+  mojoHiKnob.setBounds((int)(cx + 238.0f), (int)sy, (int)s, (int)s);
 }
 
 void FunkyMooseAudioProcessorEditor::layoutElchArea(const juce::Rectangle<float> &r) {
@@ -1629,14 +1654,7 @@ void FunkyMooseAudioProcessorEditor::timerCallback() {
   else
     smartGateVisual *= 0.85f;
 
-  // Check for Skin Change
-  if (auto *raw = processor.apvts.getRawParameterValue("skin")) {
-    int idx = (int)std::round(raw->load());
-    if (idx != cachedSkinIndex) {
-      updateStaticBackground();
-      content.repaint();
-    }
-  }
+  refreshSkin();
 
   // Sync Cab Button Text
   if (auto *raw = processor.apvts.getRawParameterValue("cabType")) {
@@ -1657,7 +1675,7 @@ void FunkyMooseAudioProcessorEditor::timerCallback() {
   {
     auto setAlphaForModule = [](bool isOn,
                                 const std::vector<juce::Component *> &comps) {
-      const float targetAlpha = isOn ? 1.0f : 0.40f;
+      const float targetAlpha = isOn ? 1.0f : 0.76f;
       for (auto *c : comps) {
         if (std::abs(c->getAlpha() - targetAlpha) > 0.01f)
           c->setAlpha(targetAlpha);

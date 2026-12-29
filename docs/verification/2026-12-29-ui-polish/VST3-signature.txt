@@ -1,0 +1,2 @@
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: valid on disk
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: satisfies its Designated Requirement

@@ -1,0 +1,18 @@
+{
+  "path": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-builds/FunkyMooseAmp-1.41.1-ui-polish-macOS-universal.zip",
+  "bytes": 61731877,
+  "sha256": "9fd93b5836df42c950bf83f32f2db927e085780be674fc9fd4b569a38e01be69",
+  "version": "1.41.1 development UI polish",
+  "source_sha256": {
+    "Source/PluginEditor.cpp": "683b58f491170edc91571ff5663febf8c5f276bb8badd1078caae4f8efed8bde",
+    "Source/PluginEditor.h": "f0dc35e6dfda083ec5df21967758e1091ee010efa4d2eb1f80a685152d7feb8d",
+    "Source/ui/FunkyMooseLookAndFeel.cpp": "6ccc1c969c89692f1eafd129c0508d2016fe13f6d61c4cb7dac0e911fa994817",
+    "Source/ui/FunkyMooseLookAndFeel.h": "f52c6f5fa22438b8413fc69c5cbefedf3d026641c72fa0b056d3441a46c03613",
+    "Source/Skins.h": "4ed5eb80c7982e27280e5a7653c6499aadf9d8ff750ea82116e122ac3eeba092",
+    "Source/PluginProcessor.cpp": "77c5feec3f5b523811ad856e63f2b3317fc3e4c6d2c832d9ee547585c54473de",
+    "Source/PluginProcessor.h": "0a711362221e3a9536c86849dbb01e9ff0e24647e6c2ed5359ee987b30fceacf"
+  },
+  "ad_hoc": true,
+  "notarized": false,
+  "installed": false
+}

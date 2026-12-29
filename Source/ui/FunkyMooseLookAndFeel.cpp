@@ -7,6 +7,7 @@ const juce::Colour kWellDark(0xff0b0e13);
 } // namespace
 
 FunkyMooseLookAndFeel::FunkyMooseLookAndFeel() {
+  setColour(juce::TooltipWindow::textColourId, juce::Colour(0xffeef1f6));
   setColour(juce::PopupMenu::backgroundColourId, juce::Colour(0xff141820));
   setColour(juce::PopupMenu::textColourId, juce::Colour(0xffeef1f6));
   setColour(juce::PopupMenu::headerTextColourId, juce::Colour(0xff8b95a8));
@@ -74,7 +75,7 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
   }
 
   // 2. Sunken 270-degree LED arc track
-  const float trackThick = isMaster ? 4.4f : 3.4f;
+  const float trackThick = isMaster ? 3.1f : 2.3f;
   {
     juce::Path trackPath;
     trackPath.addCentredArc(cx, cy, arcR, arcR, 0.0f, startAngle, endAngle,
@@ -92,14 +93,14 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
     activePath.addCentredArc(cx, cy, arcR, arcR, 0.0f, startAngle, angle, true);
 
     // Outer ambient bloom
-    g.setColour(ledCol.withAlpha(0.18f));
+    g.setColour(ledCol.withAlpha(0.07f));
     g.strokePath(activePath,
-                 juce::PathStrokeType(trackThick + 6.5f,
+                 juce::PathStrokeType(trackThick + 3.5f,
                                       juce::PathStrokeType::curved,
                                       juce::PathStrokeType::rounded));
-    g.setColour(ledCol.withAlpha(0.32f));
+    g.setColour(ledCol.withAlpha(0.16f));
     g.strokePath(activePath,
-                 juce::PathStrokeType(trackThick + 3.0f,
+                 juce::PathStrokeType(trackThick + 1.6f,
                                       juce::PathStrokeType::curved,
                                       juce::PathStrokeType::rounded));
     // Crisp LED core
@@ -162,22 +163,22 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
     }
 
     // Specular top-left bevel highlight
-    juce::ColourGradient rimHigh(juce::Colours::white.withAlpha(0.36f),
+    juce::ColourGradient rimHigh(juce::Colours::white.withAlpha(0.26f),
                                  cx - bodyR * 0.7f, cy - bodyR * 0.7f,
                                  juce::Colours::transparentWhite, cx, cy, true);
     g.setGradientFill(rimHigh);
-    g.drawEllipse(bodyRect.reduced(0.6f), 1.6f);
+    g.drawEllipse(bodyRect.reduced(0.6f), 1.2f);
 
     // Bottom-right dark bevel
     juce::ColourGradient rimDark(juce::Colours::transparentBlack, cx, cy,
                                  juce::Colours::black.withAlpha(0.85f),
                                  cx + bodyR * 0.75f, cy + bodyR * 0.75f, true);
     g.setGradientFill(rimDark);
-    g.drawEllipse(bodyRect.reduced(0.6f), 1.6f);
+    g.drawEllipse(bodyRect.reduced(0.6f), 1.2f);
 
     // Subtle top-face specular dome
     const float domeR = bodyR * 0.55f;
-    juce::ColourGradient dome(juce::Colours::white.withAlpha(0.09f),
+    juce::ColourGradient dome(juce::Colours::white.withAlpha(0.06f),
                               cx - bodyR * 0.22f, cy - bodyR * 0.28f,
                               juce::Colours::transparentWhite,
                               cx + domeR, cy + domeR, true);
@@ -225,28 +226,11 @@ void FunkyMooseLookAndFeel::drawToggleButton(
   const bool down = button.isMouseButtonDown() || shouldDrawButtonAsDown;
 
   const auto buttonName = button.getName();
-  const bool isMainToggle = (buttonName == "mainToggle");
-  const bool isMono = (buttonName == "monoInput");
-  const bool isValues = (buttonName == "tooltipToggle");
-  const bool isTuner = (buttonName == "tunerToggle");
   const bool isAmber =
       (buttonName == "punchButton") || buttonName.containsIgnoreCase("auto");
 
-  float targetW = isMainToggle ? 46.0f : 62.0f;
-  float targetH = 26.0f;
-  if (isMono || isValues) {
-    targetW = 86.0f;
-    targetH = 30.0f;
-  } else if (isTuner) {
-    targetW = 112.0f;
-    targetH = 32.0f;
-  } else if (buttonName == "punchButton") {
-    targetW = 86.0f;
-    targetH = 28.0f;
-  }
-
-  auto r =
-      button.getLocalBounds().toFloat().withSizeKeepingCentre(targetW, targetH);
+  // Paint inside the actual hit target, including the compact header controls.
+  auto r = button.getLocalBounds().toFloat().reduced(2.0f);
   const float rad = 6.0f;
   const juce::Colour accentCol = isAmber ? secondaryAccentColor : accentColor;
 
@@ -260,7 +244,7 @@ void FunkyMooseLookAndFeel::drawToggleButton(
 
   // Active outer ambient glow
   if (on) {
-    g.setColour(accentCol.withAlpha(0.14f));
+    g.setColour(accentCol.withAlpha(0.06f));
     g.fillRoundedRectangle(r.expanded(3.0f), rad + 2.5f);
   }
 
@@ -284,56 +268,20 @@ void FunkyMooseLookAndFeel::drawToggleButton(
   g.drawLine(r.getX() + 5.0f, r.getY() + 1.0f, r.getRight() - 5.0f,
              r.getY() + 1.0f, 1.0f);
 
-  const juce::String text = button.getButtonText();
-  if (isMainToggle) {
-    // Sleek glowing jewel LED dot inside power toggle
-    const float ledR = 6.0f;
-    const auto ledRect =
-        juce::Rectangle<float>(ledR * 2.0f, ledR * 2.0f)
-            .withCentre(r.getCentre());
-
-    if (on) {
-      g.setColour(accentCol.withAlpha(0.28f));
-      g.fillEllipse(ledRect.expanded(4.0f));
-      juce::ColourGradient jewel(juce::Colours::white, ledRect.getX() + 3.0f,
-                                 ledRect.getY() + 3.0f, accentCol.darker(0.3f),
-                                 ledRect.getRight(), ledRect.getBottom(), true);
-      g.setGradientFill(jewel);
-    } else {
-      g.setColour(juce::Colour(0xff2b3240));
-    }
-    g.fillEllipse(ledRect);
-    g.setColour(juce::Colours::black.withAlpha(0.75f));
-    g.drawEllipse(ledRect, 1.0f);
-    return;
+  const bool secondary = (bool)button.getProperties()["secondaryControl"];
+  const juce::String text = button.getButtonText().isNotEmpty()
+                                ? button.getButtonText()
+                                : (on ? "ON" : "OFF");
+  g.setFont(juce::FontOptions(secondary ? 18.0f : 20.0f, juce::Font::bold));
+  g.setColour(on ? accentCol.brighter(0.45f) : juce::Colour(0xffc7cfdb));
+  // State is communicated by text as well as colour. Keyboard focus is visible.
+  g.drawFittedText(text, r.reduced(3.0f, 0.0f).toNearestInt(),
+                   juce::Justification::centred, 1, 0.9f);
+  if (button.hasKeyboardFocus(false)) {
+    g.setColour(juce::Colours::white.withAlpha(0.8f));
+    g.drawRoundedRectangle(r.reduced(2.5f), rad - 1.0f, 1.2f);
   }
 
-  // Jewel LED dot + label or centered text
-  if (text.isNotEmpty()) {
-    g.setFont(juce::FontOptions(13.0f, juce::Font::bold));
-    g.setColour(on ? accentCol.brighter(0.45f)
-                   : juce::Colour(0xffb4bccb).withAlpha(hover ? 1.0f : 0.85f));
-    g.drawFittedText(text, r.toNearestInt(), juce::Justification::centred, 1);
-  } else {
-    // Tiny pill LED (Low Cut / Tube / Slap / Gate / Parallel / Auto)
-    const float ledR = 5.0f;
-    const auto ledRect =
-        juce::Rectangle<float>(ledR * 2.0f, ledR * 2.0f)
-            .withCentre({r.getCentreX(), r.getCentreY()});
-    if (on) {
-      g.setColour(accentCol.withAlpha(0.30f));
-      g.fillEllipse(ledRect.expanded(4.0f));
-      juce::ColourGradient jewel(juce::Colours::white, ledRect.getX() + 2.5f,
-                                 ledRect.getY() + 2.5f, accentCol.darker(0.2f),
-                                 ledRect.getRight(), ledRect.getBottom(), true);
-      g.setGradientFill(jewel);
-    } else {
-      g.setColour(juce::Colour(0xff262c38));
-    }
-    g.fillEllipse(ledRect);
-    g.setColour(juce::Colours::black.withAlpha(0.7f));
-    g.drawEllipse(ledRect, 1.0f);
-  }
 }
 
 void FunkyMooseLookAndFeel::drawButtonBackground(
@@ -344,6 +292,7 @@ void FunkyMooseLookAndFeel::drawButtonBackground(
   auto area = button.getLocalBounds().toFloat().reduced(0.5f);
   const bool hover = shouldDrawButtonAsHighlighted;
   const bool down = shouldDrawButtonAsDown;
+  const bool secondary = (bool)button.getProperties()["secondaryControl"];
   const float rad = 6.0f;
 
   juce::ColourGradient grad(
@@ -356,7 +305,7 @@ void FunkyMooseLookAndFeel::drawButtonBackground(
   g.fillRoundedRectangle(area, rad);
 
   g.setColour(hover ? accentColor.withAlpha(0.65f) : juce::Colour(0xff333c4d));
-  g.drawRoundedRectangle(area, rad, 1.0f);
+  g.drawRoundedRectangle(area, rad, secondary && !hover ? 0.6f : 1.0f);
 
   g.setColour(juce::Colours::white.withAlpha(down ? 0.04f : 0.12f));
   g.drawLine(area.getX() + 5.0f, area.getY() + 1.0f, area.getRight() - 5.0f,
@@ -370,16 +319,16 @@ void FunkyMooseLookAndFeel::drawButtonText(
   const bool hover = shouldDrawButtonAsHighlighted;
   const bool down = shouldDrawButtonAsDown;
 
-  const float fontSize =
-      juce::jlimit(11.0f, 15.0f, area.getHeight() * 0.46f);
+  const bool secondary = (bool)button.getProperties()["secondaryControl"];
+  const float fontSize = secondary ? 18.0f : 22.0f;
   g.setFont(juce::FontOptions(fontSize, juce::Font::bold));
 
   g.setColour(juce::Colours::black.withAlpha(0.65f));
   g.drawFittedText(button.getButtonText(),
                    area.translated(0.0f, 1.0f).toNearestInt(),
                    juce::Justification::centred, 1, 0.85f);
-  g.setColour(juce::Colour(0xffeef1f6)
-                  .withAlpha(down ? 1.0f : (hover ? 0.98f : 0.90f)));
+  g.setColour(juce::Colour(secondary ? 0xffb7c1d0 : 0xffeef1f6)
+                  .withAlpha(down || hover ? 1.0f : 0.95f));
   g.drawFittedText(button.getButtonText(), area.toNearestInt(),
                    juce::Justification::centred, 1, 0.85f);
 }
@@ -391,8 +340,17 @@ void FunkyMooseLookAndFeel::drawBubble(juce::Graphics &g,
   juce::ignoreUnused(bubble, tip);
   g.setColour(juce::Colour(0xf011151d));
   g.fillRoundedRectangle(body, 6.0f);
-  g.setColour(accentColor.withAlpha(0.45f));
+  g.setColour(accentColor.withAlpha(0.75f));
   g.drawRoundedRectangle(body.reduced(0.5f), 6.0f, 1.1f);
+}
+
+juce::Font FunkyMooseLookAndFeel::getSliderPopupFont(juce::Slider &) {
+  // The popup is parented to the unscaled editor: readable at 50% UI size too.
+  return juce::Font(juce::FontOptions(17.0f, juce::Font::bold));
+}
+
+int FunkyMooseLookAndFeel::getSliderPopupPlacement(juce::Slider &) {
+  return juce::BubbleComponent::above | juce::BubbleComponent::below;
 }
 
 juce::Font FunkyMooseLookAndFeel::getPopupMenuFont() {

@@ -112,6 +112,12 @@ public:
             lastEditorHeight.load(std::memory_order_relaxed)};
   }
 
+  // UI session choice, deliberately outside the existing automatable skin enum.
+  int getGenreSkin() const noexcept { return genreSkin.load(std::memory_order_relaxed); }
+  void setGenreSkin(int index) noexcept {
+    genreSkin.store(juce::jlimit(-1, 5, index), std::memory_order_relaxed);
+  }
+
   void handleAkaiMpkMiniMapping(int ccNum, float ccVal);
   void handleAkaiMpkMiniToggles(const juce::MidiMessage &msg, int noteNum);
 
@@ -263,6 +269,7 @@ private:
 
   std::atomic<int> lastEditorWidth{defaultEditorWidth};
   std::atomic<int> lastEditorHeight{defaultEditorHeight};
+  std::atomic<int> genreSkin{-1};
 
   void processBlockInternal(juce::AudioBuffer<float>&, juce::MidiBuffer&, bool hostBypassed);
   LatencyMix diMix, bypassMix;

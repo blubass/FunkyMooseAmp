@@ -192,4 +192,33 @@ static Palette getPalette(int index) {
             juce::Colour(0x552dd4f5)};
   }
 }
+inline constexpr int genreCount = 6;
+inline const char *genreName(int index) {
+  static constexpr const char *names[] = {"Funk / Soul", "Rock", "Metal",
+      "Jazz / Blues", "Dub / Reggae", "Electro / Synth"};
+  return index >= 0 && index < genreCount ? names[index] : "Classic";
+}
+
+inline Palette getGenrePalette(int index) {
+  auto p = getPalette(0);
+  // Same machined chassis, with coordinated cyan/teal and amber/champagne pairs.
+  static constexpr juce::uint32 panels[] = {0xff243036, 0xff322a26, 0xff151e29,
+      0xff302e2a, 0xff19312c, 0xff17243d};
+  static constexpr juce::uint32 plates[] = {0xff162329, 0xff201c1a, 0xff0c131d,
+      0xff211f1c, 0xff10221e, 0xff0c1428};
+  static constexpr juce::uint32 cyan[] = {0xff43dfd0, 0xff82c9da, 0xffa0d8eb,
+      0xff8fc7c1, 0xff60d9b8, 0xff36d8ff};
+  static constexpr juce::uint32 amber[] = {0xffffbe45, 0xffed9b50, 0xffc7a375,
+      0xffdcc398, 0xffe6bc50, 0xffffb13b};
+  index = juce::jlimit(0, genreCount - 1, index);
+  p.panel = juce::Colour(panels[index]);
+  p.plate = juce::Colour(plates[index]);
+  p.background = p.plate.darker(0.35f);
+  p.accent = juce::Colour(cyan[index]);
+  p.secondaryAccent = juce::Colour(amber[index]);
+  p.knobIndicator = p.accent;
+  p.elchEye = p.accent;
+  p.elchGlow = p.accent.withAlpha(0.3f);
+  return p;
+}
 } // namespace Skins

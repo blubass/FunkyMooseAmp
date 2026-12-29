@@ -75,6 +75,8 @@ public:
   void drawBubble(juce::Graphics &g, juce::BubbleComponent &bubble,
                   const juce::Point<float> &tip,
                   const juce::Rectangle<float> &body) override;
+  juce::Font getSliderPopupFont(juce::Slider &) override;
+  int getSliderPopupPlacement(juce::Slider &) override;
 
 private:
   juce::Image metalOverlay, knobSpec, knobScratches;

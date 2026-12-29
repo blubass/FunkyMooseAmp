@@ -4,6 +4,41 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — 1.41.1 development — 2026-12-29 — UI polish and music-style skins
+
+- Implemented the five approved presentation changes: larger/brighter labels,
+  larger switches with explicit ON/OFF and keyboard focus, thinner LED arcs and
+  restrained glow, readable unit-aware value badges, and a two-row header with
+  preset/mode priority. Kept the machined-metal character and classic cyan/amber.
+  Inactive controls retain76% opacity; corrected Master-row label/hit-area spacing.
+- Added six visual genre themes: Funk/Soul, Rock, Metal, Jazz/Blues, Dub/Reggae,
+  Electro/Synth. The12 original skins and automatable skin indices remain intact.
+  Genre choice is a separate atomic UI session field, serialized with the session,
+  with original-skin fallback for old sessions. It does not change sound controls.
+- Skin changes use the existing message-thread timer and rebuild the static cache
+  only when the selection changes. Removed the raw-this async skin listener;
+  popup callbacks use a SafePointer. No DSP/parameter-layout/audio-callback change.
+- Reconciled full210-path trees and130 complete history/docs/evidence contents for
+  main890f2d3 and review branch8d417ce before editing; retained the unique review
+  entry by branching from it. Separate internal/other-machine logs unidentified,
+  UNVERIFIED. Work is on codex/ui-polish-1.41.1; main is unchanged.
+- JUCE8.0.10 universal macOS VST3/AU/Standalone build exit0. Current CTest6/6 passes,
+  including a new GUI/state test:32 unit-formatted controls, host power binding,
+  stable original skin choices, genre state/legacy restore, live genre refresh,
+  header non-overlap and inactive contrast.37 actual editor renders cover all18
+  themes at1024/1440 plus an open-editor theme switch. Selected renders inspected.
+- VST3 pluginval1.0.4 strict5 SUCCESS/exit0, GUI skipped; all three bundles pass
+  deep/strict signatures and arm64+x86_64 inspection. No installation performed.
+  GUI test initially failed24 image writes at its default output directory;
+  fixed the test destination with an explicit build directory and writability
+  check, then reran the actual failure case and full suite successfully.
+- Local development ZIP hash/CRC and copied bundle files independently verified.
+  Evidence and separate requirement/quality reviews: docs/UI_POLISH_2026-12-29.md
+  and docs/verification/2026-12-29-ui-polish/. GitHub CI results will follow.
+- Was hätte ich besser machen können? Establish a writable render destination
+  before running the GUI matrix, and inspect the minimum editor size early;
+  that exposed spacing errors a build-only check would miss.
+
 ## Design review — 1.41.1 — 2026-12-29
 
 - Reviewed the user's new hardware UI using screenshot_v141.png and current
