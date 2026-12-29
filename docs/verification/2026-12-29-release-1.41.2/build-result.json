@@ -1,0 +1,13 @@
+{
+  "args": [
+    "cmake",
+    "--build",
+    "/private/tmp/fm810-engine",
+    "--config",
+    "Release",
+    "--parallel",
+    "2"
+  ],
+  "exit_code": 0,
+  "seconds": 150.62856400001328
+}

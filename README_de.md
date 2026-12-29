@@ -1,98 +1,107 @@
 # Funky Moose Amp
 
-**Unveröffentlichter Entwicklungsstand:** Live meldet jetzt 18 Samples (0,375 ms bei 48 kHz) mit einem neuen monophonen, oversampleten Octaver. Studio behält den FFT-Octaver. Zwischen Durchgängen umschalten; echte DAW- und Hörtests stehen noch aus. [Details und Messgrenzen](docs/LIVE_MODE_2026-12-28.md).
-![Funky Moose Amp](Source/Assets/screenshot_v141.png)
+**Ein Bassamp für klare Grooves, kernigen Drive und bewegte Sounds.**
 
-*(Englische Version siehe [README.md](README.md))*
+[English](README.md) · [Download](https://github.com/blubass/FunkyMooseAmp/releases/latest) · [Beta-Leitfaden](BETA_TEST_GUIDE.md)
 
-Funky Moose Amp ist ein modernes, professionelles Bassverstärker-Plugin für Klarheit, Punch und Charakter. Entwickelt mit JUCE und optimiert für macOS (Intel & Apple Silicon), kombiniert es eine dynamische Solid-State-Vorstufe, intelligente Dynamikbearbeitung, kreative Modulationseffekte und eine interaktive visuelle Engine.
+Funky Moose Amp verbindet Verstärker, Kompressor, Cabinet-Sounds und Basseffekte
+in einem Plugin. Mische dein DI-Signal mit dem bearbeiteten Sound, ergänze Octaver
+oder Modulation und forme deinen Bass über eine übersichtliche Oberfläche.
 
-Kein generischer Amp-Simulator, sondern ein klangformendes Instrument für Funk, Groove und ausdrucksstarkes Bassspiel.
+![Funky Moose Amp — Oberfläche von v1.41.2](docs/verification/2026-12-29-release-1.41.2/classic-1440.png)
 
----
+*Funky Moose Amp v1.41.2: verfeinerter Hardware-Look und sechs Genre-Skins.*
 
-# Hauptfunktionen
+## Deinen Sound formen
 
-## 🎚 Input & Tuner
-- **Hochpräziser Tuner** – permanent sichtbar und extrem reaktionsschnell  
-- **Input Stage** – steuert, wie stark das Signal die Vorstufe ansteuert  
+- **Amp und Klangregelung:** Gain, Bass/Mid/Treble, Tube, Slap, Low Cut und Sag.
+- **Kompression:** Threshold, Attack, Release, Makeup, wählbare Ratios, Punch
+  und ein Dry/Wet-Regler für parallele Kompression.
+- **Basseffekte:** Monophoner Octaver mit tiefer und hoher Oktave,
+  anschlagdynamischer Envelope-Filter, Phaser und Chorus. Der Chorus-Crossover
+  lässt den unteren Frequenzbereich stabiler stehen.
+- **Cabinet und Ausgang:** 4x10- und 1x15-Sounds, eigene Impulsantworten,
+  Mischung aus DI und bearbeitetem Signal sowie Mono Maker.
+- **Für den Alltag:** Chromatischer Tuner, Ein-/Ausgangs- und Gain-Reduction-Meter,
+  Werkspresets, eigene Presets und MIDI Learn.
 
----
+## Live oder Studio
 
-## 🔥 Amp & Tone
-Eine eigens entwickelte Solid-State-Vorstufe mit optionaler Röhrencharakteristik.
+| Modus | Plugin-Latenz bei 48 kHz | Octaver |
+| --- | --- | --- |
+| Live | 18 Samples / 0,375 ms | Schnelles monophones Tracking |
+| Studio | 1.036 Samples / 21,58 ms | FFT-Verarbeitung |
 
-- **Gain** – von kristallklar bis kerniger Overdrive  
-- **Bass / Mid / Treble** – musikalisch abgestimmter Tone Stack  
-- **Master Volume** – Kontrolle über den Vorstufen-Output  
-- **Tube Mode** – asymmetrische harmonische Sättigung für Wärme und Biss  
-- **Slap Mode** – moderner Mid-Scoop mit angehobenen Bässen und Höhen  
-- **Low Cut** – Hochpass bei 40 Hz für straffes Low-End  
-- **Auto Gain Compensation** – hält die wahrgenommene Lautstärke beim Klangformen konstant  
+Das sind die internen Verzögerungen des Plugins. Interface, Host und Audiopuffer
+kommen beim Monitoring hinzu. Wähle den Modus zwischen den Durchgängen.
+Eine Auswahl während Wiedergabe oder Aufnahme wird erst nach Stop übernommen.
+[Messwerte und Grenzen](docs/LIVE_MODE_2026-12-28.md).
 
----
+## Ein Look für deine Musik
 
-## 🎛 Smart Compressor
-Transparente VCA-basierte Kompression speziell für Bass.
+Die Oberfläche behält den Metalllook mit Cyan und Bernstein.
+Größere Beschriftungen, klar erkennbare ON/OFF-Schalter und Werteanzeigen mit
+Einheiten verbessern die Bedienung auch in kleineren Fenstern.
 
-- **Drive, Threshold, Makeup**  
-- **Attack & Release**  
-- **Wählbare Ratios** – 4:1, 8:1, 12:1, 20:1  
-- **Punch Mode** – betont Transienten und stabilisiert das Low-End  
-- **Auto Makeup** – intelligente Pegelkompensation  
-- **Dry/Wet Blend** – parallele Kompression ohne Phasenprobleme  
-- **Gain-Reduction-Meter** – visuelles Echtzeit-Feedback  
+Zu den zwölf bisherigen Skins kommen sechs neue visuelle Varianten:
 
----
+| Skin | Farbstimmung |
+| --- | --- |
+| Funk / Soul | Türkis und Honig-Bernstein |
+| Rock | Kupfer und kühles Stahlblau |
+| Metal | Dunkles Gunmetal und helles Cyan |
+| Jazz / Blues | Warmes Anthrazit und Champagner |
+| Dub / Reggae | Dunkelgrünes Metall, Mint und Gold |
+| Electro / Synth | Tiefes Marineblau und kräftiges Cyan |
 
-## 🎶 Modulation & Effekte (ModFX)
-Hochwertige Effekte, seriell oder teilweise parallel nutzbar.
+Wähle einen Genre-Skin im Skin-Menü oder öffne **Original skins** für die bisherigen
+Varianten. Die Auswahl verändert die Optik und wird mit der Session gespeichert;
+Klangparameter bleiben davon unberührt.
+[Galerie und UI-Prüfung](docs/UI_POLISH_2026-12-29.md).
 
-- **Octaver** – Mischung aus -1 und +1 Oktave  
-- **Envelope Filter** – anschlagdynamischer Auto-Wah  
-- **Phaser** – klassischer 4-Stufen-Modulationssound  
-- **Chorus** – analog inspirierte Stereo-Breite  
-- **Parallel Mode** – erhält den Punch im Low-End und mischt Bewegung hinzu  
+## Downloads und Formate
 
----
+Die [aktuell veröffentlichte Version](https://github.com/blubass/FunkyMooseAmp/releases/latest)
+ist **v1.41.2**. Lade das passende Paket für dein System:
 
-## 🧱 Cabinet & Master
+| Plattform | Formate |
+| --- | --- |
+| macOS | VST3, AU und Standalone; Universal-Builds für Apple Silicon und Intel |
+| Windows | VST3 und Standalone |
 
-- **Master Output**  
-- **Mono Maker** – phasenkohärente Tiefen  
-- **Global Dry/Wet** – Mischung aus bearbeitetem und DI-Signal  
-- **Cab IR Loader** – Laden eigener Impulsantworten  
-- Inklusive maßgeschneiderter „Funky Moose“ Bass-Cab-IRs  
+[Release-Notizen und alle fünf Downloads](https://github.com/blubass/FunkyMooseAmp/releases/tag/v1.41.2).
 
----
+## Installation
 
-## 🫎 Interaktive Visual Engine
-Der Moose ist mehr als ein Logo.  
-Er reagiert in Echtzeit auf Pegel, Kompression und aktive Funktionen.
+Entpacke das Paket und kopiere das Plugin in den passenden Ordner:
 
-- RMS-basierte Level-Animation  
-- Kompressions-Glow  
-- Visuelles Feedback im Punch Mode  
-- Eigenes dynamisches Look & Feel mit subtiler Lichtästhetik  
+- macOS VST3: `~/Library/Audio/Plug-Ins/VST3/`
+- macOS AU: `~/Library/Audio/Plug-Ins/Components/`
+- macOS Standalone: `/Applications/`
+- Windows VST3: `C:\Program Files\Common Files\VST3\`
+- Windows Standalone: Entpacke die Anwendung in einen Ordner deiner Wahl.
 
----
+Weitere Hinweise stehen in der [deutschen](INSTALL_GUIDE_DE.txt) und
+[englischen](INSTALL_GUIDE_EN.txt) Installationsanleitung.
 
-# Presets & MIDI
+## Selbst bauen und testen
 
-- Werkspresets für Clean, Vintage, Modern Slap, Synth-ähnliche Sounds und Drive  
-- Benutzer-Presets speicherbar  
-- MIDI Learn zur schnellen Controller-Zuweisung  
-
----
-
-# System & Build
-
-- macOS (Intel & Apple Silicon)  
-- VST3, AU, Standalone  
-- Entwickelt mit JUCE und CMake  
-
-Beispiel-Build:
+Benötigt werden **JUCE 8.0.10**, C++17 und CMake ab 3.22. Beispiel für macOS mit
+installiertem JUCE-Paket:
 
 ```bash
-cmake -B build
-cmake --build build --config Release
+git clone https://github.com/blubass/FunkyMooseAmp.git
+cd FunkyMooseAmp
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="/path/to/JUCE-8.0.10/install" -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
+cmake --build build --config Release --parallel 2
+ctest --test-dir build -C Release --output-on-failure
+```
+
+Der Release-Stand besteht sechs lokale Tests einschließlich Editor-Rendering
+und Session-Kompatibilität sowie VST3-pluginval auf Stufe 5. Ergänzend gelten die
+[dokumentierten DAW-Prüfungen und offenen Grenzen](docs/CUBASE_TRANSITIONS_2026-12-29.md).
+
+## Autor und Lizenz
+
+Entwickelt von **Uwe Arthur Felchle**, Musiker, Komponist und Entwickler.
+[uwefelchle.at](https://uwefelchle.at) · MIT-Lizenz

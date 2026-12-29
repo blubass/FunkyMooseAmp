@@ -1,0 +1,256 @@
+{
+  "run": {
+    "id": 52605144773,
+    "html_url": "https://github.com/blubass/FunkyMooseAmp/actions/runs/52605144773",
+    "head_sha": "f247ed6705e2891b9c8dfffc9be2d1f89a5aac71",
+    "head_branch": "codex/ui-polish-1.41.1",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch"
+  },
+  "jobs": [
+    {
+      "id": 162780836634,
+      "name": "macOS (VST3 + AU + Standalone)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52605144773,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Cache JUCE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Download & Install JUCE",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Configure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify macOS bundles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Validate AU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Download pluginval",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Validate macOS VST3 with pluginval",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Zip macOS Plugins",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Upload macOS artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Cache JUCE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 162780837028,
+      "name": "Windows (VST3 + Standalone)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52605144773,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Cache JUCE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Download & Install JUCE",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "Configure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify Windows artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Download pluginval",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Validate Windows VST3 with pluginval",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Zip Windows Plugins",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Upload Windows artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Cache JUCE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 162786356355,
+      "name": "Publish GitHub Release",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 52605144773,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18181245769,
+      "name": "release-windows",
+      "size_in_bytes": 16496407,
+      "url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18181245769",
+      "archive_download_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18181245769/zip",
+      "expired": false,
+      "created_at": "2026-12-29T20:21:43Z",
+      "expires_at": "2027-03-29T20:16:49Z",
+      "updated_at": "2026-12-29T20:21:43Z",
+      "digest": "sha256:b24eb06ce05c94c32e555a3353ff92321d5b0c91d9c5212870772a56b99bf46c",
+      "workflow_run": {
+        "id": 52605144773,
+        "repository_id": 1166470647,
+        "head_repository_id": 1166470647,
+        "head_branch": "codex/ui-polish-1.41.1",
+        "head_sha": "f247ed6705e2891b9c8dfffc9be2d1f89a5aac71"
+      }
+    },
+    {
+      "id": 18181051473,
+      "name": "release-macos",
+      "size_in_bytes": 61609459,
+      "url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18181051473",
+      "archive_download_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18181051473/zip",
+      "expired": false,
+      "created_at": "2026-12-29T20:25:47Z",
+      "expires_at": "2027-03-29T20:16:49Z",
+      "updated_at": "2026-12-29T20:25:47Z",
+      "digest": "sha256:3574b81e8c14256494328a910a1391fc1344096e217a16edf1ed54f5c3fb9f5e",
+      "workflow_run": {
+        "id": 52605144773,
+        "repository_id": 1166470647,
+        "head_repository_id": 1166470647,
+        "head_branch": "codex/ui-polish-1.41.1",
+        "head_sha": "f247ed6705e2891b9c8dfffc9be2d1f89a5aac71"
+      }
+    }
+  ]
+}

@@ -200,6 +200,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: "FunkyMoose Amp ${{ github.ref_name }}"
+          # Publish after independent package verification, not just compilation.
+          draft: true
           prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') }}
           body: |
             ## FunkyMoose Amp ${{ github.ref_name }}
@@ -207,10 +209,13 @@ jobs:
             Bass Guitar Amp Simulation für macOS und Windows.
 
             ### Highlights in ${{ github.ref_name }}
-            - Fixed editor resizing persistence: supported hosts should now reopen the UI at the last saved size.
-            - Added Chorus XOVER control (80-800 Hz, default 180 Hz) so the low end stays dry/stable while chorus is applied above the crossover.
-            - Improved macOS bundle signing after all resources are copied.
-            - Added CI validation with auval, codesign checks, pluginval, and Windows artifact checks.
+            - Bessere Lesbarkeit: größere Beschriftungen, klare ON/OFF-Schalter und Werteanzeigen mit Einheiten.
+            - Verfeinerter Metalllook mit dezenteren Leuchtringen und einer aufgeräumten Kopfzeile.
+            - Sechs neue visuelle Genre-Skins: Funk/Soul, Rock, Metal, Jazz/Blues, Dub/Reggae und Electro/Synth.
+            - Alle zwölf bisherigen Skins bleiben erhalten; die Genre-Auswahl wird mit der Session gespeichert.
+            - Klangparameter und DSP bleiben unverändert. Bestehende Sessions behalten ihre bisherigen Skins.
+            - Geprüft mit JUCE 8.0.10: lokale DSP-/GUI-Tests sowie macOS- und Windows-Builds mit VST3-pluginval.
+            - macOS zusätzlich mit AU-Validierung und Signaturprüfung; die Pakete sind ad-hoc signiert und nicht notarisiert.
 
             ### Downloads
             | Datei | Beschreibung |

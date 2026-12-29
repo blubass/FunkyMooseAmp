@@ -1,85 +1,104 @@
 # Funky Moose Amp
 
-**Unreleased development:** Live mode now reports 18 samples (0.375 ms at 48 kHz), with a new monophonic oversampled octaver. Studio retains the FFT octaver. Switch between performances; real DAW/listening validation remains open. [Details and measured limits](docs/LIVE_MODE_2026-12-28.md).
+**A bass amp for clear grooves, punchy drive and expressive effects.**
 
-<p align="center">
-  <img src="docs/banner.png" width="100%" alt="Funky Moose Amp Banner">
-</p>
+[Deutsch](README_de.md) · [Download](https://github.com/blubass/FunkyMooseAmp/releases/latest) · [Beta guide](BETA_TEST_GUIDE.md)
 
-![Stay Funky](https://img.shields.io/badge/Stay%20Funky-Moose%20Powered-darkgreen?style=for-the-badge)
-![JUCE](https://img.shields.io/badge/JUCE-framework-orange)
-![C++](https://img.shields.io/badge/C++-17-blue)
-![VST3](https://img.shields.io/badge/VST3-plugin-green)
-![AudioUnit](https://img.shields.io/badge/AU-macOS-lightgrey)
-![Release](https://img.shields.io/github/v/release/blubass/FunkyMooseAmp)
+Funky Moose Amp brings amp tone shaping, compression, cabinet voices and bass
+effects into one plugin. Blend your DI with the processed signal, add movement
+with the octaver or modulation effects, and keep the controls within reach.
 
-**Funky Moose Amp** is a clean and punchy bass amp plugin designed for groove, funk, slap and modern bass tones. 
+![Funky Moose Amp — v1.41.2 interface](docs/verification/2026-12-29-release-1.41.2/classic-1440.png)
 
-Built with JUCE and C++, the plugin focuses on clarity, dynamic response and musical tone shaping. It’s designed to be a tone-shaping instrument rather than just a generic amp simulator.
+*Funky Moose Amp v1.41.2: refined hardware UI and six music-style skins.*
 
----
+## Shape your sound
 
-## 🚀 Features
+- **Amp and tone:** Gain, three-band tone controls, Tube, Slap, Low Cut and Sag.
+- **Compression:** Threshold, attack, release, makeup, selectable ratios, Punch
+  and a dry/wet blend.
+- **Bass effects:** A monophonic octaver with lower and upper voices, envelope
+  filter, phaser and chorus. Chorus crossover helps keep the lower range stable.
+- **Cabinet and output:** Built-in 4x10 and 1x15 voices, custom IR loading,
+  DI/processed blend and Mono Maker.
+- **Practical controls:** Chromatic tuner, input/output and gain-reduction meters,
+  factory/user presets and MIDI Learn.
 
-• **Premium Bass DSP**: High-fidelity amp modeling with extreme dynamic range.  
-• **Built-in Tuner**: High-precision chromatic tuner integrated directly into the UI.  
-• **MIDI Learn**: Real-time safe MIDI mapping. Map any knob or button in seconds.  
-• **9 Selectable Skins**: Classic, Midnight, Electric, Toxic, and more to match your vibe.  
-• **Octaver Module**: Massive analog-style sub-octave generator.  
-• **Enveope Filter / ModFX**: touch-sensitive auto-wah, phaser and chorus.  
-• **Saturation & Color**: Tube mode for harmonic warmth and Slap mode for 8kHz bite.  
-• **Interactive Visual Engine**: The Moose reflects signal levels and compression in real-time.  
-• **DSP Safety**: Soft-clipping and intelligent noise/NaN protection.
+## Live or Studio
 
----
+| Mode | Plugin delay at 48 kHz | Octaver |
+| --- | --- | --- |
+| Live | 18 samples / 0.375 ms | Fast monophonic tracking |
+| Studio | 1,036 samples / 21.58 ms | FFT processing |
 
-## 💾 Download
+These figures are internal plugin delay; your interface, host and audio buffer
+add to the monitoring roundtrip. Select the mode between performances. Changes
+requested during playback or recording wait until the transport stops.
+[Measurements and limits](docs/LIVE_MODE_2026-12-28.md).
 
-Get the latest stable release from the [Releases](https://github.com/blubass/FunkyMooseAmp/releases) page.
+## A look for your music
 
----
-![Funky Moose Amp](Source/Assets/screenshot_v141.png)
+The interface keeps its machined-metal finish, cyan/amber accents and
+consistent control layout. Larger labels, explicit ON/OFF switches and value
+badges with units make it easier to work at smaller window sizes.
 
-## 🛠 Installation
+Six new visual themes join the twelve original skins:
 
-### macOS
-1. **Audio Unit**: Move the `.component` file to `/Library/Audio/Plug-Ins/Components`
-2. **VST3**: Move the `.vst3` file to `/Library/Audio/Plug-Ins/VST3`
-3. **Standalone**: Move the `.app` to your `Applications` folder.
+| Theme | Visual character |
+| --- | --- |
+| Funk / Soul | Teal and honey amber |
+| Rock | Copper and cool steel blue |
+| Metal | Cold gunmetal and pale cyan |
+| Jazz / Blues | Warm charcoal and champagne |
+| Dub / Reggae | Deep green metal, mint teal and gold |
+| Electro / Synth | Deep navy and electric cyan |
 
-*Note: Since the plugin is not code-signed with an Apple Developer certificate, you may need to right-click -> Open or allow it in System Settings > Privacy & Security.*
+Choose a genre in the Skin menu or open **Original skins** for the existing
+collection. Skins change the appearance, not your sound; genre selection is saved
+with the session. [View the gallery and UI checks](docs/UI_POLISH_2026-12-29.md).
 
-### Windows
-1. **VST3**: Move the `.vst3` file (folder) to `C:\Program Files\Common Files\VST3`
+## Downloads and formats
 
----
+The [latest release](https://github.com/blubass/FunkyMooseAmp/releases/latest)
+is **v1.41.2**. Choose the file for your platform and plugin format:
 
-## 🏗 Build from Source
+| Platform | Formats |
+| --- | --- |
+| macOS | VST3, AU and Standalone; universal Apple Silicon + Intel builds |
+| Windows | VST3 and Standalone |
 
-### Requirements
-- **CMake** 3.22 or higher
-- **JUCE 8** installed on your system
-- C++17 compatible compiler (Xcode, MSVC, or GCC)
+[Release notes and all five downloads](https://github.com/blubass/FunkyMooseAmp/releases/tag/v1.41.2).
 
-### Build Steps
+## Installation
+
+Unzip the package and copy the plugin bundle to the appropriate folder:
+
+- macOS VST3: `~/Library/Audio/Plug-Ins/VST3/`
+- macOS AU: `~/Library/Audio/Plug-Ins/Components/`
+- macOS Standalone: `/Applications/`
+- Windows VST3: `C:\Program Files\Common Files\VST3\`
+- Windows Standalone: extract the application into a folder of your choice.
+
+See the [English](INSTALL_GUIDE_EN.txt) or [German](INSTALL_GUIDE_DE.txt) installation guide.
+
+## Build and test
+
+Uses **JUCE 8.0.10**, C++17 and CMake 3.22 or newer. Example for macOS with an
+installed JUCE package:
+
 ```bash
-# 1. Clone the repository
 git clone https://github.com/blubass/FunkyMooseAmp.git
 cd FunkyMooseAmp
-
-# 2. Configure (Set JUCE_DIR if not in standard path)
-cmake -B build -DCMAKE_BUILD_TYPE=Release 
-
-# 3. Build
-cmake --build build --config Release
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="/path/to/JUCE-8.0.10/install" -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
+cmake --build build --config Release --parallel 2
+ctest --test-dir build -C Release --output-on-failure
 ```
 
----
+The release source passes six local tests, including editor rendering and
+session compatibility, plus VST3 pluginval level 5. These checks complement the
+[documented DAW tests and open limits](docs/CUBASE_TRANSITIONS_2026-12-29.md).
 
-## 📄 License
-This project is licensed under the **MIT License**.
+## Author and license
 
-## ✍️ Author
-**Uwe Arthur Felchle**  
-Musician, composer and developer.  
-[uwefelchle.at](https://uwefelchle.at)
+Created by **Uwe Arthur Felchle**, musician, composer and developer.
+[uwefelchle.at](https://uwefelchle.at) · MIT License

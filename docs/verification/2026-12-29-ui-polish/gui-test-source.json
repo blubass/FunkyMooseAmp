@@ -1,0 +1,12 @@
+{
+  "full_log": "/private/tmp/fm810-engine/Testing/Temporary/LastTest.log",
+  "sha256": "8c9c97f889ae82e60273c4f6892d03e3c07033cca6d9cb67c9a68426a56b9a70",
+  "GUI_failures": 0,
+  "render_count": 37,
+  "directory_failure_before_fix": {
+    "log": "/private/tmp/fm-ui-polish/ctest-output-directory-failed.txt",
+    "sha256": "3b928d664c87218b9a7456d261f64628fb3806780c06645f819446ec62a46a95",
+    "failed_test": "EditorPresentation",
+    "reason": "Default output directory unavailable; all24 snapshot writes failed, non-image assertions passed; fixed with explicit CMake binary directory and writability assertion"
+  }
+}

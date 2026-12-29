@@ -1,0 +1,2 @@
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component: valid on disk
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component: satisfies its Designated Requirement

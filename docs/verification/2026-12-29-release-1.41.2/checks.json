@@ -1,0 +1,97 @@
+[
+  {
+    "name": "ctest",
+    "args": [
+      "ctest",
+      "--test-dir",
+      "/private/tmp/fm810-engine",
+      "--output-on-failure"
+    ],
+    "exit_code": 0,
+    "seconds": 25.13800912501756
+  },
+  {
+    "name": "pluginval",
+    "args": [
+      "/private/tmp/fm810-pluginval/pluginval-cli",
+      "--strictness-level",
+      "5",
+      "--skip-gui-tests",
+      "--random-seed",
+      "0x384f10",
+      "--validate",
+      "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 1.2598115830332972
+  },
+  {
+    "name": "VST3-signature",
+    "args": [
+      "codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "--verbose=2",
+      "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.05774129199562594
+  },
+  {
+    "name": "VST3-architectures",
+    "args": [
+      "lipo",
+      "-archs",
+      "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp"
+    ],
+    "exit_code": 0,
+    "seconds": 0.014627709053456783
+  },
+  {
+    "name": "AU-signature",
+    "args": [
+      "codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "--verbose=2",
+      "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component"
+    ],
+    "exit_code": 0,
+    "seconds": 0.032037709024734795
+  },
+  {
+    "name": "AU-architectures",
+    "args": [
+      "lipo",
+      "-archs",
+      "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/Funky Moose Amp"
+    ],
+    "exit_code": 0,
+    "seconds": 0.012814042042009532
+  },
+  {
+    "name": "Standalone-signature",
+    "args": [
+      "codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "--verbose=2",
+      "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app"
+    ],
+    "exit_code": 0,
+    "seconds": 0.0345267920056358
+  },
+  {
+    "name": "Standalone-architectures",
+    "args": [
+      "lipo",
+      "-archs",
+      "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/Funky Moose Amp"
+    ],
+    "exit_code": 0,
+    "seconds": 0.01216491701779887
+  }
+]

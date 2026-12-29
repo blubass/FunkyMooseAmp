@@ -4,6 +4,103 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 1.41.2 — 2026-12-29 — Release preparation
+
+- User explicitly authorized merging PR#2 into main and publishing a new GitHub
+  version with macOS/Windows downloads. Selected next patch1.41.2 after confirming
+  publishedv1.41.1, clean source and mergeable PR head5c2025f.
+- Before edits, freshly read main's210-path/130-content and PR branch's245-path/
+  164-content history/docs/evidence sets; complete contents match prior readbacks
+  and independent local SHA-256 checks. All unique prior entries retained.
+  Separate internal/other-machine logs remain unidentified and UNVERIFIED.
+- Updated CMake's single version source to1.41.2; header branding derives from it.
+  Homepage copy now targets the release. Historical1.41.1 verification retained;
+  new version renders and build receipts will be recorded separately.
+- Updated workflow release highlights for the actual UI/genre changes. Tag builds
+  now stage a draft release so its five packages can be independently verified
+  before publication. This is a package-check stage, not an extra user approval.
+- Local1.41.2 universal build exit0, CTest6/6 exit0,37 actual editor renders,
+  VST3 pluginval strict5 SUCCESS/exit0; all three signatures and architectures pass.
+  Preserved37 previous1.41.1 renders and its raw LastTest.log, independently hashed,
+  before rerunning the shared build tree. New release preview images are separate.
+- Pending: guarded merge preserving commit history,
+  tagged CI builds, package version/CRC/signature/hash checks, publication and
+  final main/tag/logbook readback. No publication claimed at preparation time.
+- Was hätte ich besser machen können? Keep version metadata, screenshots and
+  release notes together before tagging; check the packaged binaries rather
+  than inferring a release version from its filename.
+
+## Unreleased — 1.41.1 development — 2026-12-29 — UI polish and music-style skins
+
+- Implemented the five approved presentation changes: larger/brighter labels,
+  larger switches with explicit ON/OFF and keyboard focus, thinner LED arcs and
+  restrained glow, readable unit-aware value badges, and a two-row header with
+  preset/mode priority. Kept the machined-metal character and classic cyan/amber.
+  Inactive controls retain76% opacity; corrected Master-row label/hit-area spacing.
+- Added six visual genre themes: Funk/Soul, Rock, Metal, Jazz/Blues, Dub/Reggae,
+  Electro/Synth. The12 original skins and automatable skin indices remain intact.
+  Genre choice is a separate atomic UI session field, serialized with the session,
+  with original-skin fallback for old sessions. It does not change sound controls.
+- Skin changes use the existing message-thread timer and rebuild the static cache
+  only when the selection changes. Removed the raw-this async skin listener;
+  popup callbacks use a SafePointer. No DSP/parameter-layout/audio-callback change.
+- Reconciled full210-path trees and130 complete history/docs/evidence contents for
+  main890f2d3 and review branch8d417ce before editing; retained the unique review
+  entry by branching from it. Separate internal/other-machine logs unidentified,
+  UNVERIFIED. Work is on codex/ui-polish-1.41.1; main is unchanged.
+- JUCE8.0.10 universal macOS VST3/AU/Standalone build exit0. Current CTest6/6 passes,
+  including a new GUI/state test:32 unit-formatted controls, host power binding,
+  stable original skin choices, genre state/legacy restore, live genre refresh,
+  header non-overlap and inactive contrast.37 actual editor renders cover all18
+  themes at1024/1440 plus an open-editor theme switch. Selected renders inspected.
+- VST3 pluginval1.0.4 strict5 SUCCESS/exit0, GUI skipped; all three bundles pass
+  deep/strict signatures and arm64+x86_64 inspection. No installation performed.
+  GUI test initially failed24 image writes at its default output directory;
+  fixed the test destination with an explicit build directory and writability
+  check, then reran the actual failure case and full suite successfully.
+- Local development ZIP hash/CRC and copied bundle files independently verified.
+  Evidence and separate requirement/quality reviews: docs/UI_POLISH_2026-12-29.md
+  and docs/verification/2026-12-29-ui-polish/.
+- GitHub run52605144773 atf247ed6 is SUCCESS: macOS build/signatures/AU validation/
+  VST3-pluginval and Windows build/artifact checks/VST3-pluginval all pass. Both
+  scans report1.41.1. Uploaded release-macos18181051473 and
+  release-windows18181245769; branch dispatch intentionally skips publication.
+  CI does not enable CTest;6/6 and37 editor renders are the local checks. Artifact
+  digests are GitHub-reported metadata. Complete job logs fetched and hash-receipted.
+- Updated the GitHub homepage text in README.md and README_de.md at the user's
+  request: clearer product description, current screenshots,6 genre styles plus
+  12 originals, formats/build instructions and measured Live/Studio latency with
+  host/interface limits. Replaced stale skin counts and unsupported blanket claims.
+  Fresh release API read confirms publishedv1.41.1; the new UI preview and CI
+  artifacts are explicitly distinguished from that release. Local links/images
+  checked; the existing author/license declaration was retained.
+- Changes and homepage copy are pushed through draftPR#2 on the feature branch.
+  Main/release remain unchanged pending integration. Final complete tree/content/
+  SHA-256 readback for known branch copies is retained beside the repository.
+- Was hätte ich besser machen können? Establish a writable render destination
+  before running the GUI matrix, and inspect the minimum editor size early;
+  that exposed spacing errors a build-only check would miss.
+
+## Design review — 1.41.1 — 2026-12-29
+
+- Reviewed the user's new hardware UI using screenshot_v141.png and current
+  source at890f2d3. The screenshot precedes the1.41.1 tick-mark/compressor-spacing
+  fixes; those existing improvements were accounted for, not proposed as missing.
+  No plugin was running for a fresh visual check; no audio/GUI state was changed.
+- Suggestions, not implementation: larger/brighter labels at normal window size;
+  readable value/unit badges; restrained, consistent highlights; clearer small
+  switches and disabled-state legibility; a quieter header and more visible brand.
+  Preserve the graphite/cyan/amber hardware character. Prioritize typography and
+  switch readability before decorative detail. All skin variants remain unreviewed.
+- Before review,210 tracked paths and130 full history/docs/evidence contents
+  matched fresh GitHub readback. User README changes and all history preserved.
+  Known-copy tree/content/SHA-256 reconciliation is retained beside the repository;
+  other internal/other-machine logs remain unidentified and UNVERIFIED.
+- Documentation only; no implementation, build or runtime acceptance claimed.
+- Was hätte ich besser machen können? Distinguish the dated screenshot from newer
+  source changes before suggesting layout changes; next visual pass should use a
+  fresh1.41.1 capture at the user's normal editor size.
+
 ## Unreleased — 1.40.0 — 2026-12-29 — Version build
 
 - User explicitly selected version1.40.0 (not1.4.0). Updated the CMake project

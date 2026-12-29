@@ -11,8 +11,7 @@
 // CMake JUCE project: no <JuceHeader.h>. Use JuceIncludes.h.
 
 class FunkyMooseAudioProcessorEditor : public juce::AudioProcessorEditor,
-                                       private juce::Timer,
-                                       public juce::AudioProcessorValueTreeState::Listener {
+                                       private juce::Timer {
 public:
   explicit FunkyMooseAudioProcessorEditor(FunkyMooseAudioProcessor &);
   ~FunkyMooseAudioProcessorEditor() override;
@@ -20,7 +19,6 @@ public:
   void paint(juce::Graphics &) override;
   void resized() override;
 
-  void parameterChanged(const juce::String &parameterID, float newValue) override;
 
 private:
   struct HoverKnob : public juce::Slider {
@@ -180,7 +178,7 @@ private:
       g.fillEllipse(area.getX() + 11.0f - dotR, area.getCentreY() - dotR,
                     dotR * 2.0f, dotR * 2.0f);
 
-      g.setFont(juce::FontOptions(13.0f, juce::Font::bold));
+      g.setFont(juce::FontOptions(18.0f, juce::Font::bold));
       g.setColour(juce::Colour(0xffcfd6e4));
       const juce::String text =
           "CPU " + juce::String(cpuUsage * 100.0f, 1) + "%";
@@ -250,6 +248,9 @@ private:
   };
 
   void timerCallback() override;
+  void refreshSkin();
+  int displayedBaseSkin = -1;
+  int displayedGenreSkin = -2;
 
   // Typography helpers (crisp)
   void drawLabel(juce::Graphics &g, juce::Rectangle<float> r,

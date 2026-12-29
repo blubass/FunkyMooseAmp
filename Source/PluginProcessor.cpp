@@ -744,6 +744,7 @@ void FunkyMooseAudioProcessor::getStateInformation(
   auto state = apvts.copyState();
   state.setProperty("version", projectVersion, nullptr);
   state.setProperty("liveMode", requestedLive.load(), nullptr);
+  state.setProperty("editorGenreSkin", getGenreSkin(), nullptr);
   state.setProperty("customIrPath", dspChain.getCabSim().customIrPath, nullptr);
   state.setProperty("editorWidth",
                     lastEditorWidth.load(std::memory_order_relaxed), nullptr);
@@ -779,6 +780,7 @@ void FunkyMooseAudioProcessor::setStateInformation(const void *data,
       }
 
       apvts.replaceState(vt);
+      setGenreSkin((int)vt.getProperty("editorGenreSkin", -1));
 
       if (needsChorusCrossoverMigration) {
         if (auto *p = apvts.getParameter("chCrossover"))

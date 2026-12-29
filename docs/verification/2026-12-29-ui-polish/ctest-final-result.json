@@ -1,0 +1,9 @@
+{
+  "args": [
+    "ctest",
+    "--test-dir",
+    "/private/tmp/fm810-engine",
+    "--output-on-failure"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,9 @@
+{
+  "job_id": 162780837028,
+  "source_log": "/private/tmp/fm-ui-polish/ci-windows-full.txt",
+  "source_SHA256": "5ed8c4761a45c9a4d4a320051d94369c651389f10de42c12b15f8baecb646de8",
+  "source_bytes": 35882,
+  "result": "success",
+  "plugin_version": "1.41.1",
+  "pluginval": "SUCCESS"
+}

@@ -1,0 +1,42 @@
+-- Configuring done (1.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /private/tmp/fm810-engine
+[ 11%] Built target FUNKY_MOOSE_AMPData
+[ 13%] Built target FUNKY_MOOSE_AMP_vst3_helper
+[ 15%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginEditor.cpp.o
+[ 15%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginProcessor.cpp.o
+[ 17%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginEntry.cpp.o
+[ 18%] Linking CXX static library "FUNKY_MOOSE_AMP_artefacts/Release/libFunky Moose Amp_SharedCode.a"
+[ 40%] Built target FUNKY_MOOSE_AMP
+[ 42%] Linking CXX executable "FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/Funky Moose Amp"
+[ 43%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/Funky Moose Amp"
+Enforcing Elch icon over dummy Icon.icns and refreshing bundle...
+[ 56%] Built target FUNKY_MOOSE_AMP_AU
+[ 70%] Built target FUNKY_MOOSE_AMP_Standalone
+[ 71%] Linking CXX executable FunkyMooseDSPTests
+[ 72%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp"
+[ 73%] Built target FunkyMooseDSPTests
+[ 75%] Linking CXX executable FunkyMooseTimingTests
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: code object is not signed at all
+-- Replacing invalid signature with ad-hoc signature
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: replacing existing signature
+removing moduleinfo.json
+creating /private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3
+[ 88%] Built target FUNKY_MOOSE_AMP_VST3
+[ 89%] Building CXX object tests/CMakeFiles/FunkyMooseEngineTests.dir/EngineTests.cpp.o
+[ 90%] Built target FunkyMooseTimingTests
+[ 92%] Building CXX object tests/CMakeFiles/FunkyMooseLiveTests.dir/LiveTests.cpp.o
+[ 93%] Linking CXX executable FunkyMooseEngineTests
+[ 93%] Built target FunkyMooseEngineTests
+[ 94%] Building CXX object tests/CMakeFiles/FunkyMooseEditorTests.dir/EditorTests.cpp.o
+[ 95%] Linking CXX executable FunkyMooseLiveTests
+[ 95%] Built target FunkyMooseLiveTests
+[ 96%] Linking CXX executable FunkyMooseTrackingTests
+[ 97%] Built target FunkyMooseTrackingTests
+[ 98%] Signing macOS bundles after resources are copied...
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/../..: replacing existing signature
+[ 98%] Built target FUNKY_MOOSE_AMP_macos_ad_hoc_sign
+[100%] Linking CXX executable FunkyMooseEditorTests
+[100%] Built target FunkyMooseEditorTests
