@@ -46,6 +46,11 @@ public:
 
   void prepare(const juce::dsp::ProcessSpec &spec) {
     chain.prepare(spec);
+    // These modules implement their own smooth bypass while preserving delay.
+    chain.setBypassed<2>(false);
+    chain.setBypassed<3>(false);
+    chain.setBypassed<6>(false);
+    chain.setBypassed<7>(false);
 
     // Ramping for InputGain (juce::dsp::Gain) - Index 0
     chain.get<0>().setRampDurationSeconds(0.05);
@@ -63,7 +68,8 @@ public:
     lat += (float)chain.get<3>().getLatencyInSamples();
     lat += chain.get<5>().getLatency();
     lat += (float)chain.get<6>().getLatencyInSamples();
-    lat += chain.get<8>().getLatencySamples();
+    // CabSim uses JUCE's zero-latency convolution mode (including custom IRs).
+    // Acoustic IR onset/phase is tone, not an additional buffering delay.
     return lat;
   }
 

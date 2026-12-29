@@ -1,0 +1,16 @@
+{
+  "32-closed-wet-analysis.json": "a7eefdde094a9d2c0a7a9cebe3ac139c80eeaebeff567019427cdaf4d0719de0",
+  "32-control-and-open-analysis.json": "77aa9eba3fe8f7b28fc7a44116e0c03e9718e623e222bef7bfb414a4b8a2c21d",
+  "32-editor-closed-top.txt": "29d44ecafdb5797c526b6acbcb9af473137b20d9ac96c51317870fe378c81bbe",
+  "32-editor-open-top.txt": "b3ee38b597692b69151cf4c337b4a91332af2b38bf2265a0d66521f923dd5450",
+  "capture02-window-scan.json": "e0445388217e29a761f133e88b736c15229d0ddbb7e6ae91a618a74c5ab624cf",
+  "compare_paired_takes.py": "11bd6f0e982eaf1a57064485fc38adbd8a4f287b31b27071798f5037b80e1117",
+  "inspect_short_take.py": "883bbcceaaecedc69c3f6f156a63ebe1270062480b322cce1de679763442da08",
+  "observed-host-state.json": "0b0fae298fb12d5796e290a83b86fabce9c5a7816a878ce4f40ec4fe2b62a3eb",
+  "paired-comparison-128.json": "649f5ae062b639f7d2925e1409fcbe819b1a7453e79b696f442e83c6cbf31ab7",
+  "paired-live-di0.json": "eb90f364e4dc1381cf638aa615c05209a54f6fe757ad28baa34fa37982b3d6af",
+  "project-and-sample-receipts.json": "2aa93e89d432884bbb046fda608932d015fcf936db5cd7018c6140731687421e",
+  "secured-print-receipts.json": "e0df92c02a1122cca77957c0ac8204a8b7151e2fdd5f0ad2a48a2347f450b7e8",
+  "source-evidence.json": "f168c253dbbfe8e3b64961d4541cb0ec769291a53013b375db03de2b773b594e",
+  "transport-timeout-task-excerpt.txt": "24e0a5c62eeb96caa0098263f2a8352f778287a04bddeb818506a025f0338f59"
+}

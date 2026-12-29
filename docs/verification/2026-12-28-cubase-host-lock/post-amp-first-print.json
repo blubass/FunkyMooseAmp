@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Capture_01.wav",
+    "bytes": 2649576,
+    "sha256": "32d5fff5f892ba144ed7354ce2b02512f40142d00af93583595f416889e5c49b",
+    "modified_ns": 1798487164247628395,
+    "channels": 1,
+    "sample_rate": 48000,
+    "sample_width": 3,
+    "frames": 882961,
+    "duration": 18.395020833333334,
+    "peak": 0.03918635845184326,
+    "rms": 0.02789391874060955,
+    "harmonics": {
+      "1": 0.03944610259647464,
+      "2": 3.944935351294701e-06,
+      "3": 0.00037578877501575784,
+      "4": 1.3316245812318221e-06,
+      "5": 5.853613756251337e-05
+    },
+    "status": "nonempty PCM24 print"
+  },
+  {
+    "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Capture_02.wav",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "modified_ns": 1798487164248600130,
+    "status": "empty/unfinalized; not a successful print"
+  }
+]

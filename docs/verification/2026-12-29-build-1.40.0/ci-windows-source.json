@@ -1,0 +1,16 @@
+{
+  "job_id": 162498298162,
+  "full_source": "/private/tmp/fm-build-1.40.0-2026-12-29/ci-windows-full.txt",
+  "full_sha256": "5f2a0e1cb7d04f83e229ac553e8d4ea75a9dd19a65fb7b19d45df9760f7acc14",
+  "lines": 3878,
+  "validation_excerpt_lines": [
+    3699,
+    3815
+  ],
+  "result": "Job success; all declared steps success",
+  "VST3_version": "1.40.0",
+  "VST3_validation": "SUCCESS",
+  "artifact_checks": "VST3 bundle and Standalone executable exist; step success",
+  "full_bytes": 620751,
+  "CR_preserved": true
+}

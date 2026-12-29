@@ -1,5 +1,7 @@
 # Funky Moose Amp
-![Funky Moose Amp](Source/Assets/screenshot_v120.png)
+
+**Unveröffentlichter Entwicklungsstand:** Live meldet jetzt 18 Samples (0,375 ms bei 48 kHz) mit einem neuen monophonen, oversampleten Octaver. Studio behält den FFT-Octaver. Zwischen Durchgängen umschalten; echte DAW- und Hörtests stehen noch aus. [Details und Messgrenzen](docs/LIVE_MODE_2026-12-28.md).
+![Funky Moose Amp](Source/Assets/screenshot_v141.png)
 
 *(Englische Version siehe [README.md](README.md))*
 

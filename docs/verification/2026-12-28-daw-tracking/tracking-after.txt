@@ -1,0 +1,101 @@
+PASS rate=44100 f=30.8677 second=0 sub=0.104353 octave-error=9.67585e-06
+PASS rate=44100 f=30.8677 second=1 sub=0.0894337 octave-error=8.53763e-06
+PASS rate=44100 f=30.8677 second=3 sub=0.0940212 octave-error=9.07047e-06
+PASS rate=44100 f=41.2034 second=0 sub=0.10922 octave-error=1.25872e-05
+PASS rate=44100 f=41.2034 second=1 sub=0.0916852 octave-error=8.96174e-06
+PASS rate=44100 f=41.2034 second=3 sub=0.0968826 octave-error=1.13226e-05
+PASS rate=44100 f=55 second=0 sub=0.111639 octave-error=1.44395e-06
+PASS rate=44100 f=55 second=1 sub=0.0926807 octave-error=1.34862e-06
+PASS rate=44100 f=55 second=3 sub=0.0984722 octave-error=1.47318e-06
+PASS rate=44100 f=98 second=0 sub=0.11353 octave-error=5.44626e-08
+PASS rate=44100 f=98 second=1 sub=0.0938429 octave-error=2.03668e-08
+PASS rate=44100 f=98 second=3 sub=0.10007 octave-error=1.85057e-08
+PASS rate=44100 f=164.814 second=0 sub=0.114005 octave-error=6.22809e-06
+PASS rate=44100 f=164.814 second=1 sub=0.0947643 octave-error=5.41473e-06
+PASS rate=44100 f=164.814 second=3 sub=0.100828 octave-error=6.34684e-06
+PASS rate=48000 f=30.8677 second=0 sub=0.104356 octave-error=9.71139e-06
+PASS rate=48000 f=30.8677 second=1 sub=0.0894389 octave-error=8.62612e-06
+PASS rate=48000 f=30.8677 second=3 sub=0.0940236 octave-error=8.92764e-06
+PASS rate=48000 f=41.2034 second=0 sub=0.109223 octave-error=7.13835e-06
+PASS rate=48000 f=41.2034 second=1 sub=0.0916886 octave-error=1.26893e-08
+PASS rate=48000 f=41.2034 second=3 sub=0.0968858 octave-error=8.95244e-07
+PASS rate=48000 f=55 second=0 sub=0.111642 octave-error=2.30988e-06
+PASS rate=48000 f=55 second=1 sub=0.0926841 octave-error=1.45621e-06
+PASS rate=48000 f=55 second=3 sub=0.0984752 octave-error=1.59019e-06
+PASS rate=48000 f=98 second=0 sub=0.113533 octave-error=2.14009e-06
+PASS rate=48000 f=98 second=1 sub=0.0938467 octave-error=3.62827e-06
+PASS rate=48000 f=98 second=3 sub=0.100074 octave-error=1.82526e-06
+PASS rate=48000 f=164.814 second=0 sub=0.114007 octave-error=3.1965e-06
+PASS rate=48000 f=164.814 second=1 sub=0.0947638 octave-error=1.55323e-06
+PASS rate=48000 f=164.814 second=3 sub=0.100828 octave-error=1.20131e-06
+PASS rate=96000 f=30.8677 second=0 sub=0.104373 octave-error=9.75947e-06
+PASS rate=96000 f=30.8677 second=1 sub=0.0894544 octave-error=8.43519e-06
+PASS rate=96000 f=30.8677 second=3 sub=0.0940415 octave-error=8.94128e-06
+PASS rate=96000 f=41.2034 second=0 sub=0.109241 octave-error=7.56669e-06
+PASS rate=96000 f=41.2034 second=1 sub=0.0917071 octave-error=3.61398e-07
+PASS rate=96000 f=41.2034 second=3 sub=0.0969045 octave-error=6.50393e-07
+PASS rate=96000 f=55 second=0 sub=0.111661 octave-error=2.30703e-06
+PASS rate=96000 f=55 second=1 sub=0.0927029 octave-error=1.34984e-06
+PASS rate=96000 f=55 second=3 sub=0.0984941 octave-error=1.69368e-06
+PASS rate=96000 f=98 second=0 sub=0.113552 octave-error=3.05354e-06
+PASS rate=96000 f=98 second=1 sub=0.0938641 octave-error=1.78365e-06
+PASS rate=96000 f=98 second=3 sub=0.100093 octave-error=6.31905e-07
+PASS rate=96000 f=164.814 second=0 sub=0.114027 octave-error=1.98847e-06
+PASS rate=96000 f=164.814 second=1 sub=0.0947792 octave-error=1.92038e-06
+PASS rate=96000 f=164.814 second=3 sub=0.100845 octave-error=1.99832e-06
+PASS rate=192000 f=30.8677 second=0 sub=0.104382 octave-error=9.87755e-06
+PASS rate=192000 f=30.8677 second=1 sub=0.0894661 octave-error=8.38734e-06
+PASS rate=192000 f=30.8677 second=3 sub=0.0940536 octave-error=8.89513e-06
+PASS rate=192000 f=41.2034 second=0 sub=0.109251 octave-error=3.3866e-06
+PASS rate=192000 f=41.2034 second=1 sub=0.0917192 octave-error=2.21169e-06
+PASS rate=192000 f=41.2034 second=3 sub=0.0969166 octave-error=2.62736e-06
+PASS rate=192000 f=55 second=0 sub=0.111672 octave-error=1.71617e-06
+PASS rate=192000 f=55 second=1 sub=0.0927145 octave-error=1.37545e-06
+PASS rate=192000 f=55 second=3 sub=0.098506 octave-error=1.46796e-06
+PASS rate=192000 f=98 second=0 sub=0.113563 octave-error=1.35215e-06
+PASS rate=192000 f=98 second=1 sub=0.0938755 octave-error=8.27685e-07
+PASS rate=192000 f=98 second=3 sub=0.100105 octave-error=7.5915e-07
+PASS rate=192000 f=164.814 second=0 sub=0.114038 octave-error=2.63506e-07
+PASS rate=192000 f=164.814 second=1 sub=0.0947896 octave-error=9.79972e-08
+PASS rate=192000 f=164.814 second=3 sub=0.100856 octave-error=7.7936e-08
+PASS pitch transition rate=44100 f=41.2034 stable-after-ms=75.805
+PASS pitch transition rate=44100 f=98 stable-after-ms=39.2063
+PASS pitch transition rate=44100 f=30.8677 stable-after-ms=62.4717
+PASS pitch transition rate=44100 f=164.814 stable-after-ms=37.8458
+PASS silence releases pitch confidence rate=44100
+PASS integrated quiet/noisy harmonics rate=44100 f=30.8677 sub=0.00906734 octave-error=8.11524e-07
+PASS integrated quiet/noisy harmonics rate=44100 f=41.2034 sub=0.00932901 octave-error=6.16935e-07
+PASS integrated quiet/noisy harmonics rate=44100 f=55 sub=0.00945673 octave-error=4.13348e-07
+PASS integrated quiet/noisy harmonics rate=44100 f=98 sub=0.00955489 octave-error=1.71948e-08
+PASS integrated quiet/noisy harmonics rate=44100 f=164.814 sub=0.00958949 octave-error=9.29015e-09
+PASS pitch transition rate=48000 f=41.2034 stable-after-ms=75.9792
+PASS pitch transition rate=48000 f=98 stable-after-ms=39.9792
+PASS pitch transition rate=48000 f=30.8677 stable-after-ms=63.9792
+PASS pitch transition rate=48000 f=164.814 stable-after-ms=35.9792
+PASS silence releases pitch confidence rate=48000
+PASS integrated quiet/noisy harmonics rate=48000 f=30.8677 sub=0.00906764 octave-error=9.10181e-07
+PASS integrated quiet/noisy harmonics rate=48000 f=41.2034 sub=0.00932929 octave-error=2.8708e-07
+PASS integrated quiet/noisy harmonics rate=48000 f=55 sub=0.0094577 octave-error=2.29802e-07
+PASS integrated quiet/noisy harmonics rate=48000 f=98 sub=0.00955481 octave-error=3.39079e-08
+PASS integrated quiet/noisy harmonics rate=48000 f=164.814 sub=0.00958947 octave-error=2.55951e-07
+PASS pitch transition rate=96000 f=41.2034 stable-after-ms=75.9896
+PASS pitch transition rate=96000 f=98 stable-after-ms=39.9896
+PASS pitch transition rate=96000 f=30.8677 stable-after-ms=63.9896
+PASS pitch transition rate=96000 f=164.814 stable-after-ms=35.9896
+PASS silence releases pitch confidence rate=96000
+PASS integrated quiet/noisy harmonics rate=96000 f=30.8677 sub=0.00906821 octave-error=8.48001e-07
+PASS integrated quiet/noisy harmonics rate=96000 f=41.2034 sub=0.00932949 octave-error=2.59646e-07
+PASS integrated quiet/noisy harmonics rate=96000 f=55 sub=0.00945805 octave-error=1.00919e-07
+PASS integrated quiet/noisy harmonics rate=96000 f=98 sub=0.00955533 octave-error=6.20954e-08
+PASS integrated quiet/noisy harmonics rate=96000 f=164.814 sub=0.00959003 octave-error=6.14842e-08
+PASS pitch transition rate=192000 f=41.2034 stable-after-ms=75.9948
+PASS pitch transition rate=192000 f=98 stable-after-ms=39.9948
+PASS pitch transition rate=192000 f=30.8677 stable-after-ms=63.9948
+PASS pitch transition rate=192000 f=164.814 stable-after-ms=35.9948
+PASS silence releases pitch confidence rate=192000
+PASS integrated quiet/noisy harmonics rate=192000 f=30.8677 sub=0.00906951 octave-error=8.20196e-07
+PASS integrated quiet/noisy harmonics rate=192000 f=41.2034 sub=0.00933018 octave-error=2.17683e-07
+PASS integrated quiet/noisy harmonics rate=192000 f=55 sub=0.00945848 octave-error=2.17784e-07
+PASS integrated quiet/noisy harmonics rate=192000 f=98 sub=0.00955579 octave-error=6.93624e-08
+PASS integrated quiet/noisy harmonics rate=192000 f=164.814 sub=0.00959053 octave-error=1.07107e-07
+Tracking failures=0

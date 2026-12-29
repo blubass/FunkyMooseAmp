@@ -1,0 +1,13 @@
+{
+  "baseline_commit": "768a2b4573545b2afabbf7bdacd4f62e1da26807",
+  "tracked_paths": 169,
+  "history_docs_verification_contents": 90,
+  "fresh_remote_read": true,
+  "fresh_remote_full_content_equals_previous_full_read": true,
+  "independent_complete_local_SHA256_matches_reference_remote": true,
+  "historical_PNG": "complete base64 equality; SHA256e9098e85da8326ae65156e299f37025c5f9065980a0a65408f111f3c55f5701d",
+  "reference_receipt": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-reconciliation-2026-12-29-cubase-transitions.json",
+  "reference_receipt_sha256": "d648676e87df76eae708ec62b3e6b7d40c360a6f51a6ee845b1ca8cfadc96189",
+  "other_internal_copies": "UNVERIFIED; unidentified",
+  "history_preserved": true
+}

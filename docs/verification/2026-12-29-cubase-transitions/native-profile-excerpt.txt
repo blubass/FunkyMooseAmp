@@ -1,0 +1,115 @@
+Analysis of sampling Cubase 16 (pid 97861) every 1 millisecond
+Process:         Cubase 16 [97861]
+Path:            /Applications/Cubase 16.app/Contents/MacOS/Cubase 16
+Load Address:    0x104a38000
+Identifier:      com.steinberg.cubase16
+Version:         16.0.10.208 (16.0.10.208)
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-12-29 08:22:16.263 +0100
+Launch Time:     2026-12-29 07:36:07.924 +0100
+OS Version:      macOS 27.3.1 (26C91)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         2.1G
+Physical footprint (peak):  2.2G
+Idle exit:                  untracked
+----
+
+Call graph:
+    216 Thread_3782513   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 216 start  (in dyld) + 6652  [0x19eef0f90]
+    +   216 ???  (in Cubase 16)  load address 0x104a38000 + 0x21e3e68  [0x106c1be68]
+    +     216 ???  (in Cubase 16)  load address 0x104a38000 + 0x2208d0c  [0x106c40d0c]
+    +       216 ???  (in Cubase 16)  load address 0x104a38000 + 0x2d4be5c  [0x107783e5c]
+    +         216 ???  (in Cubase 16)  load address 0x104a38000 + 0x2fc2a38  [0x1079faa38]
+    +           216 -[NSApplication run]  (in AppKit) + 396  [0x1a8e3ab70]
+    +             216 -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]  (in AppKit) + 344  [0x1a95e3290]
+    +               216 -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]  (in AppKit) + 832  [0x1a95e37a0]
+    +                 216 _DPSNextEvent  (in AppKit) + 600  [0x1a8e47804]
+    +                   216 _DPSBlockUntilNextEventMatchingListInMode  (in AppKit) + 292  [0x1a918913c]
+    +                     216 _BlockUntilNextEventMatchingListInMode  (in HIToolbox) + 48  [0x1adcbfdd0]
+    +                       216 ReceiveNextEventCommon  (in HIToolbox) + 492  [0x1adb3996c]
+    +                         216 RunCurrentEventLoopInMode  (in HIToolbox) + 320  [0x1adb365e0]
+    +                           215 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 536  [0x1a32b6d20]
+    +                           ! 204 __CFRunLoopRun  (in CoreFoundation) + 832  [0x1a31dc0ec]
+    +                           ! : 203 __CFRunLoopDoSources0  (in CoreFoundation) + 332  [0x1a31dd580]
+    +                           ! : | 203 __CFRunLoopDoSource0  (in CoreFoundation) + 224  [0x1a31dd7e4]
+    +                           ! : |   203 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__  (in CoreFoundation) + 28  [0x1a31dd850]
+    +                           ! : |     203 UC::DriverCore::continueProcessing()  (in UpdateCycle) + 136  [0x1b148d630]
+    +                           ! : |       203 stepTransactionFlush  (in AppKit) + 588  [0x1a9355508]
+    +                           ! : |         203 CA::Transaction::flush_as_runloop_observer(bool)  (in QuartzCore) + 140  [0x1acb3fd40]
+    +                           ! : |           203 CA::Transaction::flush()  (in QuartzCore) + 84  [0x1ac907370]
+    +                           ! : |             201 CA::Transaction::commit()  (in QuartzCore) + 660  [0x1ac9077dc]
+    +                           ! : |             + 158 CA::Context::commit_transaction(CA::Transaction*, double, double*)  (in QuartzCore) + 684  [0x1acb0d2b8]
+    +                           ! : |             + ! 158 CA::Layer::display_if_needed(CA::Transaction*)  (in QuartzCore) + 788  [0x1ac927144]
+    +                           ! : |             + !   104 -[NSViewBackingLayer display]  (in AppKit) + 1268  [0x1a940e8f8]
+    +                           ! : |             + !   : 104 ???  (in AppKit)  load address 0x1a8e0e000 + 0x11dc594  [0x1a9fea594]
+    +                           ! : |             + !   :   103 ???  (in AppKit)  load address 0x1a8e0e000 + 0x11dbe0c  [0x1a9fe9e0c]
+    +                           ! : |             + !   :   | 103 ???  (in AppKit)  load address 0x1a8e0e000 + 0x10d9df8  [0x1a9ee7df8]
+    +                           ! : |             + !   :   |   103 -[NSViewBackingLayer drawInContext:]  (in AppKit) + 52  [0x1a940eccc]
+    +                           ! : |             + !   :   |     103 -[NSView(NSLayerKitGlue) _drawViewBackingLayer:inContext:drawingHandler:]  (in AppKit) + 536  [0x1a8f5a670]
+    +                           ! : |             + !   :   |       101 -[NSView _recursive:displayRectIgnoringOpacity:inContext:stopAtLayerBackedViews:]  (in AppKit) + 1088  [0x1a97a258c]
+    +                           ! : |             + !   :   |       + 101 _NSViewDrawRect  (in AppKit) + 136  [0x1a8f5ac6c]
+    +                           ! : |             + !   :   |       +   100 ???  (in AppKit)  load address 0x1a8e0e000 + 0x10877d0  [0x1a9e957d0]
+    +                           ! : |             + !   :   |       +   ! 100 ???  (in AppKit)  load address 0x1a8e0e000 + 0x10871f8  [0x1a9e951f8]
+    +                           ! : |             + !   :   |       +   !   100 ???  (in AppKit)  load address 0x1a8e0e000 + 0x12856f8  [0x1aa0936f8]
+    +                           ! : |             + !   :   |       +   !     100 ???  (in AppKit)  load address 0x1a8e0e000 + 0x10fcc84  [0x1a9f0ac84]
+    +                           ! : |             + !   :   |       +   !       100 juce::JuceNSViewClass::JuceNSViewClass()::'lambda'(objc_object*, objc_selector*, CGRect)::__invoke(objc_object*, objc_selector*, CGRect)  (in Funky Moose Amp) + 152  [0x157a2ae68]
+    +                           ! : |             + !   :   |       +   !         100 juce::NSViewComponentPeer::drawRectWithContext(CGContext*, CGRect)  (in Funky Moose Amp) + 152  [0x157a2af18]
+    +                           ! : |             + !   :   |       +   !           100 juce::NSViewComponentPeer::renderRect(CGContext*, CGRect, float)  (in Funky Moose Amp) + 140  [0x157a2aff8]
+    +                           ! : |             + !   :   |       +   !             100 juce::ComponentPeer::handlePaint(juce::LowLevelGraphicsContext&)  (in Funky Moose Amp) + 284  [0x157a1eec0]
+    +                           ! : |             + !   :   |       +   !               100 juce::Component::paintComponentAndChildren(juce::Graphics&)  (in Funky Moose Amp) + 760  [0x1579626ac]
+    +                           ! : |             + !   :   |       +   !                 100 juce::Component::paintComponentAndChildren(juce::Graphics&)  (in Funky Moose Amp) + 256  [0x1579624b4]
+    +                           ! : |             + !   :   |       +   !                   98 juce::Component::paintComponentAndChildren(juce::Graphics&)  (in Funky Moose Amp) + 760  [0x1579626ac]
+    +                           ! : |             + !   :   |       +   !                   : 72 juce::Component::paintComponentAndChildren(juce::Graphics&)  (in Funky Moose Amp) + 188  [0x157962470]
+    +                           ! : |             + !   :   |       +   !                   : | 28 juce::Button::paint(juce::Graphics&)  (in Funky Moose Amp) + 96  [0x15794e678]
+    +                           ! : |             + !   :   |       +   !                   : | + 20 FunkyMooseLookAndFeel::drawToggleButton(juce::Graphics&, juce::ToggleButton&, bool, bool)  (in Funky Moose Amp) + 1472  [0x1578c3418]
+    +                           ! : |             + !   :   |       +   !                   : | + ! 13 juce::DropShadow::drawForPath(juce::Graphics&, juce::Path const&) const  (in Funky Moose Amp) + 832  [0x157ba57e0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : 13 juce::ImagePixelData::applySingleChannelBoxBlurEffectInArea(juce::Rectangle<int>, int)  (in Funky Moose Amp) + 420,764,...  [0x157b2b398,0x157b2b4f0,...]
+    +                           ! : |             + !   :   |       +   !                   : | + ! 2 juce::DropShadow::drawForPath(juce::Graphics&, juce::Path const&) const  (in Funky Moose Amp) + 512  [0x157ba56a0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : 1 juce::CoreGraphicsPixelData::createLowLevelContext()  (in Funky Moose Amp) + 48  [0x157bf8018]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : | 1 juce::ImagePixelData::sendDataChangeMessage()  (in Funky Moose Amp) + 572  [0x157b2b154]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : 1 juce::CoreGraphicsPixelData::createLowLevelContext()  (in Funky Moose Amp) + 80  [0x157bf8038]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :   1 juce::CoreGraphicsContext::CoreGraphicsContext(CGContext*, float)  (in Funky Moose Amp) + 124  [0x157ba71e0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :     1 juce::CoreGraphicsContext::SavedState::SavedState()  (in Funky Moose Amp) + 72  [0x157bf8968]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :       1 juce::FontOptions::FontOptions(float, int)  (in Funky Moose Amp) + 100  [0x157b8a89c]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :         1 <deduplicated_symbol>  (in Funky Moose Amp) + 92  [0x157c1b294]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :           1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x1a37413c0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :             1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 456  [0x1a0904b5c]
+    +                           ! : |             + !   :   |       +   !                   : | + ! 2 juce::DropShadow::drawForPath(juce::Graphics&, juce::Path const&) const  (in Funky Moose Amp) + 972  [0x157ba586c]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : 1 juce::CoreGraphicsContext::clipToImageAlpha(juce::Image const&, juce::AffineTransform const&)  (in Funky Moose Amp) + 228  [0x157ba834c]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : | 1 juce::CoreGraphicsPixelData::getCachedImageRef(juce::Image const&, CGColorSpace*)  (in Funky Moose Amp) + 96  [0x157ba8668]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : |   1 juce::CoreGraphicsPixelData::getCGImage(CGColorSpace*)  (in Funky Moose Amp) + 272  [0x157bf87f4]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : |     1 CGImageCreate  (in CoreGraphics) + 136  [0x1a0961840]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : |       1 verify_image_parameters  (in CoreGraphics) + 1384  [0x1a0ad11ac]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : |         1 _CSCheckFix  (in CarbonCore) + 392  [0x1a43a76b0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : |           1 _CSCheckFixBugForBundleAndVersion  (in libCheckFix.dylib) + 316  [0x1a5bb5a18]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : |             1 _CSCheckFixImplARM64  (in libCheckFix.dylib) + 23780  [0x1a5bbb82c]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : 1 juce::CoreGraphicsContext::clipToImageAlpha(juce::Image const&, juce::AffineTransform const&)  (in Funky Moose Amp) + 488  [0x157ba8450]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :   1 CGContextClipToMask  (in CoreGraphics) + 364  [0x1a098d8b8]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :     1 CGClipCreateWithMask  (in CoreGraphics) + 52  [0x1a0991078]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :       1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 472  [0x1a0904b6c]
+    +                           ! : |             + !   :   |       +   !                   : | + ! 1 juce::DropShadow::drawForPath(juce::Graphics&, juce::Path const&) const  (in Funky Moose Amp) + 760  [0x157ba5798]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : 1 CGContextDrawPath  (in CoreGraphics) + 372  [0x1a09879c0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :   1 ripc_DrawPath  (in CoreGraphics) + 364  [0x1a0987c24]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :     1 RIPRenderPath  (in CoreGraphics) + 220  [0x1a0987da0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :       1 CGPathApply  (in CoreGraphics) + 180  [0x1a09885f0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :         1 CG::Path::apply(void (CGPathElementType, CGPoint const*, bool*) block_pointer) const  (in CoreGraphics) + 188  [0x1a0c49eb8]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :           1 __CGPathApply_block_invoke  (in CoreGraphics) + 56  [0x1a0988640]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :             1 aa_cubeto  (in CoreGraphics) + 1112  [0x1a097d8e0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :               1 aa_cubeto  (in CoreGraphics) + 612  [0x1a097d6ec]
+    +                           ! : |             + !   :   |       +   !                   : | + ! 1 juce::DropShadow::drawForPath(juce::Graphics&, juce::Path const&) const  (in Funky Moose Amp) + 880  [0x157ba5810]
+    +                           ! : |             + !   :   |       +   !                   : | + ! : 1 juce::Graphics::setColour(juce::Colour)  (in Funky Moose Amp) + 108  [0x157b259fc]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :   1 juce::CoreGraphicsContext::setFill(juce::FillType const&)  (in Funky Moose Amp) + 152  [0x157ba8cf0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :     1 create_color  (in CoreGraphics) + 200  [0x1a0934a7c]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :       1 evaluate_headroom  (in CoreGraphics) + 88  [0x1a0d1d0f8]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :         1 CGColorSpaceIsImageSpecific  (in CoreGraphics) + 216  [0x1a0e0cf64]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :           1 ColorSyncProfileIsImageSpecific  (in ColorSync) + 124  [0x1a37733d0]
+    +                           ! : |             + !   :   |       +   !                   : | + ! :             1 CFDataGetTypeID  (in CoreFoundation) + 0  [0x1a319f1fc]
+    +                           ! : |             + !   :   |       +   !                   : | + ! 1 juce::DropShadow::drawForPath(juce::Graphics&, juce::Path const&) const  (in Funky Moose Amp) + 1044  [0x157ba58b4]
+    +                           ! : |             + !   :   |       +   !                   : | + !   1 juce::CoreGraphicsPixelData::~CoreGraphicsPixelData()  (in Funky Moose Amp) + 12  [0x157bf7fe0]

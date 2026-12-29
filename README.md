@@ -1,5 +1,7 @@
 # Funky Moose Amp
 
+**Unreleased development:** Live mode now reports 18 samples (0.375 ms at 48 kHz), with a new monophonic oversampled octaver. Studio retains the FFT octaver. Switch between performances; real DAW/listening validation remains open. [Details and measured limits](docs/LIVE_MODE_2026-12-28.md).
+
 <p align="center">
   <img src="docs/banner.png" width="100%" alt="Funky Moose Amp Banner">
 </p>
@@ -36,7 +38,7 @@ Built with JUCE and C++, the plugin focuses on clarity, dynamic response and mus
 Get the latest stable release from the [Releases](https://github.com/blubass/FunkyMooseAmp/releases) page.
 
 ---
-![Funky Moose Amp](Source/Assets/screenshot_v120.png)
+![Funky Moose Amp](Source/Assets/screenshot_v141.png)
 
 ## 🛠 Installation
 

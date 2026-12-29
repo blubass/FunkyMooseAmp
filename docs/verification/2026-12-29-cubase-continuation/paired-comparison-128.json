@@ -1,0 +1,121 @@
+{
+  "cases": {
+    "blend50": {
+      "raw": {
+        "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Live Cubase Test_04.wav",
+        "sha256": "878493c2c9de45f77eee472efd1d0ea8fbc26cb8dfd1b0794d49f055fa97dbac",
+        "frames": 984774,
+        "seconds": 20.516125
+      },
+      "post": {
+        "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Capture_06.wav",
+        "sha256": "e1da900d8367986a2a5bf294beaa3de58f96a79fc4db92fc3750a7afa7e73d57",
+        "frames": 985575,
+        "seconds": 20.5328125
+      },
+      "raw_alignment_shift_mod_960": 233,
+      "raw_alignment_peak_error": 0.0,
+      "aligned_post_fundamental": [
+        -0.02831446667146195,
+        -0.016819582350312685
+      ],
+      "post_template_rms": 0.023287475471729116
+    },
+    "di": {
+      "raw": {
+        "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Live Cubase Test_05.wav",
+        "sha256": "eaab629e1625c85e36ea12838e7b4804c6977ae43c1491f2d4b43ed369557676",
+        "frames": 911068,
+        "seconds": 18.980583333333332
+      },
+      "post": {
+        "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Capture_07.wav",
+        "sha256": "edb18a1b78fb4e73d177a2e39f9d753c8e6a92dbf70ac62c5386fb0366e20911",
+        "frames": 911806,
+        "seconds": 18.995958333333334
+      },
+      "raw_alignment_shift_mod_960": 0,
+      "raw_alignment_peak_error": 0.0,
+      "aligned_post_fundamental": [
+        -0.08132335341832016,
+        -0.03620748972732012
+      ],
+      "post_template_rms": 0.06294628711670425
+    },
+    "wet": {
+      "raw": {
+        "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Live Cubase Test_06.wav",
+        "sha256": "4465a5b677f5d8a33b0c123daf83f7aa13db1dc1e5e2f591afcbfbef12b84319",
+        "frames": 988004,
+        "seconds": 20.58341666666667
+      },
+      "post": {
+        "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Capture_08.wav",
+        "sha256": "1cb3e66b2c2e67031f43d72eba0d814f7cc46820fb1cce7bbf6a1cd46522bf69",
+        "frames": 988805,
+        "seconds": 20.600104166666668
+      },
+      "raw_alignment_shift_mod_960": 71,
+      "raw_alignment_peak_error": 0.0,
+      "aligned_post_fundamental": [
+        0.024693827458506113,
+        0.002569041912601939
+      ],
+      "post_template_rms": 0.017555735434771454
+    },
+    "masteroff": {
+      "raw": {
+        "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Live Cubase Test_07.wav",
+        "sha256": "b50c08114bb42ff32cc9c18cb1d04b90a6374dea19dda2d7571291446959e4f2",
+        "frames": 1007403,
+        "seconds": 20.9875625
+      },
+      "post": {
+        "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Capture_09.wav",
+        "sha256": "451e8d4c90a097d8624ded3220c37858638028838b717e6c3304b0e0e05c2002",
+        "frames": 1008204,
+        "seconds": 21.00425
+      },
+      "raw_alignment_shift_mod_960": 334,
+      "raw_alignment_peak_error": 0.0,
+      "aligned_post_fundamental": [
+        -0.08132334124281879,
+        -0.03620748430643766
+      ],
+      "post_template_rms": 0.06294627769256525
+    },
+    "hostbypass": {
+      "raw": {
+        "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Live Cubase Test_08.wav",
+        "sha256": "d0516adbb8bbe05f4995c2e6088eed74393325ede665f444f30978546310f013",
+        "frames": 991186,
+        "seconds": 20.649708333333333
+      },
+      "post": {
+        "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Capture_10.wav",
+        "sha256": "14497b555f4cd0b5ec876a0e7af1bdba86d2499ab96be30486ce539fb47cec62",
+        "frames": 991987,
+        "seconds": 20.666395833333333
+      },
+      "raw_alignment_shift_mod_960": 949,
+      "raw_alignment_peak_error": 0.0,
+      "aligned_post_fundamental": [
+        -0.08132334124281879,
+        -0.03620748430643766
+      ],
+      "post_template_rms": 0.06294627769256525
+    }
+  },
+  "template_peak_errors": {
+    "blend50": 9.372234344474928e-07,
+    "masteroff": 1.1920928955078125e-07,
+    "hostbypass": 1.1920928955078125e-07
+  },
+  "tolerance": 2e-06,
+  "within_tolerance": {
+    "blend50": true,
+    "masteroff": true,
+    "hostbypass": true
+  },
+  "limitations": "Stationary 50Hz, raw-reference alignment modulo 960 samples, 3..8s windows. No absolute host/hardware latency, transitions, or broadband test."
+}

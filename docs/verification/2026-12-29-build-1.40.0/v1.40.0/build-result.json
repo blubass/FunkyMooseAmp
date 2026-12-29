@@ -1,0 +1,15 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    "/private/tmp/fm810-engine",
+    "--config",
+    "Release",
+    "--parallel",
+    "2"
+  ],
+  "exit_code": 0,
+  "seconds": 139.1237927080365,
+  "time_utc": "2026-12-29T12:43:38.554530+00:00",
+  "source_commit": "fff453b14123c8f5abbbbf0ebe9a32aad92ee4be"
+}

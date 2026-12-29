@@ -88,6 +88,10 @@ public:
     eqOutputBuffer.setSize(spec.numChannels, spec.maximumBlockSize);
     dcFilter.assign(spec.numChannels, 0.0f);
 
+    reset();
+    lastB = lastM = lastT = -999.0f;
+    lastSlapMix = -1.0f;
+    updateFilters();
     prepared = true;
   }
 
@@ -150,16 +154,12 @@ public:
 
     // 1. Update EQ Coefficients only when values are actually changing
     // (prevents clicking)
-    float b = bassDbSm.getNextValue();
-    float m = midDbSm.getNextValue();
-    float t = trebleDbSm.getNextValue();
-    float sMix = slapMixSm.getNextValue();
-    // Skip back - we only needed the first value to check if smoothing
-    // Actually advance through whole block
-    bassDbSm.skip(numSamples - 1);
-    midDbSm.skip(numSamples - 1);
-    trebleDbSm.skip(numSamples - 1);
-    slapMixSm.skip(numSamples - 1);
+    if (numSamples <= 0) return;
+    const float b = bassDbSm.skip(numSamples);
+    const float m = midDbSm.skip(numSamples);
+    const float t = trebleDbSm.skip(numSamples);
+    // Slap mix advances in the crossfade loop, never twice per block.
+    const float sMix = slapMixSm.getCurrentValue();
 
     bool eqChanged =
         (std::abs(b - lastB) > 0.01f || std::abs(m - lastM) > 0.01f ||
@@ -175,10 +175,7 @@ public:
       const int numCh = (int)block.getNumChannels();
 
       // Ensure buffers are large enough
-      if (initialDryBuffer.getNumSamples() < numSamples) {
-        initialDryBuffer.setSize(numCh, numSamples, false, false, true);
-        eqOutputBuffer.setSize(numCh, numSamples, false, false, true);
-      }
+      if (initialDryBuffer.getNumSamples() < numSamples) return;
 
       // --- CAPTURE TRUE DRY SIGNAL BEFORE ANY PROCESSING ---
       for (int ch = 0; ch < numCh; ++ch)
@@ -320,9 +317,8 @@ public:
       tubeOnSm.skip(numSamples);
       volumeSm.skip(numSamples);
       // Advance EQ anyway so it doesn't "snap" when turning on
-      bassDbSm.skip(numSamples);
-      midDbSm.skip(numSamples);
-      trebleDbSm.skip(numSamples);
+      inputGainSm.skip(numSamples);
+      slapMixSm.skip(numSamples);
     }
   }
 
@@ -332,6 +328,9 @@ public:
 
 private:
   void updateFilters() {
+    // Keep the existing, second-order coefficient storage. The pointer-returning
+    // Coefficients::make... factories allocate on every automated EQ update.
+    using Coefficients = juce::dsp::IIR::ArrayCoefficients<float>;
     float b = bassDbSm.getCurrentValue();
     float m = midDbSm.getCurrentValue();
     float t = trebleDbSm.getCurrentValue();
@@ -339,19 +338,19 @@ private:
 
     // Smoothed Slap additions (+5dB Bass/Treble when on)
     float finalBassDb = b + (sMix * 5.0f);
-    *bass.state = *juce::dsp::IIR::Coefficients<float>::makeLowShelf(
+    *bass.state = Coefficients::makeLowShelf(
         sampleRate, 85.0, 0.7, juce::Decibels::decibelsToGain(finalBassDb));
 
-    *mid.state = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(
+    *mid.state = Coefficients::makePeakFilter(
         sampleRate, 550.0, 0.7, juce::Decibels::decibelsToGain(m));
 
     // Slap Scoop: Keep filter active at target setting, mix handled in
     // process()
-    *slap.state = *juce::dsp::IIR::Coefficients<float>::makePeakFilter(
+    *slap.state = Coefficients::makePeakFilter(
         sampleRate, 500.0f, 1.0f, juce::Decibels::decibelsToGain(-12.0f));
 
     float finalTrebleDb = t + (sMix * 5.0f);
-    *treble.state = *juce::dsp::IIR::Coefficients<float>::makeHighShelf(
+    *treble.state = Coefficients::makeHighShelf(
         sampleRate, 4000.0, 0.7, juce::Decibels::decibelsToGain(finalTrebleDb));
 
     lastB = b;

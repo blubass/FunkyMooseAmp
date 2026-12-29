@@ -11,21 +11,36 @@
 class FunkyMooseAudioProcessor
     : public juce::AudioProcessor,
       public juce::AudioProcessorValueTreeState::Listener,
-      private juce::AsyncUpdater {
+      private juce::AsyncUpdater,
+      private juce::Timer {
 public:
-  static constexpr int projectVersion = 131;
+  static constexpr int projectVersion = 132;
   static constexpr int defaultEditorWidth = 1024;
   static constexpr int defaultEditorHeight = 576;
 
   FunkyMooseAudioProcessor();
-  ~FunkyMooseAudioProcessor() override = default;
+  ~FunkyMooseAudioProcessor() override { stopTimer(); }
 
   void prepareToPlay(double sampleRate, int samplesPerBlock) override;
-  void releaseResources() override {}
+  void releaseResources() override {
+    const juce::ScopedLock lock(getCallbackLock());
+    modePrepared.store(false);
+    mState.prepared = false;
+  }
+
+  // Session setting, not a sound preset/automatable parameter. Applying a mode
+  // restarts the delay paths between performances, never inside processBlock.
+  void requestLiveMode(bool live) noexcept { requestedLive.store(live); }
+  bool getRequestedLiveMode() const noexcept { return requestedLive.load(); }
+  bool isLiveMode() const noexcept { return activeLive.load(); }
+  bool isModeChangePending() const noexcept { return requestedLive.load() != activeLive.load(); }
+  float getProcessingLatencyMs() const noexcept { return processingLatencyMs.load(); }
+  bool applyPendingProcessingMode(); // message thread only
 
   bool isBusesLayoutSupported(const BusesLayout &layouts) const override;
 
   void processBlock(juce::AudioBuffer<float> &, juce::MidiBuffer &) override;
+  void processBlockBypassed(juce::AudioBuffer<float> &, juce::MidiBuffer &) override;
 
   juce::AudioProcessorEditor *createEditor() override;
   bool hasEditor() const override { return true; }
@@ -72,7 +87,6 @@ public:
 
   // Marks that mapping changed; triggers AsyncUpdater to save on message thread
   std::atomic<bool> midiMapDirty{false};
-  std::atomic<bool> latencyDirty{false};
 
   // O(1) CC->Param mapping: -1 means unmapped (Realtime-Safe)
   std::atomic<int> ccToParamIndex[128];
@@ -85,7 +99,6 @@ public:
   void saveMidiMap();
   void loadMidiMap();
 
-  void updateLatency();
 
   void setLastEditorSize(int width, int height) noexcept {
     lastEditorWidth.store(juce::jlimit(1024, 3072, width),
@@ -182,6 +195,7 @@ public:
   std::atomic<float> *oct2Param = nullptr;
   std::atomic<float> *octMixParam = nullptr;
   std::atomic<float> *envOnParam = nullptr;
+  std::atomic<float> *envAttackParam = nullptr;
   std::atomic<float> *envDecayParam = nullptr;
   std::atomic<float> *envRangeParam = nullptr;
   std::atomic<float> *ampOnParam = nullptr;
@@ -230,6 +244,11 @@ public:
   std::atomic<float> *outThicknessParam = nullptr;
 
 private:
+  void timerCallback() override { applyPendingProcessingMode(); }
+  std::atomic<bool> requestedLive{true}, activeLive{true}, modePrepared{false};
+  std::atomic<bool> transportPlaying{false};
+  std::atomic<juce::uint32> lastAudioCallbackMs{0};
+  std::atomic<float> processingLatencyMs{0.0f};
   void handleAsyncUpdate() override;
 
   int findParameterIndexByID(const juce::String &parameterID) const;
@@ -245,7 +264,8 @@ private:
   std::atomic<int> lastEditorWidth{defaultEditorWidth};
   std::atomic<int> lastEditorHeight{defaultEditorHeight};
 
-  juce::AudioBuffer<float> dryBuffer;
+  void processBlockInternal(juce::AudioBuffer<float>&, juce::MidiBuffer&, bool hostBypassed);
+  LatencyMix diMix, bypassMix;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FunkyMooseAudioProcessor)
 };

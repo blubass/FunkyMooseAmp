@@ -1,0 +1,192 @@
+Start testing: Dec 28 10:29 CET
+----------------------------------------------------------
+1/3 Testing: DSPRealtime
+1/3 Test: DSPRealtime
+Command: "<local-build>/tests/FunkyMooseDSPTests"
+Directory: <local-build>/tests
+"DSPRealtime" start time: Dec 28 10:29 CET
+Output:
+----------------------------------------------------------
+C++ allocations: amp=0 cab=0 punch=0; rendered samples=498528
+Failures: 0
+<end of output>
+Test time =   0.31 sec
+----------------------------------------------------------
+Test Passed.
+"DSPRealtime" end time: Dec 28 10:29 CET
+"DSPRealtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/3 Testing: DSPTiming
+2/3 Test: DSPTiming
+Command: "<local-build>/tests/FunkyMooseTimingTests"
+Directory: <local-build>/tests
+"DSPTiming" start time: Dec 28 10:29 CET
+Output:
+----------------------------------------------------------
+PASS Sag independent of block size: 0
+PASS Sag independent of polarity: 0
+PASS Octaver off retains declared delay: 1024
+Unity pitch impulse: measured delay=1024 declared=1024
+PASS Pitch delay matches impulse: 1024
+PASS Unity pitch preserves gain and phase over one second: 1.81142e-07
+PASS Serial ModFX fades to dry within 20ms: 7.07587e-09
+PASS Parallel ModFX fades to dry within 20ms: 7.07587e-09
+PASS Compressor bypass fades Punch and makeup as well as gain reduction: 0.000220463
+<end of output>
+Test time =   0.62 sec
+----------------------------------------------------------
+Test Passed.
+"DSPTiming" end time: Dec 28 10:29 CET
+"DSPTiming" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/3 Testing: ProcessorTiming
+3/3 Test: ProcessorTiming
+Command: "<local-build>/tests/FunkyMooseEngineTests"
+Directory: <local-build>/tests
+"ProcessorTiming" start time: Dec 28 10:29 CET
+Output:
+----------------------------------------------------------
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=0 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=1 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=2 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=3 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/2 mode=0 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/2 mode=1 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/2 mode=2 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/2 mode=3 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=1/2 mode=0 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=2/2 mode=1 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=1/2 mode=2 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=2/2 mode=3 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=1/2 mode=0 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=2/2 mode=1 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=1/2 mode=2 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=2/2 mode=3 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/1 mode=0 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/1 mode=0 latency=1036
+PASS Fixed latency includes complete FFT delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Correlated DI blend equals linear combination of aligned endpoints: 7.45058e-09
+PASS Correlated DI blend equals linear combination of aligned endpoints: 7.45058e-09
+PASS Correlated DI blend equals linear combination of aligned endpoints: 7.45058e-09
+PASS 100% wet to DI uses current history and a 20ms fade: 3.5584e-05
+PASS Final peak protection includes boosted DI: 0.99
+PASS Global bypass crossfade has no abrupt gain jump: 7.8341e-05
+Processor failures=0
+<end of output>
+Test time =   0.77 sec
+----------------------------------------------------------
+Test Passed.
+"ProcessorTiming" end time: Dec 28 10:29 CET
+"ProcessorTiming" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 28 10:29 CET

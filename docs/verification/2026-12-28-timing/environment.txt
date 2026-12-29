@@ -1,0 +1,18 @@
+Verification environment: macOS 27.3.1 arm64, Xcode 27.3, AppleClang 21.
+JUCE 8.0.10 tag commit: 3af3ce009f6a02f6fa651008fffb5b41743a9fab.
+JUCE was downloaded/built in temporary task directories; no other project dependency was modified.
+Configure: cmake -S . -B <local-build> -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<JUCE-8.0.10-install> -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
+Build targets: FunkyMooseDSPTests FunkyMooseTimingTests FunkyMooseEngineTests FUNKY_MOOSE_AMP_macos_ad_hoc_sign; exit 0.
+Build architectures: arm64 and x86_64. Runtime checks executed on arm64 only.
+CTest: ctest --test-dir <local-build> --output-on-failure; 3/3 passed, exit 0.
+All three bundles: codesign --verify --deep --strict --verbose=2; each exit 0.
+pluginval 1.0.4: --strictness-level 5 --skip-gui-tests --timeout-ms 60000 --validate <VST3-bundle>; exit 0, SUCCESS.
+pluginval seed: 0x5bc626e. Full stdout/stderr is preserved in pluginval-vst3.txt, including macOS XPC diagnostics.
+VST3 SDK validator was skipped (no SDK validator executable configured).
+This run did not validate the AU component with auval. A pluginval 'auval' stage on a VST3 is not AU validation.
+No Windows, DAW, hardware-monitoring, GUI, blind-listening or complete performance validation occurred locally.
+Build output included dependency/SDK deprecation warnings; not a warning-free build claim.
+C++ allocation counters cover ordinary new/new[] on the test thread, excluding C malloc/realloc, aligned allocations, MIDI workloads, other threads and locks.
+Built plugins remain in temporary build directories; no installed plugin was replaced and no release was published.
+A separate internal logbook location remains unknown/unverified; the known review branch is reconciled separately by API readback and content/SHA-256 checks.
+GitHub rejected the initial push containing a new executable workflow: existing OAuth connection lacks workflow scope. CI is preserved only as docs/ci/dsp-checks.yml.example; activation remains open. Engine/docs are published without workflow changes.

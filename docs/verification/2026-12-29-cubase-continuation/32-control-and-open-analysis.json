@@ -1,0 +1,334 @@
+[
+  {
+    "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Live Cubase Test_09.wav",
+    "sha256": "5ad1fa2c55575eefe19b8ef899b4816da873768ec0ee080396d67f7bd8d49925",
+    "frames": 1345204,
+    "seconds": 28.025083333333335,
+    "peak": 0.1258925199508667,
+    "rms": 0.08902168128867192,
+    "steady_lag960_peak": 0.0,
+    "steady_lag960_rms": 0.0,
+    "steady_lag960_samples_above_1e-4": 0,
+    "steady_max_adjacent_step": 0.000823974609375,
+    "fundamental_complex": [
+      0.12241412884015102,
+      0.029389032145816885
+    ],
+    "per_second": [
+      {
+        "second": 2.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 3.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 4.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 5.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 6.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 7.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 8.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 9.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 10.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 11.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 12.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 13.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 14.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 15.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 16.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 17.0,
+        "peak_cycle_difference": 0.0
+      }
+    ],
+    "limitations": "Synthetic stationary 50Hz; fixed 2..18s steady windows only. Does not prove hardware latency, PDC, every dropout, bypass or blend."
+  },
+  {
+    "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Capture_11.wav",
+    "sha256": "a92bb90d51b886c7cb7aa422047c12cfabfe872914dfe5ed92675fd5821afc18",
+    "frames": 1345612,
+    "seconds": 28.033583333333333,
+    "peak": 0.0890195369720459,
+    "rms": 0.06294621436294143,
+    "steady_lag960_peak": 0.0,
+    "steady_lag960_rms": 0.0,
+    "steady_lag960_samples_above_1e-4": 0,
+    "steady_max_adjacent_step": 0.0005826950073242188,
+    "fundamental_complex": [
+      -0.08655986430583208,
+      0.020781184808687406
+    ],
+    "per_second": [
+      {
+        "second": 2.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 3.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 4.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 5.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 6.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 7.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 8.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 9.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 10.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 11.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 12.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 13.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 14.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 15.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 16.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 17.0,
+        "peak_cycle_difference": 0.0
+      }
+    ],
+    "limitations": "Synthetic stationary 50Hz; fixed 2..18s steady windows only. Does not prove hardware latency, PDC, every dropout, bypass or blend."
+  },
+  {
+    "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Live Cubase Test_10.wav",
+    "sha256": "2601c40aa5b3135cace02fbfc62b850903145a3099f38b36f91f975c8799df21",
+    "frames": 1331562,
+    "seconds": 27.740875,
+    "peak": 0.1258925199508667,
+    "rms": 0.08901980826352256,
+    "steady_lag960_peak": 0.0,
+    "steady_lag960_rms": 0.0,
+    "steady_lag960_samples_above_1e-4": 0,
+    "steady_max_adjacent_step": 0.000823974609375,
+    "fundamental_complex": [
+      -0.08784662036805203,
+      -0.09017707824093826
+    ],
+    "per_second": [
+      {
+        "second": 2.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 3.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 4.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 5.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 6.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 7.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 8.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 9.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 10.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 11.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 12.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 13.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 14.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 15.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 16.0,
+        "peak_cycle_difference": 0.0
+      },
+      {
+        "second": 17.0,
+        "peak_cycle_difference": 0.0
+      }
+    ],
+    "limitations": "Synthetic stationary 50Hz; fixed 2..18s steady windows only. Does not prove hardware latency, PDC, every dropout, bypass or blend."
+  },
+  {
+    "path": "/Users/uwearthurfelchle/Music/Cubase Songs/Try/Audio/FM Capture_12.wav",
+    "sha256": "f9301e757e9d539860480f54217b92246120ac778c9e0d62a2908a4be30ad2f8",
+    "frames": 1331970,
+    "seconds": 27.749375,
+    "peak": 0.024752497673034668,
+    "rms": 0.017556283022549357,
+    "steady_lag960_peak": 8.237361907958984e-05,
+    "steady_lag960_rms": 2.1782559230299112e-05,
+    "steady_lag960_samples_above_1e-4": 0,
+    "steady_max_adjacent_step": 0.00016796588897705078,
+    "fundamental_complex": [
+      -0.024619189136919163,
+      -0.0032145146107169895
+    ],
+    "per_second": [
+      {
+        "second": 2.0,
+        "peak_cycle_difference": 7.045269012451172e-05
+      },
+      {
+        "second": 3.0,
+        "peak_cycle_difference": 8.14199447631836e-05
+      },
+      {
+        "second": 4.0,
+        "peak_cycle_difference": 8.237361907958984e-05
+      },
+      {
+        "second": 5.0,
+        "peak_cycle_difference": 6.711483001708984e-05
+      },
+      {
+        "second": 6.0,
+        "peak_cycle_difference": 6.628036499023438e-05
+      },
+      {
+        "second": 7.0,
+        "peak_cycle_difference": 6.210803985595703e-05
+      },
+      {
+        "second": 8.0,
+        "peak_cycle_difference": 7.665157318115234e-05
+      },
+      {
+        "second": 9.0,
+        "peak_cycle_difference": 6.306171417236328e-05
+      },
+      {
+        "second": 10.0,
+        "peak_cycle_difference": 6.198883056640625e-05
+      },
+      {
+        "second": 11.0,
+        "peak_cycle_difference": 7.617473602294922e-05
+      },
+      {
+        "second": 12.0,
+        "peak_cycle_difference": 7.18832015991211e-05
+      },
+      {
+        "second": 13.0,
+        "peak_cycle_difference": 7.903575897216797e-05
+      },
+      {
+        "second": 14.0,
+        "peak_cycle_difference": 7.081031799316406e-05
+      },
+      {
+        "second": 15.0,
+        "peak_cycle_difference": 6.115436553955078e-05
+      },
+      {
+        "second": 16.0,
+        "peak_cycle_difference": 6.80685043334961e-05
+      },
+      {
+        "second": 17.0,
+        "peak_cycle_difference": 6.99758529663086e-05
+      }
+    ],
+    "limitations": "Synthetic stationary 50Hz; fixed 2..18s steady windows only. Does not prove hardware latency, PDC, every dropout, bypass or blend."
+  }
+]

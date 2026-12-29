@@ -1,0 +1,16 @@
+Live-mode verification, 2026-12-28
+macOS 27.3.1 arm64, Xcode 27.3 / AppleClang 21, Release.
+JUCE 8.0.10 tag commit 3af3ce009f6a02f6fa651008fffb5b41743a9fab; same isolated dependency as timing milestone.
+Base project commit 638cdd87dc502810047b8b8dc7d1cc0fb7129787.
+Configure: cmake -S . -B <local-build> -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<JUCE-8.0.10-install> -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
+Build: FunkyMooseDSPTests FunkyMooseTimingTests FunkyMooseEngineTests FunkyMooseLiveTests FUNKY_MOOSE_AMP_macos_ad_hoc_sign; exit 0.
+CTest: 4/4 passed, exit 0. Full output in ctest.txt.
+Build architectures arm64 and x86_64. Runtime checks on arm64 only.
+All VST3/AU/Standalone bundles: codesign --verify --deep --strict --verbose=2, each exit 0.
+pluginval 1.0.4 strictness 5, --skip-gui-tests, --timeout-ms 60000; current VST3 SUCCESS, exit 0. Seed 0x3691902.
+AU runtime/auval and separate VST3 SDK validator were not run. macOS XPC diagnostics are retained in pluginval-vst3.txt.
+Editor snapshot exported from actual JUCE editor, inspected visually. No interactive DAW GUI test or actual bass listening test performed.
+Benchmark: median of three mean block times, same stereo 48kHz / 64-sample instrument workload, identical synthetic input generation included. Not p99, worst-case deadline, audio-interface or multihost validation.
+No installed plugin replaced and no public release published. A local development archive is prepared separately under ignored build/live-dev/.
+CI remains a non-executing documentation template because the existing OAuth connection lacks workflow scope; no remote CI result claimed.
+Separate internal logbook location and other-machine copies remain unidentified/unverified. Known local/review-branch history is reconciled separately by API readback and content/SHA-256.

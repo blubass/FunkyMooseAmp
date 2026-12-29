@@ -1,0 +1,11 @@
+{
+  "archive_sha256": "49ce5be581dfa32fdad6e2b8f38e1a99fa9dc70748046dea5a01019fe49914e4",
+  "CRC": "all entries pass",
+  "bundles": [
+    "1.40.0-local/VST3/Funky Moose Amp.vst3/Contents/Info.plist",
+    "1.40.0-local/Standalone/Funky Moose Amp.app/Contents/Info.plist",
+    "1.40.0-local/AU/Funky Moose Amp.component/Contents/Info.plist"
+  ],
+  "all_versions": "1.40.0",
+  "inspection_exit_code": 0
+}

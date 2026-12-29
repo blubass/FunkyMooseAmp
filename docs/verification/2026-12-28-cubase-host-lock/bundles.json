@@ -1,0 +1,23 @@
+[
+  {
+    "format": "VST3",
+    "signature_exit": 0,
+    "signature_output": "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: valid on disk\n/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: satisfies its Designated Requirement",
+    "architectures": "x86_64 arm64",
+    "binary_sha256": "df846e75e050ccab34c1b442032a968b8c34cf290c54ce36731c0d5e18c47eef"
+  },
+  {
+    "format": "AU",
+    "signature_exit": 0,
+    "signature_output": "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component: valid on disk\n/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component: satisfies its Designated Requirement",
+    "architectures": "x86_64 arm64",
+    "binary_sha256": "ea954573a442addd8c4664552c45673bdabc9c1de70e76bdfe9542ef07efefa4"
+  },
+  {
+    "format": "Standalone",
+    "signature_exit": 0,
+    "signature_output": "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app: valid on disk\n/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app: satisfies its Designated Requirement",
+    "architectures": "x86_64 arm64",
+    "binary_sha256": "cfa6a5aa21343d077f5a834655ab630ea534b831bf65a1b01496c98bdb69f8b2"
+  }
+]

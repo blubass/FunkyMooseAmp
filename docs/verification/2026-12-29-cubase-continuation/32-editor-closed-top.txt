@@ -1,0 +1,52 @@
+Processes: 863 total, 5 running, 858 sleeping, 4491 threads
+2026/12/29 07:44:59
+Load Avg: 3.48, 3.18, 2.31
+CPU usage: 17.96% user, 19.26% sys, 62.77% idle
+SharedLibs: 669M resident, 126M data, 114M linkedit.
+MemRegions: 514480 total, 4316M resident, 346M private, 2487M shared.
+PhysMem: 15G used (2292M wired, 3769M compressor), 550M unused.
+VM: 432T vsize, 57G framework vsize, 0(0) swapins, 0(0) swapouts.
+Networks: packets: 30593877/31G in, 15529300/11G out.
+Disks: 11280772/332G read, 14882944/297G written.
+
+PID    COMMAND   %CPU #TH
+97861  Cubase 16 0.0  101/5
+Processes: 863 total, 4 running, 859 sleeping, 4491 threads
+2026/12/29 07:45:00
+Load Avg: 3.48, 3.18, 2.31
+CPU usage: 12.31% user, 9.63% sys, 78.5% idle
+SharedLibs: 669M resident, 126M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 346M private, 2487M shared.
+PhysMem: 15G used (2269M wired, 3769M compressor), 549M unused.
+VM: 432T vsize, 57G framework vsize, 0(0) swapins, 0(0) swapouts.
+Networks: packets: 30593912/31G in, 15529333/11G out.
+Disks: 11280772/332G read, 14882944/297G written.
+
+PID    COMMAND   %CPU #TH
+97861  Cubase 16 24.4 101
+Processes: 863 total, 4 running, 859 sleeping, 4462 threads
+2026/12/29 07:45:01
+Load Avg: 3.48, 3.18, 2.31
+CPU usage: 17.56% user, 10.77% sys, 71.66% idle
+SharedLibs: 669M resident, 126M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 346M private, 2487M shared.
+PhysMem: 15G used (2251M wired, 3766M compressor), 545M unused.
+VM: 432T vsize, 57G framework vsize, 0(0) swapins, 0(0) swapouts.
+Networks: packets: 30593957/31G in, 15529367/11G out.
+Disks: 11280798/332G read, 14883360/297G written.
+
+PID    COMMAND   %CPU #TH
+97861  Cubase 16 35.8 98
+Processes: 863 total, 4 running, 859 sleeping, 4449 threads
+2026/12/29 07:45:02
+Load Avg: 3.28, 3.14, 2.30
+CPU usage: 11.97% user, 9.53% sys, 78.48% idle
+SharedLibs: 669M resident, 126M data, 114M linkedit.
+MemRegions: 0 total, 0B resident, 346M private, 2487M shared.
+PhysMem: 15G used (2269M wired, 3766M compressor), 556M unused.
+VM: 432T vsize, 57G framework vsize, 0(0) swapins, 0(0) swapouts.
+Networks: packets: 30593963/31G in, 15529371/11G out.
+Disks: 11280798/332G read, 14883362/297G written.
+
+PID    COMMAND   %CPU #TH
+97861  Cubase 16 36.4 98

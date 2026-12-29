@@ -1,0 +1,15 @@
+{
+  "source": "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3",
+  "destination": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3",
+  "old_bundle_backup": "/private/tmp/fm-cubase-old-vst3-before-host-lock-fix",
+  "new_files": {
+    "Contents/Info.plist": "71fcb3ebfd1f5c3bfd397eb1eaed96e989e3e70fa71e926dd70db24154de29a2",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/_CodeSignature/CodeResources": "6899db33d6c852ec953b8d55ff4b40c3e2fb9f9d0ca4ac4a88159abc82834e80",
+    "Contents/MacOS/Funky Moose Amp": "df846e75e050ccab34c1b442032a968b8c34cf290c54ce36731c0d5e18c47eef",
+    "Contents/Resources/Icon.icns": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac",
+    "Contents/Resources/moduleinfo.json": "accfa2c148882a04e81b62f0ee0b2600d9d8ca619d6296c338d6ac3074d2c900"
+  },
+  "source_and_destination_readback_match": true,
+  "previous_installation_matched_receipt": true
+}

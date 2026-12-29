@@ -176,20 +176,20 @@ static Palette getPalette(int index) {
             3.0f,
             juce::Colour(0xffff5722),
             juce::Colour(0xff795548).withAlpha(0.4f)};
-  default: // Classic (Ampeg Black)
-    return {juce::Colour(0xff050505),
-            juce::Colour(0xff121212),
-            juce::Colour(0xff0a0a0a),
-            juce::Colour(0xfff0f0f0),
-            juce::Colour(0xff3f51b5),
-            juce::Colour(0xffe0e0e0),
-            juce::Colour(0xff2196f3),
-            juce::Colour(0xff3f51b5),
-            FrameStyle::Piping,
+  default: // Classic (Obsidian Studio 3D)
+    return {juce::Colour(0xff0d1015), // Deep anodized charcoal background
+            juce::Colour(0xff141820), // Machined plate
+            juce::Colour(0xff1c212b), // Beveled module bay
+            juce::Colour(0xff2a313e), // Sculpted knob metal
+            juce::Colour(0xff2dd4f5), // Electric cyan indicator
+            juce::Colour(0xffeef1f6), // Crisp off-white text
+            juce::Colour(0xff2dd4f5), // Primary cyan accent
+            juce::Colour(0xfff5a623), // Secondary warm amber accent
+            FrameStyle::Rounded,
             12.0f,
-            4.0f,
-            juce::Colour(0xff2196f3),
-            juce::Colour(0xff3f51b5).withAlpha(0.4f)};
+            1.5f,
+            juce::Colour(0xff2dd4f5),
+            juce::Colour(0x552dd4f5)};
   }
 }
 } // namespace Skins

@@ -1,0 +1,83 @@
+REAPER 7.86/macOS-arm64
+plugin=<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3<891901400{ABCDEF019182FAEB464D5341464D4150
+live neutral pdc=18 file=<initial-test-render-directory>/input render 001.wav
+live dry pdc=18 file=<initial-test-render-directory>/input render 002.wav
+live wet pdc=18 file=<initial-test-render-directory>/input render 003.wav
+live blend25 pdc=18 file=<initial-test-render-directory>/input render 004.wav
+live blend50 pdc=18 file=<initial-test-render-directory>/input render 005.wav
+live blend75 pdc=18 file=<initial-test-render-directory>/input render 006.wav
+live internal_bypass pdc=18 file=<initial-test-render-directory>/input render 007.wav
+live wrapper_bypass pdc=18 file=<initial-test-render-directory>/input render 008.wav
+live host_bypass pdc=18 file=<initial-test-render-directory>/input render 009.wav
+live master_off pdc=18 file=<initial-test-render-directory>/input render 010.wav
+RENDER COMPLETE live
+transport=0 pdc=18
+REAPER 7.86/macOS-arm64
+plugin=<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3<891901400{ABCDEF019182FAEB464D5341464D4150
+REAPER 7.86/macOS-arm64
+plugin=<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3<891901400{ABCDEF019182FAEB464D5341464D4150
+live neutral pdc=18 file=<test-resource>/input render 001.wav
+live dry pdc=18 file=<test-resource>/input render 002.wav
+live wet pdc=18 file=<test-resource>/input render 003.wav
+live blend25 pdc=18 file=<test-resource>/input render 004.wav
+live blend50 pdc=18 file=<test-resource>/input render 005.wav
+live blend75 pdc=18 file=<test-resource>/input render 006.wav
+live internal_bypass pdc=18 file=<test-resource>/input render 007.wav
+live wrapper_bypass pdc=18 file=<test-resource>/input render 008.wav
+live host_bypass pdc=18 file=<test-resource>/input render 009.wav
+live master_off pdc=18 file=<test-resource>/input render 010.wav
+live internal_toggle pdc=18 file=<test-resource>/input render 011.wav
+live wrapper_toggle pdc=18 file=<test-resource>/input render 012.wav
+live blend_toggle pdc=18 file=<test-resource>/input render 013.wav
+RENDER COMPLETE live
+transport=0 pdc=18
+transport=0 pdc=1036
+studio neutral pdc=1036 file=<test-resource>/input render 014.wav
+studio dry pdc=1036 file=<test-resource>/input render 015.wav
+studio wet pdc=1036 file=<test-resource>/input render 016.wav
+studio blend25 pdc=1036 file=<test-resource>/input render 017.wav
+studio blend50 pdc=1036 file=<test-resource>/input render 018.wav
+studio blend75 pdc=1036 file=<test-resource>/input render 019.wav
+studio internal_bypass pdc=1036 file=<test-resource>/input render 020.wav
+studio wrapper_bypass pdc=1036 file=<test-resource>/input render 021.wav
+studio host_bypass pdc=1036 file=<test-resource>/input render 022.wav
+studio master_off pdc=1036 file=<test-resource>/input render 023.wav
+studio internal_toggle pdc=1036 file=<test-resource>/input render 024.wav
+studio wrapper_toggle pdc=1036 file=<test-resource>/input render 025.wav
+studio blend_toggle pdc=1036 file=<test-resource>/input render 026.wav
+RENDER COMPLETE studio
+REAPER 7.86/macOS-arm64
+plugin=<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3<891901400{ABCDEF019182FAEB464D5341464D4150
+live neutral pdc=18 file=<test-resource>/input render 027.wav
+live dry pdc=18 file=<test-resource>/input render 028.wav
+live wet pdc=18 file=<test-resource>/input render 029.wav
+live blend25 pdc=18 file=<test-resource>/input render 030.wav
+live blend50 pdc=18 file=<test-resource>/input render 031.wav
+live blend75 pdc=18 file=<test-resource>/input render 032.wav
+live internal_bypass pdc=18 file=<test-resource>/input render 033.wav
+live wrapper_bypass pdc=18 file=<test-resource>/input render 034.wav
+live host_bypass pdc=18 file=<test-resource>/input render 035.wav
+live master_off pdc=18 file=<test-resource>/input render 036.wav
+live internal_toggle pdc=18 file=<test-resource>/input render 037.wav
+live wrapper_toggle pdc=18 file=<test-resource>/input render 038.wav
+live blend_toggle pdc=18 file=<test-resource>/input render 039.wav
+RENDER COMPLETE live
+transport=0 pdc=18
+REAPER 7.86/macOS-arm64
+plugin=<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3<891901400{ABCDEF019182FAEB464D5341464D4150
+transport=0 pdc=18
+transport=0 pdc=1036
+studio neutral pdc=1036 file=<test-resource>/input render 040.wav
+studio dry pdc=1036 file=<test-resource>/input render 041.wav
+studio wet pdc=1036 file=<test-resource>/input render 042.wav
+studio blend25 pdc=1036 file=<test-resource>/input render 043.wav
+studio blend50 pdc=1036 file=<test-resource>/input render 044.wav
+studio blend75 pdc=1036 file=<test-resource>/input render 045.wav
+studio internal_bypass pdc=1036 file=<test-resource>/input render 046.wav
+studio wrapper_bypass pdc=1036 file=<test-resource>/input render 047.wav
+studio host_bypass pdc=1036 file=<test-resource>/input render 048.wav
+studio master_off pdc=1036 file=<test-resource>/input render 049.wav
+studio internal_toggle pdc=1036 file=<test-resource>/input render 050.wav
+studio wrapper_toggle pdc=1036 file=<test-resource>/input render 051.wav
+studio blend_toggle pdc=1036 file=<test-resource>/input render 052.wav
+RENDER COMPLETE studio

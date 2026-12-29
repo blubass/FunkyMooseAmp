@@ -1,0 +1,17 @@
+{
+  "job_id": 162498297732,
+  "full_source": "/private/tmp/fm-build-1.40.0-2026-12-29/ci-macos-full.txt",
+  "full_sha256": "429df52374a24212d429374ffb9de7eb06a0f3500212ddbb5c1e6e15d93ae15d",
+  "lines": 4509,
+  "validation_excerpt_lines": [
+    3666,
+    4408
+  ],
+  "result": "Job success; all declared steps success",
+  "AU_validation": "AU VALIDATION SUCCEEDED.",
+  "VST3_version": "1.40.0",
+  "VST3_validation": "SUCCESS",
+  "bundle_signature_checks": 3,
+  "full_bytes": 706601,
+  "CR_preserved": true
+}

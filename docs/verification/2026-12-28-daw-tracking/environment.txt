@@ -1,0 +1,18 @@
+DAW/tracking verification, 2026-12-28
+Base commit 8bdb40962b53423c70258668ca21a2abcd2c7513; JUCE 8.0.10 tag 3af3ce009f6a02f6fa651008fffb5b41743a9fab.
+macOS 27.3.1 arm64, Xcode 27.3 / AppleClang 21, Release; universal arm64/x86_64 builds, runtime arm64 only.
+Build (all four prior suites + universal VST3/AU/Standalone sign target) exit 0. Fifth Tracking target build exit 0.
+Final CTest: 5/5, exit 0. Native REAPER render analyzer: passed 26 final renders, exit 0. Build/sign output retained.
+All VST3/AU/Standalone bundles strict codesign verification exit 0. Ad-hoc signing, not notarized.
+VST3 pluginval 1.0.4 strictness 5, --skip-gui-tests, --timeout-ms 60000; SUCCESS, exit 0; seed 0x2cdd36b.
+REAPER 7.86/macOS-arm64, isolated -cfgfile .../fm-daw-reaper/reaper.ini, vstpath_arm64 points at the build directory.
+Project rate 48000; mono PCM24 impulse + fixed two-tone engineering signal into stereo VST3. Main/hardware send disabled. Native Apply track/take FX render action 40209, PCM24 stereo, first channel analyzed. Host chooses render block size; UI device setting 512 samples. No hardware roundtrip measurement.
+Stopped mode UI: 18 -> 1036 samples; playing request shows LIVE (pending) and PDC 1036; stop -> 18. Updated build also observed at Studio PDC1036. Full rebuild loaded freshly before final renders; Studio final rerun restored host-saved Studio track state.
+Initial host renders used default REAPER media directory; subsequent runs explicitly set temporary project RECORD_PATH. No existing recordings/projects replaced.
+First Studio render attempt was invalid: residual active automation overrode static values. Final harness explicitly deactivates previous envelopes. Only final 26-file host-analysis.json is a passing receipt.
+A later native app-control timeout prevented a mode click. A wrong-mode test assertion then raised a modal ReaScript error. Stack sample identified ReaScriptErr/runModalForWindow, not a demonstrated plugin deadlock. Only the disposable test process was terminated; Studio was rerun in a fresh instance with the host-saved mode chunk. API/CLI host checks and prior visible UI evidence are distinguished from that failed click.
+GUI automation is not a blind listening test. Cubase, other hosts, recording/record-arm monitoring, load/thread stress, AU runtime, Windows, Intel runtime and owned real bass DI listening remain open.
+No global plugin install, installed plugin replacement or public release. Local development ZIP prepared under ignored build/live-dev/.
+CI remains a non-executing template (existing OAuth lacks workflow scope). No remote CI success claimed.
+Known repository history reconciled by full file lists/blobs and SHA-256; unidentified separate internal logbook and other-machine mirrors remain unverified.
+Cleanup: ten known initial test renders were moved from the default media directory into the temporary test directory with SHA-256 preservation. Only disposable test REAPER processes were terminated after evidence/project saves; their termination status is not a test result.

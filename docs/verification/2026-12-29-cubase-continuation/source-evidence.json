@@ -1,0 +1,20 @@
+[
+  {
+    "repository_file": "32-editor-closed-top.txt",
+    "source_file": "/private/tmp/fm-cubase-check/32-editor-closed-top.txt",
+    "source_sha256": "c5983c0b37d8f26025b00786089ef36ed92acf57b08e98e7d2b5e3a3009c8067",
+    "normalization": "Trailing whitespace removed."
+  },
+  {
+    "repository_file": "32-editor-open-top.txt",
+    "source_file": "/private/tmp/fm-cubase-check/32-editor-open-top.txt",
+    "source_sha256": "d29d1fd5200c2388aaa017f1415b451b39ece95b7f5d2909dda5e5e16692c539",
+    "normalization": "Trailing whitespace removed."
+  },
+  {
+    "repository_file": "transport-timeout-task-excerpt.txt",
+    "source_file": "/private/tmp/fm-cubase-check/transport-timeout-sample.txt",
+    "source_sha256": "889f135764a2fc30361073d98f455e9c02b9959b479e0daa6bb89948a2d1756f",
+    "normalization": "Trailing whitespace removed; thread sample is a task-only excerpt."
+  }
+]

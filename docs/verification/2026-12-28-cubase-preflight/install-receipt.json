@@ -1,0 +1,13 @@
+{
+  "source": "<local-build>/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3",
+  "destination": "<user-library>/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3",
+  "newInstallation": true,
+  "files": {
+    "Contents/Info.plist": "71fcb3ebfd1f5c3bfd397eb1eaed96e989e3e70fa71e926dd70db24154de29a2",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/_CodeSignature/CodeResources": "6899db33d6c852ec953b8d55ff4b40c3e2fb9f9d0ca4ac4a88159abc82834e80",
+    "Contents/MacOS/Funky Moose Amp": "5170df77b82b744983e503e82ae7f1be4846d15b32229a4d7c759ef84ad44a4f",
+    "Contents/Resources/Icon.icns": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac",
+    "Contents/Resources/moduleinfo.json": "accfa2c148882a04e81b62f0ee0b2600d9d8ca619d6296c338d6ac3074d2c900"
+  }
+}

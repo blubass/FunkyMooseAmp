@@ -1,0 +1,15 @@
+Test project <local-build>
+    Start 1: DSPRealtime
+1/5 Test #1: DSPRealtime ......................   Passed    0.51 sec
+    Start 2: DSPTiming
+2/5 Test #2: DSPTiming ........................   Passed    0.04 sec
+    Start 3: ProcessorTiming
+3/5 Test #3: ProcessorTiming ..................   Passed    2.39 sec
+    Start 4: LiveMode
+4/5 Test #4: LiveMode .........................   Passed    2.95 sec
+    Start 5: OctaverTracking
+5/5 Test #5: OctaverTracking ..................   Passed    2.21 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   8.11 sec

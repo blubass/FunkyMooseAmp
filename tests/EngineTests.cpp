@@ -1,0 +1,230 @@
+#include "../Source/PluginProcessor.h"
+#include <iostream>
+#include <cstdlib>
+#include <new>
+
+namespace { thread_local bool trackHeap = false; thread_local size_t heapRequests = 0; }
+void* operator new(std::size_t n) {
+  if (trackHeap) ++heapRequests;
+  if (auto* p = std::malloc(n == 0 ? 1 : n)) return p;
+  throw std::bad_alloc();
+}
+void* operator new[](std::size_t n) { return ::operator new(n); }
+void operator delete(void* p) noexcept { std::free(p); }
+void operator delete[](void* p) noexcept { std::free(p); }
+void operator delete(void* p, std::size_t) noexcept { std::free(p); }
+void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
+
+namespace {
+int failures = 0;
+void expect(bool pass, const char* message, double value = 0.0) {
+  std::cout << (pass ? "PASS " : "FAIL ") << message << ": " << value << '\n';
+  failures += !pass;
+}
+void parameter(FunkyMooseAudioProcessor& p, const char* id, float value) {
+  auto* parameter = p.apvts.getParameter(id);
+  if (!parameter) { ++failures; return; }
+  parameter->setValueNotifyingHost(parameter->convertTo0to1(value));
+}
+void clean(FunkyMooseAudioProcessor& p) {
+  p.requestLiveMode(false); // Preserve this suite's original Studio reference.
+  for (const char* id : {"ampOn", "tubeOn", "compOn", "octOn", "envOn", "chorusOn", "phaserOn",
+                          "autoGate", "monoMakerOn", "lowCutOn", "bypass", "autoGain"})
+    parameter(p, id, 0.0f);
+  for (const char* id : {"masterOut", "masterMix", "compInput", "cabType", "outThickness"})
+    parameter(p, id, 0.0f);
+  parameter(p, "masterOn", 1.0f);
+  parameter(p, "forceMonoInput", 0.0f);
+}
+float signal(int sample, int ch) {
+  return sample < 0 ? 0.0f : 0.12f * std::sin((float)sample * (0.017f + ch * 0.003f));
+}
+
+void dryPath(double rate, int inputs, int outputs, int mode, bool live = false) {
+  FunkyMooseAudioProcessor p;
+  auto layout = p.getBusesLayout();
+  layout.inputBuses.set(0, inputs == 1 ? juce::AudioChannelSet::mono() : juce::AudioChannelSet::stereo());
+  layout.outputBuses.set(0, outputs == 1 ? juce::AudioChannelSet::mono() : juce::AudioChannelSet::stereo());
+  expect(p.setBusesLayout(layout), "Supported bus layout");
+  clean(p);
+  p.requestLiveMode(live);
+  parameter(p, "masterOut", -6.0f);
+  if (mode == 1) parameter(p, "bypass", 1.0f);
+  if (mode == 3) parameter(p, "masterOn", 0.0f);
+  p.setRateAndBufferSizeDetails(rate, 256);
+  p.prepareToPlay(rate, 256);
+  const int latency = p.getLatencySamples();
+  std::cout << "Rate=" << rate << " input/output=" << inputs << '/' << outputs
+            << " mode=" << mode << " latency=" << latency << '\n';
+  expect(latency == (live ? 18 : 1036), "Mode reports the measured algorithmic delay", latency);
+  const int channels = std::max(inputs, outputs);
+  const float gain = mode == 0 ? juce::Decibels::decibelsToGain(-6.0f) : 1.0f;
+  juce::AudioBuffer<float> buffer(channels, 2048);
+  juce::MidiBuffer midi;
+  float error = 0.0f;
+  heapRequests = 0;
+  int offset = 0, index = 0;
+  bool stableLatency = true;
+  const int sizes[] = {0, 1, 7, 32, 64, 127, 512, 2048};
+  while (offset < 14000) {
+    const int n = sizes[index++ % 7];
+    // Alternate effects while fully dry: no latency jump or stale DI is allowed.
+    if (mode == 0 && offset > 5000) {
+      parameter(p, "octOn", (float)(index % 2));
+      parameter(p, "ampOn", (float)(index % 2));
+      parameter(p, "tubeOn", (float)(index % 2));
+    }
+    buffer.setSize(channels, n, false, false, true);
+    for (int ch = 0; ch < channels; ++ch)
+      for (int i = 0; i < n; ++i)
+        buffer.setSample(ch, i, ch < inputs ? signal(offset + i, ch) : 0.0f);
+    trackHeap = true;
+    if (mode == 2) p.processBlockBypassed(buffer, midi);
+    else p.processBlock(buffer, midi);
+    trackHeap = false;
+    stableLatency = stableLatency && p.getLatencySamples() == latency;
+    for (int ch = 0; ch < outputs; ++ch)
+      for (int i = 0; i < n; ++i) {
+        const int sourceChannel = inputs == 1 ? 0 : ch;
+        const float expected = gain * signal(offset + i - latency, sourceChannel);
+        const float actual = buffer.getSample(ch, i);
+        if (!std::isfinite(actual)) { ++failures; continue; }
+        error = std::max(error, std::abs(actual - expected));
+      }
+    offset += n;
+  }
+  expect(heapRequests == 0, "No counted C++ allocation in exercised processor calls", (double)heapRequests);
+  expect(stableLatency, "Latency stable after switches");
+  expect(error < 2e-6f, "Delayed DI / bypass and master gain match reference", error);
+
+  // Re-prepare must clear delay histories. Check the actual impulse peak.
+  parameter(p, "masterOut", 0.0f);
+  parameter(p, "bypass", 0.0f);
+  parameter(p, "masterOn", 1.0f);
+  parameter(p, "octOn", 0.0f);
+  parameter(p, "ampOn", 0.0f);
+  parameter(p, "masterMix", 100.0f);
+  p.prepareToPlay(rate, 256);
+  int peakIndex = -1;
+  float peak = 0.0f;
+  for (offset = 0; offset < 4096; offset += 256) {
+    buffer.setSize(channels, 256, false, false, true);
+    buffer.clear();
+    if (offset == 0) buffer.setSample(0, 0, 0.1f);
+    p.processBlock(buffer, midi);
+    for (int i = 0; i < 256; ++i)
+      if (std::abs(buffer.getSample(0, i)) > peak) {
+        peak = std::abs(buffer.getSample(0, i));
+        peakIndex = offset + i;
+      }
+  }
+  expect(peakIndex == latency, "Wet path impulse equals host latency after reprepare", peakIndex);
+}
+
+std::vector<float> renderMix(float mix) {
+  FunkyMooseAudioProcessor p;
+  clean(p);
+  parameter(p, "masterMix", mix);
+  p.setRateAndBufferSizeDetails(48000.0, 64);
+  p.prepareToPlay(48000.0, 64);
+  std::vector<float> output(8192);
+  juce::AudioBuffer<float> buffer(2, 64);
+  juce::MidiBuffer midi;
+  for (int offset = 0; offset < (int)output.size(); offset += 64) {
+    for (int ch = 0; ch < 2; ++ch)
+      for (int i = 0; i < 64; ++i) buffer.setSample(ch, i, signal(offset + i, ch));
+    p.processBlock(buffer, midi);
+    for (int i = 0; i < 64; ++i) output[(size_t)(offset + i)] = buffer.getSample(0, i);
+  }
+  return output;
+}
+void correlatedBlend() {
+  const auto dry = renderMix(0.0f);
+  const auto wet = renderMix(100.0f);
+  for (float amount : {0.25f, 0.5f, 0.75f}) {
+    const auto blend = renderMix(amount * 100.0f);
+    float error = 0.0f;
+    for (size_t i = 0; i < blend.size(); ++i)
+      error = std::max(error, std::abs(blend[i] - (dry[i] + amount * (wet[i] - dry[i]))));
+    expect(error < 2e-6f, "Correlated DI blend equals linear combination of aligned endpoints", error);
+  }
+}
+
+void blendTransitionAndPeakGuard() {
+  FunkyMooseAudioProcessor p;
+  clean(p);
+  parameter(p, "masterMix", 100.0f);
+  p.setRateAndBufferSizeDetails(48000.0, 64);
+  p.prepareToPlay(48000.0, 64);
+  juce::AudioBuffer<float> buffer(2, 64);
+  juce::MidiBuffer midi;
+  float maxStep = 0.0f, error = 0.0f, previous = 0.0f;
+  for (int offset = 0; offset < 6400; offset += 64) {
+    if (offset >= 4096) parameter(p, "masterMix", 0.0f);
+    for (int ch = 0; ch < 2; ++ch)
+      for (int i = 0; i < 64; ++i) buffer.setSample(ch, i, 0.1f);
+    p.processBlock(buffer, midi);
+    for (int i = 0; i < 64; ++i) {
+      const float value = buffer.getSample(0, i);
+      if (offset > 3000) maxStep = std::max(maxStep, std::abs(value - previous));
+      if (offset + i >= 4096 + 960) error = std::max(error, std::abs(value - 0.1f));
+      previous = value;
+    }
+  }
+  expect(error < 1e-6f && maxStep < 0.00005f, "100% wet to DI uses current history and a 20ms fade", std::max(error, maxStep));
+  parameter(p, "masterOut", 12.0f);
+  p.prepareToPlay(48000.0, 64);
+  bool finiteAndBounded = true;
+  float peak = 0.0f;
+  for (int offset = 0; offset < 4096; offset += 64) {
+    for (int ch = 0; ch < 2; ++ch)
+      for (int i = 0; i < 64; ++i) buffer.setSample(ch, i, 0.8f);
+    p.processBlock(buffer, midi);
+    for (int i = 0; i < 64; ++i) {
+      const float value = buffer.getSample(0, i);
+      finiteAndBounded &= std::isfinite(value) && std::abs(value) <= 0.99f;
+      peak = std::max(peak, std::abs(value));
+    }
+  }
+  expect(finiteAndBounded && peak > 0.98f, "Final peak protection includes boosted DI", peak);
+}
+
+void bypassTransition() {
+  FunkyMooseAudioProcessor p;
+  clean(p);
+  parameter(p, "masterOut", -12.0f);
+  p.setRateAndBufferSizeDetails(48000.0, 64);
+  p.prepareToPlay(48000.0, 64);
+  juce::AudioBuffer<float> buffer(2, 64);
+  juce::MidiBuffer midi;
+  float maxStep = 0.0f, previous = 0.0f;
+  for (int offset = 0; offset < 12000; offset += 64) {
+    parameter(p, "bypass", offset >= 4096 && offset < 8192 ? 1.0f : 0.0f);
+    for (int ch = 0; ch < 2; ++ch)
+      for (int i = 0; i < 64; ++i) buffer.setSample(ch, i, 0.1f);
+    p.processBlock(buffer, midi);
+    for (int i = 0; i < 64; ++i) {
+      const float value = buffer.getSample(0, i);
+      if (offset > 3000) maxStep = std::max(maxStep, std::abs(value - previous));
+      previous = value;
+    }
+  }
+  expect(maxStep < 0.0002f, "Global bypass crossfade has no abrupt gain jump", maxStep);
+}
+}
+
+int main() {
+  juce::ScopedJuceInitialiser_GUI juce;
+  for (bool live : {false, true}) {
+    for (double rate : {44100.0, 48000.0, 96000.0, 192000.0})
+      for (int mode = 0; mode < 4; ++mode)
+        dryPath(rate, mode % 2 == 0 ? 1 : 2, 2, mode, live);
+    dryPath(48000.0, 1, 1, 0, live);
+    dryPath(48000.0, 2, 1, 0, live);
+  }
+  correlatedBlend();
+  blendTransitionAndPeakGuard();
+  bypassTransition();
+  std::cout << "Processor failures=" << failures << '\n';
+  return failures == 0 ? 0 : 1;
+}

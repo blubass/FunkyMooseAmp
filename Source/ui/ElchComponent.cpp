@@ -5,73 +5,53 @@ void ElchComponent::paint(juce::Graphics &g) {
   g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
   auto bounds = getLocalBounds().toFloat();
 
-  // 1. Draw Static Background (Clean Dark Plate)
-  if (!cachedBackground.isValid()) {
-    updateCachedBackground();
-  }
-  g.drawImageAt(cachedBackground, 0, 0);
+  // 1. Recessed Anodized Badge Background
+  const float corner = juce::jmin(10.0f, bounds.getHeight() * 0.16f);
+  juce::ColourGradient bgGrad(juce::Colour(0xff0a0d12), bounds.getX(), bounds.getY(),
+                              juce::Colour(0xff141922), bounds.getX(), bounds.getBottom(), false);
+  g.setGradientFill(bgGrad);
+  g.fillRoundedRectangle(bounds, corner);
 
   // --- CALCULATE DYNAMIC VALUES ---
   float bright =
       juce::jlimit(0.15f, 3.0f, inputLevel * 2.6f + eyeAmount * 0.6f);
-  bright = std::max(bright, 0.55f); // Raised minimum glow floor
-  float amt = juce::jlimit(0.0f, 1.0f, inputLevel * 1.8f + eyeAmount * 0.6f);
-  amt = std::max(amt, 0.35f); // Always some amount so sunglass glow is visible
+  bright = std::max(bright, 0.55f);
+  float amt = juce::jlimit(0.25f, 1.0f, inputLevel * 1.8f + eyeAmount * 0.5f + 0.25f);
 
-  // 2. Draw Elch Image (ABSOLUTE FOREGROUND - NO MASKING)
+  // Subtle dual Cyan / Amber reactive aura behind the moose
+  {
+    const float rGlow = juce::jmin(bounds.getWidth(), bounds.getHeight()) * 0.62f;
+    const auto leftPt = juce::Point<float>(bounds.getCentreX() - rGlow * 0.34f, bounds.getCentreY());
+    const auto rightPt = juce::Point<float>(bounds.getCentreX() + rGlow * 0.34f, bounds.getCentreY());
+
+    juce::ColourGradient cyanAura(juce::Colour(0xff2dd4f5).withAlpha(0.28f * amt),
+                                  leftPt.x, leftPt.y,
+                                  juce::Colours::transparentBlack,
+                                  leftPt.x + rGlow, leftPt.y, true);
+    g.setGradientFill(cyanAura);
+    g.fillRoundedRectangle(bounds, corner);
+
+    juce::ColourGradient amberAura(juce::Colour(0xfff5a623).withAlpha(0.24f * amt),
+                                   rightPt.x, rightPt.y,
+                                   juce::Colours::transparentBlack,
+                                   rightPt.x + rGlow, rightPt.y, true);
+    g.setGradientFill(amberAura);
+    g.fillRoundedRectangle(bounds, corner);
+  }
+
+  // 2. Draw Elch Image cleanly inside the compact badge
   if (elchImage.isValid()) {
     g.saveState();
-
-    // Use full opacity and no blending modes that could darken the image
     g.setOpacity(1.0f);
-
-    // Draw the image itself - Centered and Vibrant
-    g.drawImage(elchImage, bounds, juce::RectanglePlacement::centred);
-
-    // Dynamic separation highlight (Rim Light) to ensure it pops from the black
-    // Balanced: 5% darker to stay subtle
-    g.setColour(juce::Colours::white.withAlpha(0.32f * amt + 0.14f));
-    g.drawEllipse(bounds.reduced(2.0f), 1.5f);
-
+    g.drawImage(elchImage, bounds.reduced(3.0f), juce::RectanglePlacement::centred);
     g.restoreState();
   }
 
-  // --- DYNAMIC SLOGAN (Jumping out / Neon Sign look) ---
-  {
-    g.saveState();
-    auto rSlogan = bounds.withY(bounds.getHeight() - 55.0f).withHeight(45.0f);
-    juce::Font f("Helvetica Neue", 38.0f, juce::Font::bold);
-    g.setFont(f);
-    const juce::String slogan = "STAY FUNKY!!";
-
-    juce::Colour leftCol = juce::Colours::cyan;
-    juce::Colour rightCol = juce::Colour(0xFFFF8000);
-    juce::Colour dynamicCol = leftCol.interpolatedWith(rightCol, 0.5f);
-
-    // 1. Deep POP Shadow for Text (Physical offset)
-    g.setColour(juce::Colours::black.withAlpha(0.9f));
-    g.drawFittedText(slogan, rSlogan.translated(4.0f, 5.0f).toNearestInt(),
-                     juce::Justification::centred, 1);
-
-    // 2. Neon-Bloom Fill
-    if (amt > 0.05f) {
-      g.setColour(dynamicCol.withAlpha(amt * 0.95f));
-      g.drawFittedText(slogan, rSlogan.toNearestInt(),
-                       juce::Justification::centred, 1);
-    }
-
-    // 3. Sharp White Rim/Outline (Always visible)
-    float outlineAlpha = 0.5f + 0.5f * amt;
-    g.setColour(juce::Colours::white.withAlpha(outlineAlpha));
-    juce::GlyphArrangement ga;
-    ga.addFittedText(f, slogan, rSlogan.getX(), rSlogan.getY(),
-                     rSlogan.getWidth(), rSlogan.getHeight(),
-                     juce::Justification::centred, 1);
-    juce::Path textPath;
-    ga.createPath(textPath);
-    g.strokePath(textPath, juce::PathStrokeType(1.6f + 0.9f * amt));
-    g.restoreState();
-  }
+  // Subtle recessed glass rim & inner shadow
+  g.setColour(juce::Colours::black.withAlpha(0.75f));
+  g.drawRoundedRectangle(bounds.reduced(0.5f), corner, 1.4f);
+  g.setColour(juce::Colours::white.withAlpha(0.14f));
+  g.drawRoundedRectangle(bounds.reduced(1.5f), corner - 1.0f, 0.8f);
 
   // --- SUNGLASSES & ANTLERS (Glow Layers) ---
   if (inputLevel > 0.001f || eyeAmount > 0.001f || amt > 0.1f) {

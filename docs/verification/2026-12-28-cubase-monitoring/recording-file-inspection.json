@@ -1,0 +1,71 @@
+{
+  "project": {
+    "path": "/private/tmp/fm-cubase-check/Ohne Titel.cpr",
+    "bytes": 219698,
+    "sha256": "29a7ed2f9fc30d4db3e567df5c8063fb85b3b26e446a44e0f0c82b1b269087b5"
+  },
+  "files": [
+    {
+      "path": "/private/tmp/fm-cubase-check/Audio/FM Live Cubase Test_01.wav",
+      "bytes": 5107446,
+      "sha256": "f43a2046c24b8fc81febfa8eebd8a9f12aaa0d06eb1b37b994bad310a19414cb",
+      "format": 1,
+      "channels": 1,
+      "sample_rate": 48000,
+      "bits": 24,
+      "block_align": 3,
+      "data_bytes": 5106753,
+      "available_data_bytes": 5107366,
+      "duration": 35.4635625,
+      "peak": 0.1258925199508667,
+      "nonzero_samples": 1702251,
+      "finite": true,
+      "fitted_50Hz_peak": 0.12589254949919867,
+      "fit_max_residual": 6.544206265779451e-08,
+      "fit_rms_residual": 3.457751045069195e-08
+    },
+    {
+      "path": "/private/tmp/fm-cubase-check/Audio/FM Live Cubase Test_02.wav",
+      "bytes": 2955552,
+      "sha256": "13f2e53ceeff7e70ab85c6b97d97b50b7662c4c13da8b8233e72c40a88afa14c",
+      "format": 1,
+      "channels": 1,
+      "sample_rate": 48000,
+      "bits": 24,
+      "block_align": 3,
+      "data_bytes": 2954859,
+      "available_data_bytes": 2955472,
+      "duration": 20.519854166666665,
+      "peak": 0.1258925199508667,
+      "nonzero_samples": 984953,
+      "finite": true,
+      "fitted_50Hz_peak": 0.12589254949919867,
+      "fit_max_residual": 6.544206161696042e-08,
+      "fit_rms_residual": 3.457751041213072e-08
+    },
+    {
+      "path": "/private/tmp/fm-cubase-check/Audio/FM Live Cubase Test_03.wav",
+      "bytes": 2546472,
+      "sha256": "4edaea9a243f811907285694876309dac221cef4d0de8b4c9cbb7103cd3eed3c",
+      "format": 1,
+      "channels": 1,
+      "sample_rate": 48000,
+      "bits": 24,
+      "block_align": 3,
+      "data_bytes": 2545779,
+      "available_data_bytes": 2546392,
+      "duration": 17.679020833333333,
+      "peak": 0.1258925199508667,
+      "nonzero_samples": 848593,
+      "finite": true,
+      "fitted_50Hz_peak": 0.12589254949919865,
+      "fit_max_residual": 6.54420615229872e-08,
+      "fit_rms_residual": 3.4577510436463574e-08
+    },
+    {
+      "path": "/private/tmp/fm-cubase-check/Audio/FM Live Cubase Test_04.wav",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

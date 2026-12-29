@@ -1,0 +1,18 @@
+{
+  "path": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-builds/FunkyMooseAmp-1.40.0-macOS-universal.zip",
+  "bytes": 61793564,
+  "sha256": "49ce5be581dfa32fdad6e2b8f38e1a99fa9dc70748046dea5a01019fe49914e4",
+  "version": "1.40.0",
+  "source_commit": "fff453b14123c8f5abbbbf0ebe9a32aad92ee4be",
+  "formats": [
+    "VST3",
+    "AU",
+    "Standalone"
+  ],
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "notarized": false,
+  "installed": false
+}
