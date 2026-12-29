@@ -935,7 +935,7 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
                juce::Justification::centredLeft, false);
     g.setFont(juce::FontOptions(12.0f, juce::Font::bold));
     g.setColour(kMuted);
-    g.drawText("BASS STRATEGY  ·  v1.41",
+    g.drawText("BASS STRATEGY  |  v1.41",
                juce::Rectangle<float>(bx + 1.0f, L.topBar.getY() + 44.0f, 230.0f, 16.0f),
                juce::Justification::centredLeft, false);
   }
