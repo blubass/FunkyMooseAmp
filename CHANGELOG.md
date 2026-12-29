@@ -34,7 +34,23 @@ All notable changes to this project will be documented in this file.
   check, then reran the actual failure case and full suite successfully.
 - Local development ZIP hash/CRC and copied bundle files independently verified.
   Evidence and separate requirement/quality reviews: docs/UI_POLISH_2026-12-29.md
-  and docs/verification/2026-12-29-ui-polish/. GitHub CI results will follow.
+  and docs/verification/2026-12-29-ui-polish/.
+- GitHub run52605144773 atf247ed6 is SUCCESS: macOS build/signatures/AU validation/
+  VST3-pluginval and Windows build/artifact checks/VST3-pluginval all pass. Both
+  scans report1.41.1. Uploaded release-macos18181051473 and
+  release-windows18181245769; branch dispatch intentionally skips publication.
+  CI does not enable CTest;6/6 and37 editor renders are the local checks. Artifact
+  digests are GitHub-reported metadata. Complete job logs fetched and hash-receipted.
+- Updated the GitHub homepage text in README.md and README_de.md at the user's
+  request: clearer product description, current screenshots,6 genre styles plus
+  12 originals, formats/build instructions and measured Live/Studio latency with
+  host/interface limits. Replaced stale skin counts and unsupported blanket claims.
+  Fresh release API read confirms publishedv1.41.1; the new UI preview and CI
+  artifacts are explicitly distinguished from that release. Local links/images
+  checked; the existing author/license declaration was retained.
+- Changes and homepage copy are pushed through draftPR#2 on the feature branch.
+  Main/release remain unchanged pending integration. Final complete tree/content/
+  SHA-256 readback for known branch copies is retained beside the repository.
 - Was hätte ich besser machen können? Establish a writable render destination
   before running the GUI matrix, and inspect the minimum editor size early;
   that exposed spacing errors a build-only check would miss.

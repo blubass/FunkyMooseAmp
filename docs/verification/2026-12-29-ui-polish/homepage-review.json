@@ -1,0 +1,17 @@
+{
+  "files": [
+    "README.md",
+    "README_de.md"
+  ],
+  "release_checked": "v1.41.1",
+  "release_url": "https://github.com/blubass/FunkyMooseAmp/releases/tag/v1.41.1",
+  "development_PR": 2,
+  "development_CI": "https://github.com/blubass/FunkyMooseAmp/actions/runs/52605144773",
+  "local_links_and_image_targets": "pass",
+  "genre_names": "all6 present in both languages",
+  "author_license_declaration": "retained from existing README",
+  "source_SHA256": {
+    "README.md": "7d53742b9ea8e1b4c173691651865cad3cc021928cc9104033bacbbe328ed34c",
+    "README_de.md": "c56d6907eb2894e822b300bafef2d604240299d5834e4b1d0407c167bff1bb39"
+  }
+}

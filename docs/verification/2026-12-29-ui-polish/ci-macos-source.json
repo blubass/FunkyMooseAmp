@@ -1,0 +1,11 @@
+{
+  "job_id": 162780836634,
+  "source_log": "/private/tmp/fm-ui-polish/ci-macos-full.txt",
+  "source_SHA256": "bec38a398399c1f48fe04fcfaf952555cf2cff4aee65c740a8aaef9b7c9f433a",
+  "source_bytes": 89416,
+  "result": "success",
+  "plugin_version": "1.41.1",
+  "pluginval": "SUCCESS",
+  "AU_validation": "AU VALIDATION SUCCEEDED",
+  "signature_checks": 3
+}
