@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — 1.40.0 — 2026-12-29 — Version build
+
+- User explicitly selected version1.40.0 (not1.4.0). Updated the CMake project
+  version and derive the JUCE plugin version from PROJECT_VERSION to keep all
+  generated formats consistent. DSP and parameter identities remain unchanged.
+- Before work, freshly read the full known GitHub tree and90 complete history/
+  documentation/verification contents, including binary evidence via base64;
+  matched169 tracked paths and independently rechecked local SHA-256 contents.
+  Separate internal/other-machine logbooks remain unidentified and UNVERIFIED.
+- Completed a clean JUCE8.0.10 Release rebuild of source commit768a2b4 before the
+  version change: macOS VST3/AU/Standalone, arm64+x86_64. CMake/build exit0,
+  CTest5/5, pluginval1.0.4 strictness5 with GUI tests disabled SUCCESS, all three
+  bundles pass deep/strict ad-hoc signature checks and architecture inspection.
+  Full logs retained at /private/tmp/fm-build-2026-12-29 pending final evidence.
+- Next: build/validate the1.40.0 metadata and dispatch the existing GitHub release
+  workflow on the development branch for macOS/Windows artifacts. No tag or
+  public release is created by this branch dispatch. Final results will follow.
+- Requirement review: exact user-selected version is the single source for JUCE
+  metadata. Quality review: minimal CMake change; existing production logic intact.
+- Was hätte ich besser machen können? Confirm the exact three-part version before
+  starting a potentially long release build; retain source/exit-code provenance
+  so a successful prior-version build cannot be confused with the new version.
+
 ## Unreleased — 2026-12-29 — Cubase transitions, CDC and profiler-free controls
 
 - Reconciled all159 known tracked paths and81 full history/docs/verification
