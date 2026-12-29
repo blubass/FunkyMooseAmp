@@ -1,0 +1,15 @@
+{
+  "command": [
+    "cmake",
+    "-S",
+    "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp",
+    "-B",
+    "/private/tmp/fm810-engine",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DJUCE_DIR=/private/tmp/funkymoose-juce-8.0.10-install/lib/cmake/JUCE-8.0.10",
+    "-DFUNKY_BUILD_TESTS=ON",
+    "-DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF"
+  ],
+  "exit_code": 0,
+  "time_utc": "2026-12-29T12:37:03.780160+00:00"
+}

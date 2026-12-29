@@ -18,14 +18,26 @@ All notable changes to this project will be documented in this file.
   CTest5/5, pluginval1.0.4 strictness5 with GUI tests disabled SUCCESS, all three
   bundles pass deep/strict ad-hoc signature checks and architecture inspection.
   Full logs retained at /private/tmp/fm-build-2026-12-29 pending final evidence.
-- Next: build/validate the1.40.0 metadata and dispatch the existing GitHub release
-  workflow on the development branch for macOS/Windows artifacts. No tag or
-  public release is created by this branch dispatch. Final results will follow.
+- Rebuilt1.40.0 locally: all three universal formats, CTest5/5, pluginval strict5
+  SUCCESS and deep/strict signature checks exit0. All packaged Info.plists report
+  1.40.0; copied files hash-match, ZIP CRC passes. Local universal package:
+  FunkyMooseAmp-builds/FunkyMooseAmp-1.40.0-macOS-universal.zip, SHA-256
+  49ce5be581dfa32fdad6e2b8f38e1a99fa9dc70748046dea5a01019fe49914e4.
 - First dispatch52522821561 exposed a retired macos-14 runner before compilation
   (unsupported macos-14-arm64-us-default). Updated only the macOS label to macos-15
   via the GitHub connector, commit3adf2b2; independently fetched and fast-forwarded
   locally. GitHub's retirement notice confirms the replacement label:
   https://blog.github.com/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/
+- Corrected dispatch52523406751 at5b958a6 is SUCCESS: macOS build/signatures/AU/
+  VST3-pluginval and Windows build/artifact checks/VST3-pluginval all pass; both
+  scans report1.40.0. Uploaded release-macos18146236951 and release-windows18146341735.
+  Superseded first run cancelled; no Windows failure inferred from cancellation.
+  No tag/public release created. CTest ran locally; GUI/Intel runtime and prior
+  Cubase limitations remain open. No plugin installation or Cubase setting change.
+- Full evidence, exact commands/exit codes, artifact/source-log receipts and review:
+  docs/BUILD_1.40.0_2026-12-29.md and docs/verification/2026-12-29-build-1.40.0/.
+  Final independent known-copy tree/content/SHA-256 reconciliation is retained
+  beside the repository; unidentified internal copies remain UNVERIFIED.
 - Requirement review: exact user-selected version is the single source for JUCE
   metadata. Quality review: minimal CMake change; existing production logic intact.
 - Was hätte ich besser machen können? Confirm the exact three-part version before

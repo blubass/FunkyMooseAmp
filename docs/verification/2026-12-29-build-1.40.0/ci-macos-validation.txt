@@ -1,0 +1,743 @@
+2026-12-29T12:50:29.1932550Z ##[group]Run codesign --verify --deep --strict --verbose=2 "build/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app"
+2026-12-29T12:50:29.1933620Z [36;1mcodesign --verify --deep --strict --verbose=2 "build/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app"[0m
+2026-12-29T12:50:29.1934370Z [36;1mcodesign --verify --deep --strict --verbose=2 "build/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component"[0m
+2026-12-29T12:50:29.1935320Z [36;1mcodesign --verify --deep --strict --verbose=2 "build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3"[0m
+2026-12-29T12:50:29.2273520Z shell: /bin/bash -e {0}
+2026-12-29T12:50:29.2274290Z ##[endgroup]
+2026-12-29T12:50:29.4493850Z build/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app: valid on disk
+2026-12-29T12:50:29.4510400Z build/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app: satisfies its Designated Requirement
+2026-12-29T12:50:29.5096200Z build/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component: valid on disk
+2026-12-29T12:50:29.5109790Z build/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component: satisfies its Designated Requirement
+2026-12-29T12:50:29.5564890Z build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: valid on disk
+2026-12-29T12:50:29.5573450Z build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: satisfies its Designated Requirement
+2026-12-29T12:50:29.5669510Z ##[group]Run auval -v aumf FMAP FMSA
+2026-12-29T12:50:29.5670570Z [36;1mauval -v aumf FMAP FMSA[0m
+2026-12-29T12:50:29.5711000Z shell: /bin/bash -e {0}
+2026-12-29T12:50:29.5711380Z ##[endgroup]
+2026-12-29T12:50:29.6396030Z
+2026-12-29T12:50:29.6397120Z     AU Validation Tool
+2026-12-29T12:50:29.6398580Z     Version: 1.10.0
+2026-12-29T12:50:29.6399210Z     Copyright 2003-2019, Apple Inc. All Rights Reserved.
+2026-12-29T12:50:29.6400130Z     Specify -h (-help) for command options
+2026-12-29T12:50:29.6400360Z
+2026-12-29T12:50:29.6400630Z --------------------------------------------------
+2026-12-29T12:50:29.6401160Z VALIDATING AUDIO UNIT: 'aumf' - 'FMAP' - 'FMSA'
+2026-12-29T12:50:29.6503770Z --------------------------------------------------
+2026-12-29T12:50:29.6504880Z Manufacturer String: Funky Moose Audio
+2026-12-29T12:50:29.6505590Z AudioUnit Name: Funky Moose Amp
+2026-12-29T12:50:29.6506580Z Component Version: 1.40.0 (0x12800)
+2026-12-29T12:50:29.6696440Z
+2026-12-29T12:50:29.6697250Z * * PASS
+2026-12-29T12:50:29.6701020Z --------------------------------------------------
+2026-12-29T12:50:29.6703240Z TESTING OPEN TIMES:
+2026-12-29T12:50:29.6704120Z COLD:
+2026-12-29T12:50:29.7782480Z Time to open AudioUnit:         108.297 ms
+2026-12-29T12:50:29.7852980Z WARM:
+2026-12-29T12:50:29.7881840Z Time to open AudioUnit:         2.926  ms
+2026-12-29T12:50:29.7883220Z This AudioUnit is a version 2 implementation.
+2026-12-29T12:50:29.7940780Z FIRST TIME:
+2026-12-29T12:50:29.7999200Z Time for initialization:        7.057 ms
+2026-12-29T12:50:29.7999890Z
+2026-12-29T12:50:29.8000070Z * * PASS
+2026-12-29T12:50:29.8000810Z --------------------------------------------------
+2026-12-29T12:50:29.8001560Z VERIFYING DEFAULT SCOPE FORMATS:
+2026-12-29T12:50:29.8002340Z Input Scope Bus Configuration:
+2026-12-29T12:50:29.8003080Z  Default Bus Count:1
+2026-12-29T12:50:29.8003540Z     Bus Name: Input
+2026-12-29T12:50:29.8004570Z     Default Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8005030Z     Has Channel Layouts: 0x640001 0x650002 0x660002 0x670002 0x6A0002
+2026-12-29T12:50:29.8005390Z     Default Layout:
+2026-12-29T12:50:29.8005700Z 	Tag=0x650002, Num Chan Descs=0
+2026-12-29T12:50:29.8005890Z
+2026-12-29T12:50:29.8005960Z Output Scope Bus Configuration:
+2026-12-29T12:50:29.8006260Z  Default Bus Count:1
+2026-12-29T12:50:29.8006530Z     Bus Name: Output
+2026-12-29T12:50:29.8006980Z     Default Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8007470Z     Has Channel Layouts: 0x640001 0x650002 0x660002 0x670002 0x6A0002
+2026-12-29T12:50:29.8007870Z     Default Layout:
+2026-12-29T12:50:29.8008100Z 	Tag=0x650002, Num Chan Descs=0
+2026-12-29T12:50:29.8008280Z
+2026-12-29T12:50:29.8008330Z * * PASS
+2026-12-29T12:50:29.8008620Z --------------------------------------------------
+2026-12-29T12:50:29.8008930Z VERIFYING REQUIRED PROPERTIES:
+2026-12-29T12:50:29.8009130Z
+2026-12-29T12:50:29.8009250Z * * PASS
+2026-12-29T12:50:29.8009530Z --------------------------------------------------
+2026-12-29T12:50:29.8009900Z VERIFYING RECOMMENDED PROPERTIES:
+2026-12-29T12:50:29.8010150Z   VERIFYING PROPERTY: Latency
+2026-12-29T12:50:29.8010410Z     PASS
+2026-12-29T12:50:29.8010640Z   VERIFYING PROPERTY: Tail Time
+2026-12-29T12:50:29.8010890Z     PASS
+2026-12-29T12:50:29.8011050Z   VERIFYING PROPERTY: Bypass Effect
+2026-12-29T12:50:29.8011520Z     PASS
+2026-12-29T12:50:29.8011600Z
+2026-12-29T12:50:29.8011650Z * * PASS
+2026-12-29T12:50:29.8011840Z --------------------------------------------------
+2026-12-29T12:50:29.8012110Z VERIFYING OPTIONAL PROPERTIES:
+2026-12-29T12:50:29.8012240Z
+2026-12-29T12:50:29.8012300Z * * PASS
+2026-12-29T12:50:29.8012500Z --------------------------------------------------
+2026-12-29T12:50:29.8012750Z VERIFYING SPECIAL PROPERTIES:
+2026-12-29T12:50:29.8012870Z
+2026-12-29T12:50:29.8012960Z VERIFYING CUSTOM UI
+2026-12-29T12:50:29.8013140Z Cocoa Views Available: 1
+2026-12-29T12:50:29.8014150Z   JUCE_AUCocoaViewClass_ce973a4c144478d9
+2026-12-29T12:50:29.8014410Z     PASS
+2026-12-29T12:50:29.8014500Z
+2026-12-29T12:50:29.8014570Z HAS FACTORY PRESETS
+2026-12-29T12:50:29.8014730Z     ID:   0    Name: Untitled
+2026-12-29T12:50:29.8014870Z
+2026-12-29T12:50:29.8014940Z VERIFYING CLASS INFO
+2026-12-29T12:50:29.8015110Z     PASS
+2026-12-29T12:50:29.8015200Z
+2026-12-29T12:50:29.8015280Z TESTING HOST CALLBACKS
+2026-12-29T12:50:29.8015460Z     PASS
+2026-12-29T12:50:29.8015560Z
+2026-12-29T12:50:29.8015620Z * * PASS
+2026-12-29T12:50:29.8015780Z --------------------------------------------------
+2026-12-29T12:50:29.8016080Z PUBLISHED PARAMETER INFO:
+2026-12-29T12:50:29.8016210Z
+2026-12-29T12:50:29.8016280Z # # # 55 Global Scope Parameters:
+2026-12-29T12:50:29.8016490Z Parameter ID:3405585
+2026-12-29T12:50:29.8016660Z Name: Octave 1
+2026-12-29T12:50:29.8016830Z Parameter Type: Generic
+2026-12-29T12:50:29.8017100Z Values: Minimum = 0.0000000, Default = 40.0000000, Maximum = 100.0000000
+2026-12-29T12:50:29.8017520Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8017840Z   -parameter PASS
+2026-12-29T12:50:29.8017950Z
+2026-12-29T12:50:29.8018020Z Parameter ID:3405586
+2026-12-29T12:50:29.8018190Z Name: Octave 2
+2026-12-29T12:50:29.8018360Z Parameter Type: Generic
+2026-12-29T12:50:29.8018890Z Values: Minimum = 0.0000000, Default = 40.0000000, Maximum = 100.0000000
+2026-12-29T12:50:29.8019280Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8019600Z   -parameter PASS
+2026-12-29T12:50:29.8019700Z
+2026-12-29T12:50:29.8019780Z Parameter ID:3532157
+2026-12-29T12:50:29.8019940Z Name: Skin
+2026-12-29T12:50:29.8020100Z Parameter Type: Indexed
+2026-12-29T12:50:29.8020350Z Values: Minimum = Classic, Default = Classic, Maximum = DesertMoose
+2026-12-29T12:50:29.8020710Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8021070Z Parameter has Value Strings
+2026-12-29T12:50:29.8021330Z Num Strings = 12
+2026-12-29T12:50:29.8021510Z Value: 0,  String: Classic
+2026-12-29T12:50:29.8021700Z Value: 1,  String: Midnight
+2026-12-29T12:50:29.8021890Z Value: 2,  String: Vintage
+2026-12-29T12:50:29.8022080Z Value: 3,  String: Electric
+2026-12-29T12:50:29.8022270Z Value: 4,  String: Used Up
+2026-12-29T12:50:29.8022500Z Value: 5,  String: Bloody
+2026-12-29T12:50:29.8022720Z Value: 6,  String: Orange
+2026-12-29T12:50:29.8022900Z Value: 7,  String: Ampeg
+2026-12-29T12:50:29.8023090Z Value: 8,  String: Toxic
+2026-12-29T12:50:29.8023260Z Value: 9,  String: CyberMoose
+2026-12-29T12:50:29.8023470Z Value: 10,  String: IceMoose
+2026-12-29T12:50:29.8023670Z Value: 11,  String: DesertMoose
+2026-12-29T12:50:29.8023870Z   -parameter PASS
+2026-12-29T12:50:29.8023980Z
+2026-12-29T12:50:29.8024030Z Parameter ID:3532872
+2026-12-29T12:50:29.8024210Z Name: Slap 8k
+2026-12-29T12:50:29.8024380Z Parameter Type: Boolean
+2026-12-29T12:50:29.8024590Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8024920Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8025200Z   -parameter PASS
+2026-12-29T12:50:29.8025300Z
+2026-12-29T12:50:29.8025370Z Parameter ID:50143239
+2026-12-29T12:50:29.8025560Z Name: Comp Auto Makeup
+2026-12-29T12:50:29.8025740Z Parameter Type: Boolean
+2026-12-29T12:50:29.8025940Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8026270Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8026760Z   -parameter PASS
+2026-12-29T12:50:29.8026850Z
+2026-12-29T12:50:29.8026920Z Parameter ID:68004557
+2026-12-29T12:50:29.8027150Z Name: Decay
+2026-12-29T12:50:29.8027430Z Parameter Type: Generic
+2026-12-29T12:50:29.8027740Z Values: Minimum = 0.0000000, Default = 0.3500000, Maximum = 1.0000000
+2026-12-29T12:50:29.8028780Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8029870Z   -parameter PASS
+2026-12-29T12:50:29.8030170Z
+2026-12-29T12:50:29.8030340Z Parameter ID:80825424
+2026-12-29T12:50:29.8031620Z Name: Range
+2026-12-29T12:50:29.8032060Z Parameter Type: Generic
+2026-12-29T12:50:29.8032740Z Values: Minimum = 0.0000000, Default = 0.0000000, Maximum = 100.0000000
+2026-12-29T12:50:29.8033780Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8034610Z   -parameter PASS
+2026-12-29T12:50:29.8034890Z
+2026-12-29T12:50:29.8035090Z Parameter ID:92938947
+2026-12-29T12:50:29.8035530Z Name: Amp On
+2026-12-29T12:50:29.8035970Z Parameter Type: Boolean
+2026-12-29T12:50:29.8036580Z Values: Minimum = Off, Default = On, Maximum = On
+2026-12-29T12:50:29.8037390Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8038390Z   -parameter PASS
+2026-12-29T12:50:29.8038720Z
+2026-12-29T12:50:29.8038940Z Parameter ID:94604215
+2026-12-29T12:50:29.8039440Z Name: Ch Mix
+2026-12-29T12:50:29.8039880Z Parameter Type: Generic
+2026-12-29T12:50:29.8040540Z Values: Minimum = 0.0000000, Default = 0.0000000, Maximum = 100.0000000
+2026-12-29T12:50:29.8041540Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8042340Z   -parameter PASS
+2026-12-29T12:50:29.8042620Z
+2026-12-29T12:50:29.8042810Z Parameter ID:96668588
+2026-12-29T12:50:29.8043310Z Name: Envelope On
+2026-12-29T12:50:29.8043890Z Parameter Type: Boolean
+2026-12-29T12:50:29.8045470Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8046320Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8047160Z   -parameter PASS
+2026-12-29T12:50:29.8047420Z
+2026-12-29T12:50:29.8047620Z Parameter ID:100443251
+2026-12-29T12:50:29.8048180Z Name: IR Mix
+2026-12-29T12:50:29.8048630Z Parameter Type: Generic
+2026-12-29T12:50:29.8049360Z Values: Minimum = 0.0000000, Default = 100.0000000, Maximum = 100.0000000
+2026-12-29T12:50:29.8050340Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8051170Z   -parameter PASS
+2026-12-29T12:50:29.8051460Z
+2026-12-29T12:50:29.8051640Z Parameter ID:105574175
+2026-12-29T12:50:29.8052120Z Name: Octaver On
+2026-12-29T12:50:29.8052580Z Parameter Type: Boolean
+2026-12-29T12:50:29.8053120Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8053940Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8054660Z   -parameter PASS
+2026-12-29T12:50:29.8054950Z
+2026-12-29T12:50:29.8055140Z Parameter ID:106609988
+2026-12-29T12:50:29.8055590Z Name: Ph Mix
+2026-12-29T12:50:29.8056030Z Parameter Type: Generic
+2026-12-29T12:50:29.8056660Z Values: Minimum = 0.0000000, Default = 0.0000000, Maximum = 100.0000000
+2026-12-29T12:50:29.8057670Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8058540Z   -parameter PASS
+2026-12-29T12:50:29.8058870Z
+2026-12-29T12:50:29.8059110Z Parameter ID:107028782
+2026-12-29T12:50:29.8059840Z Name: Punch
+2026-12-29T12:50:29.8060750Z Parameter Type: Boolean
+2026-12-29T12:50:29.8061570Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8062590Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8064010Z   -parameter PASS
+2026-12-29T12:50:29.8064270Z
+2026-12-29T12:50:29.8064620Z Parameter ID:211308698
+2026-12-29T12:50:29.8065510Z Name: Mix
+2026-12-29T12:50:29.8066170Z Parameter Type: Generic
+2026-12-29T12:50:29.8067290Z Values: Minimum = 0.0000000, Default = 100.0000000, Maximum = 100.0000000
+2026-12-29T12:50:29.8068690Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8087890Z   -parameter PASS
+2026-12-29T12:50:29.8088290Z
+2026-12-29T12:50:29.8088470Z Parameter ID:211310988
+2026-12-29T12:50:29.8088950Z Name: Output
+2026-12-29T12:50:29.8089410Z Parameter Type: Generic
+2026-12-29T12:50:29.8090160Z Values: Minimum = -60.0000000, Default = 0.0000018, Maximum = 6.0000000
+2026-12-29T12:50:29.8091200Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8092020Z   -parameter PASS
+2026-12-29T12:50:29.8092270Z
+2026-12-29T12:50:29.8093190Z Parameter ID:283911137
+2026-12-29T12:50:29.8093660Z Name: Master On
+2026-12-29T12:50:29.8094100Z Parameter Type: Boolean
+2026-12-29T12:50:29.8094650Z Values: Minimum = Off, Default = On, Maximum = On
+2026-12-29T12:50:29.8095450Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8096190Z   -parameter PASS
+2026-12-29T12:50:29.8096440Z
+2026-12-29T12:50:29.8096640Z Parameter ID:298476749
+2026-12-29T12:50:29.8097100Z Name: Low Cut 40Hz
+2026-12-29T12:50:29.8097610Z Parameter Type: Boolean
+2026-12-29T12:50:29.8098230Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8099070Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8099800Z   -parameter PASS
+2026-12-29T12:50:29.8100090Z
+2026-12-29T12:50:29.8100260Z Parameter ID:389071415
+2026-12-29T12:50:29.8100740Z Name: Comp Attack
+2026-12-29T12:50:29.8101150Z Parameter Type: Generic
+2026-12-29T12:50:29.8101790Z Values: Minimum = 1.0000000, Default = 10.0000000, Maximum = 50.0000000
+2026-12-29T12:50:29.8102820Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8103620Z   -parameter PASS
+2026-12-29T12:50:29.8103880Z
+2026-12-29T12:50:29.8104080Z Parameter ID:471201430
+2026-12-29T12:50:29.8104550Z Name: Phaser On
+2026-12-29T12:50:29.8105280Z Parameter Type: Boolean
+2026-12-29T12:50:29.8105880Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8106800Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8107560Z   -parameter PASS
+2026-12-29T12:50:29.8107860Z
+2026-12-29T12:50:29.8108030Z Parameter ID:487582255
+2026-12-29T12:50:29.8108500Z Name: Ch Xover
+2026-12-29T12:50:29.8108930Z Parameter Type: Generic
+2026-12-29T12:50:29.8109440Z Values: Minimum = 80, Default = 180, Maximum = 800
+2026-12-29T12:50:29.8110330Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8111120Z   -parameter PASS
+2026-12-29T12:50:29.8111390Z
+2026-12-29T12:50:29.8111580Z Parameter ID:520334585
+2026-12-29T12:50:29.8112030Z Name: Parallel FX
+2026-12-29T12:50:29.8112520Z Parameter Type: Boolean
+2026-12-29T12:50:29.8113040Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8113860Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8114600Z   -parameter PASS
+2026-12-29T12:50:29.8114870Z
+2026-12-29T12:50:29.8115040Z Parameter ID:538706206
+2026-12-29T12:50:29.8115460Z Name: Cabinet
+2026-12-29T12:50:29.8115870Z Parameter Type: Indexed
+2026-12-29T12:50:29.8116470Z Values: Minimum = OFF, Default = 4x10, Maximum = CUSTOM IR
+2026-12-29T12:50:29.8117290Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8118070Z Parameter has Value Strings
+2026-12-29T12:50:29.8118680Z Num Strings = 4
+2026-12-29T12:50:29.8119120Z Value: 0,  String: OFF
+2026-12-29T12:50:29.8119580Z Value: 1,  String: 4x10
+2026-12-29T12:50:29.8120060Z Value: 2,  String: 1x15
+2026-12-29T12:50:29.8120520Z Value: 3,  String: CUSTOM IR
+2026-12-29T12:50:29.8120990Z   -parameter PASS
+2026-12-29T12:50:29.8121230Z
+2026-12-29T12:50:29.8121410Z Parameter ID:592775480
+2026-12-29T12:50:29.8121820Z Name: Treble
+2026-12-29T12:50:29.8122210Z Parameter Type: Generic
+2026-12-29T12:50:29.8122840Z Values: Minimum = -18.0000000, Default = 0.0000000, Maximum = 18.0000000
+2026-12-29T12:50:29.8123810Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8124620Z   -parameter PASS
+2026-12-29T12:50:29.8124900Z
+2026-12-29T12:50:29.8125080Z Parameter ID:628295602
+2026-12-29T12:50:29.8125510Z Name: Amp Auto Gain
+2026-12-29T12:50:29.8125940Z Parameter Type: Boolean
+2026-12-29T12:50:29.8126480Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8127260Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8128170Z   -parameter PASS
+2026-12-29T12:50:29.8128300Z
+2026-12-29T12:50:29.8128360Z Parameter ID:639346912
+2026-12-29T12:50:29.8128980Z Name: Mono Maker On/Off
+2026-12-29T12:50:29.8129160Z Parameter Type: Boolean
+2026-12-29T12:50:29.8129370Z Values: Minimum = Off, Default = On, Maximum = On
+2026-12-29T12:50:29.8129680Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8129950Z   -parameter PASS
+2026-12-29T12:50:29.8130050Z
+2026-12-29T12:50:29.8130110Z Parameter ID:647490046
+2026-12-29T12:50:29.8130250Z Name: Volume
+2026-12-29T12:50:29.8130390Z Parameter Type: Generic
+2026-12-29T12:50:29.8130640Z Values: Minimum = -24.0000000, Default = 2.9999993, Maximum = 6.0000000
+2026-12-29T12:50:29.8131010Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8131310Z   -parameter PASS
+2026-12-29T12:50:29.8131400Z
+2026-12-29T12:50:29.8131460Z Parameter ID:679994145
+2026-12-29T12:50:29.8131610Z Name: Mono Maker
+2026-12-29T12:50:29.8131760Z Parameter Type: Generic
+2026-12-29T12:50:29.8132030Z Values: Minimum = 20.0000000, Default = 20.0000000, Maximum = 400.0000000
+2026-12-29T12:50:29.8132460Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8132750Z   -parameter PASS
+2026-12-29T12:50:29.8132840Z
+2026-12-29T12:50:29.8132900Z Parameter ID:711902558
+2026-12-29T12:50:29.8133140Z Name: Depth
+2026-12-29T12:50:29.8133280Z Parameter Type: Generic
+2026-12-29T12:50:29.8133650Z Values: Minimum = 0.0000000, Default = 0.5500000, Maximum = 1.0000000
+2026-12-29T12:50:29.8134020Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8134310Z   -parameter PASS
+2026-12-29T12:50:29.8134400Z
+2026-12-29T12:50:29.8134460Z Parameter ID:712493563
+2026-12-29T12:50:29.8134610Z Name: Comp Input
+2026-12-29T12:50:29.8134760Z Parameter Type: Generic
+2026-12-29T12:50:29.8134990Z Values: Minimum = -24.0000000, Default = 0.0000000, Maximum = 24.0000000
+2026-12-29T12:50:29.8135360Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8135650Z   -parameter PASS
+2026-12-29T12:50:29.8135750Z
+2026-12-29T12:50:29.8135810Z Parameter ID:714810616
+2026-12-29T12:50:29.8135970Z Name: Comp Makeup
+2026-12-29T12:50:29.8136110Z Parameter Type: Generic
+2026-12-29T12:50:29.8136350Z Values: Minimum = 0.0000000, Default = 2.0000000, Maximum = 24.0000000
+2026-12-29T12:50:29.8136700Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8136990Z   -parameter PASS
+2026-12-29T12:50:29.8137090Z
+2026-12-29T12:50:29.8137140Z Parameter ID:720421436
+2026-12-29T12:50:29.8137300Z Name: Ratio
+2026-12-29T12:50:29.8137430Z Parameter Type: Indexed
+2026-12-29T12:50:29.8137630Z Values: Minimum = 4:1, Default = 4:1, Maximum = 20:1
+2026-12-29T12:50:29.8137940Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8138210Z Parameter has Value Strings
+2026-12-29T12:50:29.8138380Z Num Strings = 4
+2026-12-29T12:50:29.8138520Z Value: 0,  String: 4:1
+2026-12-29T12:50:29.8138670Z Value: 1,  String: 8:1
+2026-12-29T12:50:29.8138830Z Value: 2,  String: 12:1
+2026-12-29T12:50:29.8138990Z Value: 3,  String: 20:1
+2026-12-29T12:50:29.8139140Z   -parameter PASS
+2026-12-29T12:50:29.8139230Z
+2026-12-29T12:50:29.8139290Z Parameter ID:733621732
+2026-12-29T12:50:29.8139430Z Name: Mid
+2026-12-29T12:50:29.8139560Z Parameter Type: Generic
+2026-12-29T12:50:29.8139800Z Values: Minimum = -18.0000000, Default = 0.0000000, Maximum = 18.0000000
+2026-12-29T12:50:29.8140170Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8140460Z   -parameter PASS
+2026-12-29T12:50:29.8140550Z
+2026-12-29T12:50:29.8140600Z Parameter ID:733627253
+2026-12-29T12:50:29.8140740Z Name: Sag
+2026-12-29T12:50:29.8140870Z Parameter Type: Generic
+2026-12-29T12:50:29.8141050Z Values: Minimum = 0, Default = 40, Maximum = 100
+2026-12-29T12:50:29.8141360Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8141660Z   -parameter PASS
+2026-12-29T12:50:29.8141750Z
+2026-12-29T12:50:29.8141800Z Parameter ID:773352680
+2026-12-29T12:50:29.8142250Z Name: Hard Bypass
+2026-12-29T12:50:29.8142420Z Parameter Type: Boolean
+2026-12-29T12:50:29.8142620Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8142930Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8143200Z   -parameter PASS
+2026-12-29T12:50:29.8143300Z
+2026-12-29T12:50:29.8143350Z Parameter ID:785388261
+2026-12-29T12:50:29.8143510Z Name: Rate
+2026-12-29T12:50:29.8143630Z Parameter Type: Generic
+2026-12-29T12:50:29.8143860Z Values: Minimum = 0.0000000, Default = 0.3500000, Maximum = 1.0000000
+2026-12-29T12:50:29.8144220Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8144530Z   -parameter PASS
+2026-12-29T12:50:29.8144620Z
+2026-12-29T12:50:29.8144680Z Parameter ID:792670542
+2026-12-29T12:50:29.8144820Z Name: Comp On
+2026-12-29T12:50:29.8144980Z Parameter Type: Boolean
+2026-12-29T12:50:29.8145180Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8145470Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8145730Z   -parameter PASS
+2026-12-29T12:50:29.8145830Z
+2026-12-29T12:50:29.8145880Z Parameter ID:921887787
+2026-12-29T12:50:29.8146030Z Name: Comp Thresh
+2026-12-29T12:50:29.8146180Z Parameter Type: Generic
+2026-12-29T12:50:29.8146440Z Values: Minimum = -60.0000000, Default = -18.0000000, Maximum = 0.0000000
+2026-12-29T12:50:29.8146920Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8147230Z   -parameter PASS
+2026-12-29T12:50:29.8147330Z
+2026-12-29T12:50:29.8147390Z Parameter ID:942264824
+2026-12-29T12:50:29.8147540Z Name: Comp Release
+2026-12-29T12:50:29.8147690Z Parameter Type: Generic
+2026-12-29T12:50:29.8147930Z Values: Minimum = 50.0000000, Default = 120.0000000, Maximum = 500.0000000
+2026-12-29T12:50:29.8148290Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8148570Z   -parameter PASS
+2026-12-29T12:50:29.8148660Z
+2026-12-29T12:50:29.8148720Z Parameter ID:950464717
+2026-12-29T12:50:29.8148880Z Name: Comp Mix
+2026-12-29T12:50:29.8149020Z Parameter Type: Generic
+2026-12-29T12:50:29.8149260Z Values: Minimum = 0.0000000, Default = 100.0000000, Maximum = 100.0000000
+2026-12-29T12:50:29.8149620Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8149910Z   -parameter PASS
+2026-12-29T12:50:29.8150000Z
+2026-12-29T12:50:29.8150050Z Parameter ID:1092836973
+2026-12-29T12:50:29.8150210Z Name: Mojo Crossover
+2026-12-29T12:50:29.8150360Z Parameter Type: Generic
+2026-12-29T12:50:29.8150550Z Values: Minimum = 80, Default = 180, Maximum = 400
+2026-12-29T12:50:29.8150870Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8151160Z   -parameter PASS
+2026-12-29T12:50:29.8151240Z
+2026-12-29T12:50:29.8151300Z Parameter ID:1125313820
+2026-12-29T12:50:29.8151450Z Name: Oct Mix
+2026-12-29T12:50:29.8151590Z Parameter Type: Generic
+2026-12-29T12:50:29.8151830Z Values: Minimum = 0.0000000, Default = 0.0000000, Maximum = 100.0000000
+2026-12-29T12:50:29.8152200Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8152480Z   -parameter PASS
+2026-12-29T12:50:29.8152570Z
+2026-12-29T12:50:29.8152630Z Parameter ID:1157567224
+2026-12-29T12:50:29.8152780Z Name: Rate
+2026-12-29T12:50:29.8152920Z Parameter Type: Generic
+2026-12-29T12:50:29.8153160Z Values: Minimum = 0.0000000, Default = 0.4500000, Maximum = 1.0000000
+2026-12-29T12:50:29.8153520Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8153810Z   -parameter PASS
+2026-12-29T12:50:29.8153900Z
+2026-12-29T12:50:29.8153960Z Parameter ID:1178047225
+2026-12-29T12:50:29.8154120Z Name: Tuner
+2026-12-29T12:50:29.8154250Z Parameter Type: Boolean
+2026-12-29T12:50:29.8154440Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8154740Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8155220Z   -parameter PASS
+2026-12-29T12:50:29.8155320Z
+2026-12-29T12:50:29.8155380Z Parameter ID:1267102403
+2026-12-29T12:50:29.8155530Z Name: Bass
+2026-12-29T12:50:29.8155660Z Parameter Type: Generic
+2026-12-29T12:50:29.8155900Z Values: Minimum = -18.0000000, Default = 0.0000000, Maximum = 18.0000000
+2026-12-29T12:50:29.8156260Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8156550Z   -parameter PASS
+2026-12-29T12:50:29.8156650Z
+2026-12-29T12:50:29.8156710Z Parameter ID:1267251043
+2026-12-29T12:50:29.8156860Z Name: Gain
+2026-12-29T12:50:29.8156990Z Parameter Type: Generic
+2026-12-29T12:50:29.8157220Z Values: Minimum = -24.0000000, Default = -6.0000000, Maximum = 24.0000000
+2026-12-29T12:50:29.8157590Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8157870Z   -parameter PASS
+2026-12-29T12:50:29.8157960Z
+2026-12-29T12:50:29.8158020Z Parameter ID:1284568963
+2026-12-29T12:50:29.8158170Z Name: Tube Saturation
+2026-12-29T12:50:29.8158320Z Parameter Type: Boolean
+2026-12-29T12:50:29.8158620Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8158920Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8159180Z   -parameter PASS
+2026-12-29T12:50:29.8159270Z
+2026-12-29T12:50:29.8159330Z Parameter ID:1329053638
+2026-12-29T12:50:29.8159850Z Name: Thickness
+2026-12-29T12:50:29.8159990Z Parameter Type: Generic
+2026-12-29T12:50:29.8160170Z Values: Minimum = 0, Default = 20, Maximum = 100
+2026-12-29T12:50:29.8160480Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8160770Z   -parameter PASS
+2026-12-29T12:50:29.8160860Z
+2026-12-29T12:50:29.8160910Z Parameter ID:1416029870
+2026-12-29T12:50:29.8161070Z Name: Mojo Clank
+2026-12-29T12:50:29.8161210Z Parameter Type: Generic
+2026-12-29T12:50:29.8161400Z Values: Minimum = 800, Default = 2400, Maximum = 4000
+2026-12-29T12:50:29.8161720Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8162010Z   -parameter PASS
+2026-12-29T12:50:29.8162100Z
+2026-12-29T12:50:29.8162160Z Parameter ID:1438330318
+2026-12-29T12:50:29.8162310Z Name: Auto Gain
+2026-12-29T12:50:29.8162450Z Parameter Type: Boolean
+2026-12-29T12:50:29.8162640Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8162940Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8163190Z   -parameter PASS
+2026-12-29T12:50:29.8163280Z
+2026-12-29T12:50:29.8163340Z Parameter ID:1438330650
+2026-12-29T12:50:29.8163490Z Name: Auto Gate
+2026-12-29T12:50:29.8163630Z Parameter Type: Boolean
+2026-12-29T12:50:29.8163820Z Values: Minimum = Off, Default = On, Maximum = On
+2026-12-29T12:50:29.8164110Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8164360Z   -parameter PASS
+2026-12-29T12:50:29.8164450Z
+2026-12-29T12:50:29.8164510Z Parameter ID:1756323300
+2026-12-29T12:50:29.8164650Z Name: Colour
+2026-12-29T12:50:29.8164790Z Parameter Type: Generic
+2026-12-29T12:50:29.8165020Z Values: Minimum = 0.0000000, Default = 0.5500000, Maximum = 1.0000000
+2026-12-29T12:50:29.8165390Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8165680Z   -parameter PASS
+2026-12-29T12:50:29.8165780Z
+2026-12-29T12:50:29.8165840Z Parameter ID:1803300860
+2026-12-29T12:50:29.8166020Z Name: Force Mono Input (Standalone Mode)
+2026-12-29T12:50:29.8166220Z Parameter Type: Boolean
+2026-12-29T12:50:29.8166410Z Values: Minimum = Off, Default = On, Maximum = On
+2026-12-29T12:50:29.8166700Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8166950Z   -parameter PASS
+2026-12-29T12:50:29.8167040Z
+2026-12-29T12:50:29.8167100Z Parameter ID:1837349413
+2026-12-29T12:50:29.8167250Z Name: Chorus On
+2026-12-29T12:50:29.8168260Z Parameter Type: Boolean
+2026-12-29T12:50:29.8168590Z Values: Minimum = Off, Default = Off, Maximum = On
+2026-12-29T12:50:29.8169670Z Flags: Values Have Strings, High Resolution, Readable, Writable
+2026-12-29T12:50:29.8170120Z   -parameter PASS
+2026-12-29T12:50:29.8176040Z
+2026-12-29T12:50:29.8176120Z Parameter ID:2036612501
+2026-12-29T12:50:29.8176280Z Name: Attack
+2026-12-29T12:50:29.8176420Z Parameter Type: Generic
+2026-12-29T12:50:29.8176650Z Values: Minimum = 0.0000000, Default = 0.2500000, Maximum = 1.0000000
+2026-12-29T12:50:29.8177030Z Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable
+2026-12-29T12:50:29.8177320Z   -parameter PASS
+2026-12-29T12:50:29.8177410Z
+2026-12-29T12:50:29.8177590Z Testing that parameters retain value across reset and initialization
+2026-12-29T12:50:29.8177860Z   PASS
+2026-12-29T12:50:29.8177940Z
+2026-12-29T12:50:29.8177990Z * * PASS
+2026-12-29T12:50:29.8178140Z --------------------------------------------------
+2026-12-29T12:50:29.8178350Z FORMAT TESTS:
+2026-12-29T12:50:29.8178440Z
+2026-12-29T12:50:29.8178520Z Reported Channel Capabilities (explicit):
+2026-12-29T12:50:29.8178730Z       [1, 1]  [1, 2]  [2, 1]  [2, 2]
+2026-12-29T12:50:29.8178860Z
+2026-12-29T12:50:29.8178930Z Input/Output Channel Handling:
+2026-12-29T12:50:29.8179220Z 1-1   1-2   1-4   1-5   1-6   1-7   1-8   2-2   2-4   2-5   2-6   2-7   2-8   4-4   4-5   5-5   6-6   7-7   8-8
+2026-12-29T12:50:29.8179620Z X     X                                   X
+2026-12-29T12:50:29.8225690Z
+2026-12-29T12:50:29.8226270Z # # AudioChannelLayouts (5), Input Scope:
+2026-12-29T12:50:29.8226980Z ChannelLayout is Writable: T
+2026-12-29T12:50:29.8227560Z The Unit publishes the following Channel Layouts:
+2026-12-29T12:50:29.8228230Z   0x640001, 0x650002, 0x660002, 0x670002, 0x6A0002,
+2026-12-29T12:50:29.8228650Z
+2026-12-29T12:50:29.8228850Z Is Audio Channel Layout Available:
+2026-12-29T12:50:29.8229800Z Mono    Stereo  Binau.  AU_4    Ambi.   AU_5    AU_5_0  AU_6    AU_6_0  AU_7_0  AU_7_0F AU_8    AU_5_1  AU_6_1  AU_7_1  AU_7_1F
+2026-12-29T12:50:29.8231060Z X       X       X
+2026-12-29T12:50:29.8231660Z
+2026-12-29T12:50:29.8232160Z Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8233510Z Current Format Tag = 0x650002, New Format Tag = 0x640001, Success - did not reset format with mis-matched layout
+2026-12-29T12:50:29.8234380Z
+2026-12-29T12:50:29.8234870Z Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8235920Z Current Format Tag = 0x650002, New Format Tag = 0x650002, Successsful
+2026-12-29T12:50:29.8236480Z
+2026-12-29T12:50:29.8236970Z Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8238020Z Current Format Tag = 0x650002, New Format Tag = 0x6A0002, Successsful
+2026-12-29T12:50:29.8238580Z
+2026-12-29T12:50:29.8238800Z # # AudioChannelLayouts (5), Output Scope:
+2026-12-29T12:50:29.8239380Z ChannelLayout is Writable: T
+2026-12-29T12:50:29.8239950Z The Unit publishes the following Channel Layouts:
+2026-12-29T12:50:29.8240610Z   0x640001, 0x650002, 0x660002, 0x670002, 0x6A0002,
+2026-12-29T12:50:29.8241020Z
+2026-12-29T12:50:29.8241220Z Is Audio Channel Layout Available:
+2026-12-29T12:50:29.8242160Z Mono    Stereo  Binau.  AU_4    Ambi.   AU_5    AU_5_0  AU_6    AU_6_0  AU_7_0  AU_7_0F AU_8    AU_5_1  AU_6_1  AU_7_1  AU_7_1F
+2026-12-29T12:50:29.8243370Z X       X       X
+2026-12-29T12:50:29.8243980Z
+2026-12-29T12:50:29.8244480Z Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8245830Z Current Format Tag = 0x650002, New Format Tag = 0x640001, Success - did not reset format with mis-matched layout
+2026-12-29T12:50:29.8246680Z
+2026-12-29T12:50:29.8247170Z Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8249060Z Current Format Tag = 0x650002, New Format Tag = 0x650002, Successsful
+2026-12-29T12:50:29.8249630Z
+2026-12-29T12:50:29.8250120Z Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8251240Z Current Format Tag = 0x650002, New Format Tag = 0x6A0002, Successsful
+2026-12-29T12:50:29.8251810Z
+2026-12-29T12:50:29.8251980Z * * PASS
+2026-12-29T12:50:29.8252390Z --------------------------------------------------
+2026-12-29T12:50:29.8252960Z RENDER TESTS:
+2026-12-29T12:50:29.8263200Z
+2026-12-29T12:50:29.8264030Z Input Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8265870Z Output Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8266740Z Render Test at 512 frames
+2026-12-29T12:50:29.8268220Z Slicing Render Test at 64 frames
+2026-12-29T12:50:29.8281130Z   PASS
+2026-12-29T12:50:29.8281580Z
+2026-12-29T12:50:29.8281930Z
+2026-12-29T12:50:29.8282400Z Render Test at 64 frames, sample rate: 22050 Hz
+2026-12-29T12:50:29.8285760Z Render Test at 137 frames, sample rate: 96000 Hz
+2026-12-29T12:50:29.8292210Z Render Test at 4096 frames, sample rate: 48000 Hz
+2026-12-29T12:50:29.8448100Z Render Test at 4096 frames, sample rate: 192000 Hz
+2026-12-29T12:50:29.8612410Z Render Test at 4096 frames, sample rate: 11025 Hz
+2026-12-29T12:50:29.8742890Z Render Test at 512 frames, sample rate: 44100 Hz
+2026-12-29T12:50:29.8760360Z   PASS
+2026-12-29T12:50:29.8760780Z
+2026-12-29T12:50:29.8761260Z 1 Channel Test:
+2026-12-29T12:50:29.8769600Z Render Test at 512 frames
+2026-12-29T12:50:29.8784730Z   PASS
+2026-12-29T12:50:29.8785150Z
+2026-12-29T12:50:29.8785590Z 1 to 2 Channel Render Test at 256 frames
+2026-12-29T12:50:29.8802430Z   PASS
+2026-12-29T12:50:29.8811910Z
+2026-12-29T12:50:29.8812890Z Checking connection semantics:
+2026-12-29T12:50:29.8920430Z Connection format:
+2026-12-29T12:50:29.8949710Z AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-29T12:50:29.8950570Z   PASS
+2026-12-29T12:50:29.8950820Z
+2026-12-29T12:50:29.8951020Z Bad Max Frames - Render should fail
+2026-12-29T12:50:29.8951530Z   PASS
+2026-12-29T12:50:29.8951730Z
+2026-12-29T12:50:29.8951920Z Checking parameter setting
+2026-12-29T12:50:29.8952410Z Using AudioUnitSetParameter
+2026-12-29T12:50:29.8952960Z Using AudioUnitScheduleParameter
+2026-12-29T12:50:29.8961450Z   PASS
+2026-12-29T12:50:29.8961850Z
+2026-12-29T12:50:29.8962230Z Checking ramped parameter scheduling
+2026-12-29T12:50:29.8969640Z   PASS
+2026-12-29T12:50:29.8970020Z
+2026-12-29T12:50:29.8970180Z Test MIDI
+2026-12-29T12:50:29.8992720Z   PASS
+2026-12-29T12:50:29.8992850Z
+2026-12-29T12:50:29.8992920Z * * PASS
+2026-12-29T12:50:30.3796330Z --------------------------------------------------
+2026-12-29T12:50:30.3839850Z AU VALIDATION SUCCEEDED.
+2026-12-29T12:50:30.3846640Z --------------------------------------------------
+2026-12-29T12:50:30.3910210Z ##[group]Run curl -L -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip
+2026-12-29T12:50:30.3910920Z [36;1mcurl -L -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip[0m
+2026-12-29T12:50:30.3911370Z [36;1munzip -q pluginval.zip -d pluginval[0m
+2026-12-29T12:50:30.3911730Z [36;1mcp -X pluginval/pluginval.app/Contents/MacOS/pluginval pluginval/pluginval-cli[0m
+2026-12-29T12:50:30.3912100Z [36;1mchmod +x pluginval/pluginval-cli[0m
+2026-12-29T12:50:30.3912380Z [36;1mcodesign --force --sign - pluginval/pluginval-cli[0m
+2026-12-29T12:50:30.3943120Z shell: /bin/bash -e {0}
+2026-12-29T12:50:30.3943320Z ##[endgroup]
+2026-12-29T12:50:30.4492360Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-29T12:50:30.4493060Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-29T12:50:30.4493300Z
+2026-12-29T12:50:30.7723050Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-29T12:50:30.7828370Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-29T12:50:30.9239540Z
+2026-12-29T12:50:30.9342430Z 100 8987k  100 8987k    0     0  18.8M      0 --:--:-- --:--:-- --:--:-- 18.8M
+2026-12-29T12:50:31.2460640Z pluginval/pluginval-cli: replacing existing signature
+2026-12-29T12:50:31.3338770Z ##[group]Run mkdir -p pluginval-logs
+2026-12-29T12:50:31.3339130Z [36;1mmkdir -p pluginval-logs[0m
+2026-12-29T12:50:31.3349630Z [36;1mpluginval/pluginval-cli \[0m
+2026-12-29T12:50:31.3349880Z [36;1m  --strictness-level 5 \[0m
+2026-12-29T12:50:31.3350120Z [36;1m  --skip-gui-tests \[0m
+2026-12-29T12:50:31.3350380Z [36;1m  --timeout-ms 60000 \[0m
+2026-12-29T12:50:31.3350620Z [36;1m  --output-dir pluginval-logs \[0m
+2026-12-29T12:50:31.3351000Z [36;1m  --validate "build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3"[0m
+2026-12-29T12:50:31.3394590Z shell: /bin/bash -e {0}
+2026-12-29T12:50:31.3395270Z ##[endgroup]
+2026-12-29T12:50:32.2009590Z Started validating: /Users/runner/work/FunkyMooseAmp/FunkyMooseAmp/build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3
+2026-12-29T12:50:32.3164740Z Random seed: 0x7a7919b
+2026-12-29T12:50:32.3165810Z Validation started
+2026-12-29T12:50:32.3166370Z Strictness level: 5
+2026-12-29T12:50:32.3167260Z -----------------------------------------------------------------
+2026-12-29T12:50:32.3169880Z Starting tests in: pluginval / Scan for plugins located in: /Users/runner/work/FunkyMooseAmp/FunkyMooseAmp/build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3...
+2026-12-29T12:50:32.3171600Z Num plugins found: 1
+2026-12-29T12:50:32.3171870Z
+2026-12-29T12:50:32.3172210Z Testing plugin: VST3-Funky Moose Amp-a5010c1e-181267b9
+2026-12-29T12:50:32.3172940Z Funky Moose Audio: Funky Moose Amp v1.40.0
+2026-12-29T12:50:32.3174580Z Completed tests in pluginval / Scan for plugins located in: /Users/runner/work/FunkyMooseAmp/FunkyMooseAmp/build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3
+2026-12-29T12:50:32.3176230Z -----------------------------------------------------------------
+2026-12-29T12:50:32.3177080Z Starting tests in: pluginval / Open plugin (cold)...
+2026-12-29T12:50:32.5815820Z Completed tests in pluginval / Open plugin (cold)
+2026-12-29T12:50:32.5924770Z -----------------------------------------------------------------
+2026-12-29T12:50:32.6026110Z Starting tests in: pluginval / Open plugin (warm)...
+2026-12-29T12:50:32.6127280Z Running tests 1 times
+2026-12-29T12:50:32.8839880Z Completed tests in pluginval / Open plugin (warm)
+2026-12-29T12:50:32.8915640Z -----------------------------------------------------------------
+2026-12-29T12:50:32.8977650Z Starting tests in: pluginval / Plugin info...
+2026-12-29T12:50:32.8980030Z
+2026-12-29T12:50:32.8982360Z Plugin name: Funky Moose Amp
+2026-12-29T12:50:32.8983520Z Alternative names: Funky Moose Amp
+2026-12-29T12:50:32.8996060Z SupportsDoublePrecision: no
+2026-12-29T12:50:32.9005840Z Reported latency: 0
+2026-12-29T12:50:32.9006640Z Reported taillength: 0
+2026-12-29T12:50:32.9007480Z Completed tests in pluginval / Plugin info
+2026-12-29T12:50:32.9008470Z -----------------------------------------------------------------
+2026-12-29T12:50:32.9009570Z Starting tests in: pluginval / Plugin programs...
+2026-12-29T12:50:32.9010470Z Num programs: 0
+2026-12-29T12:50:32.9011160Z All program names checked
+2026-12-29T12:50:32.9011940Z Completed tests in pluginval / Plugin programs
+2026-12-29T12:50:32.9012890Z -----------------------------------------------------------------
+2026-12-29T12:50:32.9013860Z Starting tests in: pluginval / Audio processing...
+2026-12-29T12:50:32.9014900Z Testing with sample rate [44100] and block size [64]
+2026-12-29T12:50:32.9015940Z Testing with sample rate [44100] and block size [128]
+2026-12-29T12:50:32.9016890Z Testing with sample rate [44100] and block size [256]
+2026-12-29T12:50:32.9017940Z Testing with sample rate [44100] and block size [512]
+2026-12-29T12:50:32.9018880Z Testing with sample rate [44100] and block size [1024]
+2026-12-29T12:50:32.9183620Z Testing with sample rate [48000] and block size [64]
+2026-12-29T12:50:32.9219650Z Testing with sample rate [48000] and block size [128]
+2026-12-29T12:50:32.9255020Z Testing with sample rate [48000] and block size [256]
+2026-12-29T12:50:32.9299990Z Testing with sample rate [48000] and block size [512]
+2026-12-29T12:50:32.9340460Z Testing with sample rate [48000] and block size [1024]
+2026-12-29T12:50:32.9520780Z Testing with sample rate [96000] and block size [64]
+2026-12-29T12:50:32.9542880Z Testing with sample rate [96000] and block size [128]
+2026-12-29T12:50:32.9560300Z Testing with sample rate [96000] and block size [256]
+2026-12-29T12:50:32.9600340Z Testing with sample rate [96000] and block size [512]
+2026-12-29T12:50:32.9690190Z Testing with sample rate [96000] and block size [1024]
+2026-12-29T12:50:32.9891820Z Completed tests in pluginval / Audio processing
+2026-12-29T12:50:32.9993530Z -----------------------------------------------------------------
+2026-12-29T12:50:33.0095050Z Starting tests in: pluginval / Plugin state...
+2026-12-29T12:50:33.0132270Z Completed tests in pluginval / Plugin state
+2026-12-29T12:50:33.0141410Z -----------------------------------------------------------------
+2026-12-29T12:50:33.0146070Z Starting tests in: pluginval / Automation...
+2026-12-29T12:50:33.0149780Z Testing with sample rate [44100] and block size [64] and sub-block size [32]
+2026-12-29T12:50:33.0183000Z Testing with sample rate [44100] and block size [128] and sub-block size [32]
+2026-12-29T12:50:33.0197040Z Testing with sample rate [44100] and block size [256] and sub-block size [32]
+2026-12-29T12:50:33.0209830Z Testing with sample rate [44100] and block size [512] and sub-block size [32]
+2026-12-29T12:50:33.0252560Z Testing with sample rate [44100] and block size [1024] and sub-block size [32]
+2026-12-29T12:50:33.0328560Z Testing with sample rate [48000] and block size [64] and sub-block size [32]
+2026-12-29T12:50:33.0372450Z Testing with sample rate [48000] and block size [128] and sub-block size [32]
+2026-12-29T12:50:33.0413940Z Testing with sample rate [48000] and block size [256] and sub-block size [32]
+2026-12-29T12:50:33.0435690Z Testing with sample rate [48000] and block size [512] and sub-block size [32]
+2026-12-29T12:50:33.0443070Z Testing with sample rate [48000] and block size [1024] and sub-block size [32]
+2026-12-29T12:50:33.0448920Z Testing with sample rate [96000] and block size [64] and sub-block size [32]
+2026-12-29T12:50:33.0455480Z Testing with sample rate [96000] and block size [128] and sub-block size [32]
+2026-12-29T12:50:33.0459390Z Testing with sample rate [96000] and block size [256] and sub-block size [32]
+2026-12-29T12:50:33.0462280Z Testing with sample rate [96000] and block size [512] and sub-block size [32]
+2026-12-29T12:50:33.0511440Z Testing with sample rate [96000] and block size [1024] and sub-block size [32]
+2026-12-29T12:50:33.0517750Z Completed tests in pluginval / Automation
+2026-12-29T12:50:33.0527890Z -----------------------------------------------------------------
+2026-12-29T12:50:33.0535690Z Starting tests in: pluginval / Automatable Parameters...
+2026-12-29T12:50:33.0562250Z Completed tests in pluginval / Automatable Parameters
+2026-12-29T12:50:33.0570490Z -----------------------------------------------------------------
+2026-12-29T12:50:33.0586820Z Starting tests in: pluginval / auval...
+2026-12-29T12:50:33.0594760Z Completed tests in pluginval / auval
+2026-12-29T12:50:33.0622650Z -----------------------------------------------------------------
+2026-12-29T12:50:33.0626180Z Starting tests in: pluginval / vst3 validator...
+2026-12-29T12:50:33.0640890Z INFO: Skipping vst3 validator as validator path hasn't been set
+2026-12-29T12:50:33.0655870Z Completed tests in pluginval / vst3 validator
+2026-12-29T12:50:33.0660560Z -----------------------------------------------------------------
+2026-12-29T12:50:33.0685830Z Starting tests in: pluginval / Basic bus...
+2026-12-29T12:50:33.0703850Z Completed tests in pluginval / Basic bus
+2026-12-29T12:50:33.0709140Z -----------------------------------------------------------------
+2026-12-29T12:50:33.0722400Z Starting tests in: pluginval / Listing available buses...
+2026-12-29T12:50:33.0726230Z Inputs:
+2026-12-29T12:50:33.0751790Z 	Named layouts: Mono, Stereo
+2026-12-29T12:50:33.0762820Z 	Discrete layouts: Discrete #1
+2026-12-29T12:50:33.0768210Z Outputs:
+2026-12-29T12:50:33.0771340Z 	Named layouts: Mono, Stereo
+2026-12-29T12:50:33.0799350Z 	Discrete layouts: Discrete #1
+2026-12-29T12:50:33.0805260Z Main bus num input channels: 2
+2026-12-29T12:50:33.0813480Z Main bus num output channels: 2
+2026-12-29T12:50:33.0817980Z Completed tests in pluginval / Listing available buses
+2026-12-29T12:50:33.0818800Z -----------------------------------------------------------------
+2026-12-29T12:50:33.0822300Z Starting tests in: pluginval / Enabling all buses...
+2026-12-29T12:50:33.0837750Z Completed tests in pluginval / Enabling all buses
+2026-12-29T12:50:33.0841970Z -----------------------------------------------------------------
+2026-12-29T12:50:33.0848970Z Starting tests in: pluginval / Disabling non-main busses...
+2026-12-29T12:50:33.0859170Z Completed tests in pluginval / Disabling non-main busses
+2026-12-29T12:50:33.0863680Z -----------------------------------------------------------------
+2026-12-29T12:50:33.0873940Z Starting tests in: pluginval / Restoring default layout...
+2026-12-29T12:50:33.0880090Z Main bus num input channels: 2
+2026-12-29T12:50:33.0895630Z Main bus num output channels: 2
+2026-12-29T12:50:33.3982250Z Completed tests in pluginval / Restoring default layout
+2026-12-29T12:50:33.3988070Z SUCCESS

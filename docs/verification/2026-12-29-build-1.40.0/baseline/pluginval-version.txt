@@ -1,0 +1,4 @@
+2026-12-29 13:40:18.371 pluginval-cli[3553:4039297] _LSModifyNotification(result->notificationID, keyCount, codesToSet, 0, NULL, NULL, NULL) returned error -50 on line 282 in NotificationTracker *createTrackerForMask(KeyMask, id, CFTypeRef)
+2026-12-29 13:40:18.462 pluginval-cli[3553:4039299] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-12-29 13:40:18.462 pluginval-cli[3553:4039297] Error received in message reply handler: Connection invalid
+pluginval - 1.0.4

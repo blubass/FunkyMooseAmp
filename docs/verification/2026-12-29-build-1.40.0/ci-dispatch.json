@@ -1,0 +1,17 @@
+{
+  "initial_run": "https://github.com/blubass/FunkyMooseAmp/actions/runs/52522821561",
+  "initial_head": "fff453b14123c8f5abbbbf0ebe9a32aad92ee4be",
+  "initial_macos_job": 162496302282,
+  "initial_macos_error": "The configuration 'macos-14-arm64-us-default' is not supported",
+  "initial_windows": "Cancelled by agent because the run was superseded; no Windows build conclusion inferred",
+  "runner_fix_commit": "3adf2b22507b1aec326e2888618d7b4e4923527d",
+  "runner_fix": "macos-14 -> macos-15, no other workflow change",
+  "source": "https://blog.github.com/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/",
+  "corrected_run": "https://github.com/blubass/FunkyMooseAmp/actions/runs/52523406751",
+  "corrected_head": "5b958a62c0ab80cfb29b8230b9546e0b6dd20d86",
+  "corrected_event": "workflow_dispatch",
+  "release_tag_created": false,
+  "public_release_created": false,
+  "corrected_conclusion": "success",
+  "Publish GitHub Release": "skipped (branch dispatch)"
+}

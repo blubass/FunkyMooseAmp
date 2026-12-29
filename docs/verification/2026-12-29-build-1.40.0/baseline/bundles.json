@@ -1,0 +1,32 @@
+[
+  {
+    "format": "VST3",
+    "bundle": "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3",
+    "binary_sha256": "365771445519d5d8e368c7557557f105bba96a152d1999c2b249984ff2cd9e1f",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "signature": "ad-hoc; deep strict verification exit0"
+  },
+  {
+    "format": "AU",
+    "bundle": "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component",
+    "binary_sha256": "25d6c31ead561ee92fa5a70b375c28d22d70e6c149b283fa9bcca4474c055d91",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "signature": "ad-hoc; deep strict verification exit0"
+  },
+  {
+    "format": "Standalone",
+    "bundle": "/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app",
+    "binary_sha256": "b26d677fd1463b6e0e893d169194d425f8646f24fee28262dbdcb12c2f6ab42c",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "signature": "ad-hoc; deep strict verification exit0"
+  }
+]

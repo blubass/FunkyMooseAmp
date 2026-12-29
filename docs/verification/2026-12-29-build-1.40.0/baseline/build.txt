@@ -1,0 +1,153 @@
+[  1%] Generating juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData.h
+[  2%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_vst3_helper.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm.o
+[  3%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMPData.dir/juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData1.cpp.o
+In file included from /private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm:35:
+In file included from /private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp:47:
+In file included from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/functional:601:
+In file included from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:203:
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:179:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+  179 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+      | ^
+/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/commonstringconvert.cpp:92:22: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+   92 |         return converter ().to_bytes (reinterpret_cast<const UTF16Type*> (str.data ()),
+      |                             ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:34:7: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+   34 | class _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |       ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:540:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  540 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:504:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  504 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+[  4%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMPData.dir/juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData2.cpp.o
+[  5%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMPData.dir/juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData3.cpp.o
+[  6%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMPData.dir/juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData4.cpp.o
+[  8%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMPData.dir/juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData5.cpp.o
+[  9%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMPData.dir/juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData6.cpp.o
+1 warning generated.
+In file included from /private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.mm:35:
+In file included from /private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp:47:
+In file included from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/functional:601:
+In file included from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:203:
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:179:1: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+  179 | wstring_convert<_Codecvt, _Elem, _WideAlloc, _ByteAlloc>::to_bytes(const _Elem* __frm, const _Elem* __frm_end) {
+      | ^
+/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_processors/format_types/VST3_SDK/public.sdk/source/common/commonstringconvert.cpp:92:22: note: in instantiation of member function 'std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>::to_bytes' requested here
+   92 |         return converter ().to_bytes (reinterpret_cast<const UTF16Type*> (str.data ()),
+      |                             ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/wstring_convert.h:34:7: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+   34 | class _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+      |       ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:540:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+  540 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+      |                                         ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:504:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  504 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+1 warning generated.
+[ 10%] Linking CXX executable FUNKY_MOOSE_AMP_vst3_helper
+[ 10%] Built target FUNKY_MOOSE_AMP_vst3_helper
+[ 11%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMPData.dir/juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData7.cpp.o
+[ 12%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMPData.dir/juce_binarydata_FUNKY_MOOSE_AMPData/JuceLibraryCode/BinaryData8.cpp.o
+[ 13%] Linking CXX static library libFUNKY_MOOSE_AMPData.a
+[ 13%] Built target FUNKY_MOOSE_AMPData
+[ 16%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginEditor.cpp.o
+[ 16%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginProcessor.cpp.o
+[ 17%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/ui/FunkyMooseLookAndFeel.cpp.o
+[ 18%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/ui/ElchComponent.cpp.o
+[ 19%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/ui/TunerComponent.cpp.o
+[ 20%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginEntry.cpp.o
+[ 22%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o
+[ 23%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o
+[ 24%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_processors/juce_audio_processors.mm.o
+[ 25%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_gui_extra/juce_gui_extra.mm.o
+[ 26%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_gui_basics/juce_gui_basics.mm.o
+[ 27%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[ 29%] Building C object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[ 30%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_graphics/juce_graphics.mm.o
+[ 31%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_events/juce_events.mm.o
+[ 32%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 33%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_core/juce_core.mm.o
+[ 34%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_data_structures/juce_data_structures.mm.o
+[ 36%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_basics/juce_audio_basics.mm.o
+[ 37%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_dsp/juce_dsp.mm.o
+[ 38%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_formats/juce_audio_formats.mm.o
+[ 39%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_utils/juce_audio_utils.mm.o
+[ 40%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_devices/juce_audio_devices.mm.o
+[ 41%] Linking CXX static library "FUNKY_MOOSE_AMP_artefacts/Release/libFunky Moose Amp_SharedCode.a"
+[ 41%] Built target FUNKY_MOOSE_AMP
+[ 44%] Generating FUNKY_MOOSE_AMP_artefacts/JuceLibraryCode/FUNKY_MOOSE_AMP_AU/PkgInfo
+[ 44%] Generating FUNKY_MOOSE_AMP_artefacts/JuceLibraryCode/FUNKY_MOOSE_AMP_Standalone/PkgInfo
+[ 46%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 46%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 48%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 48%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 51%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 51%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 52%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 53%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[ 54%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[ 55%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 56%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[ 58%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[ 59%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[ 60%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[ 61%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[ 62%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[ 63%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_Standalone.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+Copying OS X content FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/Resources/Icon.icns
+Copying OS X content FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/Resources/RecentFilesMenuTemplate.nib
+[ 65%] Linking CXX executable "FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/Funky Moose Amp"
+Enforcing Elch icon over dummy Icon.icns and refreshing bundle...
+[ 65%] Built target FUNKY_MOOSE_AMP_Standalone
+[ 66%] Generating FUNKY_MOOSE_AMP_artefacts/JuceLibraryCode/FUNKY_MOOSE_AMP_VST3/PkgInfo
+[ 67%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 68%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 69%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 70%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 72%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[ 73%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[ 74%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[ 75%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[ 76%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[ 77%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[ 79%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_VST3.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[ 80%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[ 81%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[ 82%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[ 83%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[ 84%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP_AU.dir/private/tmp/funkymoose-juce-8.0.10-install/include/JUCE-8.0.10/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+Copying OS X content FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/Resources/Icon.icns
+[ 86%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/Funky Moose Amp"
+[ 86%] Built target FUNKY_MOOSE_AMP_AU
+[ 87%] Building CXX object tests/CMakeFiles/FunkyMooseDSPTests.dir/DSPRealtimeTests.cpp.o
+[ 88%] Linking CXX executable FunkyMooseDSPTests
+[ 88%] Built target FunkyMooseDSPTests
+[ 89%] Building CXX object tests/CMakeFiles/FunkyMooseTimingTests.dir/TimingTests.cpp.o
+Copying OS X content FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/Resources/Icon.icns
+[ 90%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp"
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: code object is not signed at all
+-- Replacing invalid signature with ad-hoc signature
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: replacing existing signature
+removing moduleinfo.json
+creating /private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3
+[ 90%] Built target FUNKY_MOOSE_AMP_VST3
+[ 91%] Building CXX object tests/CMakeFiles/FunkyMooseEngineTests.dir/EngineTests.cpp.o
+[ 93%] Linking CXX executable FunkyMooseTimingTests
+[ 93%] Built target FunkyMooseTimingTests
+[ 94%] Building CXX object tests/CMakeFiles/FunkyMooseLiveTests.dir/LiveTests.cpp.o
+[ 95%] Linking CXX executable FunkyMooseEngineTests
+[ 95%] Built target FunkyMooseEngineTests
+[ 96%] Building CXX object tests/CMakeFiles/FunkyMooseTrackingTests.dir/OctaverTrackingTests.cpp.o
+[ 97%] Linking CXX executable FunkyMooseLiveTests
+[ 97%] Built target FunkyMooseLiveTests
+[ 98%] Signing macOS bundles after resources are copied...
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm810-engine/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/../..: replacing existing signature
+[ 98%] Built target FUNKY_MOOSE_AMP_macos_ad_hoc_sign
+[100%] Linking CXX executable FunkyMooseTrackingTests
+[100%] Built target FunkyMooseTrackingTests

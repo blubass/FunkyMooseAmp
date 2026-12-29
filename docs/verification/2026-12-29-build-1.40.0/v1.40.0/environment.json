@@ -1,0 +1,25 @@
+{
+  "version": "1.40.0",
+  "source_commit": "fff453b14123c8f5abbbbf0ebe9a32aad92ee4be",
+  "JUCE": "8.0.10",
+  "JUCE_source_commit": "3af3ce009f6a02f6fa651008fffb5b41743a9fab",
+  "build_type": "Release",
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "copy_plugin_after_build": false,
+  "tests_enabled": true,
+  "platform": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "CI_run": "https://github.com/blubass/FunkyMooseAmp/actions/runs/52523406751",
+  "CI_event": "workflow_dispatch",
+  "CI_ref": "codex/bassamp-foundation-review",
+  "version_change": "CMake project1.40.0, JUCE VERSION=${PROJECT_VERSION}",
+  "sources": {
+    "CMakeLists.txt": "a35213462dc600cbec740210ca41b1ec04098c72d31bc0e92f8e86344d511c59",
+    "Source/PluginProcessor.cpp": "07b88c6c9042eb2d8274d6e5c270a2cb1eb32dfb0d46ad335009657c024da12d",
+    "Source/PluginEditor.cpp": "975f1e533aeeb0e86d7b46545a42dd145516e53eee947a82dbfcf4b06b3444e2"
+  },
+  "CI_initial_run": "https://github.com/blubass/FunkyMooseAmp/actions/runs/52522821561",
+  "CI_head": "5b958a62c0ab80cfb29b8230b9546e0b6dd20d86"
+}

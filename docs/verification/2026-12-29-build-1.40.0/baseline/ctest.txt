@@ -1,0 +1,540 @@
+UpdateCTestConfiguration  from :/private/tmp/fm810-engine/DartConfiguration.tcl
+Test project /private/tmp/fm810-engine
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DSPRealtime
+
+1: Test command: /private/tmp/fm810-engine/tests/FunkyMooseDSPTests
+1: Working Directory: /private/tmp/fm810-engine/tests
+1: Test timeout computed to be: 10000000
+1: C++ allocations: amp=0 cab=0 punch=0; rendered samples=498528
+1: Failures: 0
+1/5 Test #1: DSPRealtime ......................   Passed    0.77 sec
+test 2
+    Start 2: DSPTiming
+
+2: Test command: /private/tmp/fm810-engine/tests/FunkyMooseTimingTests
+2: Working Directory: /private/tmp/fm810-engine/tests
+2: Test timeout computed to be: 10000000
+2: PASS Sag independent of block size: 0
+2: PASS Sag independent of polarity: 0
+2: PASS Octaver off retains declared delay: 1024
+2: Unity pitch impulse: measured delay=1024 declared=1024
+2: PASS Pitch delay matches impulse: 1024
+2: PASS Unity pitch preserves gain and phase over one second: 1.81142e-07
+2: PASS Serial ModFX fades to dry within 20ms: 7.07587e-09
+2: PASS Parallel ModFX fades to dry within 20ms: 7.07587e-09
+2: PASS Compressor bypass fades Punch and makeup as well as gain reduction: 0.000220463
+2/5 Test #2: DSPTiming ........................   Passed    0.53 sec
+test 3
+    Start 3: ProcessorTiming
+
+3: Test command: /private/tmp/fm810-engine/tests/FunkyMooseEngineTests
+3: Working Directory: /private/tmp/fm810-engine/tests
+3: Test timeout computed to be: 10000000
+3: PASS Supported bus layout: 0
+3: Rate=44100 input/output=1/2 mode=0 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=44100 input/output=2/2 mode=1 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=44100 input/output=1/2 mode=2 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=44100 input/output=2/2 mode=3 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=1/2 mode=0 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=2/2 mode=1 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=1/2 mode=2 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=2/2 mode=3 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=96000 input/output=1/2 mode=0 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=96000 input/output=2/2 mode=1 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=96000 input/output=1/2 mode=2 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=96000 input/output=2/2 mode=3 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=192000 input/output=1/2 mode=0 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=192000 input/output=2/2 mode=1 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=192000 input/output=1/2 mode=2 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=192000 input/output=2/2 mode=3 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=1/1 mode=0 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=2/1 mode=0 latency=1036
+3: PASS Mode reports the measured algorithmic delay: 1036
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 1036
+3: PASS Supported bus layout: 0
+3: Rate=44100 input/output=1/2 mode=0 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=44100 input/output=2/2 mode=1 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=44100 input/output=1/2 mode=2 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=44100 input/output=2/2 mode=3 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=1/2 mode=0 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=2/2 mode=1 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=1/2 mode=2 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=2/2 mode=3 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=96000 input/output=1/2 mode=0 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=96000 input/output=2/2 mode=1 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=96000 input/output=1/2 mode=2 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=96000 input/output=2/2 mode=3 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=192000 input/output=1/2 mode=0 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=192000 input/output=2/2 mode=1 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=192000 input/output=1/2 mode=2 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=192000 input/output=2/2 mode=3 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=1/1 mode=0 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Supported bus layout: 0
+3: Rate=48000 input/output=2/1 mode=0 latency=18
+3: PASS Mode reports the measured algorithmic delay: 18
+3: PASS No counted C++ allocation in exercised processor calls: 0
+3: PASS Latency stable after switches: 0
+3: PASS Delayed DI / bypass and master gain match reference: 0
+3: PASS Wet path impulse equals host latency after reprepare: 18
+3: PASS Correlated DI blend equals linear combination of aligned endpoints: 7.45058e-09
+3: PASS Correlated DI blend equals linear combination of aligned endpoints: 7.45058e-09
+3: PASS Correlated DI blend equals linear combination of aligned endpoints: 7.45058e-09
+3: PASS 100% wet to DI uses current history and a 20ms fade: 3.5584e-05
+3: PASS Final peak protection includes boosted DI: 0.99
+3: PASS Global bypass crossfade has no abrupt gain jump: 7.8341e-05
+3: Processor failures=0
+3/5 Test #3: ProcessorTiming ..................   Passed    1.91 sec
+test 4
+    Start 4: LiveMode
+
+4: Test command: /private/tmp/fm810-engine/tests/FunkyMooseLiveTests
+4: Working Directory: /private/tmp/fm810-engine/tests
+4: Test timeout computed to be: 10000000
+4: PASS Stopped mode request applies with synchronous host listener: 0
+4: PASS Stopped mode request applies with synchronous host listener: 0
+4: PASS Both mode changes notify latency exactly once: 2
+4: PASS Host latency notification releases callback lock for another thread: 0
+4: PASS Prepared mode is published before host latency notification: 0
+4: PASS New instance defaults to Live: 0
+4: PASS Live latency is 18 samples: 18
+4: PASS Sound preset retains the session processing mode: 0
+4: PASS Mode change is deferred during playback: 0
+4: PASS Recording-only transport state also defers mode changes: 0
+4: PASS Stopped transport applies Studio and updates latency: 0
+4: PASS Switch back restores Live and resumes processing: 0
+4: PASS Live session state roundtrip: 0
+4: PASS Session without mode property migrates to Studio: 0
+4: Octave alias stress: raw=2.75237e-05 oversampled=4.21421e-09
+4: PASS 4x octave processing suppresses selected folded component by >40dB: 4.21421e-09
+4: PASS Oversampled Live voices are independent of tested host block sizes: 0
+4: PASS Oversampled Live voices are independent of tested host block sizes: 0
+4: PASS Actual oversampled module retains both octave voices: 44100
+4: PASS Actual oversampled module retains both octave voices: 48000
+4: PASS Actual oversampled module retains both octave voices: 96000
+4: PASS Actual oversampled module retains both octave voices: 192000
+4: PASS New voice generator handles nonfinite/out-of-range input: 0
+4: Core voice=0 mix=0 peak difference=0
+4: PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+4: Core voice=0 mix=50 peak difference=0
+4: PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+4: Core voice=0 mix=100 peak difference=0
+4: PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+4: Core voice=1 mix=0 peak difference=0
+4: PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+4: Core voice=1 mix=50 peak difference=0
+4: PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+4: Core voice=1 mix=100 peak difference=0
+4: PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+4: Core voice=2 mix=0 peak difference=0
+4: PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+4: Core voice=2 mix=50 peak difference=0
+4: PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+4: Core voice=2 mix=100 peak difference=0
+4: PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 1.16415e-10
+4: Octave rate=44100 f=30.8677 sub=0.217404 upper=0.254242
+4: PASS Sub voice contains the half-frequency fundamental: 0.217404
+4: PASS Upper voice contains the double-frequency fundamental: 0.254242
+4: PASS Live octave decays to silence: 7.97678e-15
+4: Octave rate=44100 f=41.2034 sub=0.227543 upper=0.25994
+4: PASS Sub voice contains the half-frequency fundamental: 0.227543
+4: PASS Upper voice contains the double-frequency fundamental: 0.25994
+4: PASS Live octave decays to silence: 8.27934e-15
+4: Octave rate=44100 f=55 sub=0.232584 upper=0.262071
+4: PASS Sub voice contains the half-frequency fundamental: 0.232584
+4: PASS Upper voice contains the double-frequency fundamental: 0.262071
+4: PASS Live octave decays to silence: 1.36366e-14
+4: Octave rate=44100 f=98 sub=0.236524 upper=0.263256
+4: PASS Sub voice contains the half-frequency fundamental: 0.236524
+4: PASS Upper voice contains the double-frequency fundamental: 0.263256
+4: PASS Live octave decays to silence: 1.30097e-14
+4: Octave rate=44100 f=164.814 sub=0.237512 upper=0.263484
+4: PASS Sub voice contains the half-frequency fundamental: 0.237512
+4: PASS Upper voice contains the double-frequency fundamental: 0.263484
+4: PASS Live octave decays to silence: 1.25e-14
+4: Octave rate=48000 f=30.8677 sub=0.217409 upper=0.254256
+4: PASS Sub voice contains the half-frequency fundamental: 0.217409
+4: PASS Upper voice contains the double-frequency fundamental: 0.254256
+4: PASS Live octave decays to silence: 1.54288e-14
+4: Octave rate=48000 f=41.2034 sub=0.227549 upper=0.259954
+4: PASS Sub voice contains the half-frequency fundamental: 0.227549
+4: PASS Upper voice contains the double-frequency fundamental: 0.259954
+4: PASS Live octave decays to silence: 8.59353e-15
+4: Octave rate=48000 f=55 sub=0.23259 upper=0.262085
+4: PASS Sub voice contains the half-frequency fundamental: 0.23259
+4: PASS Upper voice contains the double-frequency fundamental: 0.262085
+4: PASS Live octave decays to silence: 1.36138e-14
+4: Octave rate=48000 f=98 sub=0.236531 upper=0.263273
+4: PASS Sub voice contains the half-frequency fundamental: 0.236531
+4: PASS Upper voice contains the double-frequency fundamental: 0.263273
+4: PASS Live octave decays to silence: 1.30007e-14
+4: Octave rate=48000 f=164.814 sub=0.237517 upper=0.263498
+4: PASS Sub voice contains the half-frequency fundamental: 0.237517
+4: PASS Upper voice contains the double-frequency fundamental: 0.263498
+4: PASS Live octave decays to silence: 1.24907e-14
+4: Octave rate=96000 f=30.8677 sub=0.217445 upper=0.254333
+4: PASS Sub voice contains the half-frequency fundamental: 0.217445
+4: PASS Upper voice contains the double-frequency fundamental: 0.254333
+4: PASS Live octave decays to silence: 1.54586e-14
+4: Octave rate=96000 f=41.2034 sub=0.227586 upper=0.260035
+4: PASS Sub voice contains the half-frequency fundamental: 0.227586
+4: PASS Upper voice contains the double-frequency fundamental: 0.260035
+4: PASS Live octave decays to silence: 8.60198e-15
+4: Octave rate=96000 f=55 sub=0.232628 upper=0.262168
+4: PASS Sub voice contains the half-frequency fundamental: 0.232628
+4: PASS Upper voice contains the double-frequency fundamental: 0.262168
+4: PASS Live octave decays to silence: 1.36473e-14
+4: Octave rate=96000 f=98 sub=0.236569 upper=0.263356
+4: PASS Sub voice contains the half-frequency fundamental: 0.236569
+4: PASS Upper voice contains the double-frequency fundamental: 0.263356
+4: PASS Live octave decays to silence: 1.30302e-14
+4: Octave rate=96000 f=164.814 sub=0.237557 upper=0.26358
+4: PASS Sub voice contains the half-frequency fundamental: 0.237557
+4: PASS Upper voice contains the double-frequency fundamental: 0.26358
+4: PASS Live octave decays to silence: 1.25238e-14
+4: Octave rate=192000 f=30.8677 sub=0.217463 upper=0.254371
+4: PASS Sub voice contains the half-frequency fundamental: 0.217463
+4: PASS Upper voice contains the double-frequency fundamental: 0.254371
+4: PASS Live octave decays to silence: 1.54231e-14
+4: Octave rate=192000 f=41.2034 sub=0.227607 upper=0.260074
+4: PASS Sub voice contains the half-frequency fundamental: 0.227607
+4: PASS Upper voice contains the double-frequency fundamental: 0.260074
+4: PASS Live octave decays to silence: 8.58093e-15
+4: Octave rate=192000 f=55 sub=0.232649 upper=0.262207
+4: PASS Sub voice contains the half-frequency fundamental: 0.232649
+4: PASS Upper voice contains the double-frequency fundamental: 0.262207
+4: PASS Live octave decays to silence: 1.36131e-14
+4: Octave rate=192000 f=98 sub=0.236591 upper=0.263396
+4: PASS Sub voice contains the half-frequency fundamental: 0.236591
+4: PASS Upper voice contains the double-frequency fundamental: 0.263396
+4: PASS Live octave decays to silence: 1.29987e-14
+4: Octave rate=192000 f=164.814 sub=0.237579 upper=0.26362
+4: PASS Sub voice contains the half-frequency fundamental: 0.237579
+4: PASS Upper voice contains the double-frequency fundamental: 0.26362
+4: PASS Live octave decays to silence: 1.24899e-14
+4: Live failures=0
+4/5 Test #4: LiveMode .........................   Passed    3.14 sec
+test 5
+    Start 5: OctaverTracking
+
+5: Test command: /private/tmp/fm810-engine/tests/FunkyMooseTrackingTests
+5: Working Directory: /private/tmp/fm810-engine/tests
+5: Test timeout computed to be: 10000000
+5: PASS rate=44100 f=30.8677 second=0 sub=0.104353 octave-error=9.67585e-06
+5: PASS rate=44100 f=30.8677 second=1 sub=0.0894337 octave-error=8.53763e-06
+5: PASS rate=44100 f=30.8677 second=3 sub=0.0940212 octave-error=9.07047e-06
+5: PASS rate=44100 f=41.2034 second=0 sub=0.10922 octave-error=1.25872e-05
+5: PASS rate=44100 f=41.2034 second=1 sub=0.0916852 octave-error=8.96174e-06
+5: PASS rate=44100 f=41.2034 second=3 sub=0.0968826 octave-error=1.13226e-05
+5: PASS rate=44100 f=55 second=0 sub=0.111639 octave-error=1.44395e-06
+5: PASS rate=44100 f=55 second=1 sub=0.0926807 octave-error=1.34862e-06
+5: PASS rate=44100 f=55 second=3 sub=0.0984722 octave-error=1.47318e-06
+5: PASS rate=44100 f=98 second=0 sub=0.11353 octave-error=5.44626e-08
+5: PASS rate=44100 f=98 second=1 sub=0.0938429 octave-error=2.03668e-08
+5: PASS rate=44100 f=98 second=3 sub=0.10007 octave-error=1.85057e-08
+5: PASS rate=44100 f=164.814 second=0 sub=0.114005 octave-error=6.22809e-06
+5: PASS rate=44100 f=164.814 second=1 sub=0.0947643 octave-error=5.41473e-06
+5: PASS rate=44100 f=164.814 second=3 sub=0.100828 octave-error=6.34684e-06
+5: PASS rate=48000 f=30.8677 second=0 sub=0.104356 octave-error=9.71139e-06
+5: PASS rate=48000 f=30.8677 second=1 sub=0.0894389 octave-error=8.62612e-06
+5: PASS rate=48000 f=30.8677 second=3 sub=0.0940236 octave-error=8.92764e-06
+5: PASS rate=48000 f=41.2034 second=0 sub=0.109223 octave-error=7.13835e-06
+5: PASS rate=48000 f=41.2034 second=1 sub=0.0916886 octave-error=1.26893e-08
+5: PASS rate=48000 f=41.2034 second=3 sub=0.0968858 octave-error=8.95244e-07
+5: PASS rate=48000 f=55 second=0 sub=0.111642 octave-error=2.30988e-06
+5: PASS rate=48000 f=55 second=1 sub=0.0926841 octave-error=1.45621e-06
+5: PASS rate=48000 f=55 second=3 sub=0.0984752 octave-error=1.59019e-06
+5: PASS rate=48000 f=98 second=0 sub=0.113533 octave-error=2.14009e-06
+5: PASS rate=48000 f=98 second=1 sub=0.0938467 octave-error=3.62827e-06
+5: PASS rate=48000 f=98 second=3 sub=0.100074 octave-error=1.82526e-06
+5: PASS rate=48000 f=164.814 second=0 sub=0.114007 octave-error=3.1965e-06
+5: PASS rate=48000 f=164.814 second=1 sub=0.0947638 octave-error=1.55323e-06
+5: PASS rate=48000 f=164.814 second=3 sub=0.100828 octave-error=1.20131e-06
+5: PASS rate=96000 f=30.8677 second=0 sub=0.104373 octave-error=9.75947e-06
+5: PASS rate=96000 f=30.8677 second=1 sub=0.0894544 octave-error=8.43519e-06
+5: PASS rate=96000 f=30.8677 second=3 sub=0.0940415 octave-error=8.94128e-06
+5: PASS rate=96000 f=41.2034 second=0 sub=0.109241 octave-error=7.56669e-06
+5: PASS rate=96000 f=41.2034 second=1 sub=0.0917071 octave-error=3.61398e-07
+5: PASS rate=96000 f=41.2034 second=3 sub=0.0969045 octave-error=6.50393e-07
+5: PASS rate=96000 f=55 second=0 sub=0.111661 octave-error=2.30703e-06
+5: PASS rate=96000 f=55 second=1 sub=0.0927029 octave-error=1.34984e-06
+5: PASS rate=96000 f=55 second=3 sub=0.0984941 octave-error=1.69368e-06
+5: PASS rate=96000 f=98 second=0 sub=0.113552 octave-error=3.05354e-06
+5: PASS rate=96000 f=98 second=1 sub=0.0938641 octave-error=1.78365e-06
+5: PASS rate=96000 f=98 second=3 sub=0.100093 octave-error=6.31905e-07
+5: PASS rate=96000 f=164.814 second=0 sub=0.114027 octave-error=1.98847e-06
+5: PASS rate=96000 f=164.814 second=1 sub=0.0947792 octave-error=1.92038e-06
+5: PASS rate=96000 f=164.814 second=3 sub=0.100845 octave-error=1.99832e-06
+5: PASS rate=192000 f=30.8677 second=0 sub=0.104382 octave-error=9.87755e-06
+5: PASS rate=192000 f=30.8677 second=1 sub=0.0894661 octave-error=8.38734e-06
+5: PASS rate=192000 f=30.8677 second=3 sub=0.0940536 octave-error=8.89513e-06
+5: PASS rate=192000 f=41.2034 second=0 sub=0.109251 octave-error=3.3866e-06
+5: PASS rate=192000 f=41.2034 second=1 sub=0.0917192 octave-error=2.21169e-06
+5: PASS rate=192000 f=41.2034 second=3 sub=0.0969166 octave-error=2.62736e-06
+5: PASS rate=192000 f=55 second=0 sub=0.111672 octave-error=1.71617e-06
+5: PASS rate=192000 f=55 second=1 sub=0.0927145 octave-error=1.37545e-06
+5: PASS rate=192000 f=55 second=3 sub=0.098506 octave-error=1.46796e-06
+5: PASS rate=192000 f=98 second=0 sub=0.113563 octave-error=1.35215e-06
+5: PASS rate=192000 f=98 second=1 sub=0.0938755 octave-error=8.27685e-07
+5: PASS rate=192000 f=98 second=3 sub=0.100105 octave-error=7.5915e-07
+5: PASS rate=192000 f=164.814 second=0 sub=0.114038 octave-error=2.63506e-07
+5: PASS rate=192000 f=164.814 second=1 sub=0.0947896 octave-error=9.79972e-08
+5: PASS rate=192000 f=164.814 second=3 sub=0.100856 octave-error=7.7936e-08
+5: PASS pitch transition rate=44100 f=41.2034 stable-after-ms=75.805
+5: PASS pitch transition rate=44100 f=98 stable-after-ms=39.2063
+5: PASS pitch transition rate=44100 f=30.8677 stable-after-ms=62.4717
+5: PASS pitch transition rate=44100 f=164.814 stable-after-ms=37.8458
+5: PASS silence releases pitch confidence rate=44100
+5: PASS integrated quiet/noisy harmonics rate=44100 f=30.8677 sub=0.00906734 octave-error=8.11524e-07
+5: PASS integrated quiet/noisy harmonics rate=44100 f=41.2034 sub=0.00932901 octave-error=6.16935e-07
+5: PASS integrated quiet/noisy harmonics rate=44100 f=55 sub=0.00945673 octave-error=4.13348e-07
+5: PASS integrated quiet/noisy harmonics rate=44100 f=98 sub=0.00955489 octave-error=1.71948e-08
+5: PASS integrated quiet/noisy harmonics rate=44100 f=164.814 sub=0.00958949 octave-error=9.29015e-09
+5: PASS pitch transition rate=48000 f=41.2034 stable-after-ms=75.9792
+5: PASS pitch transition rate=48000 f=98 stable-after-ms=39.9792
+5: PASS pitch transition rate=48000 f=30.8677 stable-after-ms=63.9792
+5: PASS pitch transition rate=48000 f=164.814 stable-after-ms=35.9792
+5: PASS silence releases pitch confidence rate=48000
+5: PASS integrated quiet/noisy harmonics rate=48000 f=30.8677 sub=0.00906764 octave-error=9.10181e-07
+5: PASS integrated quiet/noisy harmonics rate=48000 f=41.2034 sub=0.00932929 octave-error=2.8708e-07
+5: PASS integrated quiet/noisy harmonics rate=48000 f=55 sub=0.0094577 octave-error=2.29802e-07
+5: PASS integrated quiet/noisy harmonics rate=48000 f=98 sub=0.00955481 octave-error=3.39079e-08
+5: PASS integrated quiet/noisy harmonics rate=48000 f=164.814 sub=0.00958947 octave-error=2.55951e-07
+5: PASS pitch transition rate=96000 f=41.2034 stable-after-ms=75.9896
+5: PASS pitch transition rate=96000 f=98 stable-after-ms=39.9896
+5: PASS pitch transition rate=96000 f=30.8677 stable-after-ms=63.9896
+5: PASS pitch transition rate=96000 f=164.814 stable-after-ms=35.9896
+5: PASS silence releases pitch confidence rate=96000
+5: PASS integrated quiet/noisy harmonics rate=96000 f=30.8677 sub=0.00906821 octave-error=8.48001e-07
+5: PASS integrated quiet/noisy harmonics rate=96000 f=41.2034 sub=0.00932949 octave-error=2.59646e-07
+5: PASS integrated quiet/noisy harmonics rate=96000 f=55 sub=0.00945805 octave-error=1.00919e-07
+5: PASS integrated quiet/noisy harmonics rate=96000 f=98 sub=0.00955533 octave-error=6.20954e-08
+5: PASS integrated quiet/noisy harmonics rate=96000 f=164.814 sub=0.00959003 octave-error=6.14842e-08
+5: PASS pitch transition rate=192000 f=41.2034 stable-after-ms=75.9948
+5: PASS pitch transition rate=192000 f=98 stable-after-ms=39.9948
+5: PASS pitch transition rate=192000 f=30.8677 stable-after-ms=63.9948
+5: PASS pitch transition rate=192000 f=164.814 stable-after-ms=35.9948
+5: PASS silence releases pitch confidence rate=192000
+5: PASS integrated quiet/noisy harmonics rate=192000 f=30.8677 sub=0.00906951 octave-error=8.20196e-07
+5: PASS integrated quiet/noisy harmonics rate=192000 f=41.2034 sub=0.00933018 octave-error=2.17683e-07
+5: PASS integrated quiet/noisy harmonics rate=192000 f=55 sub=0.00945848 octave-error=2.17784e-07
+5: PASS integrated quiet/noisy harmonics rate=192000 f=98 sub=0.00955579 octave-error=6.93624e-08
+5: PASS integrated quiet/noisy harmonics rate=192000 f=164.814 sub=0.00959053 octave-error=1.07107e-07
+5: Tracking failures=0
+5/5 Test #5: OctaverTracking ..................   Passed    2.24 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   8.59 sec
