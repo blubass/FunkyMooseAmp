@@ -1,0 +1,17 @@
+[
+  {
+    "file": "/private/tmp/fm-cubase-check/Ohne Titel-01.cpr",
+    "bytes": 279818,
+    "sha256": "c29828ee211883230c2a68158edddc54e2b9e03108f35b77307e062f3249774d"
+  },
+  {
+    "file": "/private/tmp/fm-cubase-check/Ohne Titel-02.cpr",
+    "bytes": 282102,
+    "sha256": "db5cc58837d2b12d6abe71a84aa48df25973829efeb410b014512b706168f46e"
+  },
+  {
+    "file": "/private/tmp/fm-cubase-check/transport-timeout-sample.txt",
+    "bytes": 428988,
+    "sha256": "889f135764a2fc30361073d98f455e9c02b9959b479e0daa6bb89948a2d1756f"
+  }
+]

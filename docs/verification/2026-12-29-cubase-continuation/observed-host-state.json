@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-29",
+  "source_commit": "6cd8aca540c96fbf9ce2727df74eecfd409e7655",
+  "host": "Cubase 16.0.10.208 arm64",
+  "rate": 48000,
+  "signal": "50Hz sine, -18dBFS, TestGenerator replaces microphone input",
+  "initial_buffer_ui": 128,
+  "cases": [
+    {
+      "buffer": 32,
+      "state": "plugin active, editor closed",
+      "capture": "FM Capture_05.wav",
+      "observed_peak_fraction_approx": 0.21,
+      "red_overload_seen_at_checkpoint": false
+    },
+    {
+      "buffer": 32,
+      "state": "plugin fully deactivated with Alt-click, editor closed",
+      "capture": "FM Capture_11.wav",
+      "observed_peak_fraction_approx": 0.15,
+      "red_overload_seen_at_checkpoint": false,
+      "dropout_text": "Keine Audio-Aussetzer erkannt"
+    },
+    {
+      "buffer": 32,
+      "state": "plugin active, editor open; performance monitor subsequently foreground",
+      "capture": "FM Capture_12.wav",
+      "observed_peak_fraction_approx": 0.19,
+      "red_overload_seen_at_checkpoint": false,
+      "dropout_text": "Keine Audio-Aussetzer erkannt"
+    }
+  ],
+  "final_buffer_ui": 128,
+  "final_buffer_readback": "Einblendmen\u00fc 128; menu item (selected) 128",
+  "final_project": "/private/tmp/fm-cubase-check/Ohne Titel-02.cpr",
+  "final_state": {
+    "transport": "Stop highlighted; Play/Record unhighlighted",
+    "editor": "closed",
+    "source_record_arm": false,
+    "capture_record_arm": false,
+    "source_monitor": true,
+    "capture_monitor": false,
+    "amp": "active, internal master on, host bypass off, Live 0.38ms, Wet100",
+    "locators": "both 1.1.1.0 restored",
+    "audio_auto_record_arm_preference": "ON, original state read visually; no further toggle needed",
+    "channel_shortcut": "Kanaleinstellungen bearbeiten: unassigned, original state read visually; no further edit needed"
+  },
+  "limits": [
+    "No reproduced historical overload cause",
+    "Dropout list collection interval is not a rigorously reset full-run counter",
+    "Peak fractions estimated from screenshot scale; not CPU profiler measurements",
+    "Performance monitor foreground partially occludes editor",
+    "No broadband/transition/absolute-PDC assertion",
+    "No new production code, binary, CTest or pluginval run"
+  ]
+}

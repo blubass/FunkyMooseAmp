@@ -4,6 +4,66 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — 2026-12-29 — Cubase DI/bypass plateaus; 32-sample comparison
+
+Request: continue DI blend, both bypass paths and the 32-sample overload diagnosis;
+restore 128 and save/clean the test project. Overload causality remains open.
+
+History reconciliation
+- Fresh complete GitHub tree at 6cd8aca matched all 143 local tracked paths/blob
+  IDs and all 63 known history/documentation/verification text contents/SHA-256.
+  Previous continuation baseline also matched. Separate internal/other-machine
+  FunkyMoose history remains unidentified and UNVERIFIED; no unique record removed.
+
+Changes, decisions and actual checks
+- Recovered a newer Cubase backup as Ohne Titel-02.cpr, retaining earlier CPR/WAVs;
+  located one missing historical raw take in the original temporary Audio folder.
+- Secured paired raw/post-Amp cases with static DI0, Wet100, Blend50, internal
+  Master Off and actual Cubase Insert Bypass. Parameter values checked stopped.
+  At 128, raw references align exactly modulo 960 samples. Five-second templates:
+  Blend50 differs from half DI + half Wet by 9.37223e-7 peak, both bypass plateaus
+  differ from DI by at most 1.19209e-7 (one PCM24 step). Assertion script exit 0,
+  threshold 2e-6. This stationary 50Hz check does not prove absolute PDC, broadband
+  phase, transition smoothing/clicks or real bass attack/tracking performance.
+- At 32, recorded active/closed editor (20.73s), fully deactivated/closed (28.03s),
+  and active/open editor (27.75s). Overload dark at observed checkpoints, peaks
+  roughly 21/15/19%; last two display no audio dropouts. Sampled collection windows
+  are not a complete reset xrun counter. Seconds 2..18 of raw/deactivated audio
+  are exactly periodic; active prints have small cycle differences below 1e-4.
+- Earlier overload NOT reproduced. Whole-host CPU is higher with editor open,
+  and source has full-canvas timer repaint, but no causal proof. No speculative
+  rendering/DSP repair. A native-control timeout sample shows ordinary main-thread
+  event wait and continuing BAIOS work, not the previously repaired lock inversion.
+- Uwe restored 128 manually during a control outage; control then recovered.
+  After a final 32 comparison, independently restored/read selected 128 again.
+  Final Stop visually checked, editor closed, both record arms off, source monitor
+  on, capture monitor off. Master/insert active, Live, Wet100; both locators 1.1.1.0.
+  Audio selection auto-arm ON and temporary channel shortcut unassigned already
+  matched original values after restart. Project saved; system volume unchanged.
+- Seventeen short recording/project copies independently SHA-256 verified against
+  originals. Added bounded-memory analysis and reproducible paired-case assertions,
+  full facts, profiler excerpts and continuation report. Long/older takes preserved.
+- No production source/binary or existing test changed; no new build/CTest/pluginval
+  claimed. New numerical assertion checks and independent copy checks exit 0.
+
+Two-part review
+- Requirements: static DI/bypass, recording evidence and return to 128 verified;
+  historical overload cause and dynamic/broadband/hardware/PDC acceptance remain open.
+- Quality: raw-only alignment avoids output-fitting a false pass; phase ambiguity
+  and bounded inspection windows explicit. All historical records retained.
+  Details: docs/CUBASE_CONTINUATION_2026-12-29.md and its verification directory.
+
+Was hätte ich besser machen können?
+- The right locator accumulated digits (111 instead of 11), so a duration cap was
+  never established. Verify both visible locator AND finalized test-file length
+  before expanding a recording matrix. Use fresh AX indices and deliberate single
+  edit clicks; double clicks and stale window focus proved unreliable.
+
+Known repository copies receive independent post-push full-tree/content/SHA-256
+readback in the adjacent reconciliation receipt. Other internal copies UNVERIFIED.
+
+---
+
 ## Unreleased — 2026-12-28 — Fix synchronous latency-notification lock inversion
 
 Request: clean up Cubase, secure a Post-Amp print, test DI/bypass/mode changes,
