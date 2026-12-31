@@ -41,7 +41,12 @@ jobs:
             -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF \
             -DFUNKY_SANITIZER='${{ matrix.sanitizer }}'
       - name: Build instrumented tests
-        run: cmake --build build --parallel 2 --target FunkyMooseDSPTests FunkyMooseTimingTests FunkyMooseEngineTests FunkyMooseLiveTests FunkyMooseTrackingTests FunkyMooseControlTests FunkyMooseQualityTests FunkyMooseAsyncTests FunkyMooseRecoveryTests
+        run: |
+          case '${{ matrix.sanitizer }}' in
+            thread) cmake --build build --parallel 2 --target FunkyMooseAsyncTests ;;
+            realtime) cmake --build build --parallel 2 --target FunkyMooseControlTests ;;
+            *) cmake --build build --parallel 2 --target FunkyMooseDSPTests FunkyMooseTimingTests FunkyMooseEngineTests FunkyMooseLiveTests FunkyMooseTrackingTests FunkyMooseControlTests FunkyMooseQualityTests FunkyMooseAsyncTests FunkyMooseRecoveryTests ;;
+          esac
       - name: Run ASan and UBSan regression suite
         if: matrix.sanitizer == 'address,undefined'
         run: xvfb-run -a ctest --test-dir build --output-on-failure --timeout 180
