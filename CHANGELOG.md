@@ -24,6 +24,13 @@ All notable changes to this project will be documented in this file.
 - Implementation, current proof status, separate requirement/code-quality review,
   limitations and reflection: docs/DSP_IMPROVEMENTS_2026-12-29.md. Final checks and
   remote readback will be appended after execution; no main merge/tag/release here.
+- Follow-up 2026-12-31: reproduced/fixed a dry first-sample fade despite a ready
+  restored IR; repeated universal build, 10/10 suites, pluginval and 4/4 local
+  ASan/UBSan suites pass. Corrected JUCE package discovery after both CI platforms
+  rejected a supported maintenance version via SamePatchVersion; installed-package
+  configuration now passes locally. RTSan first CI passes. TSan initially failed
+  to link unrelated tests overriding new/delete; now build its actual concurrent
+  ownership target. Remote reruns remain separately recorded, never assumed green.
 - Was hätte ich besser machen können? Test valid-signal recovery after invalid
   input, since a finite-output check alone missed poisoned, permanently silent
   filters. The new regression checks both finite output and recovered signal energy.

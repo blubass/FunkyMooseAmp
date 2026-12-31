@@ -33,8 +33,12 @@ public:
       if (auto* next = loader->take()) {
         if (next->specVersion != loader->getSpecVersion()) loader->retire(next);
         else {
-          previous = current; current = next; transition = true;
-          irFade.setCurrentAndTargetValue(0); irFade.setTargetValue(1);
+          previous = current; current = next;
+          // A prepared session starts through its IR immediately. Only live
+          // replacements need a dry/old-to-new crossfade.
+          transition = !first;
+          irFade.setCurrentAndTargetValue(transition ? 0.f : 1.f);
+          if (transition) irFade.setTargetValue(1);
         }
       }
     }

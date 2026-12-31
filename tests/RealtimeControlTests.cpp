@@ -51,12 +51,13 @@ int main(int argc,char** argv){juce::ScopedJuceInitialiser_GUI gui;
  loader.request(file.getFullPathName());check(wait(IRLoader::Status::error),"Invalid existing WAV is rejected with a load error");file.deleteFile();
  {juce::WavAudioFormat format;std::unique_ptr<juce::OutputStream> stream=file.createOutputStream();
   auto writer=format.createWriterFor(stream,juce::AudioFormatWriterOptions{}.withSampleRate(48000).withNumChannels(1).withBitsPerSample(24));
-  juce::AudioBuffer<float> impulse(1,128);impulse.clear();impulse.setSample(0,0,1);impulse.setSample(0,40,.25f);
+  juce::AudioBuffer<float> impulse(1,128);impulse.clear();impulse.setSample(0,0,-1);impulse.setSample(0,40,.25f);
   check(writer&&writer->writeFromAudioSampleBuffer(impulse,0,128),"IR engineering fixture written");}
  loader.request(file.getFullPathName());check(wait(IRLoader::Status::ready),"Valid IR is prepared on worker");cab.setCabType(3);
  auto block=juce::dsp::AudioBlock<float>(buffer);juce::dsp::ProcessContextReplacing<float> ctx(block);
- bool finite=true;allocations=deletions=0;
- for(int i=0;i<100;++i){buffer.clear();buffer.setSample(0,0,.1f);audio=true;renderCab(cab,ctx);audio=false;for(int ch=0;ch<2;++ch)for(int s=0;s<64;++s)finite&=std::isfinite(buffer.getSample(ch,s));}
+ bool finite=true,initialIR=false;allocations=deletions=0;
+ for(int i=0;i<100;++i){buffer.clear();buffer.setSample(0,0,.1f);audio=true;renderCab(cab,ctx);audio=false;if(i==0)initialIR=buffer.getSample(0,0)<0;for(int ch=0;ch<2;++ch)for(int s=0;s<64;++s)finite&=std::isfinite(buffer.getSample(ch,s));}
+ check(initialIR,"Prepared restored IR is fully active from the first rendered sample");
  check(finite&&allocations==0&&deletions==0,"Prepared IR adoption/crossfade performs no counted allocation or deletion");
  auto validPath=loader.getPath();auto missing=file.getSiblingFile("fm-missing-ir.wav");loader.request(missing.getFullPathName());check(wait(IRLoader::Status::error)&&loader.getPath()==validPath,"Failed replacement retains last valid IR path");
  loader.request({});check(wait(IRLoader::Status::empty),"IR clear is queued without accessing active DSP");file.deleteFile();

@@ -143,3 +143,25 @@ Stufe 5 ohne GUI, Seed 0x384f10: SUCCESS/Exit 0. Auch der neue Wiederanlauftest
 und der latenzbereinigte Auto-Gain-/DI-Vergleich Live/Studio bestehen.
 37 Editor-Renders und Header-Geometrieprüfungen bestanden. Rohbelege in
 `verification/2026-12-29-dsp-improvements/`. Sanitizer/Remote-CI folgen separat.
+
+## Nachprüfung und CI-Korrekturen — 2026-12-31
+
+- Eine neue Polaritätsprobe reproduzierte einen trockenen Anteil beim allerersten
+  Sample trotz vollständig vorbereiteter IR (Exit 1). Erste Übernahme vor dem
+  Renderstart ist jetzt unmittelbar; spätere Wechsel blenden weiterhin 20 ms.
+  Erneuter Universal-Build Exit 0, CTest 10/10 Exit 0 (31.69 s), gezielte lokale
+  ASan/UBSan-Suiten 4/4 Exit 0 (5.72 s), Pluginval Stufe 5 SUCCESS/Exit 0.
+- GitHub PR #4 angelegt. Erste Plattformjobs scheiterten bei find_package: JUCEs
+  SamePatchVersion-Export weist 8.0.10...<9 trotz installierter 8.0.18 zurück.
+  Paket jetzt ohne Versionsanforderung laden und ermitteltes JUCE_VERSION
+  ausdrücklich auf >=8.0.10/<9 prüfen. Der gleiche installierte 8.0.18-Paketweg
+  konfiguriert lokal erfolgreich (Exit 0); Source-Checkout bleibt zusätzlich möglich.
+- Erster RTSan-CI-Job erfolgreich. TSan scheiterte beim Linken unbenutzter
+  Allokationszähler-Tests: eigene new/delete-Definitionen kollidieren mit TSan.
+  Jeder Sanitizer baut jetzt seine tatsächlich ausgeführten Ziele: TSan die
+  nebenläufige Ressourcen-/Tuner-Suite ohne Allokatorersatz, RTSan die annotierte
+  Callback-Suite, ASan/UBSan alle Suiten. Kein Fehler wird unterdrückt.
+- Ein doppelter Push-Lauf desselben Anfangscommits wurde zugunsten des identischen
+  PR-Laufs abgebrochen. Frühere Rohbelege bleiben erhalten; korrigierte CI-Läufe
+  werden nach Abschluss getrennt erfasst. Der GitHub-Zeitstempel dieser Nachprüfung
+  ist 31.12.2026 UTC; der Dateiname bezeichnet den Beginn der Arbeitsserie.

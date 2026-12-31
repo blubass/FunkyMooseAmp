@@ -32,7 +32,12 @@ set(FUNKY_JUCE_SOURCE_DIR "" CACHE PATH "Optional JUCE source checkout for repro
 if (FUNKY_JUCE_SOURCE_DIR)
     add_subdirectory("${FUNKY_JUCE_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/juce-source" EXCLUDE_FROM_ALL)
 else()
-    find_package(JUCE 8.0.10...<9 CONFIG REQUIRED)
+    # JUCE exports SamePatchVersion compatibility, so a CMake version range
+    # would reject later maintenance patches. Check the discovered version here.
+    find_package(JUCE CONFIG REQUIRED)
+    if(JUCE_VERSION VERSION_LESS 8.0.10 OR NOT JUCE_VERSION VERSION_LESS 9)
+        message(FATAL_ERROR "Funky Moose requires JUCE >= 8.0.10 and < 9; found ${JUCE_VERSION}")
+    endif()
 endif()
 
 # ---- Icon Setup with Validation ----
