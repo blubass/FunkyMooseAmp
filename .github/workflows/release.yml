@@ -2,6 +2,13 @@ name: Release FunkyMoose Amp
 
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to validate
+        required: true
+        default: all
+        type: choice
+        options: [all, macos, windows]
   pull_request:
   push:
     branches:
@@ -14,6 +21,7 @@ jobs:
   # macOS Build
   # ============================================================
   build-macos:
+    if: github.event_name != 'workflow_dispatch' || inputs.platform != 'windows'
     name: macOS (VST3 + AU + Standalone)
     runs-on: macos-15-intel
 
@@ -43,10 +51,11 @@ jobs:
           cmake -S . -B build \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_PREFIX_PATH="${GITHUB_WORKSPACE}/juce_install" \
-            -DFUNKY_BUILD_TESTS=ON
+            -DFUNKY_BUILD_TESTS=ON \
+            -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
 
       - name: Build
-        run: cmake --build build --config Release --parallel
+        run: cmake --build build --config Release --parallel 2
 
       - name: Regression tests
         run: ctest --test-dir build -C Release --output-on-failure --timeout 180 --output-junit "${{ github.workspace }}/build/test-results.xml"
@@ -57,8 +66,28 @@ jobs:
           codesign --verify --deep --strict --verbose=2 "build/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component"
           codesign --verify --deep --strict --verbose=2 "build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3"
 
+      - name: Install final signed AU and refresh runner registry
+        run: |
+          set -euo pipefail
+          AU_INSTALL_DIR="${HOME}/Library/Audio/Plug-Ins/Components"
+          mkdir -p "${AU_INSTALL_DIR}"
+          ditto "build/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component" "${AU_INSTALL_DIR}/Funky Moose Amp.component"
+          codesign --verify --deep --strict --verbose=2 "${AU_INSTALL_DIR}/Funky Moose Amp.component"
+          touch "${AU_INSTALL_DIR}"
+          # Ephemeral CI runner only; a fresh AU must enter the system registry.
+          sudo killall -9 AudioComponentRegistrar 2>/dev/null || true
+          for attempt in {1..15}; do
+            auval -a > au-components.txt
+            if grep -Eq 'aumf[[:space:]]+FMAP[[:space:]]+FMSA' au-components.txt; then break; fi
+            sleep 1
+          done
+          cat au-components.txt
+          grep -Eq 'aumf[[:space:]]+FMAP[[:space:]]+FMSA' au-components.txt
+
       - name: Validate AU
-        run: auval -v aumf FMAP FMSA
+        run: |
+          set -euo pipefail
+          auval -v aumf FMAP FMSA | tee auval.log
 
       - name: Download pluginval
         run: |
@@ -89,6 +118,8 @@ jobs:
             build/Testing/Temporary/LastTest.log
             build/tests/ui-renders/*.png
             pluginval-logs/
+            au-components.txt
+            auval.log
 
       - name: Zip macOS Plugins
         run: |
@@ -110,6 +141,7 @@ jobs:
   # Windows Build
   # ============================================================
   build-windows:
+    if: github.event_name != 'workflow_dispatch' || inputs.platform != 'macos'
     name: Windows (VST3 + Standalone)
     runs-on: windows-latest
 
