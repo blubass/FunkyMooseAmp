@@ -1,0 +1,353 @@
+{
+  "run_id": 52985160093,
+  "tag": "v1.42.0",
+  "commit": "24f0812ef7dcd3e546b581ef6236d8af8c18daad",
+  "jobs": [
+    {
+      "id": 164053739515,
+      "name": "Windows (VST3 + Standalone)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52985160093,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Cache JUCE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Download & Install JUCE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Configure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Regression tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify Windows artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Download pluginval",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Validate Windows VST3 with pluginval",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Preserve Windows validation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Zip Windows Plugins",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Upload Windows artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Cache JUCE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    },
+    {
+      "id": 164053739824,
+      "name": "macOS (VST3 + AU + Standalone)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52985160093,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Cache JUCE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Download & Install JUCE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Configure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Regression tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify macOS bundles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Install final signed AU and refresh runner registry",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Validate AU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Download pluginval",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Validate macOS VST3 with pluginval",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Preserve macOS validation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Zip macOS Plugins",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Upload macOS artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Cache JUCE",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        }
+      ]
+    },
+    {
+      "id": 164060256434,
+      "name": "Publish GitHub Release",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52985160093,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Download macOS artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Download Windows artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Create GitHub Release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18339551222,
+      "name": "release-macos",
+      "size_in_bytes": 61318059,
+      "url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18339551222",
+      "archive_download_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18339551222/zip",
+      "expired": false,
+      "created_at": "2026-12-31T15:04:25Z",
+      "expires_at": "2027-03-31T14:51:11Z",
+      "updated_at": "2026-12-31T15:04:25Z",
+      "digest": "sha256:6ba3e20cee745ed67f8865d9b559f31d650a7654a1d84bf90de2ebcffae59148",
+      "workflow_run": {
+        "id": 52985160093,
+        "repository_id": 1166470647,
+        "head_repository_id": 1166470647,
+        "head_branch": "v1.42.0",
+        "head_sha": "24f0812ef7dcd3e546b581ef6236d8af8c18daad"
+      }
+    },
+    {
+      "id": 18339520359,
+      "name": "validation-Windows",
+      "size_in_bytes": 9244,
+      "url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18339520359",
+      "archive_download_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18339520359/zip",
+      "expired": false,
+      "created_at": "2026-12-31T14:59:07Z",
+      "expires_at": "2027-01-14T14:59:06Z",
+      "updated_at": "2026-12-31T14:59:07Z",
+      "digest": "sha256:6744e21f20838baa6226b76a1e9aaf344dc5c315616b5cd5a063c7d583cd506d",
+      "workflow_run": {
+        "id": 52985160093,
+        "repository_id": 1166470647,
+        "head_repository_id": 1166470647,
+        "head_branch": "v1.42.0",
+        "head_sha": "24f0812ef7dcd3e546b581ef6236d8af8c18daad"
+      }
+    },
+    {
+      "id": 18339291153,
+      "name": "validation-macOS",
+      "size_in_bytes": 13981631,
+      "url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18339291153",
+      "archive_download_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18339291153/zip",
+      "expired": false,
+      "created_at": "2026-12-31T15:04:17Z",
+      "expires_at": "2027-01-14T15:04:12Z",
+      "updated_at": "2026-12-31T15:04:17Z",
+      "digest": "sha256:f4f6c5865fda9c2106bc88000e6c8e181098de2a8cf4d3563cb79e04cb18e111",
+      "workflow_run": {
+        "id": 52985160093,
+        "repository_id": 1166470647,
+        "head_repository_id": 1166470647,
+        "head_branch": "v1.42.0",
+        "head_sha": "24f0812ef7dcd3e546b581ef6236d8af8c18daad"
+      }
+    },
+    {
+      "id": 18338278835,
+      "name": "release-windows",
+      "size_in_bytes": 16370585,
+      "url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18338278835",
+      "archive_download_url": "https://api.github.com/repos/blubass/FunkyMooseAmp/actions/artifacts/18338278835/zip",
+      "expired": false,
+      "created_at": "2026-12-31T14:59:10Z",
+      "expires_at": "2027-03-31T14:51:11Z",
+      "updated_at": "2026-12-31T14:59:10Z",
+      "digest": "sha256:0914830209cfe6cb1914ea0d85acebe1c8cbc53800eef7aa1d79ecb5d0a49c34",
+      "workflow_run": {
+        "id": 52985160093,
+        "repository_id": 1166470647,
+        "head_repository_id": 1166470647,
+        "head_branch": "v1.42.0",
+        "head_sha": "24f0812ef7dcd3e546b581ef6236d8af8c18daad"
+      }
+    }
+  ],
+  "duplicate_main": {
+    "run": 52985039910,
+    "conclusion": "cancelled"
+  }
+}

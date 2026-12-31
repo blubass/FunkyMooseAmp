@@ -4,6 +4,38 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 1.42.0 — 2026-12-31 — Published
+
+- Merged PR #4 with history preserved at 24f0812; annotated v1.42.0 targets that
+  exact merge, whose complete tree equals reviewed head 6002710.
+- Fresh tag CI 52985160093 passes both platforms: macOS universal build, 10 suites,
+  AU validation and pluginval 5; Windows x86_64 build, 9 suites and pluginval 5.
+  Automatic draft creation/upload succeeds. Redundant identical main CI cancelled.
+- Published at 15:07:49 UTC, public/non-prerelease/latest v1.42.0 independently
+  confirmed via API. Five ZIPs and SHA256SUMS.txt available. All six public files
+  downloaded again: HTTP 200, exact sizes/SHA-256/GitHub digests; ZIP CRC, real
+  binary versions/architectures and extracted macOS signatures pass, exit 0.
+- English/German homepage release links, 1.42.0 screenshot, framework and test
+  descriptions updated; Source/tests/CMake remain unchanged from the release tag.
+- Full release record and prior timing/lookup issues retained in
+  docs/RELEASE_1.42.0_2026-12-31.md. Final known-copy tree/content/SHA-256 receipt
+  is beside the repository. Separate unidentified internal mirrors remain UNVERIFIED.
+- Was hätte ich besser machen können? Read the full completed reconciliation
+  result before merge; keep the success gate and mutation sequential.
+
+## 1.42.0 release preparation — 2026-12-31
+
+- User authorised merge/publication. PR #4 merged with full history at 24f0812;
+  its complete tree equals verified head 6002710. Annotated v1.42.0 targets merge.
+- Fresh full preflight: 285/304/483 files across main/audit/implementation, all
+  1072 contents and SHA-256 match. Separate internal/other-machine logs remain
+  unidentified and UNVERIFIED. Full exit-0 output was collected after the merge;
+  the late-read sequencing mistake is recorded, not represented as a prior gate.
+- Release record and subsequent actual outcomes: docs/RELEASE_1.42.0_2026-12-31.md.
+  Tag builds and package/publication checks are pending; no public release claimed.
+- Was hätte ich besser machen können? Wait for and read the complete successful
+  reconciliation result before merge; enforce this as a sequential dependency.
+
 ## 1.42.0 development — 2026-12-29 — Realtime and DSP improvements
 
 - Implemented the authorised audit priorities on codex/realtime-and-dsp-improvements:

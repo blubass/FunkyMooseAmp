@@ -1,0 +1,135 @@
+﻿2026-12-31T15:04:41.2318032Z Current runner version: '2.338.2'
+2026-12-31T15:04:41.2341281Z ##[group]Runner Image Provisioner
+2026-12-31T15:04:41.2342310Z Hosted Compute Agent
+2026-12-31T15:04:41.2342882Z Version: 20261207.648
+2026-12-31T15:04:41.2343646Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T15:04:41.2344364Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T15:04:41.2345035Z Worker ID: {4411bc95-12a8-4fd3-b526-b63fabc2ce6b}
+2026-12-31T15:04:41.2345740Z Region: eastus
+2026-12-31T15:04:41.2346285Z Cloud: Azure
+2026-12-31T15:04:41.2346862Z ##[endgroup]
+2026-12-31T15:04:41.2348358Z ##[group]Operating System
+2026-12-31T15:04:41.2349018Z Ubuntu
+2026-12-31T15:04:41.2349525Z 26.04.1
+2026-12-31T15:04:41.2350027Z LTS
+2026-12-31T15:04:41.2350647Z ##[endgroup]
+2026-12-31T15:04:41.2351550Z ##[group]Runner Image
+2026-12-31T15:04:41.2352198Z Image: ubuntu-26.04
+2026-12-31T15:04:41.2352781Z Version: 20261214.36.1
+2026-12-31T15:04:41.2354089Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-31T15:04:41.2355594Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-31T15:04:41.2356535Z ##[endgroup]
+2026-12-31T15:04:41.2358023Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T15:04:41.2360495Z Contents: write
+2026-12-31T15:04:41.2361246Z Metadata: read
+2026-12-31T15:04:41.2361813Z ##[endgroup]
+2026-12-31T15:04:41.2363889Z Secret source: Actions
+2026-12-31T15:04:41.2364827Z Cache mode: write
+2026-12-31T15:04:41.2365695Z Prepare workflow directory
+2026-12-31T15:04:41.2677168Z Prepare all required actions
+2026-12-31T15:04:41.2725487Z Getting action download info
+2026-12-31T15:04:41.5649136Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-31T15:04:41.8577913Z Download action repository 'softprops/action-gh-release@v2' (SHA:3bb12739c298aeb8a4eeaf626c5b8d85266b0e65)
+2026-12-31T15:04:42.0511250Z Complete job name: Publish GitHub Release
+2026-12-31T15:04:42.1356541Z ##[group]Run actions/download-artifact@v4
+2026-12-31T15:04:42.1357420Z with:
+2026-12-31T15:04:42.1358032Z   name: release-macos
+2026-12-31T15:04:42.1358588Z   path: release-files/
+2026-12-31T15:04:42.1359159Z   merge-multiple: false
+2026-12-31T15:04:42.1359739Z   repository: blubass/FunkyMooseAmp
+2026-12-31T15:04:42.1360364Z   run-id: 52985160093
+2026-12-31T15:04:42.1361328Z ##[endgroup]
+2026-12-31T15:04:42.3009556Z Downloading single artifact
+2026-12-31T15:04:42.3130436Z (node:2207) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T15:04:42.3132625Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T15:04:42.4322734Z Preparing to download the following artifacts:
+2026-12-31T15:04:42.4324179Z - release-macos (ID: 18339551222, Size: 61318059, Expected Digest: sha256:6ba3e20cee745ed67f8865d9b559f31d650a7654a1d84bf90de2ebcffae59148)
+2026-12-31T15:04:42.5959512Z Redirecting to blob download url: https://productionresultssa4.blob.core.windows.net/actions-results/cfd19ac3-14e2-82a7-9c3e-21b5007c0555/workflow-job-run-2b1a2ddc-9b1f-53c3-a33a-f89544c51d60/artifacts/9b5b045ca2ffef3834b50555206e6326f183cf20d13ec5783c9629c685b908d6.zip
+2026-12-31T15:04:42.5962344Z Starting download of artifact to: /home/runner/work/FunkyMooseAmp/FunkyMooseAmp/release-files
+2026-12-31T15:04:42.6907962Z (node:2207) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-31T15:04:43.3078537Z SHA256 digest of downloaded artifact is 6ba3e20cee745ed67f8865d9b559f31d650a7654a1d84bf90de2ebcffae59148
+2026-12-31T15:04:43.3080648Z Artifact download completed successfully.
+2026-12-31T15:04:43.3082103Z Total of 1 artifact(s) downloaded
+2026-12-31T15:04:43.3103337Z Download artifact has finished successfully
+2026-12-31T15:04:43.3350232Z ##[group]Run actions/download-artifact@v4
+2026-12-31T15:04:43.3351220Z with:
+2026-12-31T15:04:43.3351977Z   name: release-windows
+2026-12-31T15:04:43.3352606Z   path: release-files/
+2026-12-31T15:04:43.3353325Z   merge-multiple: false
+2026-12-31T15:04:43.3354025Z   repository: blubass/FunkyMooseAmp
+2026-12-31T15:04:43.3354778Z   run-id: 52985160093
+2026-12-31T15:04:43.3355389Z ##[endgroup]
+2026-12-31T15:04:43.4786739Z Downloading single artifact
+2026-12-31T15:04:43.4936331Z (node:2219) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T15:04:43.4938497Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T15:04:43.6066084Z Preparing to download the following artifacts:
+2026-12-31T15:04:43.6072553Z - release-windows (ID: 18338278835, Size: 16370585, Expected Digest: sha256:0914830209cfe6cb1914ea0d85acebe1c8cbc53800eef7aa1d79ecb5d0a49c34)
+2026-12-31T15:04:43.7474201Z Redirecting to blob download url: https://productionresultssa4.blob.core.windows.net/actions-results/cfd19ac3-14e2-82a7-9c3e-21b5007c0555/workflow-job-run-37400663-ea37-5cf7-b464-5a28b944e4bb/artifacts/b1afa582ebca6468c8bdeecbcb046b7ad3f2fc5c1eac1fd6dd916c11a964ac01.zip
+2026-12-31T15:04:43.7481638Z Starting download of artifact to: /home/runner/work/FunkyMooseAmp/FunkyMooseAmp/release-files
+2026-12-31T15:04:43.8439020Z (node:2219) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-31T15:04:44.0155192Z SHA256 digest of downloaded artifact is 0914830209cfe6cb1914ea0d85acebe1c8cbc53800eef7aa1d79ecb5d0a49c34
+2026-12-31T15:04:44.0160668Z Artifact download completed successfully.
+2026-12-31T15:04:44.0163402Z Total of 1 artifact(s) downloaded
+2026-12-31T15:04:44.0165785Z Download artifact has finished successfully
+2026-12-31T15:04:44.0522395Z ##[group]Run softprops/action-gh-release@v2
+2026-12-31T15:04:44.0523888Z with:
+2026-12-31T15:04:44.0524973Z   name: FunkyMoose Amp v1.42.0
+2026-12-31T15:04:44.0526214Z   draft: true
+2026-12-31T15:04:44.0527269Z   prerelease: false
+2026-12-31T15:04:44.0553734Z   body: ## FunkyMoose Amp v1.42.0
+
+Bass Guitar Amp Simulation für macOS und Windows.
+
+### Highlights in v1.42.0
+- IR-Dateien werden im Hintergrund validiert und vorbereitet; der Audiopfad übernimmt fertige Engines mit Überblendung.
+- MIDI-Steuerung arbeitet nach Sampleposition; UI-/Host-Meldungen und Speicherung werden getrennt verarbeitet.
+- SOUND: REFINED bietet wirksamen, begrenzten Auto-Gain, blockunabhängige EQ-Glättung und aliasreduzierte Ausgangssättigung.
+- Frühere Sessions laden SOUND: ORIGINAL. Klangversion und Live/Studio bleiben Session-Einstellungen.
+- Tuner-Analyse auf einem Worker, schnellere sichere Anlaufkonfidenz für reine Basstöne und weniger unhörbare Octaver-Arbeit.
+- JUCE 8.0.18-security, DSP-/GUI-/Zustandstests, VST3-pluginval und macOS-AU-Validierung im Build.
+- macOS-Universal-Pakete sind ad-hoc signiert und nicht notarisiert. Reale DAW-/Interface-/Hörtests bleiben eigenständige Prüfungen.
+
+### Downloads
+| Datei | Beschreibung |
+|-------|-------------|
+| `FunkyMooseAmp-macOS-VST3.zip` | VST3 für macOS (Universal: Apple Silicon + Intel) |
+| `FunkyMooseAmp-macOS-AU.zip` | Audio Unit für Logic, GarageBand etc. |
+| `FunkyMooseAmp-macOS-Standalone.zip` | Standalone App für macOS |
+| `FunkyMooseAmp-Windows-VST3.zip` | VST3 für Windows |
+| `FunkyMooseAmp-Windows-Standalone.zip` | Standalone App für Windows |
+
+### Installation macOS
+- **VST3**: Entpacken → nach `/Library/Audio/Plug-Ins/VST3/`
+- **AU**: Entpacken → nach `/Library/Audio/Plug-Ins/Components/`
+- **Standalone**: Entpacken → nach `/Applications/`
+- Beim ersten Start: *Systemeinstellungen → Datenschutz → App erlauben*
+
+### Installation Windows
+- **VST3**: Entpacken → nach `C:\Program Files\Common Files\VST3\`
+- **Standalone**: Entpacken → an einen Ort deiner Wahl.
+- *Hinweis: Die Windows Standalone-Version nutzt dasselbe Elch-Icon wie die macOS-Version.*
+
+---
+*Bei Problemen oder Feedback → Issues Tab nutzen* 🎸
+
+2026-12-31T15:04:44.0580023Z   files: release-files/*
+2026-12-31T15:04:44.0581516Z   overwrite_files: true
+2026-12-31T15:04:44.0591817Z   token: ***
+2026-12-31T15:04:44.0592871Z ##[endgroup]
+2026-12-31T15:04:44.4262017Z 👩‍🏭 Creating new GitHub release for tag v1.42.0...
+2026-12-31T15:04:45.3856547Z Release 505500159 is not yet discoverable by tag v1.42.0, retrying... (2 retries remaining)
+2026-12-31T15:04:46.8656857Z ⬆️ Uploading FunkyMooseAmp-macOS-VST3.zip...
+2026-12-31T15:04:46.8659029Z ⬆️ Uploading FunkyMooseAmp-macOS-Standalone.zip...
+2026-12-31T15:04:46.8660157Z ⬆️ Uploading FunkyMooseAmp-macOS-AU.zip...
+2026-12-31T15:04:46.8661056Z ⬆️ Uploading FunkyMooseAmp-Windows-VST3.zip...
+2026-12-31T15:04:46.8672673Z ⬆️ Uploading FunkyMooseAmp-Windows-Standalone.zip...
+2026-12-31T15:04:48.4980989Z ✅ Uploaded FunkyMooseAmp-macOS-AU.zip
+2026-12-31T15:04:48.5632774Z ✅ Uploaded FunkyMooseAmp-Windows-Standalone.zip
+2026-12-31T15:04:48.6698709Z ✅ Uploaded FunkyMooseAmp-macOS-Standalone.zip
+2026-12-31T15:04:58.6288829Z ✅ Uploaded FunkyMooseAmp-Windows-VST3.zip
+2026-12-31T15:05:03.5231584Z ✅ Uploaded FunkyMooseAmp-macOS-VST3.zip
+2026-12-31T15:05:03.5232145Z Finalizing release...
+2026-12-31T15:05:03.5233378Z Getting assets list...
+2026-12-31T15:05:03.7645317Z 🎉 Release ready at https://github.com/blubass/FunkyMooseAmp/releases/tag/untagged-ec18c490d225bf62c8cc
+2026-12-31T15:05:03.7864464Z Cleaning up orphan processes
+2026-12-31T15:05:03.8224739Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, softprops/action-gh-release@v2. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

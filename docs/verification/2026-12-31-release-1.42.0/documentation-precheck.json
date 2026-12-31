@@ -1,0 +1,6 @@
+{
+  "initial_exit": 1,
+  "cause": "Helper stripped leading whitespace from porcelain output and misread CHANGELOG.md as HANGELOG.md; no files were staged or committed by the failed precheck.",
+  "correction": "Parse untrimmed NUL-delimited git status entries; all changes are authorised release documentation/evidence.",
+  "corrected_precheck": "pass"
+}

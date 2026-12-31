@@ -8,9 +8,18 @@ Funky Moose Amp verbindet Verstärker, Kompressor, Cabinet-Sounds und Basseffekt
 in einem Plugin. Mische dein DI-Signal mit dem bearbeiteten Sound, ergänze Octaver
 oder Modulation und forme deinen Bass über eine übersichtliche Oberfläche.
 
-![Funky Moose Amp — Oberfläche von v1.41.2](docs/verification/2026-12-29-release-1.41.2/classic-1440.png)
+![Funky Moose Amp — Oberfläche von v1.42.0](docs/verification/2026-12-31-release-1.42.0/classic-1440.png)
 
-*Funky Moose Amp v1.41.2: verfeinerter Hardware-Look und sechs Genre-Skins.*
+*Funky Moose Amp v1.42.0: REFINED/ORIGINAL-Verarbeitung, schneller Live-Modus und 18 visuelle Skins.*
+
+## Neu in 1.42.0
+
+- Cabinet-IRs werden im Hintergrund geprüft und vorbereitet; Wechsel werden überblendet, Ladezustand und Fehler angezeigt.
+- MIDI-Steuerung folgt den Samplepositionen der Ereignisse. REFINED ergänzt wirksamen langsamen Ausgangs-Pegelabgleich, gleichmäßigere EQ-Automation und eine aliasreduzierte Ausgangssättigung.
+- Die Tuner-Analyse läuft im Hintergrund. Der Live-Octaver erkennt reine Basstöne früher und hält sein Tracking bei ausgeblendeten Stimmen warm.
+- Neue Instanzen verwenden **SOUND: REFINED**. Frühere Sessions öffnen **SOUND: ORIGINAL**, um die bisherige Verarbeitung zu erhalten. Diese Klangeinstellung wird mit der Session gespeichert.
+
+[Release-Prüfungen und bekannte Grenzen](docs/RELEASE_1.42.0_2026-12-31.md).
 
 ## Deinen Sound formen
 
@@ -43,7 +52,7 @@ Die Oberfläche behält den Metalllook mit Cyan und Bernstein.
 Größere Beschriftungen, klar erkennbare ON/OFF-Schalter und Werteanzeigen mit
 Einheiten verbessern die Bedienung auch in kleineren Fenstern.
 
-Zu den zwölf bisherigen Skins kommen sechs neue visuelle Varianten:
+Die Sammlung umfasst zwölf Original-Skins und sechs Genre-Varianten:
 
 | Skin | Farbstimmung |
 | --- | --- |
@@ -62,14 +71,14 @@ Klangparameter bleiben davon unberührt.
 ## Downloads und Formate
 
 Die [aktuell veröffentlichte Version](https://github.com/blubass/FunkyMooseAmp/releases/latest)
-ist **v1.41.2**. Lade das passende Paket für dein System:
+ist **v1.42.0**. Lade das passende Paket für dein System:
 
 | Plattform | Formate |
 | --- | --- |
 | macOS | VST3, AU und Standalone; Universal-Builds für Apple Silicon und Intel |
 | Windows | VST3 und Standalone |
 
-[Release-Notizen und alle fünf Downloads](https://github.com/blubass/FunkyMooseAmp/releases/tag/v1.41.2).
+[Release-Notizen und alle fünf Downloads](https://github.com/blubass/FunkyMooseAmp/releases/tag/v1.42.0).
 
 ## Installation
 
@@ -86,19 +95,18 @@ Weitere Hinweise stehen in der [deutschen](INSTALL_GUIDE_DE.txt) und
 
 ## Selbst bauen und testen
 
-Benötigt werden **JUCE 8.0.10**, C++17 und CMake ab 3.22. Beispiel für macOS mit
+Der Release verwendet **JUCE 8.0.18-security**; JUCE 8.0.10 ist ebenfalls geprüft. Benötigt werden C++17 und CMake ab 3.22. Beispiel für macOS mit
 installiertem JUCE-Paket:
 
 ```bash
 git clone https://github.com/blubass/FunkyMooseAmp.git
 cd FunkyMooseAmp
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="/path/to/JUCE-8.0.10/install" -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="/path/to/JUCE-8.0.18/install" -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
 cmake --build build --config Release --parallel 2
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-Der Release-Stand besteht sechs lokale Tests einschließlich Editor-Rendering
-und Session-Kompatibilität sowie VST3-pluginval auf Stufe 5. Ergänzend gelten die
+Der Release besteht zehn macOS- und neun Windows-Regressionssuiten, VST3-pluginval auf Stufe 5 und die macOS-AU-Validierung. Zusätzliche Sanitizer-Prüfungen erfassen Ressourcenübergabe und markierte Echtzeit-Callbacks. Ergänzend gelten die
 [dokumentierten DAW-Prüfungen und offenen Grenzen](docs/CUBASE_TRANSITIONS_2026-12-29.md).
 
 ## Autor und Lizenz

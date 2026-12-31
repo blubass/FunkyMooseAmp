@@ -1,0 +1,79 @@
+[
+  {
+    "file": "FunkyMooseAmp-macOS-VST3.zip",
+    "sha256": "dfa518b2ff0abe6914f00bfbdf4a0b6b87e372aad2bf567ae2157b1ee855b168",
+    "bytes": 19652599,
+    "CRC": "pass",
+    "version": "1.42.0",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "signature_exit_code": 0,
+    "signature_output": "/private/tmp/fm-release-1.42.0-20261231/draft-assets/checked-macos/FunkyMooseAmp-macOS-VST3/VST3/Funky Moose Amp.vst3: valid on disk\n/private/tmp/fm-release-1.42.0-20261231/draft-assets/checked-macos/FunkyMooseAmp-macOS-VST3/VST3/Funky Moose Amp.vst3: satisfies its Designated Requirement\n"
+  },
+  {
+    "file": "FunkyMooseAmp-macOS-AU.zip",
+    "sha256": "9108f1d3859e414abedb1715b95e855d0caed91890e460a397f6d2661a13e777",
+    "bytes": 19454681,
+    "CRC": "pass",
+    "version": "1.42.0",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "signature_exit_code": 0,
+    "signature_output": "/private/tmp/fm-release-1.42.0-20261231/draft-assets/checked-macos/FunkyMooseAmp-macOS-AU/AU/Funky Moose Amp.component: valid on disk\n/private/tmp/fm-release-1.42.0-20261231/draft-assets/checked-macos/FunkyMooseAmp-macOS-AU/AU/Funky Moose Amp.component: satisfies its Designated Requirement\n"
+  },
+  {
+    "file": "FunkyMooseAmp-macOS-Standalone.zip",
+    "sha256": "0dfb9214e4fc327833056b38d7702a6c23f4295d3319e7359238e7480ba35c85",
+    "bytes": 22254512,
+    "CRC": "pass",
+    "version": "1.42.0",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "signature_exit_code": 0,
+    "signature_output": "/private/tmp/fm-release-1.42.0-20261231/draft-assets/checked-macos/FunkyMooseAmp-macOS-Standalone/Standalone/Funky Moose Amp.app: valid on disk\n/private/tmp/fm-release-1.42.0-20261231/draft-assets/checked-macos/FunkyMooseAmp-macOS-Standalone/Standalone/Funky Moose Amp.app: satisfies its Designated Requirement\n"
+  },
+  {
+    "file": "FunkyMooseAmp-Windows-VST3.zip",
+    "sha256": "996757c4eaa542272163aa6df2a73bcf1b218bbc452fe73489367b82c4f00064",
+    "bytes": 8165070,
+    "CRC": "pass",
+    "architecture": "x86_64",
+    "file_version": [
+      1,
+      42,
+      0,
+      0
+    ],
+    "product_version": [
+      1,
+      42,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "FunkyMooseAmp-Windows-Standalone.zip",
+    "sha256": "740408aafc815014d20c640fcd85c2b1cbc15170dcf8b1290239cf29a9f0b327",
+    "bytes": 8210315,
+    "CRC": "pass",
+    "architecture": "x86_64",
+    "file_version": [
+      1,
+      42,
+      0,
+      0
+    ],
+    "product_version": [
+      1,
+      42,
+      0,
+      0
+    ]
+  }
+]

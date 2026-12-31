@@ -1,0 +1,13 @@
+{
+  "version": "1.42.0",
+  "merge": "24f0812ef7dcd3e546b581ef6236d8af8c18daad",
+  "merge_tree": "f19f5855ccb7ecc7e596260514c753d2610f2a32",
+  "tag_object": "dabce350d8e5278e93dd69c98d061f3157e9ce31",
+  "tag_target": "24f0812ef7dcd3e546b581ef6236d8af8c18daad",
+  "tag_workflow": 52985160093,
+  "duplicate_main_run": 52985039910,
+  "duplicate_action": "cancelled intentionally after identical tag run started",
+  "previous_release": "v1.41.2",
+  "preflight_sha256": "b5db45b8c5776f9c89b2f7c05ad1b3107a5c350d2de1ed8483264bf22cb60a30",
+  "unverified": "Separate internal/other-machine logbooks remain unidentified and UNVERIFIED."
+}
