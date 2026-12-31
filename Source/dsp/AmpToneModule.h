@@ -2,6 +2,7 @@
 
 #include "DspIncludes.h"
 #include "SagModule.h"
+#include "SampleClockedIIR.h"
 
 //==============================================================================
 // Amp + Tone + Slap Module
@@ -206,8 +207,8 @@ public:
       float peak = 0.0f;
 
       // Pre-Saturation Filters (at base rate)
-      preHPF.process(ctx);
-      prePresence.process(ctx);
+      preHPF.process(ctx, refined);
+      prePresence.process(ctx, refined);
 
       // Pre-calculate tube constants
       const float drv = saturationDrive * 1.5f;
@@ -260,25 +261,25 @@ public:
       sagModule.process(ctx);
 
       // De-Saturation Filters
-      deLPF.process(ctx);
+      deLPF.process(ctx, refined);
       if (harshDipEnabled)
-        deHarshDip.process(ctx);
+        deHarshDip.process(ctx, refined);
 
       // Subsonic protection
-      dcBlocker.process(ctx);
+      dcBlocker.process(ctx, refined);
 
       visualLevel.store(peak, std::memory_order_relaxed);
 
       // 3. Main Tone Stack
-      bass.process(ctx);
-      mid.process(ctx);
-      treble.process(ctx);
+      bass.process(ctx, refined);
+      mid.process(ctx, refined);
+      treble.process(ctx, refined);
 
       // Apply Slap filter with sample-accurate crossfade
       for (int ch = 0; ch < numCh; ++ch)
         eqOutputBuffer.copyFrom(ch, 0, block.getChannelPointer(ch), numSamples);
 
-      slap.process(ctx); // block is now wet
+      slap.process(ctx, refined); // block is now wet
 
       for (int i = 0; i < numSamples; ++i) {
         float mix = slapMixSm.getNextValue();
@@ -389,9 +390,7 @@ private:
     lastSlapMix = sMix;
   }
 
-  using IIRFilter =
-      juce::dsp::ProcessorDuplicator<juce::dsp::IIR::Filter<float>,
-                                     juce::dsp::IIR::Coefficients<float>>;
+  using IIRFilter = SampleClockedIIR;
   IIRFilter bass, mid, treble, slap;
   IIRFilter dcBlocker;
   std::atomic<float> visualLevel{0.0f};

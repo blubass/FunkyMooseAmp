@@ -31,6 +31,11 @@ All notable changes to this project will be documented in this file.
   configuration now passes locally. RTSan first CI passes. TSan initially failed
   to link unrelated tests overriding new/delete; now build its actual concurrent
   ownership target. Remote reruns remain separately recorded, never assumed green.
+- Intel follow-up: Windows/macOS uncovered host-partition-dependent JUCE IIR
+  state snapping, max EQ difference 0.00315329 at one sample. An isolated forced
+  Intel-snap probe on ARM reproduced it; sample-clocked REFINED IIR processing
+  removes that dependency, while ORIGINAL retains JUCE's old block path. Local
+  build/10 suites/pluginval/4 ASan-UBSan suites pass again; remote reruns pending.
 - Was hätte ich besser machen können? Test valid-signal recovery after invalid
   input, since a finite-output check alone missed poisoned, permanently silent
   filters. The new regression checks both finite output and recovered signal energy.

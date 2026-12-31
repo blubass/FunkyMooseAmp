@@ -165,3 +165,39 @@ und der latenzbereinigte Auto-Gain-/DI-Vergleich Live/Studio bestehen.
   PR-Laufs abgebrochen. Frühere Rohbelege bleiben erhalten; korrigierte CI-Läufe
   werden nach Abschluss getrennt erfasst. Der GitHub-Zeitstempel dieser Nachprüfung
   ist 31.12.2026 UTC; der Dateiname bezeichnet den Beginn der Arbeitsserie.
+
+## Weitere lokale Belege — 2026-12-31
+
+Auch der finale IR-Stand baut mit exaktem JUCE 8.0.10 universal (Exit 0);
+CTest 10/10, Exit 0, 29.62 s. Der simulierte Aufnahme-/Puffercheck bei 48 kHz
+und 32/64/128 Samples (je 10.000 Blöcke, Live und Studio) besteht sämtliche
+Endlichkeits-/Latenz-/Aufschubprüfungen, Exit 0. Bei Live/32: Median 32.54 µs,
+p99 44.04 µs; Live/64 hatte einen Ausreißer 2232.33 µs über dem nominalen
+1333.33-µs-Budget. Dies sind gewöhnliche Thread-Zeitmessungen ohne Echtzeitpriorität
+oder DAW/Interface; kein Beleg behobener Hardwareaussetzer und keine kausale
+Zuordnung des Ausreißers. Originale Messausgabe bleibt vollständig erhalten.
+
+Classic und Ampeg bei 1024 px zusätzlich visuell gelesen: Sound-Modusschalter,
+Header, Knöpfe und Meter lesbar ohne Überdeckung. Alle 37 generierten Varianten
+werden separat geometrisch geprüft; dies ersetzt keine reale GPU-/DAW-Prüfung.
+
+## Intel-Filterpfad — 2026-12-31
+
+Windows und Intel-macOS reproduzierten im gleichen Partitionstest bei einem
+Sample max. 0.00315329 Unterschied. JUCEs blockweises IIR-State-Snap-to-zero
+setzt auf Intel bei jedem Aufruf Zustände unter 1e-8 auf null; auf ARM ist
+diese Bereinigung leer. Die Aufruffrequenz war damit trotz festen Parametertakts
+weiter hostblockabhängig. Eine lokale Probe mit ausdrücklich nachgebildeter
+Intel-Snap-Bedingung reproduzierte 0.00197075 bei einem Sample und 2.5034e-5
+bei 127 Samples. Das ist eine Ursachenprobe auf ARM, kein vorgetäuschter Intel-Lauf;
+Rosetta ist hier nicht verfügbar (arch-Aufruf: Bad CPU type).
+
+Gezielte Korrektur: vorbereitete kanalweise SampleClockedIIR-Instanzen benutzen
+im REFINED-Amp den JUCE-Samplepfad unter vorhandenem ScopedNoDenormals statt
+hostblockabhängiger State-Bereinigung. ORIGINAL benutzt weiterhin den bisherigen
+JUCE-Blockpfad. Danach misst die gleiche erzwungene Snap-Probe für 1/64/127/512
+Samples jeweils Unterschied 0. Universal-Build, lokale zehn Suiten, Pluginval
+Stufe 5 und vier gezielte ASan/UBSan-Suiten bestehen erneut (je Exit 0).
+Die tatsächlichen Intel-/Windows-/Linux-Prüfungen werden erneut ausgeführt;
+die frühere Linux-Suite hatte zusätzlich kleine Live/Studio-Abweichungen, deren
+Beseitigung nicht aus dieser isolierten Ursachenprobe abgeleitet wird.
