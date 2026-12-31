@@ -1,0 +1,25 @@
+{
+  "base_commit": "e0e032d4405260f51c036d50efdb395f7f414121",
+  "JUCE": "8.0.10",
+  "JUCE_commit": "3af3ce009f6a02f6fa651008fffb5b41743a9fab",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.3.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+  "build": "Release -O3, arm64, C++17, no fast-math",
+  "configure_exit_code": 0,
+  "initial_link_exit_code": 2,
+  "initial_link_cause": "Broad existing JuceIncludes.h brings static Colour definitions; juce_graphics was missing from the isolated probe link. Added graphics to the temporary audit target, without changing production headers.",
+  "corrected_build_exit_code": 0,
+  "initial_probe_exit_code": 0,
+  "additional_checks_build_exit_code": 0,
+  "additional_checks_exit_code": 0,
+  "alias_build_exit_code": 0,
+  "alias_probe_exit_code": 0,
+  "RTSan_toolchain_probe": {
+    "exit_code": 1,
+    "result": "clang++: error: unsupported option '-fsanitize=realtime' for target 'arm64-apple-darwin27.3.0'"
+  },
+  "historical_test_binary_attempt": {
+    "exit_code": 127,
+    "result": "Previous /private/tmp/fm810-engine test binary is absent. Existing six-suite/release checks were not rerun or claimed fresh. Fresh isolated module probe built against exact JUCE source instead."
+  },
+  "limits": "Ordinary-thread synthetic engineering probes; no new Cubase/hardware/xrun, subjective bass listening, full plugin build, race sanitizer or release verification. Probe exits indicate execution completed, not that the reported defects are fixed."
+}

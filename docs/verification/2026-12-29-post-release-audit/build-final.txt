@@ -1,0 +1,20 @@
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+-- Testing juceaide
+-- Finished setting up juceaide
+-- Configuring done (1.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /private/tmp/fm-audit-1.41.2/build
+[  9%] Building CXX object CMakeFiles/audit.dir/audit.cpp.o
+[ 18%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_dsp/juce_dsp.mm.o
+[ 27%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
+[ 36%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
+[ 45%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 54%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_core/juce_core.mm.o
+[ 63%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[ 72%] Building C object CMakeFiles/audit.dir/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[ 81%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_graphics/juce_graphics.mm.o
+[ 90%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_events/juce_events.mm.o
+[100%] Linking CXX executable audit
+[100%] Built target audit

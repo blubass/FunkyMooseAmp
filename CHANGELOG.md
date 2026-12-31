@@ -4,6 +4,46 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Post-release review — 2026-12-29 — Refactoring and current research
+
+- Reviewed released source at e0e032d without changing production code, installed
+  plugins, Cubase or release assets. Work is on codex/post-release-audit-1.41.2.
+  Preflight freshly read all 204 known GitHub history/docs/evidence contents and
+  compared the complete 285-path tree plus local SHA-256/Git blobs. One transient
+  fetch failure succeeded on full retry. Separate internal/other-machine logs
+  remain unidentified and UNVERIFIED; prior history is retained.
+- Concrete static findings: unsynchronised editor/preset IR access to the running
+  Convolution and its ordinary loaded flag; MIDI AsyncUpdater posting plus owning
+  long-message copies; global output Auto-Gain state unused; blockwise EQ ramps;
+  base-rate final waveshaping; quadratic GUI-thread tuner; permanently active
+  octave synthesis; zero tail metadata; public DSP ownership and large preset code.
+- Built a fresh isolated Release/arm64 module probe with exact JUCE 8.0.10 commit
+  3af3ce0. Initial probe link exit 2 was resolved by linking juce_graphics required
+  by the existing broad include header. Corrected build and all three probe runs
+  exit 0. Production source remained unchanged; historical missing temporary test
+  binaries were not reused, and no new full plugin/CTest/pluginval pass is claimed.
+- Reproduced global output Auto-Gain ON/OFF difference 0; identical EQ automation
+  through the real 4x AmpBlock at 32/512 samples differs by max 0.028352, RMS
+  0.00308436; an invalid existing WAV is accepted/marked loaded. Tuner 8192-frame
+  median 48.90 ms on the ordinary test thread; initial pitch confidence 76 ms for
+  three synthetic tones, distinct from plugin buffer latency. Isolated output
+  waveshaper stress produces a folded 3 kHz component at -46.53 dBFS from a 9 kHz
+  input. Octaver-Off still performs its full analysis/voice work. These are bounded
+  diagnostic observations, not listening acceptance or a Cubase overload cause.
+- Checked current official releases: JUCE 9.0.7 and maintained 8.0.18-security,
+  both dated 2026-12-07. Recommend a separately validated 8er maintenance upgrade,
+  explicit CI CTest activation and broader RT instrumentation. Apple Clang here
+  rejects -fsanitize=realtime (exit 1); upstream LLVM RTSan is a future CI option.
+  Reviewed current ADAA/LRU and pruned neural-amp research as experiments, without
+  importing external music/models or claiming project-specific quality gains.
+- Detailed priorities, source references, separate requirement/quality review and
+  limits: docs/REFACTOR_REVIEW_2026-12-29.md; fresh proof under
+  docs/verification/2026-12-29-post-release-audit/. Final review-branch content/SHA
+  readback is recorded beside the repository; main/release remain unchanged.
+- Was hätte ich besser machen können? Test the audible/function-level effect of
+  each visible control and compare identical timed automation across block sizes,
+  rather than relying only on technical invariant and smoke-test passes.
+
 ## 1.41.2 — 2026-12-29 — Published
 
 - Merged PR #2 with history preserved at `65687793ba3c2f78a1649cfa5902f49d0c640797`.

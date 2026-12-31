@@ -1,0 +1,24 @@
+output_autogain_max_difference=0
+eq_32_vs_512_automation_max_difference=0.028352 rms_difference=0.00308436
+invalid_existing_wav_accepted=1 loaded_flag=1
+trial=0
+octaver enabled=0 block=32 median_us=8.458 p99_us=16.792 p999_us=34.834 max_us=78.042 checksum=0
+octaver enabled=1 block=32 median_us=8.458 p99_us=27.708 p999_us=62.709 max_us=184.417 checksum=0.951094
+octaver enabled=0 block=64 median_us=18.25 p99_us=52.916 p999_us=90.208 max_us=160.125 checksum=0
+octaver enabled=1 block=64 median_us=18.541 p99_us=38.542 p999_us=69.583 max_us=108.583 checksum=0.132311
+octaver enabled=0 block=128 median_us=41.708 p99_us=99.917 p999_us=236.834 max_us=1380.54 checksum=3.12456e-06
+octaver enabled=1 block=128 median_us=44.042 p99_us=164.167 p999_us=550.75 max_us=6522.17 checksum=0.272635
+trial=1
+octaver enabled=0 block=32 median_us=16.791 p99_us=67.375 p999_us=184.875 max_us=1224 checksum=0
+octaver enabled=1 block=32 median_us=10 p99_us=37.084 p999_us=130.417 max_us=1366.46 checksum=0.951094
+octaver enabled=0 block=64 median_us=28.709 p99_us=93.292 p999_us=416 max_us=1076.33 checksum=0
+octaver enabled=1 block=64 median_us=36.542 p99_us=140.291 p999_us=628.375 max_us=50053.9 checksum=0.132311
+octaver enabled=0 block=128 median_us=76.75 p99_us=204.833 p999_us=653.959 max_us=2035.38 checksum=3.12456e-06
+octaver enabled=1 block=128 median_us=54.958 p99_us=194.959 p999_us=1391.38 max_us=31697.2 checksum=0.272635
+trial=2
+octaver enabled=0 block=32 median_us=10.125 p99_us=41.083 p999_us=144 max_us=256.416 checksum=0
+octaver enabled=1 block=32 median_us=10.083 p99_us=37.25 p999_us=183.792 max_us=4496.62 checksum=0.951094
+octaver enabled=0 block=64 median_us=18.583 p99_us=39.417 p999_us=59.208 max_us=167.5 checksum=0
+octaver enabled=1 block=64 median_us=17.208 p99_us=28.791 p999_us=56.458 max_us=95.625 checksum=0.132311
+octaver enabled=0 block=128 median_us=41.416 p99_us=58.292 p999_us=96.584 max_us=459.542 checksum=3.12456e-06
+octaver enabled=1 block=128 median_us=41.417 p99_us=57.208 p999_us=95.917 max_us=185 checksum=0.272635

@@ -1,0 +1,1 @@
+base_rate_output_9k_input_peak_0.5_folded_3k_amplitude=0.00471646 dbfs=-46.5277

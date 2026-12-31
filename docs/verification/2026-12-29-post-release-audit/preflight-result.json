@@ -1,0 +1,8 @@
+{
+  "commit": "e0e032d4405260f51c036d50efdb395f7f414121",
+  "full_remote_contents_read": 204,
+  "all_tracked_paths_compared": 285,
+  "local_SHA256_and_remote_blob_matches": 204,
+  "initial_transient_remote_error": "One environment.txt read failed once; complete retry succeeded for all 204 files.",
+  "unverified": "Separate internal / other-machine logs remain unidentified and UNVERIFIED."
+}

@@ -1,0 +1,7 @@
+output_autogain_max_difference=0
+eq_32_vs_512_automation_max_difference=0.028352 rms_difference=0.00308436
+invalid_existing_wav_accepted=1 loaded_flag=1
+tuner_8192_median_ms=48.9002 max_ms=55.7228 pairs_per_frame=33550336
+tracker_frequency=30.8677 first_correct_confidence_ms=76
+tracker_frequency=55 first_correct_confidence_ms=76
+tracker_frequency=164.814 first_correct_confidence_ms=76

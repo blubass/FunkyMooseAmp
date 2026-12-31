@@ -1,0 +1,37 @@
+{
+  "global_output_autogain_max_sample_difference": 0.0,
+  "EQ_32_vs_512_samples": {
+    "max_sample_difference": 0.028352,
+    "rms_difference": 0.00308436,
+    "stimulus": "Identical 55/131 Hz engineering tones, 48 kHz, actual 4x AmpBlock, +12 dB bass step at sample 6144, compare thereafter."
+  },
+  "invalid_existing_WAV_accepted": true,
+  "tuner_8192": {
+    "median_ms": 48.9002,
+    "max_ms": 55.7228,
+    "sample_pairs_per_frame": 33550336
+  },
+  "tracker_first_correct_confidence_ms": [
+    {
+      "frequency_Hz": 30.8677,
+      "ms": 76.0
+    },
+    {
+      "frequency_Hz": 55.0,
+      "ms": 76.0
+    },
+    {
+      "frequency_Hz": 164.814,
+      "ms": 76.0
+    }
+  ],
+  "output_alias_stress": {
+    "input_Hz": 9000,
+    "sample_rate": 48000,
+    "input_peak": 0.5,
+    "folded_Hz": 3000,
+    "amplitude": 0.00471646,
+    "dBFS": -46.5277,
+    "scope": "OutputModule.process(), thickness=1, synthetic stress only; not a full-chain or listening result."
+  }
+}
