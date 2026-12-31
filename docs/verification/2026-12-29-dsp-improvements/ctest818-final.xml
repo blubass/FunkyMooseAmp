@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="10"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="32"
+	timestamp="2026-12-31T09:33:02"
+	>
+	<testcase name="DSPRealtime" classname="DSPRealtime" time="0.551756" status="run">
+		<properties/>
+		<system-out>C++ allocations: amp=0 cab=0 punch=0; rendered samples=498528
+Failures: 0
+</system-out>
+	</testcase>
+	<testcase name="DSPTiming" classname="DSPTiming" time="0.475376" status="run">
+		<properties/>
+		<system-out>PASS Sag independent of block size: 0
+PASS Sag independent of polarity: 0
+PASS Octaver off retains declared delay: 1024
+Unity pitch impulse: measured delay=1024 declared=1024
+PASS Pitch delay matches impulse: 1024
+PASS Unity pitch preserves gain and phase over one second: 1.81142e-07
+PASS Serial ModFX fades to dry within 20ms: 7.07587e-09
+PASS Parallel ModFX fades to dry within 20ms: 7.07587e-09
+PASS Compressor bypass fades Punch and makeup as well as gain reduction: 0.000220463
+</system-out>
+	</testcase>
+	<testcase name="ProcessorTiming" classname="ProcessorTiming" time="1.98334" status="run">
+		<properties/>
+		<system-out>PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=1 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=2 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path imp...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="LiveMode" classname="LiveMode" time="3.16528" status="run">
+		<properties/>
+		<system-out>PASS Stopped mode request applies with synchronous host listener: 0
+PASS Stopped mode request applies with synchronous host listener: 0
+PASS Both mode changes notify latency exactly once: 2
+PASS Host latency notification releases callback lock for another thread: 0
+PASS Prepared mode is published before host latency notification: 0
+PASS New instance defaults to Live: 0
+PASS Live latency is 18 samples: 18
+PASS Sound preset retains the session processing mode: 0
+PASS Mode change is deferred during playback: 0
+PASS Recording-only transport state also defers mode changes: 0
+PASS Stopped transport applies Studio and updates latency: 0
+PASS Switch back restores Live and resumes processing: 0
+PASS Live session state roundtrip: 0
+PASS Session without mode property migrates to Studio: 0
+PASS Auto-Gain reference follows Live/Studio latency with DI blend: 0
+Octave alias stress: raw=2.75237e-05 oversampled=4.21421e-09
+PASS 4x octave processing suppresses selected folded component by &gt;40dB: 4.21421e-09
+PASS Oversampled Li...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="EditorPresentation" classname="EditorPresentation" time="18.23" status="run">
+		<properties/>
+		<system-out>PASS Snapshot output directory is writable
+PASS Original automatable skin choices keep their indices and count
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre theme does not change sound parameters
+PASS Genre th...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="OctaverTracking" classname="OctaverTracking" time="2.24765" status="run">
+		<properties/>
+		<system-out>PASS rate=44100 f=30.8677 second=0 sub=0.104353 octave-error=9.67585e-06
+PASS rate=44100 f=30.8677 second=1 sub=0.0894337 octave-error=8.53763e-06
+PASS rate=44100 f=30.8677 second=3 sub=0.0940212 octave-error=9.07047e-06
+PASS rate=44100 f=41.2034 second=0 sub=0.10922 octave-error=1.25872e-05
+PASS rate=44100 f=41.2034 second=1 sub=0.0916852 octave-error=8.94924e-06
+PASS rate=44100 f=41.2034 second=3 sub=0.0968826 octave-error=1.11625e-05
+PASS rate=44100 f=55 second=0 sub=0.111639 octave-error=1.44226e-06
+PASS rate=44100 f=55 second=1 sub=0.0926808 octave-error=1.35323e-06
+PASS rate=44100 f=55 second=3 sub=0.0984721 octave-error=1.47105e-06
+PASS rate=44100 f=98 second=0 sub=0.11353 octave-error=1.15896e-08
+PASS rate=44100 f=98 second=1 sub=0.0938429 octave-error=2.59879e-08
+PASS rate=44100 f=98 second=3 sub=0.10007 octave-error=5.73678e-09
+PASS rate=44100 f=164.814 second=0 sub=0.114005 octave-error=6.22301e-06
+PASS rate=44100 f=164.814 second=1 sub=0.0947643 octave-error=5.42885e-06
+PASS rate=44100 f=164.814 s...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="RealtimeControl" classname="RealtimeControl" time="0.774083" status="run">
+		<properties/>
+		<system-out>PASS MIDI/SysEx callback has no counted C++ allocation or deletion
+PASS MIDI controls DSP without servicing UI messages
+PASS Host/UI notification is deferred
+PASS State snapshot includes unflushed MIDI value
+PASS Host can restore the pre-MIDI value before UI notification
+PASS Host-visible parameter agrees with unflushed MIDI
+PASS Control timer publishes latest MIDI value
+PASS Genuine host automation supersedes MIDI override
+PASS Two unflushed MIDI pad toggles cancel each other
+PASS MIDI sample offset changes only the event suffix
+PASS IR fixture directory is writable
+PASS Invalid WAV fixture really exists
+PASS Invalid existing WAV is rejected with a load error
+PASS IR engineering fixture written
+PASS Valid IR is prepared on worker
+PASS Prepared IR adoption/crossfade performs no counted allocation or deletion
+PASS Failed replacement retains last valid IR path
+PASS IR clear is queued without accessing active DSP
+Failures=0
+</system-out>
+	</testcase>
+	<testcase name="QualityRegression" classname="QualityRegression" time="0.79443" status="run">
+		<properties/>
+		<system-out>PASS Refined EQ automation is independent of host partition metric=0
+PASS Refined EQ automation is independent of host partition metric=0
+PASS Refined EQ automation is independent of host partition metric=0
+PASS Refined EQ automation is independent of host partition metric=0
+Output folded 3k alias original=0.00471646 refined=0.000278414 improvement-dB=24.5785
+PASS Output residual ADAA reduces selected alias stress component by at least 6 dB metric=0
+PASS Global Auto-Gain moves loud wet signal toward pre-chain reference metric=0.0708416
+PASS Slow compensation preserves the initial attack metric=0
+PASS Residual antiderivative is stable near silence and at constant input metric=0
+PASS New instances use refined processing metric=0
+PASS Refined processing survives session roundtrip metric=0
+PASS Old sessions preserve original output/Auto-Gain behavior metric=0
+PASS Explicit sound opt-in is saved metric=0
+PASS All original factory presets remain present metric=0
+PASS All assignments retained for factory preset metr...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="AsyncResources" classname="AsyncResources" time="3.14841" status="run">
+		<properties/>
+		<system-out>PASS Async fixture directory available metric=0
+PASS Finite IR stress fixtures written metric=0
+PASS IR is ready before first restored/offline callback metric=0
+PASS Concurrent worker IR swaps, fades and clear remain finite metric=25293
+PASS Decimated background tuner tracks Low B metric=44100
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=48000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=96000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=192000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Voice sleep resumes within bounded synthetic fade difference metric=5.27778e-05
+Async failures=0
+</system-out>
+	</testcase>
+	<testcase name="InvalidInputRecovery" classname="InvalidInputRecovery" time="0.773983" status="run">
+		<properties/>
+		<system-out>PASS Output module remains finite after invalid input
+PASS Output filters recover audible finite signal after invalid input
+PASS Processor output remains finite after invalid input
+PASS Processor recovers audible finite signal after invalid input
+</system-out>
+	</testcase>
+</testsuite>

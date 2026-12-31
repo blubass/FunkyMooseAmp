@@ -2,30 +2,12 @@
 #include "../JuceIncludes.h"
 #include "../dsp/AudioFifo.h"
 #include "../dsp/TunerMath.h"
-#include "../dsp/YinPitch.h"
+#include "../engine/TunerAnalyzer.h"
 
 class TunerComponent : public juce::Component, private juce::Timer {
 public:
-  TunerComponent(AudioFifo &fifoToUse, std::atomic<bool> &onFlag)
-      : fifo(fifoToUse), tunerOn(onFlag) {
-    setOpaque(false);
-  }
-
-  void prepare(double sampleRate) {
-    sr = sampleRate;
-    // Increased frame size for better Low B stability (approx 185ms @ 44.1kHz)
-    frameSize = 8192;
-    yin.prepare(sr, frameSize);
-    temp.resize((size_t)frameSize, 0.0f);
-
-    // Low pass filter at 350Hz to clean up harmonics for the tuner
-    const float lpfCutoff = 350.0f;
-    lpfCoeff = 1.0f - std::exp(-2.0f * juce::MathConstants<float>::pi *
-                               lpfCutoff / (float)sr);
-    lpfState = 0.0f;
-
-    startTimerHz(25);
-  }
+  explicit TunerComponent(const TunerAnalyzer& source):analyzer(source){setOpaque(false);}
+  void prepare(double){startTimerHz(25);}
 
   ~TunerComponent() override { stopTimer(); }
 
@@ -128,66 +110,15 @@ public:
 
 private:
   void timerCallback() override {
-    if (!tunerOn.load(std::memory_order_relaxed))
-      return;
-
-    if (fifo.getNumReady() < frameSize)
-      return;
-
-    while (fifo.getNumReady() >= frameSize)
-      fifo.pull(temp.data(), frameSize);
-
-    // Apply 350Hz LPF to clean fundamental for better bass detection
-    for (int i = 0; i < frameSize; ++i) {
-      lpfState += lpfCoeff * (temp[i] - lpfState);
-      temp[i] = lpfState;
-    }
-
-    float sumSquares = 0.0f;
-    for (int i = 0; i < frameSize; ++i)
-      sumSquares += temp[i] * temp[i];
-
-    float rms = std::sqrt(sumSquares / (float)frameSize);
-    const float threshold = juce::Decibels::decibelsToGain(
-        -65.0f); // More sensitive for dying notes
-
-    if (rms < threshold) {
-      if (note.valid) {
-        note = {};
-        repaint();
-      }
-      return;
-    }
-
-    auto res = yin.process(temp.data(), frameSize);
-    if (res.valid) {
-      if (smoothedFreq <= 0.0f)
-        smoothedFreq = res.frequencyHz;
-      else
-        smoothedFreq =
-            0.7f * smoothedFreq + 0.3f * res.frequencyHz; // Faster response
-
-      note = freqToNote(smoothedFreq);
-    } else {
-      note = {};
-      smoothedFreq = 0.0f;
-    }
-
+    const float frequency=analyzer.getFrequency();
+    if(frequency>0) {
+      smoothedFreq=smoothedFreq<=0?frequency:.7f*smoothedFreq+.3f*frequency;
+      note=freqToNote(smoothedFreq);
+    }else{note={};smoothedFreq=0;}
     repaint();
   }
 
-  AudioFifo &fifo;
-  std::atomic<bool> &tunerOn;
-
-  double sr = 44100.0;
-  int frameSize = 8192;
-
-  YinPitch yin;
-  std::vector<float> temp;
+  const TunerAnalyzer& analyzer;
   TunerNote note;
-  float smoothedFreq = 0.0f;
-
-  // LPF State
-  float lpfCoeff{0.1f};
-  float lpfState{0.0f};
+  float smoothedFreq=0;
 };

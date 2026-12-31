@@ -377,6 +377,9 @@ private:
   juce::ToggleButton monoMakerToggle;
   juce::TextButton skinButton{"Skins"};
   juce::TextButton processingModeButton{"LIVE"};
+  juce::TextButton soundButton{"SOUND: REFINED"};
+  uint64_t lastFlowMask=~uint64_t{0};
+  int lastCabCurve=-1;
   juce::TextButton cabButton{"OFF"};
 
   juce::ToggleButton tunerToggle, monoInputButton;

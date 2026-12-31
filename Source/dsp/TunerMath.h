@@ -1,5 +1,5 @@
 #pragma once
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 #include <cmath>
 
 struct TunerNote {

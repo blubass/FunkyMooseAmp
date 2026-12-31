@@ -1,5 +1,5 @@
 #pragma once
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 #include <array>
 
 // Causal control-rate periodicity estimator, independent of host block size.
@@ -32,13 +32,15 @@ public:
     filled = juce::jmin(historySize, filled + 1);
     if (++searchCounter < 8) return false;
     searchCounter = 0;
-    if (filled < maxLag + window + 1) return false;
+    if (filled < minLag + window + 2) return false;
+    const int available=juce::jmin(maxLag,filled-window-2);
+    const double threshold=available<maxLag?.995:.90;
     std::array<double, 112> score{};
     double energy = 0.0;
     for (int i = 0; i < window; ++i) energy += sample(i) * sample(i);
     if (energy < window * 1.0e-10) { valid = false; return false; }
     double best = 0.0;
-    for (int lag = minLag - 1; lag <= maxLag + 1; ++lag) {
+    for (int lag = minLag - 1; lag <= available + 1; ++lag) {
       double cross = 0.0, delayedEnergy = 0.0;
       for (int i = 0; i < window; ++i) {
         const double x = sample(i), y = sample(i + lag);
@@ -55,15 +57,15 @@ public:
           ? juce::jlimit(-0.5, 0.5, 0.5 * (a - c) / curvature) : 0.0;
       return b - 0.25 * (a - c) * offset;
     };
-    for (int lag = minLag; lag <= maxLag; ++lag)
+    for (int lag = minLag; lag <= available; ++lag)
       if (score[(size_t)lag] >= score[(size_t)(lag - 1)] && score[(size_t)lag] > score[(size_t)(lag + 1)])
         best = juce::jmax(best, peakScore(lag));
     // Earliest strong periodic peak avoids selecting a multiple of the period;
     // requiring near-best correlation rejects the half-period of a bass whose
     // second harmonic is stronger than its still-present fundamental.
-    for (int lag = minLag; lag <= maxLag; ++lag) {
+    for (int lag = minLag; lag <= available; ++lag) {
       const double a = score[(size_t)(lag - 1)], b = score[(size_t)lag], c = score[(size_t)(lag + 1)];
-      if (peakScore(lag) < 0.90 || peakScore(lag) < best * 0.985 || b < a || b <= c) continue;
+      if (peakScore(lag) < threshold || peakScore(lag) < best * 0.985 || b < a || b <= c) continue;
       const double curvature = a - 2.0 * b + c;
       const double offset = std::abs(curvature) > 1.0e-12
           ? juce::jlimit(-0.5, 0.5, 0.5 * (a - c) / curvature) : 0.0;

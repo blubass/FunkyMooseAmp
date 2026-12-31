@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 #include "PitchShifter.h"
 #include "LiveOctaver.h"
 #include <cmath>
@@ -90,6 +90,7 @@ public:
 
   // Change only while the processor is suspended/preparing, never via an
   // ordinary effect toggle. The host and DI delays must change with this mode.
+  void setVoiceSleepEnabled(bool value) noexcept {voiceSleep=value;}
   void setLiveMode(bool live) noexcept { liveMode = live; }
   int getLatencyInSamples() const {
     return liveMode ? (liveOS ? (int)std::lround(liveOS->getLatencyInSamples()) : 0)
@@ -122,16 +123,21 @@ public:
         dryScratch[(size_t)i] = preShifterHPF.processSample(mono);
       }
     }
+    const bool audible=!voiceSleep||octEnable.getCurrentValue()>0||octEnable.isSmoothing();
     if (liveMode) {
       auto voices = juce::dsp::AudioBlock<float>(liveVoiceBuffer).getSubBlock(0, (size_t)nSamp);
       auto oversampled = liveOS->processSamplesUp(voices);
       auto* sub = oversampled.getChannelPointer(0);
       auto* up = oversampled.getChannelPointer(1);
       for (size_t i = 0; i < oversampled.getNumSamples(); ++i)
-        liveOctaver.processSample(sub[i], sub[i], up[i]);
-      liveOS->processSamplesDown(voices);
-      juce::FloatVectorOperations::copy(subScratch.data(), voices.getChannelPointer(0), nSamp);
-      juce::FloatVectorOperations::copy(upScratch.data(), voices.getChannelPointer(1), nSamp);
+        liveOctaver.processSample(sub[i], sub[i], up[i],audible);
+      if(audible) {
+        liveOS->processSamplesDown(voices);
+        juce::FloatVectorOperations::copy(subScratch.data(), voices.getChannelPointer(0), nSamp);
+        juce::FloatVectorOperations::copy(upScratch.data(), voices.getChannelPointer(1), nSamp);
+      } else {
+        std::fill_n(subScratch.data(),nSamp,0.f);std::fill_n(upScratch.data(),nSamp,0.f);
+      }
     } else {
       shifter.process(0.5f, nSamp, dryScratch.data(), subScratch.data());
       shifterUp.process(2.0f, nSamp, dryScratch.data(), upScratch.data());
@@ -188,6 +194,7 @@ private:
   std::unique_ptr<juce::dsp::Oversampling<float>> liveOS;
   juce::AudioBuffer<float> liveVoiceBuffer;
   bool liveMode = false;
+  bool voiceSleep=true;
   std::vector<float> dryScratch;
   std::vector<float> subScratch;
   std::vector<float> upScratch;

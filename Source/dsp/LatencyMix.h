@@ -1,5 +1,5 @@
 #pragma once
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 
 // Linear blend for correlated DI/effect signals. All storage is allocated in
 // prepare; capture is unconditional so switching from 100% wet never reads stale DI.
@@ -29,6 +29,7 @@ public:
     juce::dsp::ProcessContextReplacing<float> ctx(block);
     delay.process(ctx);
   }
+  juce::dsp::AudioBlock<float> delayedReference(size_t samples,size_t channels) noexcept {return dryBlock(samples,channels);}
   void blend(juce::dsp::AudioBlock<float> wet) noexcept {
     auto source = dryBlock(wet.getNumSamples(), wet.getNumChannels());
     for (size_t i = 0; i < wet.getNumSamples(); ++i) {

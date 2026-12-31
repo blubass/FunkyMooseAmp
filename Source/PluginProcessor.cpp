@@ -1,5 +1,6 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include "engine/FactoryPresets.h"
 #include <cmath>
 
 namespace {
@@ -31,11 +32,6 @@ FunkyMooseAudioProcessor::FunkyMooseAudioProcessor()
               .withInput("Input", juce::AudioChannelSet::stereo(), true)
               .withOutput("Output", juce::AudioChannelSet::stereo(), true)),
       apvts(*this, nullptr, "PARAMS", createParams()) {
-  for (auto *param : getParameters()) {
-    if (auto *p = dynamic_cast<juce::AudioProcessorParameterWithID *>(param)) {
-      apvts.addParameterListener(p->paramID, this);
-    }
-  }
 
   // Realtime-safe MIDI map init
   for (auto &v : ccToParamIndex)
@@ -60,6 +56,12 @@ FunkyMooseAudioProcessor::FunkyMooseAudioProcessor()
         parameterIDs.push_back(p->getName(64));
     }
   }
+  jassert(parameters.size() <= realtimeValues.size());
+  for (size_t i=0;i<parameterIDs.size();++i) {
+    realtimeValues[i].host.store(apvts.getRawParameterValue(parameterIDs[i])->load());
+    parameters[i]->addListener(this);
+  }
+  dspChain.getCabSim().setIRSource(irLoader);
   loadPreset("Default");
   loadMidiMap();
   startTimerHz(20);
@@ -101,6 +103,35 @@ bool FunkyMooseAudioProcessor::applyPendingProcessingMode() {
   // before notifying, otherwise the message and audio threads can deadlock.
   setLatencySamples(latency);
   return true;
+}
+
+FunkyMooseAudioProcessor::~FunkyMooseAudioProcessor() {
+  stopTimer();
+  for(auto* parameter:parameters)parameter->removeListener(this);
+}
+RealtimeParameter* FunkyMooseAudioProcessor::getRealtimeValue(const char* id) {
+  const int index=findParameterIndexByID(id);jassert(index>=0);
+  return index>=0?&realtimeValues[(size_t)index]:nullptr;
+}
+void FunkyMooseAudioProcessor::requestCustomIR(const juce::String& path,bool select) {
+  const auto revision=irLoader.request(path); selectIRRevision.store(select?revision:0);
+}
+void FunkyMooseAudioProcessor::syncRealtimeValues() {
+  for(size_t i=0;i<parameterIDs.size();++i) {
+    const float value=parameters[i]->convertFrom0to1(parameters[i]->getValue());
+    if(apvts.getRawParameterValue(parameterIDs[i])->load()!=value)
+      parameters[i]->setValueNotifyingHost(parameters[i]->getValue());
+    realtimeValues[i].host.store(value);
+    realtimeValues[i].overridden.store(false);queuedMidiDirty[i].store(false);
+  }
+}
+juce::ValueTree FunkyMooseAudioProcessor::snapshotState() {
+  auto state=apvts.copyState();
+  for(auto child:state) {
+    const int index=findParameterIndexByID(child.getProperty("id").toString());
+    if(index>=0)child.setProperty("value",realtimeValues[(size_t)index].load(),nullptr);
+  }
+  return state;
 }
 
 juce::AudioProcessorEditor *FunkyMooseAudioProcessor::createEditor() {
@@ -252,7 +283,7 @@ void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
   const juce::ScopedLock lock(getCallbackLock());
   modePrepared.store(false);
   mState.prepared = false;
-  sampleRate = sampleRate > 0.0 ? sampleRate : 44100.0;
+  sampleRate = std::isfinite(sampleRate)&&sampleRate>=8000.0&&sampleRate<=384000.0 ? sampleRate : 44100.0;
   samplesPerBlock = juce::jmax(1, samplesPerBlock);
   mState.spec.sampleRate = sampleRate;
   mState.spec.maximumBlockSize = (juce::uint32)juce::jmax(1, samplesPerBlock);
@@ -262,65 +293,67 @@ void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
   // Pre-allocate tuner scratch buffer (no allocations in audio thread)
   tunerScratchMono.setSize(1, samplesPerBlock, false, false, true);
   // Cache Parameters for high-performance retrieval
-  bypassParam = apvts.getRawParameterValue("bypass");
-  autoGateParam = apvts.getRawParameterValue("autoGate");
-  octOnParam = apvts.getRawParameterValue("octOn");
-  oct1Param = apvts.getRawParameterValue("oct1");
-  oct2Param = apvts.getRawParameterValue("oct2");
-  octMixParam = apvts.getRawParameterValue("octMix");
-  envOnParam = apvts.getRawParameterValue("envOn");
-  envAttackParam = apvts.getRawParameterValue("envAttack");
-  envDecayParam = apvts.getRawParameterValue("envDecay");
-  envRangeParam = apvts.getRawParameterValue("envRange");
-  ampOnParam = apvts.getRawParameterValue("ampOn");
-  tubeOnParam = apvts.getRawParameterValue("tubeOn");
-  slapParam = apvts.getRawParameterValue("slap");
-  ampBassParam = apvts.getRawParameterValue("ampBass");
-  ampMidParam = apvts.getRawParameterValue("ampMid");
-  ampTrebleParam = apvts.getRawParameterValue("ampTreble");
-  ampVolumeParam = apvts.getRawParameterValue("ampVolume");
-  ampGainParam = apvts.getRawParameterValue("ampGain");
-  ampAutoGainParam = apvts.getRawParameterValue("ampAutoGain");
-  lowCutOnParam = apvts.getRawParameterValue("lowCutOn");
-  masterOnParam = apvts.getRawParameterValue("masterOn");
-  compOnParam = apvts.getRawParameterValue("compOn");
-  compInputParam = apvts.getRawParameterValue("compInput");
-  compThreshParam = apvts.getRawParameterValue("compThresh");
-  compMakeupParam = apvts.getRawParameterValue("compMakeup");
-  compRatioParam = apvts.getRawParameterValue("compRatio");
-  compAttackParam = apvts.getRawParameterValue("compAttack");
-  compReleaseParam = apvts.getRawParameterValue("compRelease");
-  compMixParam = apvts.getRawParameterValue("compMix");
-  compAutoMakeupParam = apvts.getRawParameterValue("compAutoMakeup");
-  punchParam = apvts.getRawParameterValue("punch");
-  phaserOnParam = apvts.getRawParameterValue("phaserOn");
-  phRateParam = apvts.getRawParameterValue("phRate");
-  phMixParam = apvts.getRawParameterValue("phMix");
-  phColourParam = apvts.getRawParameterValue("phColour");
-  chorusOnParam = apvts.getRawParameterValue("chorusOn");
-  chRateParam = apvts.getRawParameterValue("chRate");
-  chDepthParam = apvts.getRawParameterValue("chDepth");
-  chMixParam = apvts.getRawParameterValue("chMix");
-  chCrossoverParam = apvts.getRawParameterValue("chCrossover");
-  fxParallelParam = apvts.getRawParameterValue("fxParallel");
-  cabTypeParam = apvts.getRawParameterValue("cabType");
-  irMixParam = apvts.getRawParameterValue("irMix");
-  masterOutParam = apvts.getRawParameterValue("masterOut");
-  masterMixParam = apvts.getRawParameterValue("masterMix");
-  monoMakerParam = apvts.getRawParameterValue("monoMaker");
-  monoMakerOnParam = apvts.getRawParameterValue("monoMakerOn");
-  autoGainParam = apvts.getRawParameterValue("autoGain");
-  forceMonoInputParam = apvts.getRawParameterValue("forceMonoInput");
-  tunerOnParam = apvts.getRawParameterValue("tunerOn");
-  mojoCrossoverParam = apvts.getRawParameterValue("mojoCrossover");
-  mojoClankParam = apvts.getRawParameterValue("mojoClank");
-  ampSagParam = apvts.getRawParameterValue("ampSag");
-  outThicknessParam = apvts.getRawParameterValue("outThickness");
+  bypassParam = getRealtimeValue("bypass");
+  autoGateParam = getRealtimeValue("autoGate");
+  octOnParam = getRealtimeValue("octOn");
+  oct1Param = getRealtimeValue("oct1");
+  oct2Param = getRealtimeValue("oct2");
+  octMixParam = getRealtimeValue("octMix");
+  envOnParam = getRealtimeValue("envOn");
+  envAttackParam = getRealtimeValue("envAttack");
+  envDecayParam = getRealtimeValue("envDecay");
+  envRangeParam = getRealtimeValue("envRange");
+  ampOnParam = getRealtimeValue("ampOn");
+  tubeOnParam = getRealtimeValue("tubeOn");
+  slapParam = getRealtimeValue("slap");
+  ampBassParam = getRealtimeValue("ampBass");
+  ampMidParam = getRealtimeValue("ampMid");
+  ampTrebleParam = getRealtimeValue("ampTreble");
+  ampVolumeParam = getRealtimeValue("ampVolume");
+  ampGainParam = getRealtimeValue("ampGain");
+  ampAutoGainParam = getRealtimeValue("ampAutoGain");
+  lowCutOnParam = getRealtimeValue("lowCutOn");
+  masterOnParam = getRealtimeValue("masterOn");
+  compOnParam = getRealtimeValue("compOn");
+  compInputParam = getRealtimeValue("compInput");
+  compThreshParam = getRealtimeValue("compThresh");
+  compMakeupParam = getRealtimeValue("compMakeup");
+  compRatioParam = getRealtimeValue("compRatio");
+  compAttackParam = getRealtimeValue("compAttack");
+  compReleaseParam = getRealtimeValue("compRelease");
+  compMixParam = getRealtimeValue("compMix");
+  compAutoMakeupParam = getRealtimeValue("compAutoMakeup");
+  punchParam = getRealtimeValue("punch");
+  phaserOnParam = getRealtimeValue("phaserOn");
+  phRateParam = getRealtimeValue("phRate");
+  phMixParam = getRealtimeValue("phMix");
+  phColourParam = getRealtimeValue("phColour");
+  chorusOnParam = getRealtimeValue("chorusOn");
+  chRateParam = getRealtimeValue("chRate");
+  chDepthParam = getRealtimeValue("chDepth");
+  chMixParam = getRealtimeValue("chMix");
+  chCrossoverParam = getRealtimeValue("chCrossover");
+  fxParallelParam = getRealtimeValue("fxParallel");
+  cabTypeParam = getRealtimeValue("cabType");
+  irMixParam = getRealtimeValue("irMix");
+  masterOutParam = getRealtimeValue("masterOut");
+  masterMixParam = getRealtimeValue("masterMix");
+  monoMakerParam = getRealtimeValue("monoMaker");
+  monoMakerOnParam = getRealtimeValue("monoMakerOn");
+  autoGainParam = getRealtimeValue("autoGain");
+  forceMonoInputParam = getRealtimeValue("forceMonoInput");
+  tunerOnParam = getRealtimeValue("tunerOn");
+  mojoCrossoverParam = getRealtimeValue("mojoCrossover");
+  mojoClankParam = getRealtimeValue("mojoClank");
+  ampSagParam = getRealtimeValue("ampSag");
+  outThicknessParam = getRealtimeValue("outThickness");
 
+  dspChain.getOutputGain().setModernProcessing(refinedSound.load());
   dspChain.getOutputGain().setGainDecibels(masterOutParam->load());
   // Initial presets must define the starting states, not trigger bypass fades
   // from a module's C++ defaults on the first audio callback.
   dspChain.getCompressor().setCompOn(compOnParam->load() > 0.5f);
+  dspChain.getAmpTone().setModernProcessing(refinedSound.load());
   dspChain.getAmpTone().setAmpOn(ampOnParam->load() > 0.5f);
   dspChain.getAmpTone().setTubeOn(tubeOnParam->load() > 0.5f);
   dspChain.getOctEnv().setOctaveOn(octOnParam->load() > 0.5f);
@@ -329,6 +362,7 @@ void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
   dspChain.getModFX().setChorusOn(chorusOnParam->load() > 0.5f);
   const bool live = requestedLive.load();
   dspChain.getOctEnv().setLiveMode(live);
+  irLoader.configure(mState.spec);
   dspChain.prepare(mState.spec);
 
   const int latency = (int)std::lround(dspChain.getLatency());
@@ -338,13 +372,13 @@ void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
   // Report Latency (Oversampling)
   setLatencySamples((int)std::round(dspChain.getLatency()));
 
-  // LowCut Initialization (40Hz HPF)
-  *dspChain.getLowCut().state =
-      *juce::dsp::IIR::Coefficients<float>::makeHighPass(sampleRate, 40.0f);
+  // The low-cut wrapper owns its fixed coefficients and smooth bypass.
 
   mState.prepared = true;
 
+  tunerAnalyzer.stop();
   tunerFifo.prepare(1, 16384);
+  tunerAnalyzer.prepare(sampleRate);
   tunerMuteSmoothed.reset(sampleRate, 0.05); // 50ms fade
   tunerMuteSmoothed.setCurrentAndTargetValue(1.0f);
   activeLive.store(live);
@@ -392,97 +426,73 @@ void FunkyMooseAudioProcessor::processBlockBypassed(juce::AudioBuffer<float>& bu
   processBlockInternal(buffer, midiMessages, true);
 }
 
+void FunkyMooseAudioProcessor::processAudioRange(juce::AudioBuffer<float>& buffer,
+    int start, int count, bool bypassed) {
+  while (count > 0) {
+    const int size=std::min(count,(int)mState.spec.maximumBlockSize);
+    juce::AudioBuffer<float> part(buffer.getArrayOfWritePointers(),buffer.getNumChannels(),start,size);
+    processAudio(part,bypassed); start+=size; count-=size;
+  }
+}
+
 void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& buffer,
     juce::MidiBuffer& midiMessages, bool hostBypassed) {
   juce::ScopedNoDenormals noDenormals;
-  bool playing = false;
-  if (auto* playHead = getPlayHead())
-    if (const auto position = playHead->getPosition())
-      playing = position->getIsPlaying() || position->getIsRecording();
+  const auto started=juce::Time::getHighResolutionTicks();
+  bool playing=false;
+  if(auto* head=getPlayHead()) if(auto pos=head->getPosition()) playing=pos->getIsPlaying()||pos->getIsRecording();
   transportPlaying.store(playing);
   lastAudioCallbackMs.store(juce::Time::getMillisecondCounter());
+  if (!mState.prepared || buffer.getNumChannels()>(int)mState.spec.numChannels) { buffer.clear();return; }
+  if(buffer.getNumChannels()==0)return;
+  int offset=0;
+  for(const auto event:midiMessages) {
+    if(event.numBytes<1)continue;
+    const auto kind=event.data[0]&0xf0;
+    if(!((kind==0xb0||kind==0x90||kind==0x80)&&event.numBytes==3)
+       && !(kind==0xc0&&event.numBytes==2))continue;
+    const int position=juce::jlimit(offset,buffer.getNumSamples(),event.samplePosition);
+    processAudioRange(buffer,offset,position-offset,hostBypassed);offset=position;
+    processMidi(event);
+  }
+  processAudioRange(buffer,offset,buffer.getNumSamples()-offset,hostBypassed);
+  if(buffer.getNumSamples()>0) {
+    const double elapsed=juce::Time::highResolutionTicksToSeconds(juce::Time::getHighResolutionTicks()-started);
+    const float usage=(float)(elapsed*mState.spec.sampleRate/buffer.getNumSamples());
+    cpuUsage.store(cpuUsage.load(std::memory_order_relaxed)*.98f+usage*.02f,std::memory_order_relaxed);
+  }
+}
 
-  // MIDI REMOTE CONTROL: Handle incoming CC messages
-  bool hasMidi = false;
-  for (const auto metadata : midiMessages) {
-    auto msg = metadata.getMessage();
-    if (msg.isController() || msg.isNoteOn() || msg.isNoteOff() ||
-        msg.isProgramChange()) {
-      hasMidi = true;
-      if (msg.isNoteOn() || msg.isNoteOff()) {
-        lastMidiType.store(1);
-        lastMidiNumber.store(msg.getNoteNumber());
-      } else if (msg.isController()) {
-        lastMidiType.store(2);
-        lastMidiNumber.store(msg.getControllerNumber());
-      }
+void FunkyMooseAudioProcessor::processMidi(const juce::MidiMessageMetadata& event) noexcept {
+  const int kind=event.data[0]&0xf0, number=event.data[1];
+  if(number>127 || (event.numBytes==3 && event.data[2]>127))return;
+  midiActivity.store(1,std::memory_order_relaxed);
+  if(kind==0xb0) {
+    lastMidiType.store(2);lastMidiNumber.store(number);
+    const float value=event.data[2]/127.f;
+    if(const int learned=learningParamIndex.exchange(-1);learned>=0) {
+      ccToParamIndex[(size_t)number].store(learned);learnedCC.store(number);midiMapDirty.store(true);
     }
-
-    if (msg.isController()) {
-      const int ccNum = msg.getControllerNumber();
-      const float ccVal = (float)msg.getControllerValue() / 127.0f;
-
-      // CUSTOM MIDI LEARN MAPPING (realtime-safe)
-      bool handledByCustomMap = false;
-
-      // If learn is armed and we already captured which parameter to learn,
-      // the next received CC will bind to it.
-      if (const int learnIdx = learningParamIndex.load(); learnIdx >= 0) {
-        if (ccNum >= 0 && ccNum < 128) {
-          ccToParamIndex[(size_t)ccNum].store(learnIdx);
-          learnedCC.store(ccNum);
-          midiMapDirty.store(true);
-          triggerAsyncUpdate(); // save on message thread
-        }
-
-        learningParamIndex.store(-1);
-      }
-
-      const int mappedIndex = (ccNum >= 0 && ccNum < 128)
-                                  ? ccToParamIndex[(size_t)ccNum].load()
-                                  : -1;
-
-      if (mappedIndex >= 0 && mappedIndex < (int)parameters.size()) {
-        queueMidiParameterChange(mappedIndex, ccVal);
-        handledByCustomMap = true;
-      }
-
-      if (handledByCustomMap)
-        continue;
-
-      handleAkaiMpkMiniMapping(ccNum, ccVal);
-    } else if (msg.isNoteOn()) {
-      handleAkaiMpkMiniToggles(msg, msg.getNoteNumber());
+    const int mapped=ccToParamIndex[(size_t)number].load();
+    if(mapped>=0 && mapped<(int)parameters.size())queueMidiParameterChange(mapped,value);
+    else handleAkaiMpkMiniMapping(number,value);
+  } else if(kind==0x90||kind==0x80) {
+    lastMidiType.store(1);lastMidiNumber.store(number);
+    if(kind==0x90 && event.data[2]!=0) {
+      // Fixed three-byte copy uses MidiMessage's inline storage, never malloc.
+      handleAkaiMpkMiniToggles(juce::MidiMessage(event.data,event.numBytes),number);
     }
   }
+}
 
-  if (hasMidi) {
-    midiActivity.store(1.0f, std::memory_order_relaxed);
-  }
-
-  const int totalIns = getTotalNumInputChannels();
-  const int totalOuts = getTotalNumOutputChannels();
-  const int bufferChannels = buffer.getNumChannels();
-  const int numSamples = buffer.getNumSamples();
-
-  if (bufferChannels == 0 || numSamples == 0) return;
-  // A changed layout requires prepareToPlay from the host, never an allocation
-  // on the audio thread. Larger legal buffers are split into prepared chunks.
-  if (!mState.prepared || bufferChannels > (int)mState.spec.numChannels) {
-    buffer.clear();
-    return;
-  }
-  if (numSamples > (int)mState.spec.maximumBlockSize) {
-    juce::MidiBuffer noMidi;
-    for (int offset = 0; offset < numSamples;) {
-      const int count = std::min((int)mState.spec.maximumBlockSize, numSamples - offset);
-      juce::AudioBuffer<float> chunk(buffer.getArrayOfWritePointers(), bufferChannels, offset, count);
-      processBlockInternal(chunk, noMidi, hostBypassed);
-      offset += count;
-    }
-    return;
-  }
+void FunkyMooseAudioProcessor::processAudio(juce::AudioBuffer<float>& buffer, bool hostBypassed) {
+  const int totalIns=getTotalNumInputChannels(),totalOuts=getTotalNumOutputChannels();
+  const int bufferChannels=buffer.getNumChannels(),numSamples=buffer.getNumSamples();
   if (totalIns == 0) buffer.clear();
+  // Reject invalid host samples before they can poison persistent filter state.
+  for (int ch = 0; ch < bufferChannels; ++ch)
+    for (int i = 0; i < numSamples; ++i)
+      if (!std::isfinite(buffer.getSample(ch, i))) buffer.setSample(ch, i, 0.f);
 
   // 1. Mono-to-Stereo and Standalone Summing
   // We want to ensure that no matter what, we have a signal in both L and R if
@@ -545,7 +555,7 @@ void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& bu
 
       if (R) {
         for (int i = 0; i < n; ++i)
-          m[i] = (L[i] + R[i]) * 0.5f;
+          m[i] = L[i] * 0.5f + R[i] * 0.5f;
       } else {
         std::copy(L, L + n, m);
       }
@@ -562,6 +572,7 @@ void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& bu
   // 1. Octaver / Env
   {
     auto &octEnv = dspChain.getOctEnv();
+    octEnv.setVoiceSleepEnabled(refinedSound.load());
     const bool octOn = octOnParam->load() > 0.5f;
     const bool envOn = envOnParam->load() > 0.5f;
 
@@ -592,6 +603,7 @@ void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& bu
   // 3. Amp / Tone
   {
     auto &amp = dspChain.getAmpTone();
+    amp.setModernProcessing(refinedSound.load());
     amp.setAmpOn(ampOnParam->load() > 0.5f);
     amp.setTubeOn(tubeOnParam->load() > 0.5f);
     amp.setSlapOn(slapParam->load() > 0.5f);
@@ -606,7 +618,7 @@ void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& bu
 
     // LowCut
     const bool lcOn = lowCutOnParam->load() > 0.5f;
-    dspChain.setBypassed<4>(!lcOn);
+    dspChain.getLowCut().setEnabled(lcOn);
 
     // Auto-Gain
     amp.setAutoGain(ampAutoGainParam->load() > 0.5f);
@@ -639,6 +651,7 @@ void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& bu
   // 5. ModFX
   {
     auto &mod = dspChain.getModFX();
+    mod.setModernProcessing(refinedSound.load());
     const bool phOn = phaserOnParam->load() > 0.5f;
     const bool chOn = chorusOnParam->load() > 0.5f;
 
@@ -659,6 +672,7 @@ void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& bu
   // 6. Mojo
   {
     auto &mojo = dspChain.getMojo();
+    mojo.setModernProcessing(refinedSound.load());
     const bool mojoTargetActive =
         (ampOnParam->load() > 0.5f) && (tubeOnParam->load() > 0.5f);
 
@@ -683,6 +697,7 @@ void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& bu
   // 8. Output Gain + Master Mix
   {
     auto &out = dspChain.getOutputGain();
+    out.setModernProcessing(refinedSound.load());
     bool autoG = autoGainParam->load() > 0.5f;
     if (autoG != lastAutoGainState) {
       out.resetAutoGainComp(); // Reset to 1.0 on toggle
@@ -707,25 +722,13 @@ void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& bu
   diMix.capture(block);
   bypassMix.capture(block);
 
-  // Central DSP Chain
-  {
-    const auto startTime = juce::Time::getHighResolutionTicks();
-
-    dspChain.process(ctx);
-
-    const auto endTime = juce::Time::getHighResolutionTicks();
-    const double elapsed =
-        juce::Time::highResolutionTicksToSeconds(endTime - startTime);
-    const double totalAvailable =
-        buffer.getNumSamples() /
-        (getSampleRate() > 0 ? getSampleRate() : 44100.0);
-
-    if (totalAvailable > 0) {
-      float usage = (float)(elapsed / totalAvailable);
-      cpuUsage.store(cpuUsage.load() * 0.98f + usage * 0.02f,
-                     std::memory_order_relaxed);
-    }
-  }
+  dspChain.getOutputGain().captureReference(diMix.delayedReference(block.getNumSamples(),block.getNumChannels()));
+  // Keep the DI/bypass original; bound only the nonlinear wet chain against
+  // finite but unphysical host input that would otherwise overflow its filters.
+  for (size_t ch = 0; ch < block.getNumChannels(); ++ch)
+    for (size_t i = 0; i < block.getNumSamples(); ++i)
+      block.setSample(ch, (int)i, juce::jlimit(-16.f, 16.f, block.getSample(ch, (int)i)));
+  dspChain.process(ctx);
 
   // DI and processed audio have the same fixed algorithmic latency. The
   // master and final peak guard control their sum, including at 0% wet.
@@ -741,11 +744,12 @@ void FunkyMooseAudioProcessor::processBlockInternal(juce::AudioBuffer<float>& bu
 //==============================================================================
 void FunkyMooseAudioProcessor::getStateInformation(
     juce::MemoryBlock &destData) {
-  auto state = apvts.copyState();
+  auto state = snapshotState();
   state.setProperty("version", projectVersion, nullptr);
   state.setProperty("liveMode", requestedLive.load(), nullptr);
+  state.setProperty("processingRevision", refinedSound.load()?2:1, nullptr);
   state.setProperty("editorGenreSkin", getGenreSkin(), nullptr);
-  state.setProperty("customIrPath", dspChain.getCabSim().customIrPath, nullptr);
+  state.setProperty("customIrPath", getCustomIRPath(), nullptr);
   state.setProperty("editorWidth",
                     lastEditorWidth.load(std::memory_order_relaxed), nullptr);
   state.setProperty("editorHeight",
@@ -764,6 +768,7 @@ void FunkyMooseAudioProcessor::setStateInformation(const void *data,
       // Old sessions keep their Studio sound and timing. New instances start
       // in Live; factory sound presets deliberately do not change this setting.
       requestedLive.store((bool)vt.getProperty("liveMode", false));
+      refinedSound.store((int)vt.getProperty("processingRevision",1)>=2);
       juce::ignoreUnused(vt.getProperty("version", 0));
       const bool needsChorusCrossoverMigration =
           !stateHasParameter(vt, "chCrossover");
@@ -774,12 +779,13 @@ void FunkyMooseAudioProcessor::setStateInformation(const void *data,
 
       juce::String irPath = vt.getProperty("customIrPath", "");
       if (irPath.isNotEmpty()) {
-        dspChain.getCabSim().loadCustomIr(irPath);
+        requestCustomIR(irPath);
       } else {
-        dspChain.getCabSim().clearCustomIr();
+        clearCustomIR();
       }
 
       apvts.replaceState(vt);
+      syncRealtimeValues();
       setGenreSkin((int)vt.getProperty("editorGenreSkin", -1));
 
       if (needsChorusCrossoverMigration) {
@@ -808,7 +814,11 @@ juce::File FunkyMooseAudioProcessor::getPresetsFolder() {
 
 void FunkyMooseAudioProcessor::loadPreset(const juce::String &presetName) {
   currentPresetName = presetName;
-  dspChain.getCabSim().clearCustomIr();
+  for(size_t i=0;i<parameters.size();++i) {
+    realtimeValues[i].host.store(parameters[i]->convertFrom0to1(parameters[i]->getDefaultValue()));
+    realtimeValues[i].overridden.store(false);queuedMidiDirty[i].store(false);
+  }
+  clearCustomIR();
 
   for (auto &p : getParameters())
     if (auto *rp = dynamic_cast<juce::RangedAudioParameter *>(p))
@@ -818,874 +828,11 @@ void FunkyMooseAudioProcessor::loadPreset(const juce::String &presetName) {
     if (auto *p = apvts.getParameter(id))
       p->setValueNotifyingHost(p->convertTo0to1(val));
   };
-  if (presetName == "Bootsy`s Cat") {
-    setVal("ampBass", 0.0f);
-    setVal("ampGain", 8.40036678314209f);
-    setVal("ampMid", 0.0f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 0.0f);
-    setVal("ampVolume", 3.576278686523438e-07f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 34.79848480224609f);
-    setVal("chRate", 0.04278929904103279f);
-    setVal("chorusOn", 1.0f);
-    setVal("compAttack", 1.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 103.6149368286133f);
-    setVal("compThresh", -18.0f);
-    setVal("envAttack", 1.0f);
-    setVal("envDecay", 0.6140377521514893f);
-    setVal("envOn", 1.0f);
-    setVal("envRange", 62.45429992675781f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 17.35837554931641f);
-    setVal("oct2", 61.60457611083984f);
-    setVal("octMix", 5.146412372589111f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.550000011920929f);
-    setVal("phMix", 50.0f);
-    setVal("phRate", 0.07829456031322479f);
-    setVal("phaserOn", 1.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 1.0f);
-    setVal("tubeOn", 0.0f);
-    setVal("cabType", 1.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 1.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 0.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 9.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 180.0f);
-    setVal("mojoClank", 2400.0f);
-    setVal("ampSag", 40.0f);
-    setVal("outThickness", 20.0f);
-    return;
-  }
-
-  if (presetName == "Doom Moose") {
-    setVal("ampBass", 7.999999523162842f);
-    setVal("ampGain", 24.0f);
-    setVal("ampMid", 3.999999761581421f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", -1.99999988079071f);
-    setVal("ampVolume", -3.210526943206787f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 0.0f);
-    setVal("chRate", 0.3499999940395355f);
-    setVal("chorusOn", 0.0f);
-    setVal("compAttack", 10.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 120.0f);
-    setVal("compThresh", -18.0f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 70.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 23.38652420043945f);
-    setVal("octOn", 1.0f);
-    setVal("phColour", 0.550000011920929f);
-    setVal("phMix", 90.07537078857422f);
-    setVal("phRate", 0.04015733301639557f);
-    setVal("phaserOn", 1.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 0.0f);
-    setVal("tubeOn", 1.0f);
-    setVal("cabType", 2.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 0.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 0.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 5.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 140.0f);
-    setVal("mojoClank", 3000.0f);
-    setVal("ampSag", 60.0f);
-    setVal("outThickness", 50.0f);
-    return;
-  }
-
-  if (presetName == "Flea`s Darkglass Unit") {
-    setVal("ampBass", 6.000000953674316f);
-    setVal("ampGain", 20.0f);
-    setVal("ampMid", 2.000000953674316f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 9.0f);
-    setVal("ampVolume", -6.54304838180542f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 0.0f);
-    setVal("chRate", 0.3499999940395355f);
-    setVal("chorusOn", 0.0f);
-    setVal("compAttack", 10.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 120.0f);
-    setVal("compThresh", -18.0f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 0.0f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.550000011920929f);
-    setVal("phMix", 0.0f);
-    setVal("phRate", 0.449999988079071f);
-    setVal("phaserOn", 0.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 1.0f);
-    setVal("tubeOn", 1.0f);
-    setVal("cabType", 0.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 0.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 0.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 3.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 150.0f);
-    setVal("mojoClank", 3200.0f);
-    setVal("ampSag", 50.0f);
-    setVal("outThickness", 40.0f);
-    return;
-  }
-
-  if (presetName == "Geddy`s Roar") {
-    setVal("ampBass", 2.999999284744263f);
-    setVal("ampGain", 24.0f);
-    setVal("ampMid", 6.999999046325684f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 6.999999046325684f);
-    setVal("ampVolume", 4.999999046325684f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 0.0f);
-    setVal("chRate", 0.3499999940395355f);
-    setVal("chorusOn", 0.0f);
-    setVal("compAttack", 10.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 0.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 120.0f);
-    setVal("compThresh", -18.0f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 0.0f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.550000011920929f);
-    setVal("phMix", 0.0f);
-    setVal("phRate", 0.449999988079071f);
-    setVal("phaserOn", 0.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 0.0f);
-    setVal("tubeOn", 1.0f);
-    setVal("cabType", 1.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 0.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 0.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 0.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 7.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 160.0f);
-    setVal("mojoClank", 2800.0f);
-    setVal("ampSag", 45.0f);
-    setVal("outThickness", 35.0f);
-    return;
-  }
-
-  if (presetName == "Jaco`s Delight") {
-    setVal("ampBass", -3.000000476837158f);
-    setVal("ampGain", 4.523303031921387f);
-    setVal("ampMid", 1.92146372795105f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 2.000000953674316f);
-    setVal("ampVolume", 3.576278686523438e-07f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 0.0f);
-    setVal("chRate", 0.3499999940395355f);
-    setVal("chorusOn", 0.0f);
-    setVal("compAttack", 7.03499174118042f);
-    setVal("compInput", -5.66424036026001f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 1.0f);
-    setVal("compRelease", 106.3079605102539f);
-    setVal("compThresh", -22.0f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 0.0f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.550000011920929f);
-    setVal("phMix", 0.0f);
-    setVal("phRate", 0.449999988079071f);
-    setVal("phaserOn", 0.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 1.0f);
-    setVal("tubeOn", 1.0f);
-    setVal("cabType", 1.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 0.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 1.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 0.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 200.0f);
-    setVal("mojoClank", 2200.0f);
-    setVal("ampSag", 25.0f);
-    setVal("outThickness", 15.0f);
-    return;
-  }
-
-  if (presetName == "Jamerson`s Cup") {
-    setVal("ampBass", 6.851078510284424f);
-    setVal("ampGain", 0.9376201629638672f);
-    setVal("ampMid", 2.000000953674316f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", -15.56235599517822f);
-    setVal("ampVolume", 3.576278686523438e-07f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 0.0f);
-    setVal("chRate", 0.3499999940395355f);
-    setVal("chorusOn", 0.0f);
-    setVal("compAttack", 10.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 120.0f);
-    setVal("compThresh", -14.00000095367432f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 0.0f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.550000011920929f);
-    setVal("phMix", 0.0f);
-    setVal("phRate", 0.449999988079071f);
-    setVal("phaserOn", 0.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 0.0f);
-    setVal("tubeOn", 1.0f);
-    setVal("cabType", 2.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 0.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 0.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 2.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 160.0f);
-    setVal("mojoClank", 2000.0f);
-    setVal("ampSag", 35.0f);
-    setVal("outThickness", 30.0f);
-    return;
-  }
-
-  if (presetName == "Level 42 Slap") {
-    setVal("ampBass", 5.0f);
-    setVal("ampGain", 9.999999046325684f);
-    setVal("ampMid", -5.0f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 11.99999904632568f);
-    setVal("ampVolume", 3.576278686523438e-07f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 14.69113826751709f);
-    setVal("chRate", 0.06960643827915192f);
-    setVal("chorusOn", 1.0f);
-    setVal("compAttack", 1.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 3.0f);
-    setVal("compRelease", 107.9114761352539f);
-    setVal("compThresh", -21.7010555267334f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 0.0f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.550000011920929f);
-    setVal("phMix", 0.0f);
-    setVal("phRate", 0.449999988079071f);
-    setVal("phaserOn", 0.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 0.0f);
-    setVal("tubeOn", 0.0f);
-    setVal("cabType", 1.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 0.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 1.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 1.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 180.0f);
-    setVal("mojoClank", 2400.0f);
-    setVal("ampSag", 40.0f);
-    setVal("outThickness", 20.0f);
-    return;
-  }
-
-  if (presetName == "Miller Slap ita!") {
-    setVal("ampBass", 6.999999046325684f);
-    setVal("ampGain", 8.000000953674316f);
-    setVal("ampMid", -7.999999523162842f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 14.84849452972412f);
-    setVal("ampVolume", 3.576278686523438e-07f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 0.0f);
-    setVal("chRate", 0.3499999940395355f);
-    setVal("chorusOn", 0.0f);
-    setVal("compAttack", 10.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 2.0f);
-    setVal("compRelease", 120.0f);
-    setVal("compThresh", -19.99999809265137f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 0.0f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.550000011920929f);
-    setVal("phMix", 0.0f);
-    setVal("phRate", 0.449999988079071f);
-    setVal("phaserOn", 0.0f);
-    setVal("slap", 1.0f);
-    setVal("punch", 1.0f);
-    setVal("tubeOn", 0.0f);
-    setVal("cabType", 1.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 0.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 1.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 82.07083129882812f);
-    setVal("skin", 6.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 180.0f);
-    setVal("mojoClank", 2400.0f);
-    setVal("ampSag", 40.0f);
-    setVal("outThickness", 20.0f);
-    return;
-  }
-
-  if (presetName == "Motown 15\"") {
-    setVal("ampBass", 13.34184455871582f);
-    setVal("ampGain", 3.0f);
-    setVal("ampMid", 2.000000953674316f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", -17.76222610473633f);
-    setVal("ampVolume", 3.576278686523438e-07f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 0.0f);
-    setVal("chRate", 0.3499999940395355f);
-    setVal("chorusOn", 0.0f);
-    setVal("compAttack", 10.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 120.0f);
-    setVal("compThresh", -10.00000095367432f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 0.0f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.550000011920929f);
-    setVal("phMix", 0.0f);
-    setVal("phRate", 0.449999988079071f);
-    setVal("phaserOn", 0.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 0.0f);
-    setVal("tubeOn", 1.0f);
-    setVal("cabType", 2.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 0.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 0.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 11.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 160.0f);
-    setVal("mojoClank", 2000.0f);
-    setVal("ampSag", 45.0f);
-    setVal("outThickness", 35.0f);
-    return;
-  }
-
-  if (presetName == "Palladino`s P-Bass Vibe") {
-    setVal("ampBass", 6.980142116546631f);
-    setVal("ampGain", 6.0f);
-    setVal("ampMid", 7.102592468261719f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", -3.000000476837158f);
-    setVal("ampVolume", 3.576278686523438e-07f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 0.0f);
-    setVal("chRate", 0.3499999940395355f);
-    setVal("chorusOn", 0.0f);
-    setVal("compAttack", 50.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 250.0f);
-    setVal("compThresh", -18.0f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 0.0f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.550000011920929f);
-    setVal("phMix", 0.0f);
-    setVal("phRate", 0.449999988079071f);
-    setVal("phaserOn", 0.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 1.0f);
-    setVal("tubeOn", 0.0f);
-    setVal("cabType", 2.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 0.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 0.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 10.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 180.0f);
-    setVal("mojoClank", 2400.0f);
-    setVal("ampSag", 40.0f);
-    setVal("outThickness", 20.0f);
-    return;
-  }
-
-  if (presetName == "Sledge the Hammer") {
-    setVal("ampBass", 2.999999284744263f);
-    setVal("ampGain", 8.597637176513672f);
-    setVal("ampMid", 5.0f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 6.000000953674316f);
-    setVal("ampVolume", 3.576278686523438e-07f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 38.06496810913086f);
-    setVal("chRate", 0.0782184973359108f);
-    setVal("chorusOn", 0.0f);
-    setVal("compAttack", 10.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 120.0f);
-    setVal("compThresh", -26.01983833312988f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 0.0f);
-    setVal("octMix", 33.1697998046875f);
-    setVal("octOn", 1.0f);
-    setVal("phColour", 0.2624113857746124f);
-    setVal("phMix", 18.39975547790527f);
-    setVal("phRate", 0.03673106804490089f);
-    setVal("phaserOn", 0.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 0.0f);
-    setVal("tubeOn", 0.0f);
-    setVal("cabType", 1.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 1.0f);
-    setVal("monoMaker", 330.1504211425781f);
-    setVal("lowCutOn", 1.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 4.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 180.0f);
-    setVal("mojoClank", 2400.0f);
-    setVal("ampSag", 40.0f);
-    setVal("outThickness", 20.0f);
-    return;
-  }
-
-  if (presetName == "Synth Dreams") {
-    setVal("ampBass", 2.999999284744263f);
-    setVal("ampGain", 18.97550201416016f);
-    setVal("ampMid", -0.6247744560241699f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 13.4511833190918f);
-    setVal("ampVolume", -0.241225004196167f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 56.22258758544922f);
-    setVal("chRate", 0.0782184973359108f);
-    setVal("chorusOn", 1.0f);
-    setVal("compAttack", 16.71460914611816f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 2.0f);
-    setVal("compRelease", 235.52783203125f);
-    setVal("compThresh", -26.01983833312988f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 1.0f);
-    setVal("envRange", 56.9786491394043f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 42.58097839355469f);
-    setVal("oct2", 38.40481948852539f);
-    setVal("octMix", 26.33305740356445f);
-    setVal("octOn", 1.0f);
-    setVal("phColour", 0.3621650338172913f);
-    setVal("phMix", 23.26067161560059f);
-    setVal("phRate", 0.02098705992102623f);
-    setVal("phaserOn", 1.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 1.0f);
-    setVal("tubeOn", 1.0f);
-    setVal("cabType", 1.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 1.0f);
-    setVal("monoMaker", 330.1504211425781f);
-    setVal("lowCutOn", 1.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 8.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 160.0f);
-    setVal("mojoClank", 2800.0f);
-    setVal("ampSag", 45.0f);
-    setVal("outThickness", 35.0f);
-    return;
-  }
-
-  if (presetName == "Try to be Guitarish") {
-    setVal("ampBass", 2.999999284744263f);
-    setVal("ampGain", 8.597637176513672f);
-    setVal("ampMid", 5.0f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 6.000000953674316f);
-    setVal("ampVolume", -0.241225004196167f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 38.06496810913086f);
-    setVal("chRate", 0.0782184973359108f);
-    setVal("chorusOn", 1.0f);
-    setVal("compAttack", 10.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 120.0f);
-    setVal("compThresh", -26.01983833312988f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 0.0f);
-    setVal("oct2", 82.36775970458984f);
-    setVal("octMix", 18.17819976806641f);
-    setVal("octOn", 1.0f);
-    setVal("phColour", 1.0f);
-    setVal("phMix", 23.26067161560059f);
-    setVal("phRate", 1.0f);
-    setVal("phaserOn", 1.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 0.0f);
-    setVal("tubeOn", 0.0f);
-    setVal("cabType", 1.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 1.0f);
-    setVal("monoMaker", 330.1504211425781f);
-    setVal("lowCutOn", 1.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 2.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 180.0f);
-    setVal("mojoClank", 2400.0f);
-    setVal("ampSag", 40.0f);
-    setVal("outThickness", 20.0f);
-    return;
-  }
-
-  if (presetName == "Walkin`on the Moon") {
-    setVal("ampBass", 2.999999284744263f);
-    setVal("ampGain", 9.999999046325684f);
-    setVal("ampMid", 5.0f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 6.000000953674316f);
-    setVal("ampVolume", 3.576278686523438e-07f);
-    setVal("chDepth", 0.550000011920929f);
-    setVal("chMix", 38.06496810913086f);
-    setVal("chRate", 0.0782184973359108f);
-    setVal("chorusOn", 1.0f);
-    setVal("compAttack", 10.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 120.0f);
-    setVal("compThresh", -22.0f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.3499999940395355f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 0.0f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.2624113857746124f);
-    setVal("phMix", 18.39975547790527f);
-    setVal("phRate", 0.03673106804490089f);
-    setVal("phaserOn", 1.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 0.0f);
-    setVal("tubeOn", 0.0f);
-    setVal("cabType", 1.0f);
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 1.0f);
-    setVal("monoMaker", 400.0f);
-    setVal("lowCutOn", 1.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 1.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 180.0f);
-    setVal("mojoClank", 2400.0f);
-    setVal("ampSag", 40.0f);
-    setVal("outThickness", 20.0f);
-    return;
-  }
-
-  if (presetName == "Default") {
-    setVal("ampBass", 0.0f);
-    setVal("ampGain", -6.0f);
-    setVal("ampMid", 0.0f);
-    setVal("ampOn", 1.0f);
-    setVal("ampTreble", 0.0f);
-    setVal("ampVolume", 3.0f);
-    setVal("chDepth", 0.55f);
-    setVal("chMix", 0.0f);
-    setVal("chRate", 0.35f);
-    setVal("chorusOn", 0.0f);
-    setVal("compAttack", 10.0f);
-    setVal("compInput", 0.0f);
-    setVal("compMakeup", 2.0f);
-    setVal("compOn", 1.0f);
-    setVal("compRatio", 0.0f);
-    setVal("compRelease", 120.0f);
-    setVal("compThresh", -18.0f);
-    setVal("envAttack", 0.25f);
-    setVal("envDecay", 0.35f);
-    setVal("envOn", 0.0f);
-    setVal("envRange", 0.0f);
-    setVal("masterOut", 0.0f);
-    setVal("masterOn", 1.0f);
-    setVal("oct1", 40.0f);
-    setVal("oct2", 40.0f);
-    setVal("octMix", 0.0f);
-    setVal("octOn", 0.0f);
-    setVal("phColour", 0.55f);
-    setVal("phMix", 0.0f);
-    setVal("phRate", 0.45f);
-    setVal("phaserOn", 0.0f);
-    setVal("slap", 0.0f);
-    setVal("punch", 1.0f);
-    setVal("tubeOn", 0.0f);
-    setVal("cabType", 1.0f); // 4x10 ON by default
-    setVal("masterMix", 100.0f);
-    setVal("bypass", 0.0f);
-    setVal("autoGain", 1.0f);
-    setVal("fxParallel", 0.0f);
-    setVal("monoMaker", 20.0f);
-    setVal("lowCutOn", 0.0f);
-    setVal("monoMakerOn", 1.0f);
-    setVal("ampAutoGain", 1.0f);
-    setVal("compAutoMakeup", 1.0f);
-    setVal("autoGate", 1.0f);
-    setVal("tunerOn", 0.0f);
-    setVal("irMix", 100.0f);
-    setVal("skin", 0.0f);
-    setVal("compMix", 100.0f);
-    setVal("forceMonoInput", 1.0f);
-    setVal("mojoCrossover", 180.0f);
-    setVal("mojoClank", 2400.0f);
-    setVal("ampSag", 40.0f);
-    setVal("outThickness", 20.0f);
-    return;
+  for(const auto& preset:FactoryPresets::all) {
+    if(presetName==preset.name) {
+      for(size_t i=0;i<preset.count;++i)setVal(preset.values[i].id,(float)preset.values[i].value);
+      return;
+    }
   }
 
   auto file = getPresetsFolder().getChildFile(presetName + ".xml");
@@ -1697,11 +844,12 @@ void FunkyMooseAudioProcessor::loadPreset(const juce::String &presetName) {
           !stateHasParameter(state, "chCrossover");
       const juce::String irPath = state.getProperty("customIrPath", "");
       if (irPath.isNotEmpty())
-        dspChain.getCabSim().loadCustomIr(irPath);
+        requestCustomIR(irPath);
       else
-        dspChain.getCabSim().clearCustomIr();
+        clearCustomIR();
 
       apvts.replaceState(state);
+      syncRealtimeValues();
 
       if (needsChorusCrossoverMigration) {
         if (auto *p = apvts.getParameter("chCrossover"))
@@ -1713,21 +861,7 @@ void FunkyMooseAudioProcessor::loadPreset(const juce::String &presetName) {
 
 juce::StringArray FunkyMooseAudioProcessor::getPresetList() {
   juce::StringArray list;
-  list.add("F:Default");
-  list.add("F:Bootsy`s Cat");
-  list.add("F:Doom Moose");
-  list.add("F:Flea`s Darkglass Unit");
-  list.add("F:Geddy`s Roar");
-  list.add("F:Jaco`s Delight");
-  list.add("F:Jamerson`s Cup");
-  list.add("F:Level 42 Slap");
-  list.add("F:Miller Slap ita!");
-  list.add("F:Motown 15\"");
-  list.add("F:Palladino`s P-Bass Vibe");
-  list.add("F:Sledge the Hammer");
-  list.add("F:Synth Dreams");
-  list.add("F:Try to be Guitarish");
-  list.add("F:Walkin`on the Moon");
+  for(const auto& preset:FactoryPresets::all)list.add("F:"+juce::String(preset.name));
 
   auto folder = getPresetsFolder();
   juce::Array<juce::File> files;
@@ -1740,9 +874,9 @@ juce::StringArray FunkyMooseAudioProcessor::getPresetList() {
 void FunkyMooseAudioProcessor::savePreset(const juce::String &presetName) {
   currentPresetName = presetName;
   auto file = getPresetsFolder().getChildFile(presetName + ".xml");
-  auto state = apvts.copyState();
+  auto state = snapshotState();
   state.setProperty("version", projectVersion, nullptr);
-  state.setProperty("customIrPath", dspChain.getCabSim().customIrPath, nullptr);
+  state.setProperty("customIrPath", getCustomIRPath(), nullptr);
   std::unique_ptr<juce::XmlElement> xml(state.createXml());
   xml->writeTo(file);
 }
@@ -1779,12 +913,17 @@ void FunkyMooseAudioProcessor::queueMidiParameterChange(
     return;
 
   const auto index = (size_t)parameterIndex;
-  queuedMidiValues[index].store(juce::jlimit(0.0f, 1.0f, normalisedValue),
+  normalisedValue=juce::jlimit(0.f,1.f,normalisedValue);
+  // Our parameter types are the built-in float/bool/choice atomics. Plain
+  // setValue updates the host-visible value without listener/OS notification;
+  // APVTS/UI notifications are drained later, never on this audio path.
+  parameters[index]->setValue(normalisedValue);
+  queuedMidiValues[index].store(normalisedValue,
                                 std::memory_order_relaxed);
-  queuedMidiDirty[index].store(true, std::memory_order_release);
-
-  if (!queuedMidiChangesPending.exchange(true, std::memory_order_acq_rel))
-    triggerAsyncUpdate();
+  realtimeValues[index].midi.store(parameters[index]->convertFrom0to1(normalisedValue),std::memory_order_relaxed);
+  realtimeValues[index].overridden.store(true,std::memory_order_release);
+  queuedMidiDirty[index].store(true,std::memory_order_release);
+  queuedMidiChangesPending.store(true,std::memory_order_release);
 }
 
 void FunkyMooseAudioProcessor::flushQueuedMidiParameterChanges() {
@@ -1798,26 +937,51 @@ void FunkyMooseAudioProcessor::flushQueuedMidiParameterChanges() {
 
     if (auto *p = parameters[i]) {
       const float value = queuedMidiValues[i].load(std::memory_order_relaxed);
-      p->setValueNotifyingHost(value);
+      if(realtimeValues[i].overridden.load()) {
+        const auto previous=midiEchoThread.load();const int oldIndex=midiEchoIndex.load();const float oldNative=midiEchoNative.load();
+        midiEchoIndex.store((int)i);midiEchoNative.store(p->convertFrom0to1(value));
+        midiEchoThread.store(juce::Thread::getCurrentThreadId());
+        p->setValueNotifyingHost(value);
+        midiEchoThread.store(previous);midiEchoIndex.store(oldIndex);midiEchoNative.store(oldNative);
+      }
     }
   }
 }
 
-void FunkyMooseAudioProcessor::handleAsyncUpdate() {
+void FunkyMooseAudioProcessor::serviceControlUpdates() {
   flushQueuedMidiParameterChanges();
+  const auto requested=selectIRRevision.load();
+  if(requested && irLoader.getRevision()==requested && irLoader.getStatus()==IRLoader::Status::ready) {
+    if(auto* p=apvts.getParameter("cabType"))p->setValueNotifyingHost(1.f);
+    selectIRRevision.store(0);
+    updateHostDisplay(juce::AudioProcessorListener::ChangeDetails{}.withNonParameterStateChanged(true));
+  }
 
   if (midiMapDirty.exchange(false))
     saveMidiMap();
 
 }
 
+void FunkyMooseAudioProcessor::parameterValueChanged(int index,float normalised) {
+  if(index>=0 && index<(int)parameters.size())
+    parameterChanged(parameterIDs[(size_t)index],parameters[(size_t)index]->convertFrom0to1(normalised));
+}
+
 void FunkyMooseAudioProcessor::parameterChanged(const juce::String &parameterID,
                                                 float newValue) {
-  juce::ignoreUnused(newValue);
+  const int changed=findParameterIndexByID(parameterID);
+  const auto echoThread=midiEchoThread.load();
+  const bool echo=echoThread!=nullptr && echoThread==juce::Thread::getCurrentThreadId()
+      && midiEchoIndex.load()==changed && std::abs(newValue-midiEchoNative.load())<1.e-6f;
+  if(changed>=0 && !echo) {
+    realtimeValues[(size_t)changed].host.store(newValue,std::memory_order_release);
+    realtimeValues[(size_t)changed].overridden.store(false,std::memory_order_release);
+    queuedMidiDirty[(size_t)changed].store(false);
+  }
 
   // MIDI Learn: user arms learn in UI, then moves a parameter.
   // This callback must be allocation-free and lock-free.
-  if (isMidiLearnActive.exchange(false)) {
+  if (!echo && isMidiLearnActive.exchange(false)) {
     const int idx = findParameterIndexByID(parameterID);
     learningParamIndex.store(idx);
   }
@@ -1837,7 +1001,7 @@ void FunkyMooseAudioProcessor::clearMidiMapping(const juce::String &paramID) {
       v.store(-1);
 
   midiMapDirty.store(true);
-  triggerAsyncUpdate();
+  // The existing control timer drains this flag; no OS message is posted.
 }
 
 void FunkyMooseAudioProcessor::saveMidiMap() {
@@ -1914,7 +1078,7 @@ void FunkyMooseAudioProcessor::handleAkaiMpkMiniToggles(
     const int index = findParameterIndexByID(paramID);
     if (index >= 0 && index < (int)parameters.size()) {
       auto *p = parameters[(size_t)index];
-      float currentVal = p->getValue();
+      float currentVal = realtimeValues[(size_t)index].load();
       queueMidiParameterChange(index, currentVal > 0.5f ? 0.0f : 1.0f);
     }
   };
@@ -1935,7 +1099,7 @@ void FunkyMooseAudioProcessor::handleAkaiMpkMiniToggles(
     const int index = findParameterIndexByID("cabType");
     if (index >= 0 && index < (int)parameters.size()) {
       auto *p = parameters[(size_t)index];
-      float v = p->getValue();
+      float v = p->convertTo0to1(realtimeValues[(size_t)index].load());
       v += 0.334f;
       if (v > 1.0f)
         v = 0.0f;

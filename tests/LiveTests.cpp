@@ -64,9 +64,10 @@ double benchmark(bool live) {
       * 1.0e6 / 1000.0;
 }
 
-std::vector<float> renderCore(bool live, int voice, float mix) {
+std::vector<float> renderCore(bool live, int voice, float mix, bool autoGain = false) {
   FunkyMooseAudioProcessor p;
   setup(p, live, voice, mix);
+  parameter(p, "autoGain", autoGain ? 1.f : 0.f);
   const int count = 64000;
   std::vector<float> output((size_t)count);
   juce::AudioBuffer<float> buffer(2, 64);
@@ -377,6 +378,14 @@ int main(int argc, char** argv) {
   }
   latencyNotificationReentry();
   modesAndState();
+  {
+    const auto live = renderCore(true, 2, 50.f, true);
+    const auto studio = renderCore(false, 2, 50.f, true);
+    float error = 0;
+    for (size_t i = 48000; i < live.size() - 1036; ++i)
+      error = std::max(error, std::abs(live[i + 18] - studio[i + 1036]));
+    check(error < 3.e-5f, "Auto-Gain reference follows Live/Studio latency with DI blend", error);
+  }
   aliasRejection();
   integratedVoices();
   for (int voice : {0, 1, 2}) {

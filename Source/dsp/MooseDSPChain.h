@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 #include "AmpBlock.h" // New Wrapper (Oversampled Amp only)
 #include "AmpToneModule.h"
 #include "CabSim.h"
@@ -10,6 +10,7 @@
 #include "OctEnvModule.h"
 #include "OutputModule.h"
 #include "SmartGate.h"
+#include "SmoothLowCut.h"
 
 //==============================================================================
 /**
@@ -22,9 +23,7 @@ public:
   using SmartGateBlock = SmartGate;
   using Compressor = CompressorModule; // Includes Punch
   using OctEnv = OctEnvModule;
-  using LowCut =
-      juce::dsp::ProcessorDuplicator<juce::dsp::IIR::Filter<float>,
-                                     juce::dsp::IIR::Coefficients<float>>;
+  using LowCut = SmoothLowCut;
   using InputGain = juce::dsp::Gain<float>;
   using Amp = AmpBlock;
   using Mojo = FxModule; // Includes Mojo/Oversampling
@@ -88,7 +87,7 @@ public:
   const OctEnv &getOctEnv() const { return chain.get<3>(); }
 
   LowCut &getLowCut() { return chain.get<4>(); }
-  void setLowCutBypassed(bool b) { chain.setBypassed<4>(b); }
+  void setLowCutBypassed(bool b) { chain.get<4>().setEnabled(!b); }
 
   AmpBlock &getAmpBlock() { return chain.get<5>(); }
   AmpToneModule &getAmpTone() { return chain.get<5>().getAmp(); }

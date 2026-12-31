@@ -1,5 +1,5 @@
 #pragma once
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 
 // Ultra-clean transparent bass compressor (JUCE dsp::ProcessorChain compatible)
 // v4: Added "Punch" enhancement (Presence + Low-End Grip)

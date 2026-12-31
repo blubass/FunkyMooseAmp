@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 #include "AmpToneModule.h"
 #include "LatencyMix.h"
 

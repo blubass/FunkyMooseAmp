@@ -1,0 +1,26 @@
+[
+  {
+    "format": "VST3",
+    "version": "1.42.0",
+    "architectures": "x86_64 arm64",
+    "codesign_exit": 0,
+    "codesign_output": "/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: valid on disk\n/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: satisfies its Designated Requirement\n",
+    "binary_sha256": "c32597d46f1b3622a84c8944dd18d99c8ca7c9870acd5d2af6ede2bd5402eee5"
+  },
+  {
+    "format": "AU",
+    "version": "1.42.0",
+    "architectures": "x86_64 arm64",
+    "codesign_exit": 0,
+    "codesign_output": "/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component: valid on disk\n/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component: satisfies its Designated Requirement\n",
+    "binary_sha256": "b1e990145800266a5fdf455f93235b68598a5394038f9890609a1b38aaedc7f5"
+  },
+  {
+    "format": "Standalone",
+    "version": "1.42.0",
+    "architectures": "x86_64 arm64",
+    "codesign_exit": 0,
+    "codesign_output": "/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app: valid on disk\n/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app: satisfies its Designated Requirement\n",
+    "binary_sha256": "c687f69558e2676e69823768e558f38ed1a7ae0d6ab1ce612f10454daf6dbda4"
+  }
+]

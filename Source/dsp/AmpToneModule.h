@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 #include "SagModule.h"
 
 //==============================================================================
@@ -128,7 +128,10 @@ public:
   void setSagAmount(float amount) noexcept { sagModule.setSagAmount(amount); }
   void setHarshDipEnabled(bool enabled) noexcept { harshDipEnabled = enabled; }
 
+  void setModernProcessing(bool value) noexcept { if(refined!=value)controlRemaining=0;refined=value; }
+
   void reset() {
+    controlRemaining=0;
     bass.reset();
     mid.reset();
     treble.reset();
@@ -144,7 +147,24 @@ public:
     tubeOnSm.setCurrentAndTargetValue(tubeOnSm.getTargetValue());
   }
 
-  void process(const juce::dsp::ProcessContextReplacing<float> &ctx) {
+  void process(const juce::dsp::ProcessContextReplacing<float>& ctx) {
+    if(!prepared)return;
+    if(!refined){processSlice(ctx);return;}
+    auto block=ctx.getOutputBlock();size_t offset=0;
+    while(offset<block.getNumSamples()) {
+      if(controlRemaining==0) {
+        if(std::abs(bassDbSm.getCurrentValue()-lastB)>.01f || std::abs(midDbSm.getCurrentValue()-lastM)>.01f
+            || std::abs(trebleDbSm.getCurrentValue()-lastT)>.01f || std::abs(slapMixSm.getCurrentValue()-lastSlapMix)>.005f)
+          updateFilters();
+        controlRemaining=32;
+      }
+      const auto count=std::min((size_t)controlRemaining,block.getNumSamples()-offset);
+      auto part=block.getSubBlock(offset,count);juce::dsp::ProcessContextReplacing<float> segment(part);
+      processSlice(segment);offset+=count;controlRemaining-=(int)count;
+    }
+  }
+
+  void processSlice(const juce::dsp::ProcessContextReplacing<float> &ctx) {
     if (!prepared)
       return;
 
@@ -155,16 +175,16 @@ public:
     // 1. Update EQ Coefficients only when values are actually changing
     // (prevents clicking)
     if (numSamples <= 0) return;
-    const float b = bassDbSm.skip(numSamples);
-    const float m = midDbSm.skip(numSamples);
-    const float t = trebleDbSm.skip(numSamples);
+    if(refined)for(int i=0;i<numSamples;++i){bassDbSm.getNextValue();midDbSm.getNextValue();trebleDbSm.getNextValue();}
+    else{bassDbSm.skip(numSamples);midDbSm.skip(numSamples);trebleDbSm.skip(numSamples);}
+    const float b=bassDbSm.getCurrentValue(),m=midDbSm.getCurrentValue(),t=trebleDbSm.getCurrentValue();
     // Slap mix advances in the crossfade loop, never twice per block.
     const float sMix = slapMixSm.getCurrentValue();
 
     bool eqChanged =
         (std::abs(b - lastB) > 0.01f || std::abs(m - lastM) > 0.01f ||
          std::abs(t - lastT) > 0.01f || std::abs(sMix - lastSlapMix) > 0.005f);
-    if (eqChanged)
+    if (!refined && eqChanged)
       updateFilters();
 
     // 2. Amp Simulation (Tube Sat + EQ)
@@ -272,10 +292,10 @@ public:
       // Auto-Gain Compensation + Volume Knob
       if (autoGainEnabled) {
         float eqComp = 0.0f;
-        eqComp -= bassDbSm.getCurrentValue() * 0.15f;
-        eqComp -= midDbSm.getCurrentValue() * 0.1f;
-        eqComp -= trebleDbSm.getCurrentValue() * 0.08f;
-        eqComp += slapMixSm.getCurrentValue() * 3.0f;
+        eqComp -= (refined?lastB:bassDbSm.getCurrentValue()) * 0.15f;
+        eqComp -= (refined?lastM:midDbSm.getCurrentValue()) * 0.1f;
+        eqComp -= (refined?lastT:trebleDbSm.getCurrentValue()) * 0.08f;
+        eqComp += (refined?lastSlapMix:slapMixSm.getCurrentValue()) * 3.0f;
 
         float compGain = juce::Decibels::decibelsToGain(eqComp);
 
@@ -296,6 +316,15 @@ public:
       }
 
       // Final Crossfade for Amp Bypass
+      if(refined) {
+        for(int i=0;i<numSamples;++i) {
+          const float mix=ampOnSm.getNextValue();
+          for(int ch=0;ch<numCh;++ch) {
+            auto* wet=block.getChannelPointer(ch);const float dry=initialDryBuffer.getSample(ch,i);
+            wet[i]=mix<=0?dry:mix>=1?wet[i]:dry+mix*(wet[i]-dry);
+          }
+        }
+      } else {
       const float startMix = ampOnSm.getCurrentValue();
       ampOnSm.skip(numSamples);
       const float endMix = ampOnSm.getCurrentValue();
@@ -310,6 +339,7 @@ public:
             d[i] = dry[i] + (d[i] - dry[i]) * mix;
           }
         }
+      }
       }
     } else {
       visualLevel.store(0.0f, std::memory_order_relaxed);
@@ -388,6 +418,7 @@ private:
 
   double sampleRate{44100.0};
   bool prepared{false};
+  bool refined=true;int controlRemaining=0;
 
   // Cache for filter updates
   float lastB{-999.0f}, lastM{-999.0f}, lastT{-999.0f};

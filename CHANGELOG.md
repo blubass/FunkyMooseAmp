@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 1.42.0 development — 2026-12-29 — Realtime and DSP improvements
+
+- Implemented the authorised audit priorities on codex/realtime-and-dsp-improvements:
+  worker-owned validated IR/convolution handoff and bounded deferred reclamation;
+  sample-position MIDI without audio-thread notification posting or long-message
+  ownership copies; effective bounded slow Auto-Gain with aligned input reference;
+  fixed control-rate EQ/crossover smoothing; residual ADAA output saturation;
+  decimated background tuner and faded octave-voice sleep.
+- Old sessions select ORIGINAL; new sessions select REFINED, with a saved explicit
+  sound-mode switch. Parameter IDs/order and all 15 factory presets are retained.
+  Added numerical recovery guards after reproducing permanently silent filters
+  following NaN/Inf input. Kept DI/bypass alignment and stopped mode reconfiguration.
+- Extracted typed preset tables and narrow DSP includes, protected chain ownership,
+  reduced whole-editor repaints, corrected tail metadata and whole-callback CPU scope.
+- Complete preflight readback of main/audit: 285/304 paths, 204/223 complete history
+  contents, local/GitHub SHA-256 match. Separate internal/other-machine logs remain
+  unidentified and UNVERIFIED. Existing unique history is preserved.
+- Implementation, current proof status, separate requirement/code-quality review,
+  limitations and reflection: docs/DSP_IMPROVEMENTS_2026-12-29.md. Final checks and
+  remote readback will be appended after execution; no main merge/tag/release here.
+- Was hätte ich besser machen können? Test valid-signal recovery after invalid
+  input, since a finite-output check alone missed poisoned, permanently silent
+  filters. The new regression checks both finite output and recovered signal energy.
+
 ## Post-release review — 2026-12-29 — Refactoring and current research
 
 - Reviewed released source at e0e032d without changing production code, installed

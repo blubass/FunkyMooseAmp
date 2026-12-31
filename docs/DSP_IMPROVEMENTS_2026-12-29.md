@@ -1,0 +1,145 @@
+# Echtzeitsicherheit und DSP-Verbesserungen — 2026-12-29
+
+Auftrag: Empfehlungen aus `REFACTOR_REVIEW_2026-12-29.md` in ihrer Reihenfolge
+umsetzen, prüfen, bauen und auf GitHub pushen. Entwicklungsstand 1.42.0 auf
+`codex/realtime-and-dsp-improvements`; kein Merge, Tag oder neues Release.
+Veröffentlichtes 1.41.2 und installierte Plugins bleiben Referenzbestände.
+
+## Herkunft und Logbuchabgleich vor der Arbeit
+
+Vor Änderungen wurden main `e0e032d4405260f51c036d50efdb395f7f414121` und der
+Audit-Branch `ecc956d9174a395f0894ac2546f13956ddd5dffe` vollständig inventarisiert:
+285/304 Pfade und sämtliche 204/223 Dokumentations-/Historien-/Beleginhalte.
+Git-Blobs, Inhalte und SHA-256 stimmen jeweils mit den lokalen Beständen überein.
+Audit-eigene Einträge bleiben mit ihrer Herkunft erhalten; sie sind Ergänzungen
+zur Main-Historie. Die vorherige externe Abgleichsquittung wurde unverändert
+zurückgelesen. Separate interne oder andere Rechner-Logbücher sind weiterhin
+nicht identifiziert und **UNGEPRÜFT**. Kein globaler Vollständigkeitsanspruch.
+
+## Umsetzung in der vereinbarten Reihenfolge
+
+1. **IR-Eigentum und Übergabe.** Prozessor-eigener Worker decodiert, validiert und
+   bereitet eine vollständige Convolution vor. Akzeptiert werden endliche,
+   nichtstumme Mono-/Stereo-WAV/AIFF-Dateien, maximal 64 MB und zwei Sekunden,
+   Sampleraten 8–384 kHz. UI/Session/Presets senden Pfade an dieselbe Schnittstelle.
+   Das Audio übernimmt atomar; eine begrenzte SPSC-Rückgabe gibt alte Engines nur
+   auf dem Worker frei. Bei voller Queue wartet das Audio nicht, sondern behält
+   die aktuelle Engine. IR-, Profil- und Mixwechsel blenden 20 ms über. Ungültige
+   Ersatzdateien erhalten die letzte gültige IR und liefern einen Fehlerstatus.
+   Vorbereitung kann außerhalb des Audiothreads bis fünf Sekunden auf eine
+   restaurierte IR warten; das verhindert einen gewöhnlichen trockenen Start
+   beim Offline-Rendern. Die IR bleibt bei einem Timeout als Ladezustand sichtbar.
+2. **MIDI.** Status und Länge werden vor einer besitzenden Nachrichtenkopie
+   geprüft; lange/irrelevante SysEx werden übersprungen. Unterstützte Ereignisse
+   wirken an ihrer Sampleposition, auch in größeren Hostblöcken. DSP-Cache und
+   Host-Parameterwert sind sofort konsistent, Listener/UI-/Host-Benachrichtigungen
+   und Mapping-Speicherung werden vom vorhandenen Kontrolltimer abgeholt.
+   Kein AsyncUpdater-Posting im Audio. Session-Snapshots enthalten auch noch
+   unpublizierte MIDI-Werte. Direkte Parameterlistener erkennen echte Hoständerungen
+   selbst beim Zurückstellen auf den Wert vor MIDI. Der Echo-Guard nutzt atomare
+   Thread-Identität statt dynamischer Thread-Local-Erstinitialisierung.
+3. **Globales Auto-Gain und Kompatibilität.** Langsamer RMS-Abgleich des Wet-Pfads
+   gegen die um die volle Pluginlatenz verzögerte Eingangsreferenz; maximal ±12 dB,
+   100 ms aktive Anlaufzeit, geglättete Regelung und Schutz gegen Anheben von Stille.
+   DI bleibt davon unabhängig, der gemeinsame Master folgt weiterhin dem Blend.
+   Neue Instanzen verwenden REFINED. Alte Sessions ohne `processingRevision`
+   verwenden ORIGINAL einschließlich des früher wirkungslosen globalen Auto-Gain.
+   `SOUND: REFINED / ORIGINAL` ist eine gespeicherte Sessionoption. Parameter-IDs
+   und deren Reihenfolge sind unverändert; Session-Schema jetzt 133.
+4. **Glättung.** REFINED-EQ verwendet feste 32-Sample-Controlintervalle im
+   oversampleten Pfad und sampleweise Rampen unabhängig von Hostblöcken. Mojo-,
+   Chorus- und Mono-Maker-Crossover werden ebenfalls geglättet; Low-Cut und Amp
+   blenden mit warmem Filterzustand. ORIGINAL erhält das vorherige Verhalten,
+   soweit dies nicht die erforderliche sichere Ressourcenübergabe betrifft.
+5. **Ausgangssättigung.** Antiderivative Averaging erster Ordnung des nichtlinearen
+   Residuums bei unverändertem linearem Durchgriff, ohne weitere Pufferlatenz.
+   Kleine Argumente verwenden eine stabile Reihe/Mittelpunktgrenze. Das ist keine
+   ideale Bandbegrenzung und kein Nachweis besseren Klangs der gesamten Amp-Kette.
+6. **Tuner/Octaver.** Bandbegrenzte, decimierte 512-Sample-YIN-Analyse auf eigenem
+   Worker statt quadratischer 8192-Sample-Analyse im GUI-Timer. UI liest nur ein
+   atomares Ergebnis. Neupräparation stoppt den Worker vor FIFO-Änderungen.
+   Live-Tracking kann bei sehr hoher Korrelation früher gültige Lags benutzen;
+   der strengere Anfangsschwellwert schützt kurze Fenster. Unsichtbare obere
+   Synthesestimmen schlafen erst nach Ausblendung, Tracking und Delay bleiben warm.
+7. **Framework/CI/Struktur.** JUCE 8.0.10 bleibt Mindestversion; 8.0.18-security wird
+   auf den zuvor geprüften exakten Commit `e929d107f59a7d14d826236bbe66fcc4ee46fdc8`
+   gepinnt. Optionaler Source-Checkout und Sanitizer-Konfiguration in CMake.
+   Produktions-DSP wird vor direkten Editorzugriffen geschützt, schmale DSP-Includes
+   ersetzen GUI-Includes. 15 Factory-Presets mit 810 Zuweisungen unverändert in
+   typisierte Tabellen ausgelagert. CPU-HUD umfasst jetzt den kompletten Callback.
+   GUI zeichnet geänderte Bereiche statt pauschal die ganze Oberfläche neu.
+   Tail-Metadaten berücksichtigen IR-Dauer plus eine konservative Filterreserve.
+
+## Zusätzlicher reproduzierter Numerikfehler
+
+Eine eigene Probe injiziert NaN, Inf und FLT_MAX, anschließend wieder normalen
+55-Hz-Eingang. Vor der Reparatur: endliche Ausgabewerte, aber dauerhaft stumme
+Filter, sowohl im Output-Modul als auch im gesamten Prozessor; Testexit 1.
+Ungültige Eingänge werden jetzt vor zustandsbehafteten Filtern entfernt.
+Nur der nichtlineare Wet-Eingang wird auf ±16 begrenzt; die Analyse-Referenz
+separat ebenso. Die direkte Output-Modul-Schnittstelle begrenzt auf ±1e12 vor
+dem Mono-Maker. Damit wird kein bereits vergifteter Filterzustand bloß am Ausgang
+versteckt. Normale Signalpegel sind von diesen Grenzwerten nicht betroffen.
+
+## Verifikation und ihre Grenzen
+
+Die Ergebnisse des finalen Stands und GitHub-Läufe werden nach ihrem tatsächlichen
+Abschluss im folgenden Nachtrag und im bestehenden CHANGELOG dokumentiert.
+Bereits geprüft: Universal-Build und neun CTest-Suiten mit JUCE 8.0.18-security,
+Pluginval 1.0.4 Stufe 5, sowie Universal-Build und acht Suiten mit JUCE 8.0.10
+vor der letzten Numerikregression. Finale Prüfungen schließen diese Regression ein.
+
+- EQ-Automation mit identischen Samplepositionen bei Blockgrößen 1/32/64/127/512:
+  maximaler Unterschied 0 im geprüften REFINED-AmpBlock.
+- Isolierter 9-kHz-Sättigungsstress bei 48 kHz: gefaltete 3-kHz-Amplitude von
+  0.00471646 auf 0.000278414, Verbesserung 24.58 dB. Kein komplettes THD-/Aliasbild.
+- Auto-Gain: RMS nach Einschwingen 0.0708419 bei Eingangsreferenz 0.0707107;
+  erste zehn Millisekunden gegenüber deaktiviertem Abgleich identisch.
+- ORIGINAL-Nullvergleich mit vorherigem Code/JUCE 8.0.10: nach Einschwingen maximal
+  1.301e-18 in einer Stereo-Drive/Kompressor/Punch/Cab-Konfiguration. Keine pauschale
+  Gleichheitsgarantie für jede Automation oder jede IR-Umschaltung.
+- Erste gültige Konfidenz sauberer Low-B-/55-/164.81-Hz-Proben bei 68/52/40 ms
+  statt zuvor 76 ms. Diese Tracker-Anlaufzeit ist nicht die feste Pufferlatenz:
+  Live weiterhin 18 Samples, Studio 1036 Samples bei 48 kHz.
+- Worker-Stresstest: 24 nebenläufige IR-Wechsel, Clear und Crossfades; Low-B-Tuner
+  bei 44.1/48/96/192 kHz; Wiedereinstieg schlafender Stimmen; endlich und bestanden.
+- C++-Allokationszähler prüfen MIDI/SysEx sowie IR-Adoption/Überblendung im Audio.
+  Diese Zähler allein decken kein direktes malloc und keine OS-Sperre vollständig ab;
+  daher zusätzliche Sanitizer-Jobs statt einer unbelegten umfassenden RT-Garantie.
+
+Kein neuer Cubase-, Interface-, Aufnahme-Monitoring- oder autorisierter echter
+DI-Spieltest. Keine nachgewiesene Ursache der historischen 32-Sample-Überlast,
+keine Freigabe für verlässlichen Hardwarebetrieb bei 32 Samples und kein
+subjektiver Qualitäts-/Weltbesten-Nachweis. Lokale Builds installieren keine
+Plugins und ändern keine Audioeinstellungen. Hörabnahme mit realen DI-Aufnahmen
+und Host-Wechseltests bleiben erforderlich.
+
+## Review in zwei Perspektiven
+
+**Anforderungen:** Die konkreten Auditpunkte sind implementiert; feste DI-/Bypass-
+Ausrichtung, Stop-Umschaltung und alte Sessionklänge werden gezielt geprüft.
+Die Hardware-/Hörabnahme ist ausdrücklich offen und wird nicht aus Testgrün
+abgeleitet. Neue Version wird als Entwicklungsstand gebaut, nicht veröffentlicht.
+
+**Codequalität:** Ressourcen besitzen klare Thread-Zuständigkeit, begrenzte
+Übergaben und Backpressure. Schmale Includes/typisierte Presets reduzieren
+Kopplung. Kontrollraten sind samplegetrieben. Ausdrückliche Pegel-/Dateilimits,
+Kompatibilitätsmodus und Fehlerstatus sind Teil des Verhaltens. Sanitizer- und
+plattformübergreifende CI-Ergebnisse sind gesondert nachzuweisen.
+
+## Was hätte ich besser machen können?
+
+Den Wiederanlauf nach ungültigen Eingangswerten schon bei der ersten Numerikprüfung
+prüfen: Endliche Ausgangswerte allein übersehen dauerhaft vergiftete Filterzustände.
+Künftig enthält die Numerikregression nach jedem Fehlerimpuls eine gültige
+Signalphase und prüft sowohl Endlichkeit als auch die Rückkehr messbarer Energie.
+
+## Lokaler Abschluss der Funktionsprüfung
+
+Finaler Universal-Release-Build mit JUCE 8.0.18-security: Exit 0. Alle drei
+Bundles melden 1.42.0, enthalten arm64/x86_64 und bestehen codesign --verify
+--deep --strict. CTest: 10/10 bestanden, Exit 0, 32.16 s. Pluginval 1.0.4
+Stufe 5 ohne GUI, Seed 0x384f10: SUCCESS/Exit 0. Auch der neue Wiederanlauftest
+und der latenzbereinigte Auto-Gain-/DI-Vergleich Live/Studio bestehen.
+37 Editor-Renders und Header-Geometrieprüfungen bestanden. Rohbelege in
+`verification/2026-12-29-dsp-improvements/`. Sanitizer/Remote-CI folgen separat.
