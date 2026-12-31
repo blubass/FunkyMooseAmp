@@ -18,6 +18,7 @@ jobs:
       CC: clang-20
       CXX: clang++-20
       ASAN_OPTIONS: detect_leaks=0
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
     steps:
       - uses: actions/checkout@v4
       - name: Install LLVM 20 and JUCE build dependencies
