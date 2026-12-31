@@ -1,0 +1,18 @@
+Live rate=48000 block=32 blocks=10000 median-us=32.5417 p99-us=44.0417 p99.9-us=87.125 max-us=155.292 nominal-budget-us=666.667 over-budget=0
+PASS Small-buffer recording-flag probe stays finite with stable latency: 0
+PASS Small-buffer recording flag defers reconfiguration: 0
+Studio rate=48000 block=32 blocks=10000 median-us=27.0833 p99-us=102.667 p99.9-us=118.5 max-us=125.625 nominal-budget-us=666.667 over-budget=0
+PASS Small-buffer recording-flag probe stays finite with stable latency: 0
+PASS Small-buffer recording flag defers reconfiguration: 0
+Live rate=48000 block=64 blocks=10000 median-us=66.7083 p99-us=90.625 p99.9-us=142.792 max-us=2232.33 nominal-budget-us=1333.33 over-budget=1
+PASS Small-buffer recording-flag probe stays finite with stable latency: 0
+PASS Small-buffer recording flag defers reconfiguration: 0
+Studio rate=48000 block=64 blocks=10000 median-us=55.375 p99-us=138.125 p99.9-us=203.667 max-us=383.333 nominal-budget-us=1333.33 over-budget=0
+PASS Small-buffer recording-flag probe stays finite with stable latency: 0
+PASS Small-buffer recording flag defers reconfiguration: 0
+Live rate=48000 block=128 blocks=10000 median-us=140.167 p99-us=159.167 p99.9-us=171.25 max-us=252.75 nominal-budget-us=2666.67 over-budget=0
+PASS Small-buffer recording-flag probe stays finite with stable latency: 0
+PASS Small-buffer recording flag defers reconfiguration: 0
+Studio rate=48000 block=128 blocks=10000 median-us=177.083 p99-us=202.542 p99.9-us=216.5 max-us=268.625 nominal-budget-us=2666.67 over-budget=0
+PASS Small-buffer recording-flag probe stays finite with stable latency: 0
+PASS Small-buffer recording flag defers reconfiguration: 0

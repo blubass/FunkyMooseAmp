@@ -201,3 +201,96 @@ Stufe 5 und vier gezielte ASan/UBSan-Suiten bestehen erneut (je Exit 0).
 Die tatsächlichen Intel-/Windows-/Linux-Prüfungen werden erneut ausgeführt;
 die frühere Linux-Suite hatte zusätzlich kleine Live/Studio-Abweichungen, deren
 Beseitigung nicht aus dieser isolierten Ursachenprobe abgeleitet wird.
+
+## Plattformmatrix und AU-Discovery — 2026-12-31
+
+DSP-/Testquellstand `77def7766673b9c991f28ea5bb58318f865dd7ee`:
+
+- [Windows-Lauf](https://github.com/blubass/FunkyMooseAmp/actions/runs/52966719463):
+  Build, neun CTest-Suiten und Pluginval Stufe 5 erfolgreich. Heruntergeladene
+  vollständige Testlogs/XML unabhängig gelesen: EQ-Partitionen und Auto-Gain-/
+  DI-Vergleich Live/Studio jeweils Unterschied 0.
+- [Sanitizer-Lauf](https://github.com/blubass/FunkyMooseAmp/actions/runs/52966719626):
+  ASan/UBSan neun Suiten, TSan Ressourcen-/Tuner-Stress, RTSan markierte Callbacks
+  jeweils erfolgreich. Alle drei vollständigen LastTest-Logs heruntergeladen und
+  auf Fehler-/Laufzeitdiagnosen geprüft: keine Befunde. Leak-Prüfung bleibt mit
+  detect_leaks=0 ausdrücklich deaktiviert. Kein vollständiger Beweis aller RT-Pfade.
+- Lokale finale 8.0.10-Suiten erneut 10/10, Exit 0, 31.02 s. ORIGINAL-Nullvergleich
+  nach dem neuen IIR-Wrapper unverändert 1.301e-18; sogar der Hash der geprüften
+  Ausgabedatei ist gegenüber der vorherigen Variante gleich. Gleiche begrenzte
+  Konfiguration, keine universelle Bitgleichheitsbehauptung.
+- Finaler gewöhnlicher Pufferprobe-Thread: je 10.000 Blöcke bei 32/64/128 Samples
+  für Live/Studio, Exit 0. Live-Mediane 43.17/90.50/182.21 µs; kein Block in diesem
+  Lauf über dem nominalen Budget. Frühere Ausreißer bleiben dokumentiert. Keine
+  DAW-/Treiber-Deadline-Garantie und keine bewiesene Cubase-Überlastursache.
+- UBSan wurde anschließend explizit auf halt_on_error=1:print_stacktrace=1 gestellt,
+  damit zukünftige Diagnosen den Job abbrechen. Actionlint 1.7.12 besteht; vier
+  lokale instrumentierte Suiten unter der strengeren Option 4/4, Exit 0, 3.52 s.
+  Dies ist eine nachgelagerte CI-Einstellung, kein geänderter DSP-Quellstand.
+
+Intel-macOS baute den gleichen Stand universal, bestand alle zehn Suiten und
+die Bundle-Signaturprüfung. Danach scheiterte auval vor jeder Instanzprüfung:
+Error -50 / didn't find the component, Exit 2. Die Buildlogs belegen eine AU-Kopie
+im Benutzerordner vor dem abschließenden Signaturschritt; deren Signatur und
+Registry-Eintrag waren im alten Ablauf nicht separat geprüft. Das belegt einen
+Discovery-Fehler, nicht dessen genaue Ursache und keinen DSP-Fehler.
+
+Gezielte CI-Korrektur: automatisches Frühkopieren ausschalten, endgültig signiertes
+Bundle mit ditto installieren, installierte Kopie verifizieren, Components-Zeitstempel
+aktualisieren und AudioComponentRegistrar ausschließlich auf dem kurzlebigen
+GitHub-Runner neu starten. Die Registrierung wird mit auval -a geprüft, bevor
+auval -v die AU validiert. Listen-/Validatorausgaben werden als Artefakte erhalten.
+[Apple beschreibt die Registry-Aktualisierung bei geändertem Components-Zeitstempel](https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/AudioUnitProgrammingGuide/AudioUnitDevelopmentFundamentals/AudioUnitDevelopmentFundamentals.html);
+[JUCE-Anwender dokumentieren den Registrar-Neustart auch für GitHub-CI](https://forum.juce.com/t/solved-logic-pluginval-not-passed/40673).
+
+Manuelle Dispatch-Auswahl erlaubt nun gezielte Plattformwiederholung; macOS baut
+mit zwei parallelen Jobs. Actionlint besteht. Ausschließlich der korrigierte
+[macOS-Lauf](https://github.com/blubass/FunkyMooseAmp/actions/runs/52968666937) wurde
+neu gestartet. Sein Ergebnis folgt nach tatsächlichem Abschluss. Kein Registrar-
+Neustart, keine Plugininstallation und keine Audioeinstellungsänderung am Nutzer-Mac.
+
+## Zusätzliche Reflexion
+
+Was hätte ich besser machen können? Die Architekturmatrix vor der Aussage über
+Blockunabhängigkeit ausführen: ARM allein übersah Intels abweichende State-Bereinigung.
+Künftig gehört die identische Ein-Sample-Automation auf Intel/Windows in die
+obligatorische CI-Matrix; außerdem wird bei AU die tatsächlich installierte,
+signierte Kopie samt Registry-Eintrag vor dem Validatortest geprüft.
+
+## Abschlussnachtrag — 2026-12-31
+
+Der gezielte macOS-Lauf 52968666937 ist erfolgreich: Universal-Build, zehn
+Suiten, Prüfung der installierten AU, AU VALIDATION SUCCEEDED und Pluginval
+Stufe 5 SUCCESS. Windows war am gleichen unveränderten DSP-Quellstand bereits
+erfolgreich; alle drei Sanitizer-Jobs ebenfalls. Der neue Installations-/Registry-
+Ablauf behebt das beobachtete Discovery-Fehlerbild; ob vorher Signaturzeitpunkt
+oder Cache ausschlaggebend war, ist damit nicht isoliert bewiesen. Vollständige
+Ausgaben und vorheriger Fehler bleiben erhalten.
+
+Alle fünf CI-ZIP-Pakete unabhängig heruntergeladen: CRC und Pfadsicherheit
+bestanden, reale Binärversion überall 1.42.0; Windows-PE x86_64 samt numerischer
+FILEVERSION/ProductVersion 1.42.0.0, macOS arm64/x86_64 und alle extrahierten
+Signaturen gültig. SHA-256-Liste und Paketprüfer sind beigefügt. Entwicklungs-
+Downloads: [macOS](https://github.com/blubass/FunkyMooseAmp/actions/runs/52968666937/artifacts/18332016703),
+[Windows](https://github.com/blubass/FunkyMooseAmp/actions/runs/52966719463/artifacts/18330477660).
+Dies sind CI-Artefakte, kein neues veröffentlichtes Release; macOS ist ad hoc
+signiert, nicht notarisiert. Latest bleibt nach API-Zurücklesen v1.41.2.
+
+**Anforderungserfüllung:** Alle vereinbarten Auditprioritäten sind umgesetzt
+und die Software-/Plattformprüfung bestanden. DAW-/Interface-/Hörabnahme und
+die kausale Erklärung der alten 32-Sample-Überlast bleiben ausdrücklich offen.
+**Codequalität:** Eigentum, begrenzte Übergaben, Wiederanlauf nach Fehlern,
+Kompatibilitätsmodus und architekturabhängiges Filterverhalten wurden gesondert
+geprüft; Testerfolg wird nicht als Beweis aller denkbaren Nebenläufigkeiten oder
+Hardwarebedingungen gewertet.
+
+Vor dem Abschluss werden Quellstand und Belege als überprüfbarer PR #4 gepusht.
+Die abschließende unabhängige HTTPS-GitHub-Kopie vergleicht vollständige Bäume,
+jeden Blob/Inhalt und SHA-256 für Main, Audit und Implementierungsbranch mit den
+lokalen Gegenstücken. Die Quittung liegt zur Vermeidung einer Selbstreferenz
+neben dem Repository unter `FunkyMooseAmp-reconciliation-2026-12-31-dsp-improvements.json`.
+Main und das bestehende Release-Tag werden zusätzlich gegen die bekannten
+Referenzen geprüft. Die vorherige Abgleichsquittung bleibt unverändert. Separate
+interne/andere Rechner-Logbücher bleiben nicht identifiziert und UNGEPRÜFT;
+keine Aussage vollständiger globaler Spiegelübereinstimmung. Historische und
+branch-eigene Einträge bleiben erhalten.

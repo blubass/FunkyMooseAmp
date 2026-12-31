@@ -1,0 +1,13 @@
+Test project /private/tmp/fm-implementation-20261229/asan
+    Start  7: RealtimeControl
+1/4 Test  #7: RealtimeControl ..................   Passed    0.89 sec
+    Start  8: QualityRegression
+2/4 Test  #8: QualityRegression ................   Passed    1.24 sec
+    Start  9: AsyncResources
+3/4 Test  #9: AsyncResources ...................   Passed    3.36 sec
+    Start 10: InvalidInputRecovery
+4/4 Test #10: InvalidInputRecovery .............   Passed    0.99 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   6.48 sec

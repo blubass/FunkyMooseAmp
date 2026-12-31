@@ -36,6 +36,26 @@ All notable changes to this project will be documented in this file.
   Intel-snap probe on ARM reproduced it; sample-clocked REFINED IIR processing
   removes that dependency, while ORIGINAL retains JUCE's old block path. Local
   build/10 suites/pluginval/4 ASan-UBSan suites pass again; remote reruns pending.
+- Platform readback: Windows build, 9 suites and pluginval 5 pass; full Linux
+  ASan/UBSan 9 suites plus TSan/RTSan jobs pass at 77def77. Complete downloaded
+  sanitizer logs contain no runtime diagnostics. Explicit fatal UBSan option added
+  afterward and checked locally (4/4) plus actionlint; DSP source is unchanged.
+- Intel macOS universal build, all 10 suites and signatures pass. AU validation
+  initially cannot discover the component (-50/exit 2), before DSP testing. CI now
+  installs/verifies the final signed AU, refreshes the ephemeral runner registry,
+  checks discovery, and retains auval logs. Targeted macOS dispatch is running.
+- Additional reflection: run architecture-dependent automation probes before
+  asserting block independence; the same one-sample case now runs in Intel/Windows
+  CI, and AU validation checks the installed signed copy and registration first.
+- Final macOS dispatch 52968666937 succeeds: universal build, 10/10 CTest,
+  installed AU validation and pluginval 5. All five downloaded CI packages pass
+  CRC, real 1.42.0 version/architecture checks and extracted macOS signatures;
+  SHA-256 and full raw validation output retained. These are development artifacts,
+  no main merge/tag/release; latest remains v1.41.2 by API readback.
+- Complete post-push tree/content/SHA-256 reconciliation is recorded beside the
+  repository using a fresh independent HTTPS clone, covering the known main,
+  audit and implementation copies. Historical entries and prior receipts retained.
+  Separate internal/other-machine logs remain unidentified and UNVERIFIED.
 - Was hätte ich besser machen können? Test valid-signal recovery after invalid
   input, since a finite-output check alone missed poisoned, permanently silent
   filters. The new regression checks both finite output and recovered signal energy.

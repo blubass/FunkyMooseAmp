@@ -1,0 +1,25 @@
+Test project /private/tmp/fm-implementation-20261229/build810
+      Start  1: DSPRealtime
+ 1/10 Test  #1: DSPRealtime ......................   Passed    0.54 sec
+      Start  2: DSPTiming
+ 2/10 Test  #2: DSPTiming ........................   Passed    0.51 sec
+      Start  3: ProcessorTiming
+ 3/10 Test  #3: ProcessorTiming ..................   Passed    1.91 sec
+      Start  4: LiveMode
+ 4/10 Test  #4: LiveMode .........................   Passed    3.07 sec
+      Start  5: EditorPresentation
+ 5/10 Test  #5: EditorPresentation ...............   Passed   16.13 sec
+      Start  6: OctaverTracking
+ 6/10 Test  #6: OctaverTracking ..................   Passed    2.26 sec
+      Start  7: RealtimeControl
+ 7/10 Test  #7: RealtimeControl ..................   Passed    0.82 sec
+      Start  8: QualityRegression
+ 8/10 Test  #8: QualityRegression ................   Passed    0.76 sec
+      Start  9: AsyncResources
+ 9/10 Test  #9: AsyncResources ...................   Passed    2.78 sec
+      Start 10: InvalidInputRecovery
+10/10 Test #10: InvalidInputRecovery .............   Passed    0.82 sec
+
+100% tests passed out of 10
+
+Total Test time (real) =  29.62 sec

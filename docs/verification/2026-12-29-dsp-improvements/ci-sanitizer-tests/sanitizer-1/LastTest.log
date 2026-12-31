@@ -1,0 +1,32 @@
+Start testing: Dec 31 12:47 UTC
+----------------------------------------------------------
+8/9 Testing: AsyncResources
+8/9 Test: AsyncResources
+Command: "/home/runner/work/FunkyMooseAmp/FunkyMooseAmp/build/tests/FunkyMooseAsyncTests" "/home/runner/work/FunkyMooseAmp/FunkyMooseAmp/build/tests/async-fixtures"
+Directory: /home/runner/work/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"AsyncResources" start time: Dec 31 12:47 UTC
+Output:
+----------------------------------------------------------
+PASS Async fixture directory available metric=0
+PASS Finite IR stress fixtures written metric=0
+PASS IR is ready before first restored/offline callback metric=0
+PASS Concurrent worker IR swaps, fades and clear remain finite metric=493
+PASS Decimated background tuner tracks Low B metric=44100
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=48000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=96000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=192000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Voice sleep resumes within bounded synthetic fade difference metric=5.27778e-05
+Async failures=0
+<end of output>
+Test time =   2.07 sec
+----------------------------------------------------------
+Test Passed.
+"AsyncResources" end time: Dec 31 12:47 UTC
+"AsyncResources" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Dec 31 12:47 UTC

@@ -1,0 +1,134 @@
+Start testing: Dec 31 13:41 CET
+----------------------------------------------------------
+7/10 Testing: RealtimeControl
+7/10 Test: RealtimeControl
+Command: "/private/tmp/fm-implementation-20261229/asan/tests/FunkyMooseControlTests" "/private/tmp/fm-implementation-20261229/asan/tests/control-fixtures"
+Directory: /private/tmp/fm-implementation-20261229/asan/tests
+"RealtimeControl" start time: Dec 31 13:41 CET
+Output:
+----------------------------------------------------------
+PASS MIDI/SysEx callback has no counted C++ allocation or deletion
+PASS MIDI controls DSP without servicing UI messages
+PASS Host/UI notification is deferred
+PASS State snapshot includes unflushed MIDI value
+PASS Host can restore the pre-MIDI value before UI notification
+PASS Host-visible parameter agrees with unflushed MIDI
+PASS Control timer publishes latest MIDI value
+PASS Genuine host automation supersedes MIDI override
+PASS Two unflushed MIDI pad toggles cancel each other
+PASS MIDI sample offset changes only the event suffix
+PASS IR fixture directory is writable
+PASS Invalid WAV fixture really exists
+PASS Invalid existing WAV is rejected with a load error
+PASS IR engineering fixture written
+PASS Valid IR is prepared on worker
+PASS Prepared restored IR is fully active from the first rendered sample
+PASS Prepared IR adoption/crossfade performs no counted allocation or deletion
+PASS Failed replacement retains last valid IR path
+PASS IR clear is queued without accessing active DSP
+Failures=0
+<end of output>
+Test time =   1.19 sec
+----------------------------------------------------------
+Test Passed.
+"RealtimeControl" end time: Dec 31 13:41 CET
+"RealtimeControl" time elapsed: 00:00:01
+----------------------------------------------------------
+
+8/10 Testing: QualityRegression
+8/10 Test: QualityRegression
+Command: "/private/tmp/fm-implementation-20261229/asan/tests/FunkyMooseQualityTests"
+Directory: /private/tmp/fm-implementation-20261229/asan/tests
+"QualityRegression" start time: Dec 31 13:41 CET
+Output:
+----------------------------------------------------------
+PASS Refined EQ automation is independent of host partition metric=0
+PASS Refined EQ automation is independent of host partition metric=0
+PASS Refined EQ automation is independent of host partition metric=0
+PASS Refined EQ automation is independent of host partition metric=0
+Output folded 3k alias original=0.00471646 refined=0.000278414 improvement-dB=24.5785
+PASS Output residual ADAA reduces selected alias stress component by at least 6 dB metric=0
+PASS Global Auto-Gain moves loud wet signal toward pre-chain reference metric=0.0708416
+PASS Slow compensation preserves the initial attack metric=0
+PASS Residual antiderivative is stable near silence and at constant input metric=0
+PASS New instances use refined processing metric=0
+PASS Refined processing survives session roundtrip metric=0
+PASS Old sessions preserve original output/Auto-Gain behavior metric=0
+PASS Explicit sound opt-in is saved metric=0
+PASS All original factory presets remain present metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS Progressive tracker acquires clean bass tones before former 76 ms metric=68
+PASS Progressive tracker acquires clean bass tones before former 76 ms metric=52
+PASS Progressive tracker acquires clean bass tones before former 76 ms metric=40
+Quality failures=0
+<end of output>
+Test time =   1.23 sec
+----------------------------------------------------------
+Test Passed.
+"QualityRegression" end time: Dec 31 13:41 CET
+"QualityRegression" time elapsed: 00:00:01
+----------------------------------------------------------
+
+9/10 Testing: AsyncResources
+9/10 Test: AsyncResources
+Command: "/private/tmp/fm-implementation-20261229/asan/tests/FunkyMooseAsyncTests" "/private/tmp/fm-implementation-20261229/asan/tests/async-fixtures"
+Directory: /private/tmp/fm-implementation-20261229/asan/tests
+"AsyncResources" start time: Dec 31 13:41 CET
+Output:
+----------------------------------------------------------
+PASS Async fixture directory available metric=0
+PASS Finite IR stress fixtures written metric=0
+PASS IR is ready before first restored/offline callback metric=0
+PASS Concurrent worker IR swaps, fades and clear remain finite metric=7988
+PASS Decimated background tuner tracks Low B metric=44100
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=48000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=96000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=192000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Voice sleep resumes within bounded synthetic fade difference metric=5.27778e-05
+Async failures=0
+<end of output>
+Test time =   2.79 sec
+----------------------------------------------------------
+Test Passed.
+"AsyncResources" end time: Dec 31 13:41 CET
+"AsyncResources" time elapsed: 00:00:02
+----------------------------------------------------------
+
+10/10 Testing: InvalidInputRecovery
+10/10 Test: InvalidInputRecovery
+Command: "/private/tmp/fm-implementation-20261229/asan/tests/FunkyMooseRecoveryTests"
+Directory: /private/tmp/fm-implementation-20261229/asan/tests
+"InvalidInputRecovery" start time: Dec 31 13:41 CET
+Output:
+----------------------------------------------------------
+PASS Output module remains finite after invalid input
+PASS Output filters recover audible finite signal after invalid input
+PASS Processor output remains finite after invalid input
+PASS Processor recovers audible finite signal after invalid input
+<end of output>
+Test time =   1.19 sec
+----------------------------------------------------------
+Test Passed.
+"InvalidInputRecovery" end time: Dec 31 13:41 CET
+"InvalidInputRecovery" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Dec 31 13:41 CET
