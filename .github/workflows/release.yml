@@ -2,6 +2,7 @@ name: Release FunkyMoose Amp
 
 on:
   workflow_dispatch:
+  pull_request:
   push:
     branches:
       - main
@@ -14,7 +15,7 @@ jobs:
   # ============================================================
   build-macos:
     name: macOS (VST3 + AU + Standalone)
-    runs-on: macos-15
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout
@@ -25,12 +26,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: juce_install
-          key: juce-8.0.10-macos
+          key: juce-8.0.18-security-macos-${{ runner.arch }}
 
       - name: Download & Install JUCE
         if: steps.cache-juce.outputs.cache-hit != 'true'
         run: |
-          git clone --depth 1 --branch 8.0.10 https://github.com/juce-framework/JUCE.git juce_src
+          git clone --depth 1 --branch 8.0.18-security https://github.com/juce-framework/JUCE.git juce_src
+          test "$(git -C juce_src rev-parse HEAD)" = "e929d107f59a7d14d826236bbe66fcc4ee46fdc8"
           cmake -S juce_src -B juce_build \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX="${GITHUB_WORKSPACE}/juce_install"
@@ -40,10 +42,14 @@ jobs:
         run: |
           cmake -S . -B build \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_PREFIX_PATH="${GITHUB_WORKSPACE}/juce_install"
+            -DCMAKE_PREFIX_PATH="${GITHUB_WORKSPACE}/juce_install" \
+            -DFUNKY_BUILD_TESTS=ON
 
       - name: Build
         run: cmake --build build --config Release --parallel
+
+      - name: Regression tests
+        run: ctest --test-dir build -C Release --output-on-failure --timeout 180 --output-junit "${{ github.workspace }}/build/test-results.xml"
 
       - name: Verify macOS bundles
         run: |
@@ -71,6 +77,18 @@ jobs:
             --timeout-ms 60000 \
             --output-dir pluginval-logs \
             --validate "build/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3"
+
+      - name: Preserve macOS validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-macOS
+          retention-days: 14
+          path: |
+            build/test-results.xml
+            build/Testing/Temporary/LastTest.log
+            build/tests/ui-renders/*.png
+            pluginval-logs/
 
       - name: Zip macOS Plugins
         run: |
@@ -104,12 +122,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: juce_install
-          key: juce-8.0.10-windows
+          key: juce-8.0.18-security-windows-${{ runner.arch }}
 
       - name: Download & Install JUCE
         if: steps.cache-juce.outputs.cache-hit != 'true'
         run: |
-          git clone --depth 1 --branch 8.0.10 https://github.com/juce-framework/JUCE.git juce_src
+          git clone --depth 1 --branch 8.0.18-security https://github.com/juce-framework/JUCE.git juce_src
+          if ((git -C juce_src rev-parse HEAD) -ne "e929d107f59a7d14d826236bbe66fcc4ee46fdc8") { throw "Unexpected JUCE revision" }
           cmake -S juce_src -B juce_build `
             -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_INSTALL_PREFIX="${env:GITHUB_WORKSPACE}/juce_install"
@@ -120,11 +139,17 @@ jobs:
         run: |
           cmake -S . -B build `
             -DCMAKE_BUILD_TYPE=Release `
-            -DCMAKE_PREFIX_PATH="${env:GITHUB_WORKSPACE}/juce_install"
+            -DCMAKE_PREFIX_PATH="${env:GITHUB_WORKSPACE}/juce_install" `
+            -DFUNKY_BUILD_TESTS=ON `
+            -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF
         shell: pwsh
 
       - name: Build
         run: cmake --build build --config Release --parallel
+        shell: pwsh
+
+      - name: Regression tests
+        run: ctest --test-dir build -C Release --output-on-failure --timeout 180 --output-junit "${{ github.workspace }}/build/test-results.xml"
         shell: pwsh
 
       - name: Verify Windows artifacts
@@ -155,6 +180,18 @@ jobs:
             --output-dir "pluginval-logs" `
             --validate "build\FUNKY_MOOSE_AMP_artefacts\Release\VST3\Funky Moose Amp.vst3"
         shell: pwsh
+
+      - name: Preserve Windows validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-Windows
+          retention-days: 14
+          path: |
+            build/test-results.xml
+            build/Testing/Temporary/LastTest.log
+            build/tests/ui-renders/*.png
+            pluginval-logs/
 
       - name: Zip Windows Plugins
         run: |
@@ -209,13 +246,13 @@ jobs:
             Bass Guitar Amp Simulation für macOS und Windows.
 
             ### Highlights in ${{ github.ref_name }}
-            - Bessere Lesbarkeit: größere Beschriftungen, klare ON/OFF-Schalter und Werteanzeigen mit Einheiten.
-            - Verfeinerter Metalllook mit dezenteren Leuchtringen und einer aufgeräumten Kopfzeile.
-            - Sechs neue visuelle Genre-Skins: Funk/Soul, Rock, Metal, Jazz/Blues, Dub/Reggae und Electro/Synth.
-            - Alle zwölf bisherigen Skins bleiben erhalten; die Genre-Auswahl wird mit der Session gespeichert.
-            - Klangparameter und DSP bleiben unverändert. Bestehende Sessions behalten ihre bisherigen Skins.
-            - Geprüft mit JUCE 8.0.10: lokale DSP-/GUI-Tests sowie macOS- und Windows-Builds mit VST3-pluginval.
-            - macOS zusätzlich mit AU-Validierung und Signaturprüfung; die Pakete sind ad-hoc signiert und nicht notarisiert.
+            - IR-Dateien werden im Hintergrund validiert und vorbereitet; der Audiopfad übernimmt fertige Engines mit Überblendung.
+            - MIDI-Steuerung arbeitet nach Sampleposition; UI-/Host-Meldungen und Speicherung werden getrennt verarbeitet.
+            - SOUND: REFINED bietet wirksamen, begrenzten Auto-Gain, blockunabhängige EQ-Glättung und aliasreduzierte Ausgangssättigung.
+            - Frühere Sessions laden SOUND: ORIGINAL. Klangversion und Live/Studio bleiben Session-Einstellungen.
+            - Tuner-Analyse auf einem Worker, schnellere sichere Anlaufkonfidenz für reine Basstöne und weniger unhörbare Octaver-Arbeit.
+            - JUCE 8.0.18-security, DSP-/GUI-/Zustandstests, VST3-pluginval und macOS-AU-Validierung im Build.
+            - macOS-Universal-Pakete sind ad-hoc signiert und nicht notarisiert. Reale DAW-/Interface-/Hörtests bleiben eigenständige Prüfungen.
 
             ### Downloads
             | Datei | Beschreibung |
