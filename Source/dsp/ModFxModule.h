@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 
 //==============================================================================
 // Modulation FX Module: Phaser + Chorus
@@ -39,6 +39,7 @@ public:
     lastPhRate = lastPhCol = lastChRate = lastChDepth = lastChCrossoverHz = -1.0f;
     chorusLowBuffer.setSize((int)spec.numChannels, (int)spec.maximumBlockSize);
 
+    crossoverSmooth.reset(spec.sampleRate,.05);crossoverSmooth.setCurrentAndTargetValue(chCrossoverHz);controlCounter=0;
     prepared = true;
   }
 
@@ -132,6 +133,7 @@ public:
     chCrossoverHz = juce::jlimit(80.0f, 800.0f, hz);
   }
 
+  void setModernProcessing(bool value) noexcept {refined=value;}
   void setParallel(bool parallel) noexcept { isParallel = parallel; }
 
 private:
@@ -143,22 +145,21 @@ private:
   }
 
   void processChorusBand(juce::dsp::AudioBlock<float> block) {
-    updateChorusCrossover();
+    if(!refined)updateChorusCrossover();
+    crossoverSmooth.setTargetValue(chCrossoverHz);
 
     juce::dsp::AudioBlock<float> lowBlock(chorusLowBuffer);
     auto lowSub = lowBlock.getSubsetChannelBlock(0, block.getNumChannels()).getSubBlock(0, block.getNumSamples());
 
-    for (size_t ch = 0; ch < block.getNumChannels(); ++ch) {
-      auto *samples = block.getChannelPointer(ch);
-      auto *low = lowSub.getChannelPointer(ch);
-
-      for (size_t i = 0; i < block.getNumSamples(); ++i) {
-        float lowSample = 0.0f;
-        float highSample = 0.0f;
-        chorusCrossover.processSample((int)ch, samples[i], lowSample,
-                                      highSample);
-        low[i] = lowSample;
-        samples[i] = highSample;
+    for(size_t i=0;i<block.getNumSamples();++i) {
+      if(refined) {
+        const float frequency=crossoverSmooth.getNextValue();
+        if(controlCounter++==0&&std::abs(frequency-lastChCrossoverHz)>.05f){chorusCrossover.setCutoffFrequency(frequency);lastChCrossoverHz=frequency;}
+        if(controlCounter==16)controlCounter=0;
+      }
+      for(size_t ch=0;ch<block.getNumChannels();++ch) {
+        float low=0,high=0;chorusCrossover.processSample((int)ch,block.getSample((int)ch,(int)i),low,high);
+        lowSub.setSample((int)ch,(int)i,low);block.setSample((int)ch,(int)i,high);
       }
     }
 
@@ -171,6 +172,7 @@ private:
   juce::dsp::Chorus<float> chorus;
   juce::dsp::LinkwitzRileyFilter<float> chorusCrossover;
   bool prepared{false};
+  bool refined=true;int controlCounter=0;juce::SmoothedValue<float> crossoverSmooth{180};
 
   // Smoothers for Mix parameters
   juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> phMixSm{0.0f};

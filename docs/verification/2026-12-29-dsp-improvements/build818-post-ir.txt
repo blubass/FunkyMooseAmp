@@ -1,0 +1,58 @@
+[  1%] Building VST3 manifest helper for FUNKY_MOOSE_AMP
+[ 11%] Built target FUNKY_MOOSE_AMPData
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /private/tmp/fm-implementation-20261229/build818/vst3_helpers/FUNKY_MOOSE_AMP
+make[3]: warning: jobserver unavailable: using -j1.  Add `+' to parent make rule.
+[100%] Built target vst3_helper
+[ 11%] Built target FUNKY_MOOSE_AMP_vst3_helper
+[ 13%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginEditor.cpp.o
+[ 13%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginProcessor.cpp.o
+[ 14%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginEntry.cpp.o
+[ 15%] Linking CXX static library "FUNKY_MOOSE_AMP_artefacts/Release/libFunky Moose Amp_SharedCode.a"
+[ 40%] Built target FUNKY_MOOSE_AMP
+[ 41%] Linking CXX executable "FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/Funky Moose Amp"
+[ 42%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/Funky Moose Amp"
+Enforcing Elch icon over dummy Icon.icns and refreshing bundle...
+[ 54%] Built target FUNKY_MOOSE_AMP_AU
+[ 66%] Built target FUNKY_MOOSE_AMP_Standalone
+[ 67%] Building CXX object tests/CMakeFiles/FunkyMooseDSPTests.dir/DSPRealtimeTests.cpp.o
+[ 68%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp"
+/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: code object is not signed at all
+-- Replacing invalid signature with ad-hoc signature
+/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: replacing existing signature
+removing moduleinfo.json
+creating /private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/Resources/moduleinfo.json
+[ 80%] Built target FUNKY_MOOSE_AMP_VST3
+[ 81%] Linking CXX executable FunkyMooseTimingTests
+[ 82%] Built target FunkyMooseTimingTests
+[ 83%] Building CXX object tests/CMakeFiles/FunkyMooseEngineTests.dir/EngineTests.cpp.o
+[ 84%] Linking CXX executable FunkyMooseDSPTests
+[ 84%] Built target FunkyMooseDSPTests
+[ 85%] Building CXX object tests/CMakeFiles/FunkyMooseLiveTests.dir/LiveTests.cpp.o
+[ 86%] Linking CXX executable FunkyMooseEngineTests
+[ 86%] Built target FunkyMooseEngineTests
+[ 87%] Building CXX object tests/CMakeFiles/FunkyMooseEditorTests.dir/EditorTests.cpp.o
+[ 88%] Linking CXX executable FunkyMooseLiveTests
+[ 88%] Built target FunkyMooseLiveTests
+[ 89%] Linking CXX executable FunkyMooseTrackingTests
+[ 90%] Built target FunkyMooseTrackingTests
+[ 91%] Building CXX object tests/CMakeFiles/FunkyMooseControlTests.dir/RealtimeControlTests.cpp.o
+[ 92%] Linking CXX executable FunkyMooseEditorTests
+[ 92%] Built target FunkyMooseEditorTests
+[ 93%] Building CXX object tests/CMakeFiles/FunkyMooseQualityTests.dir/QualityTests.cpp.o
+[ 94%] Linking CXX executable FunkyMooseControlTests
+[ 94%] Built target FunkyMooseControlTests
+[ 95%] Building CXX object tests/CMakeFiles/FunkyMooseAsyncTests.dir/AsyncResourceTests.cpp.o
+[ 96%] Linking CXX executable FunkyMooseQualityTests
+[ 96%] Built target FunkyMooseQualityTests
+[ 97%] Building CXX object tests/CMakeFiles/FunkyMooseRecoveryTests.dir/RecoveryTests.cpp.o
+[ 98%] Linking CXX executable FunkyMooseAsyncTests
+[ 98%] Built target FunkyMooseAsyncTests
+[ 99%] Signing macOS bundles after resources are copied...
+/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm-implementation-20261229/build818/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/../..: replacing existing signature
+[ 99%] Built target FUNKY_MOOSE_AMP_macos_ad_hoc_sign
+[100%] Linking CXX executable FunkyMooseRecoveryTests
+[100%] Built target FunkyMooseRecoveryTests

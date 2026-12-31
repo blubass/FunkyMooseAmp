@@ -1,0 +1,56 @@
+{
+  "validated_dsp_source": "77def7766673b9c991f28ea5bb58318f865dd7ee",
+  "local_final": {
+    "JUCE_8_0_10": "ctest810-intel-fix.txt",
+    "JUCE_8_0_18": "ctest818-intel-fix.txt",
+    "ASan_UBSan": "ctest-asan-intel-fix.txt",
+    "strict_UBSan": "ctest-asan-strict-ubsan.txt",
+    "pluginval": "pluginval818-intel-fix.txt",
+    "bundles": "local-bundles-intel-fix.json",
+    "original_null": "legacy-comparison-intel-fix.json",
+    "ordinary_buffer_probe": "small-buffers-intel-fix.txt"
+  },
+  "github": [
+    {
+      "run": 52966719463,
+      "job": 163992504704,
+      "file": "ci-final-windows.txt",
+      "result": "success, 9 tests and pluginval 5"
+    },
+    {
+      "run": 52966719626,
+      "job": 163992505087,
+      "file": "ci-final-tsan.txt",
+      "result": "success, concurrent resources/tuner"
+    },
+    {
+      "run": 52966719626,
+      "job": 163992505411,
+      "file": "ci-final-rtsan.txt",
+      "result": "success, annotated realtime callbacks"
+    },
+    {
+      "run": 52966719626,
+      "job": 163992505500,
+      "file": "ci-final-asan.txt",
+      "result": "success, 9 tests"
+    },
+    {
+      "run": 52966719463,
+      "job": 163992504291,
+      "file": "ci-macos-auval-first.txt",
+      "result": "universal build, 10 tests, signatures pass; AU discovery fails before validation"
+    },
+    {
+      "run": 52968666937,
+      "job": 163998986376,
+      "file": "ci-final-macos.txt",
+      "head": "2b04c772eeb8b38d0812467287eb1c7b7edeb70c",
+      "result": "success, universal build, 10 tests, installed AU validation and pluginval 5; same DSP/tests/CMake source as 77def77"
+    }
+  ],
+  "history": "Earlier phase logs and failed reproductions retained; filenames containing before/first/post-ir are chronological evidence, not final results. Local evidence manifests apply to their recorded phase; final manifest follows.",
+  "unverified": "Separate internal/other-machine logbooks remain unidentified and UNVERIFIED.",
+  "verified_downloads": "ci-verified-packages.json",
+  "final_CI_metadata": "final-ci-records.json"
+}

@@ -4,6 +4,102 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 1.42.0 development — 2026-12-29 — Realtime and DSP improvements
+
+- Implemented the authorised audit priorities on codex/realtime-and-dsp-improvements:
+  worker-owned validated IR/convolution handoff and bounded deferred reclamation;
+  sample-position MIDI without audio-thread notification posting or long-message
+  ownership copies; effective bounded slow Auto-Gain with aligned input reference;
+  fixed control-rate EQ/crossover smoothing; residual ADAA output saturation;
+  decimated background tuner and faded octave-voice sleep.
+- Old sessions select ORIGINAL; new sessions select REFINED, with a saved explicit
+  sound-mode switch. Parameter IDs/order and all 15 factory presets are retained.
+  Added numerical recovery guards after reproducing permanently silent filters
+  following NaN/Inf input. Kept DI/bypass alignment and stopped mode reconfiguration.
+- Extracted typed preset tables and narrow DSP includes, protected chain ownership,
+  reduced whole-editor repaints, corrected tail metadata and whole-callback CPU scope.
+- Complete preflight readback of main/audit: 285/304 paths, 204/223 complete history
+  contents, local/GitHub SHA-256 match. Separate internal/other-machine logs remain
+  unidentified and UNVERIFIED. Existing unique history is preserved.
+- Implementation, current proof status, separate requirement/code-quality review,
+  limitations and reflection: docs/DSP_IMPROVEMENTS_2026-12-29.md. Final checks and
+  remote readback will be appended after execution; no main merge/tag/release here.
+- Follow-up 2026-12-31: reproduced/fixed a dry first-sample fade despite a ready
+  restored IR; repeated universal build, 10/10 suites, pluginval and 4/4 local
+  ASan/UBSan suites pass. Corrected JUCE package discovery after both CI platforms
+  rejected a supported maintenance version via SamePatchVersion; installed-package
+  configuration now passes locally. RTSan first CI passes. TSan initially failed
+  to link unrelated tests overriding new/delete; now build its actual concurrent
+  ownership target. Remote reruns remain separately recorded, never assumed green.
+- Intel follow-up: Windows/macOS uncovered host-partition-dependent JUCE IIR
+  state snapping, max EQ difference 0.00315329 at one sample. An isolated forced
+  Intel-snap probe on ARM reproduced it; sample-clocked REFINED IIR processing
+  removes that dependency, while ORIGINAL retains JUCE's old block path. Local
+  build/10 suites/pluginval/4 ASan-UBSan suites pass again; remote reruns pending.
+- Platform readback: Windows build, 9 suites and pluginval 5 pass; full Linux
+  ASan/UBSan 9 suites plus TSan/RTSan jobs pass at 77def77. Complete downloaded
+  sanitizer logs contain no runtime diagnostics. Explicit fatal UBSan option added
+  afterward and checked locally (4/4) plus actionlint; DSP source is unchanged.
+- Intel macOS universal build, all 10 suites and signatures pass. AU validation
+  initially cannot discover the component (-50/exit 2), before DSP testing. CI now
+  installs/verifies the final signed AU, refreshes the ephemeral runner registry,
+  checks discovery, and retains auval logs. Targeted macOS dispatch is running.
+- Additional reflection: run architecture-dependent automation probes before
+  asserting block independence; the same one-sample case now runs in Intel/Windows
+  CI, and AU validation checks the installed signed copy and registration first.
+- Final macOS dispatch 52968666937 succeeds: universal build, 10/10 CTest,
+  installed AU validation and pluginval 5. All five downloaded CI packages pass
+  CRC, real 1.42.0 version/architecture checks and extracted macOS signatures;
+  SHA-256 and full raw validation output retained. These are development artifacts,
+  no main merge/tag/release; latest remains v1.41.2 by API readback.
+- Complete post-push tree/content/SHA-256 reconciliation is recorded beside the
+  repository using a fresh independent HTTPS clone, covering the known main,
+  audit and implementation copies. Historical entries and prior receipts retained.
+  Separate internal/other-machine logs remain unidentified and UNVERIFIED.
+- Was hätte ich besser machen können? Test valid-signal recovery after invalid
+  input, since a finite-output check alone missed poisoned, permanently silent
+  filters. The new regression checks both finite output and recovered signal energy.
+
+## Post-release review — 2026-12-29 — Refactoring and current research
+
+- Reviewed released source at e0e032d without changing production code, installed
+  plugins, Cubase or release assets. Work is on codex/post-release-audit-1.41.2.
+  Preflight freshly read all 204 known GitHub history/docs/evidence contents and
+  compared the complete 285-path tree plus local SHA-256/Git blobs. One transient
+  fetch failure succeeded on full retry. Separate internal/other-machine logs
+  remain unidentified and UNVERIFIED; prior history is retained.
+- Concrete static findings: unsynchronised editor/preset IR access to the running
+  Convolution and its ordinary loaded flag; MIDI AsyncUpdater posting plus owning
+  long-message copies; global output Auto-Gain state unused; blockwise EQ ramps;
+  base-rate final waveshaping; quadratic GUI-thread tuner; permanently active
+  octave synthesis; zero tail metadata; public DSP ownership and large preset code.
+- Built a fresh isolated Release/arm64 module probe with exact JUCE 8.0.10 commit
+  3af3ce0. Initial probe link exit 2 was resolved by linking juce_graphics required
+  by the existing broad include header. Corrected build and all three probe runs
+  exit 0. Production source remained unchanged; historical missing temporary test
+  binaries were not reused, and no new full plugin/CTest/pluginval pass is claimed.
+- Reproduced global output Auto-Gain ON/OFF difference 0; identical EQ automation
+  through the real 4x AmpBlock at 32/512 samples differs by max 0.028352, RMS
+  0.00308436; an invalid existing WAV is accepted/marked loaded. Tuner 8192-frame
+  median 48.90 ms on the ordinary test thread; initial pitch confidence 76 ms for
+  three synthetic tones, distinct from plugin buffer latency. Isolated output
+  waveshaper stress produces a folded 3 kHz component at -46.53 dBFS from a 9 kHz
+  input. Octaver-Off still performs its full analysis/voice work. These are bounded
+  diagnostic observations, not listening acceptance or a Cubase overload cause.
+- Checked current official releases: JUCE 9.0.7 and maintained 8.0.18-security,
+  both dated 2026-12-07. Recommend a separately validated 8er maintenance upgrade,
+  explicit CI CTest activation and broader RT instrumentation. Apple Clang here
+  rejects -fsanitize=realtime (exit 1); upstream LLVM RTSan is a future CI option.
+  Reviewed current ADAA/LRU and pruned neural-amp research as experiments, without
+  importing external music/models or claiming project-specific quality gains.
+- Detailed priorities, source references, separate requirement/quality review and
+  limits: docs/REFACTOR_REVIEW_2026-12-29.md; fresh proof under
+  docs/verification/2026-12-29-post-release-audit/. Final review-branch content/SHA
+  readback is recorded beside the repository; main/release remain unchanged.
+- Was hätte ich besser machen können? Test the audible/function-level effect of
+  each visible control and compare identical timed automation across block sizes,
+  rather than relying only on technical invariant and smoke-test passes.
+
 ## 1.41.2 — 2026-12-29 — Published
 
 - Merged PR #2 with history preserved at `65687793ba3c2f78a1649cfa5902f49d0c640797`.

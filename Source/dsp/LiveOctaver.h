@@ -1,5 +1,5 @@
 #pragma once
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 #include "LivePitchTracker.h"
 
 // Monophonic, causal octave effect. No analysis frames or audio lookahead:
@@ -40,7 +40,7 @@ public:
     subLowPass.setCutoffFrequency(44.0f);
   }
 
-  void processSample(float input, float& down, float& up) noexcept {
+  void processSample(float input, float& down, float& up, bool audible=true) noexcept {
     if (!std::isfinite(input)) input = 0.0f;
     // Bound the nonlinear side branch; the instrument's dry path is separate.
     input = juce::jlimit(-4.0f, 4.0f, input);
@@ -48,7 +48,7 @@ public:
     const float tracker = trackingLowPass.processSample(0, filtered);
     if (pitchTracker.processSample(filtered))
       frequency.setTargetValue(pitchTracker.getPitch());
-    const float upper = upperLowPass.processSample(0, filtered);
+    const float upper = audible ? upperLowPass.processSample(0, filtered) : filtered;
     const float level = std::abs(filtered);
     envelope += (level > envelope ? attack : release) * (level - envelope);
     const float trackerLevel = std::abs(tracker);

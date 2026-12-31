@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22)
+project(FunkyMooseAudit LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_subdirectory(JUCE EXCLUDE_FROM_ALL)
+add_executable(audit audit.cpp)
+target_compile_definitions(audit PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1)
+target_link_libraries(audit PRIVATE juce::juce_dsp juce::juce_graphics)

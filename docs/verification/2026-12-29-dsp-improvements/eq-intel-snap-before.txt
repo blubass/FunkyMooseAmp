@@ -1,0 +1,4 @@
+1 maxerror=0.00197075
+64 maxerror=0
+127 maxerror=2.5034e-05
+512 maxerror=0

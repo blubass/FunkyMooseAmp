@@ -1,10 +1,10 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.22)
 
 # ---- macOS: Deployment Target + Universal Binary (MUST be BEFORE project()) ----
 set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
-set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Build Universal Binary" FORCE)
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Build Universal Binary")
 
-project(FUNKY_MOOSE_AMP VERSION 1.41.2 LANGUAGES C CXX)
+project(FUNKY_MOOSE_AMP VERSION 1.42.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -28,7 +28,17 @@ endif()
 # cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="/Users/uwearthurfelchle/Developer/JUCE/install"
 # Alternatively:
 # cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR="/path/to/JUCE/install/lib/cmake/JUCE-8.0.10"
-find_package(JUCE CONFIG REQUIRED)
+set(FUNKY_JUCE_SOURCE_DIR "" CACHE PATH "Optional JUCE source checkout for reproducible builds")
+if (FUNKY_JUCE_SOURCE_DIR)
+    add_subdirectory("${FUNKY_JUCE_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/juce-source" EXCLUDE_FROM_ALL)
+else()
+    # JUCE exports SamePatchVersion compatibility, so a CMake version range
+    # would reject later maintenance patches. Check the discovered version here.
+    find_package(JUCE CONFIG REQUIRED)
+    if(JUCE_VERSION VERSION_LESS 8.0.10 OR NOT JUCE_VERSION VERSION_LESS 9)
+        message(FATAL_ERROR "Funky Moose requires JUCE >= 8.0.10 and < 9; found ${JUCE_VERSION}")
+    endif()
+endif()
 
 # ---- Icon Setup with Validation ----
 if (APPLE)
@@ -121,8 +131,21 @@ target_link_libraries(FUNKY_MOOSE_AMP PRIVATE
 
 # VST3 replace-vst2 guard
 target_compile_definitions(FUNKY_MOOSE_AMP PRIVATE JUCE_VST3_CAN_REPLACE_VST2=0)
+target_compile_definitions(FUNKY_MOOSE_AMP PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
 if (TARGET FUNKY_MOOSE_AMP_VST3)
     target_compile_definitions(FUNKY_MOOSE_AMP_VST3 PRIVATE JUCE_VST3_CAN_REPLACE_VST2=0)
+endif()
+
+set(FUNKY_SANITIZER "" CACHE STRING "Optional sanitizer: address,undefined / thread / realtime")
+if(FUNKY_SANITIZER)
+    if(MSVC)
+        message(FATAL_ERROR "FUNKY_SANITIZER requires a supported Clang/GCC toolchain")
+    endif()
+    target_compile_options(FUNKY_MOOSE_AMP PUBLIC "-fsanitize=${FUNKY_SANITIZER}" -fno-omit-frame-pointer)
+    target_link_options(FUNKY_MOOSE_AMP INTERFACE "-fsanitize=${FUNKY_SANITIZER}")
+    if(FUNKY_SANITIZER STREQUAL "realtime")
+        target_compile_definitions(FUNKY_MOOSE_AMP PUBLIC FUNKY_RTSAN=1)
+    endif()
 endif()
 
 # ---- Standalone: macOS bundle properties ----

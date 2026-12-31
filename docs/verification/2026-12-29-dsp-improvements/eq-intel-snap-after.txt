@@ -1,0 +1,4 @@
+1 maxerror=0
+64 maxerror=0
+127 maxerror=0
+512 maxerror=0

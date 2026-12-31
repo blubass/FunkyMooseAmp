@@ -2,6 +2,8 @@
 #include "JuceIncludes.h"
 #include "dsp/AudioFifo.h"
 #include "dsp/MooseDSPChain.h"
+#include "engine/RealtimeParameter.h"
+#include "engine/TunerAnalyzer.h"
 #include <array>
 #include <atomic>
 #include <memory>
@@ -10,16 +12,17 @@
 //==============================================================================
 class FunkyMooseAudioProcessor
     : public juce::AudioProcessor,
-      public juce::AudioProcessorValueTreeState::Listener,
-      private juce::AsyncUpdater,
+      public juce::AudioProcessorParameter::Listener,
       private juce::Timer {
+private:
+  IRLoader irLoader; // outlives the DSP chain and its transferred IR engines
 public:
-  static constexpr int projectVersion = 132;
+  static constexpr int projectVersion = 133;
   static constexpr int defaultEditorWidth = 1024;
   static constexpr int defaultEditorHeight = 576;
 
   FunkyMooseAudioProcessor();
-  ~FunkyMooseAudioProcessor() override { stopTimer(); }
+  ~FunkyMooseAudioProcessor() override;
 
   void prepareToPlay(double sampleRate, int samplesPerBlock) override;
   void releaseResources() override {
@@ -33,6 +36,8 @@ public:
   void requestLiveMode(bool live) noexcept { requestedLive.store(live); }
   bool getRequestedLiveMode() const noexcept { return requestedLive.load(); }
   bool isLiveMode() const noexcept { return activeLive.load(); }
+  bool isRefinedSound() const noexcept { return refinedSound.load(); }
+  void setRefinedSound(bool value) { if(refinedSound.exchange(value)!=value)updateHostDisplay(juce::AudioProcessorListener::ChangeDetails{}.withNonParameterStateChanged(true)); }
   bool isModeChangePending() const noexcept { return requestedLive.load() != activeLive.load(); }
   float getProcessingLatencyMs() const noexcept { return processingLatencyMs.load(); }
   bool applyPendingProcessingMode(); // message thread only
@@ -51,7 +56,13 @@ public:
   bool acceptsMidi() const override { return true; }
   bool producesMidi() const override { return false; }
   bool isMidiEffect() const override { return false; }
-  double getTailLengthSeconds() const override { return 0.0; }
+  double getTailLengthSeconds() const override { return 0.5 + (double)irLoader.getTail(); }
+  void requestCustomIR(const juce::String&, bool selectWhenReady = false);
+  void clearCustomIR() { requestCustomIR({}); }
+  juce::String getCustomIRPath() const { return irLoader.getPath(); }
+  IRLoader::Status getIRStatus() const noexcept { return irLoader.getStatus(); }
+  juce::String getIRError() const { return irLoader.getError(); }
+  void serviceControlUpdates();
 
   int getNumPrograms() override { return 1; }
   int getCurrentProgram() override { return 0; }
@@ -122,7 +133,9 @@ public:
   void handleAkaiMpkMiniToggles(const juce::MidiMessage &msg, int noteNum);
 
   void parameterChanged(const juce::String &parameterID,
-                        float newValue) override;
+                        float newValue);
+  void parameterValueChanged(int index,float value) override;
+  void parameterGestureChanged(int,bool) override {}
 
   juce::AudioProcessorValueTreeState apvts;
 
@@ -153,6 +166,7 @@ public:
 
   AudioFifo &getTunerFifo() { return tunerFifo; }
   std::atomic<bool> &getTunerFlag() { return tunerIsOn; }
+  const TunerAnalyzer& getTunerAnalyzer() const noexcept { return tunerAnalyzer; }
 
   // internal DSP state structure
   struct DSPState {
@@ -188,74 +202,83 @@ public:
   juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear>
       tunerMuteSmoothed;
   std::atomic<bool> tunerIsOn{false};
+  TunerAnalyzer tunerAnalyzer{tunerFifo,tunerIsOn};
 
+private:
   MooseDSPChain dspChain;
+
+public:
 
   // Cached parameters for high-performance retrieval
   // autoGateParam = SmartGate on/off, ampAutoGainParam = amp auto-gain,
   // autoGainParam = output auto-gain
-  std::atomic<float> *bypassParam = nullptr;
-  std::atomic<float> *autoGateParam = nullptr;
-  std::atomic<float> *octOnParam = nullptr;
-  std::atomic<float> *oct1Param = nullptr;
-  std::atomic<float> *oct2Param = nullptr;
-  std::atomic<float> *octMixParam = nullptr;
-  std::atomic<float> *envOnParam = nullptr;
-  std::atomic<float> *envAttackParam = nullptr;
-  std::atomic<float> *envDecayParam = nullptr;
-  std::atomic<float> *envRangeParam = nullptr;
-  std::atomic<float> *ampOnParam = nullptr;
-  std::atomic<float> *tubeOnParam = nullptr;
-  std::atomic<float> *slapParam = nullptr;
-  std::atomic<float> *ampBassParam = nullptr;
-  std::atomic<float> *ampMidParam = nullptr;
-  std::atomic<float> *ampTrebleParam = nullptr;
-  std::atomic<float> *ampVolumeParam = nullptr;
-  std::atomic<float> *ampGainParam = nullptr;
-  std::atomic<float> *ampAutoGainParam = nullptr;
-  std::atomic<float> *lowCutOnParam = nullptr;
-  std::atomic<float> *compOnParam = nullptr;
-  std::atomic<float> *compInputParam = nullptr;
-  std::atomic<float> *compThreshParam = nullptr;
-  std::atomic<float> *compMakeupParam = nullptr;
-  std::atomic<float> *compRatioParam = nullptr;
-  std::atomic<float> *compAttackParam = nullptr;
-  std::atomic<float> *compReleaseParam = nullptr;
-  std::atomic<float> *compMixParam = nullptr;
-  std::atomic<float> *compAutoMakeupParam = nullptr;
-  std::atomic<float> *punchParam = nullptr;
-  std::atomic<float> *phaserOnParam = nullptr;
-  std::atomic<float> *phRateParam = nullptr;
-  std::atomic<float> *phMixParam = nullptr;
-  std::atomic<float> *phColourParam = nullptr;
-  std::atomic<float> *chorusOnParam = nullptr;
-  std::atomic<float> *chRateParam = nullptr;
-  std::atomic<float> *chDepthParam = nullptr;
-  std::atomic<float> *chMixParam = nullptr;
-  std::atomic<float> *chCrossoverParam = nullptr;
-  std::atomic<float> *fxParallelParam = nullptr;
-  std::atomic<float> *cabTypeParam = nullptr;
-  std::atomic<float> *irMixParam = nullptr;
-  std::atomic<float> *masterOutParam = nullptr;
-  std::atomic<float> *masterMixParam = nullptr;
-  std::atomic<float> *masterOnParam = nullptr;
-  std::atomic<float> *monoMakerParam = nullptr;
-  std::atomic<float> *monoMakerOnParam = nullptr;
-  std::atomic<float> *autoGainParam = nullptr;
-  std::atomic<float> *forceMonoInputParam = nullptr;
-  std::atomic<float> *tunerOnParam = nullptr;
-  std::atomic<float> *mojoCrossoverParam = nullptr;
-  std::atomic<float> *mojoClankParam = nullptr;
-  std::atomic<float> *ampSagParam = nullptr;
-  std::atomic<float> *outThicknessParam = nullptr;
+  RealtimeParameter *bypassParam = nullptr;
+  RealtimeParameter *autoGateParam = nullptr;
+  RealtimeParameter *octOnParam = nullptr;
+  RealtimeParameter *oct1Param = nullptr;
+  RealtimeParameter *oct2Param = nullptr;
+  RealtimeParameter *octMixParam = nullptr;
+  RealtimeParameter *envOnParam = nullptr;
+  RealtimeParameter *envAttackParam = nullptr;
+  RealtimeParameter *envDecayParam = nullptr;
+  RealtimeParameter *envRangeParam = nullptr;
+  RealtimeParameter *ampOnParam = nullptr;
+  RealtimeParameter *tubeOnParam = nullptr;
+  RealtimeParameter *slapParam = nullptr;
+  RealtimeParameter *ampBassParam = nullptr;
+  RealtimeParameter *ampMidParam = nullptr;
+  RealtimeParameter *ampTrebleParam = nullptr;
+  RealtimeParameter *ampVolumeParam = nullptr;
+  RealtimeParameter *ampGainParam = nullptr;
+  RealtimeParameter *ampAutoGainParam = nullptr;
+  RealtimeParameter *lowCutOnParam = nullptr;
+  RealtimeParameter *compOnParam = nullptr;
+  RealtimeParameter *compInputParam = nullptr;
+  RealtimeParameter *compThreshParam = nullptr;
+  RealtimeParameter *compMakeupParam = nullptr;
+  RealtimeParameter *compRatioParam = nullptr;
+  RealtimeParameter *compAttackParam = nullptr;
+  RealtimeParameter *compReleaseParam = nullptr;
+  RealtimeParameter *compMixParam = nullptr;
+  RealtimeParameter *compAutoMakeupParam = nullptr;
+  RealtimeParameter *punchParam = nullptr;
+  RealtimeParameter *phaserOnParam = nullptr;
+  RealtimeParameter *phRateParam = nullptr;
+  RealtimeParameter *phMixParam = nullptr;
+  RealtimeParameter *phColourParam = nullptr;
+  RealtimeParameter *chorusOnParam = nullptr;
+  RealtimeParameter *chRateParam = nullptr;
+  RealtimeParameter *chDepthParam = nullptr;
+  RealtimeParameter *chMixParam = nullptr;
+  RealtimeParameter *chCrossoverParam = nullptr;
+  RealtimeParameter *fxParallelParam = nullptr;
+  RealtimeParameter *cabTypeParam = nullptr;
+  RealtimeParameter *irMixParam = nullptr;
+  RealtimeParameter *masterOutParam = nullptr;
+  RealtimeParameter *masterMixParam = nullptr;
+  RealtimeParameter *masterOnParam = nullptr;
+  RealtimeParameter *monoMakerParam = nullptr;
+  RealtimeParameter *monoMakerOnParam = nullptr;
+  RealtimeParameter *autoGainParam = nullptr;
+  RealtimeParameter *forceMonoInputParam = nullptr;
+  RealtimeParameter *tunerOnParam = nullptr;
+  RealtimeParameter *mojoCrossoverParam = nullptr;
+  RealtimeParameter *mojoClankParam = nullptr;
+  RealtimeParameter *ampSagParam = nullptr;
+  RealtimeParameter *outThicknessParam = nullptr;
 
 private:
-  void timerCallback() override { applyPendingProcessingMode(); }
+  void timerCallback() override { serviceControlUpdates(); applyPendingProcessingMode(); }
+  std::atomic<bool> refinedSound{true};
   std::atomic<bool> requestedLive{true}, activeLive{true}, modePrepared{false};
   std::atomic<bool> transportPlaying{false};
   std::atomic<juce::uint32> lastAudioCallbackMs{0};
   std::atomic<float> processingLatencyMs{0.0f};
-  void handleAsyncUpdate() override;
+  std::atomic<uint64_t> selectIRRevision{0};
+  std::array<RealtimeParameter,128> realtimeValues;
+  RealtimeParameter* getRealtimeValue(const char*);
+  juce::ValueTree snapshotState();
+  void syncRealtimeValues();
 
   int findParameterIndexByID(const juce::String &parameterID) const;
   int findParameterIndexByID(const char *parameterID) const;
@@ -266,12 +289,19 @@ private:
   std::array<std::atomic<float>, maxQueuedMidiParameters> queuedMidiValues{};
   std::array<std::atomic<bool>, maxQueuedMidiParameters> queuedMidiDirty{};
   std::atomic<bool> queuedMidiChangesPending{false};
+  // Avoid first-use thread-local allocation in host automation callbacks.
+  std::atomic<juce::Thread::ThreadID> midiEchoThread{nullptr};
+  std::atomic<int> midiEchoIndex{-1};
+  std::atomic<float> midiEchoNative{0};
 
   std::atomic<int> lastEditorWidth{defaultEditorWidth};
   std::atomic<int> lastEditorHeight{defaultEditorHeight};
   std::atomic<int> genreSkin{-1};
 
   void processBlockInternal(juce::AudioBuffer<float>&, juce::MidiBuffer&, bool hostBypassed);
+  void processAudio(juce::AudioBuffer<float>&, bool hostBypassed);
+  void processAudioRange(juce::AudioBuffer<float>&, int start, int count, bool hostBypassed);
+  void processMidi(const juce::MidiMessageMetadata&) noexcept;
   LatencyMix diMix, bypassMix;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FunkyMooseAudioProcessor)

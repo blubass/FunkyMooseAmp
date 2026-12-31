@@ -1,0 +1,123 @@
+PASS Stopped mode request applies with synchronous host listener: 0
+PASS Stopped mode request applies with synchronous host listener: 0
+PASS Both mode changes notify latency exactly once: 2
+PASS Host latency notification releases callback lock for another thread: 0
+PASS Prepared mode is published before host latency notification: 0
+PASS New instance defaults to Live: 0
+PASS Live latency is 18 samples: 18
+PASS Sound preset retains the session processing mode: 0
+PASS Mode change is deferred during playback: 0
+PASS Recording-only transport state also defers mode changes: 0
+PASS Stopped transport applies Studio and updates latency: 0
+PASS Switch back restores Live and resumes processing: 0
+PASS Live session state roundtrip: 0
+PASS Session without mode property migrates to Studio: 0
+PASS Auto-Gain reference follows Live/Studio latency with DI blend: 0
+Octave alias stress: raw=2.75237e-05 oversampled=4.21421e-09
+PASS 4x octave processing suppresses selected folded component by >40dB: 4.21421e-09
+PASS Oversampled Live voices are independent of tested host block sizes: 2.72677e-16
+PASS Oversampled Live voices are independent of tested host block sizes: 2.72677e-16
+PASS Actual oversampled module retains both octave voices: 44100
+PASS Actual oversampled module retains both octave voices: 48000
+PASS Actual oversampled module retains both octave voices: 96000
+PASS Actual oversampled module retains both octave voices: 192000
+PASS New voice generator handles nonfinite/out-of-range input: 0
+Core voice=0 mix=0 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=0 mix=50 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=0 mix=100 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=1 mix=0 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=1 mix=50 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=1 mix=100 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 3.63798e-12
+Core voice=2 mix=0 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=2 mix=50 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=2 mix=100 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 3.63798e-12
+Octave rate=44100 f=30.8677 sub=0.217404 upper=0.254242
+PASS Sub voice contains the half-frequency fundamental: 0.217404
+PASS Upper voice contains the double-frequency fundamental: 0.254242
+PASS Live octave decays to silence: 7.97678e-15
+Octave rate=44100 f=41.2034 sub=0.227543 upper=0.25994
+PASS Sub voice contains the half-frequency fundamental: 0.227543
+PASS Upper voice contains the double-frequency fundamental: 0.25994
+PASS Live octave decays to silence: 8.27934e-15
+Octave rate=44100 f=55 sub=0.232584 upper=0.262071
+PASS Sub voice contains the half-frequency fundamental: 0.232584
+PASS Upper voice contains the double-frequency fundamental: 0.262071
+PASS Live octave decays to silence: 1.36366e-14
+Octave rate=44100 f=98 sub=0.236524 upper=0.263256
+PASS Sub voice contains the half-frequency fundamental: 0.236524
+PASS Upper voice contains the double-frequency fundamental: 0.263256
+PASS Live octave decays to silence: 1.30097e-14
+Octave rate=44100 f=164.814 sub=0.237512 upper=0.263484
+PASS Sub voice contains the half-frequency fundamental: 0.237512
+PASS Upper voice contains the double-frequency fundamental: 0.263484
+PASS Live octave decays to silence: 1.25e-14
+Octave rate=48000 f=30.8677 sub=0.217409 upper=0.254256
+PASS Sub voice contains the half-frequency fundamental: 0.217409
+PASS Upper voice contains the double-frequency fundamental: 0.254256
+PASS Live octave decays to silence: 1.54288e-14
+Octave rate=48000 f=41.2034 sub=0.227549 upper=0.259954
+PASS Sub voice contains the half-frequency fundamental: 0.227549
+PASS Upper voice contains the double-frequency fundamental: 0.259954
+PASS Live octave decays to silence: 8.59353e-15
+Octave rate=48000 f=55 sub=0.23259 upper=0.262085
+PASS Sub voice contains the half-frequency fundamental: 0.23259
+PASS Upper voice contains the double-frequency fundamental: 0.262085
+PASS Live octave decays to silence: 1.36138e-14
+Octave rate=48000 f=98 sub=0.236531 upper=0.263273
+PASS Sub voice contains the half-frequency fundamental: 0.236531
+PASS Upper voice contains the double-frequency fundamental: 0.263273
+PASS Live octave decays to silence: 1.30007e-14
+Octave rate=48000 f=164.814 sub=0.237517 upper=0.263498
+PASS Sub voice contains the half-frequency fundamental: 0.237517
+PASS Upper voice contains the double-frequency fundamental: 0.263498
+PASS Live octave decays to silence: 1.24907e-14
+Octave rate=96000 f=30.8677 sub=0.217445 upper=0.254333
+PASS Sub voice contains the half-frequency fundamental: 0.217445
+PASS Upper voice contains the double-frequency fundamental: 0.254333
+PASS Live octave decays to silence: 1.54586e-14
+Octave rate=96000 f=41.2034 sub=0.227586 upper=0.260035
+PASS Sub voice contains the half-frequency fundamental: 0.227586
+PASS Upper voice contains the double-frequency fundamental: 0.260035
+PASS Live octave decays to silence: 8.60198e-15
+Octave rate=96000 f=55 sub=0.232628 upper=0.262168
+PASS Sub voice contains the half-frequency fundamental: 0.232628
+PASS Upper voice contains the double-frequency fundamental: 0.262168
+PASS Live octave decays to silence: 1.36473e-14
+Octave rate=96000 f=98 sub=0.236569 upper=0.263356
+PASS Sub voice contains the half-frequency fundamental: 0.236569
+PASS Upper voice contains the double-frequency fundamental: 0.263356
+PASS Live octave decays to silence: 1.30302e-14
+Octave rate=96000 f=164.814 sub=0.237557 upper=0.26358
+PASS Sub voice contains the half-frequency fundamental: 0.237557
+PASS Upper voice contains the double-frequency fundamental: 0.26358
+PASS Live octave decays to silence: 1.25238e-14
+Octave rate=192000 f=30.8677 sub=0.217463 upper=0.254371
+PASS Sub voice contains the half-frequency fundamental: 0.217463
+PASS Upper voice contains the double-frequency fundamental: 0.254371
+PASS Live octave decays to silence: 1.54231e-14
+Octave rate=192000 f=41.2034 sub=0.227607 upper=0.260074
+PASS Sub voice contains the half-frequency fundamental: 0.227607
+PASS Upper voice contains the double-frequency fundamental: 0.260074
+PASS Live octave decays to silence: 8.58092e-15
+Octave rate=192000 f=55 sub=0.232649 upper=0.262207
+PASS Sub voice contains the half-frequency fundamental: 0.232649
+PASS Upper voice contains the double-frequency fundamental: 0.262207
+PASS Live octave decays to silence: 1.36131e-14
+Octave rate=192000 f=98 sub=0.236591 upper=0.263396
+PASS Sub voice contains the half-frequency fundamental: 0.236591
+PASS Upper voice contains the double-frequency fundamental: 0.263396
+PASS Live octave decays to silence: 1.29987e-14
+Octave rate=192000 f=164.814 sub=0.237579 upper=0.26362
+PASS Sub voice contains the half-frequency fundamental: 0.237579
+PASS Upper voice contains the double-frequency fundamental: 0.26362
+PASS Live octave decays to silence: 1.24899e-14
+Live failures=0

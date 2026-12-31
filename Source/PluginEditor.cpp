@@ -259,8 +259,7 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
   tunerToggle.setColour(juce::ToggleButton::textColourId, juce::Colours::white);
   content.addAndMakeVisible(tunerToggle);
 
-  tunerOverlay = std::make_unique<TunerComponent>(processor.getTunerFifo(),
-                                                  processor.getTunerFlag());
+  tunerOverlay = std::make_unique<TunerComponent>(processor.getTunerAnalyzer());
 
   // --- SKIN SELECTOR (Genau wie Preset Menü) ---
   int currentSkin = (int)processor.apvts.getRawParameterValue("skin")->load();
@@ -268,6 +267,9 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
   skinButton.setButtonText("Skin: " + skinNames[currentSkin]); 
   content.addAndMakeVisible(skinButton);
   content.addAndMakeVisible(processingModeButton);
+  content.addAndMakeVisible(soundButton);soundButton.setName("tooltipToggle");
+  soundButton.setTooltip("Refined sound: antialiased output and working level match. Original preserves earlier sessions. Saved with the session.");
+  soundButton.onClick=[this]{processor.setRefinedSound(!processor.isRefinedSound());};
   processingModeButton.setName("tooltipToggle");
   processingModeButton.setTooltip("Live: fast monophonic octaver. Studio: original FFT octaver. Switch between performances; applying the mode briefly restarts the delay paths. Wait for stopped transport. Saved with the session, not sound presets.");
   processingModeButton.onClick = [this] {
@@ -1414,6 +1416,7 @@ void FunkyMooseAudioProcessorEditor::layoutContent() {
   utility(midiIndicator, 24.0f);
   utility(tunerToggle, 116.0f);
   utility(skinButton, 184.0f);
+  utility(soundButton,210.f);
 
   elch.setBounds(L.elchArea.toNearestInt());
   elch.toFront(false);
@@ -1591,24 +1594,20 @@ void FunkyMooseAudioProcessorEditor::openIrChooser() {
                             juce::FileBrowserComponent::canSelectFiles;
 
   irChooser->launchAsync(
-      folderChooserFlags, [this](const juce::FileChooser &fc) {
-        auto file = fc.getResult();
-        if (file.existsAsFile()) {
-          lastIrDirectory = file.getParentDirectory();
-          if (processor.dspChain.getCabSim().loadCustomIr(
-                  file.getFullPathName())) {
-            // Set APVTS parameter to 3 (CUSTOM IR) -> Normalized 1.0f
-            if (auto *p = processor.apvts.getParameter("cabType")) {
-              p->beginChangeGesture();
-              p->setValueNotifyingHost(1.0f);
-              p->endChangeGesture();
-            }
-          }
+      folderChooserFlags, [safe=juce::Component::SafePointer<FunkyMooseAudioProcessorEditor>(this)](const juce::FileChooser &fc) {
+        if(!safe)return;
+        auto file=fc.getResult();
+        if(file.existsAsFile()) {
+          safe->lastIrDirectory=file.getParentDirectory();
+          safe->processor.requestCustomIR(file.getFullPathName(),true);
         }
       });
 }
 
 void FunkyMooseAudioProcessorEditor::timerCallback() {
+  const float oldTube=tubeSatVisual,oldGate=smartGateVisual;
+  const juce::String soundText=processor.isRefinedSound()?"SOUND: REFINED":"SOUND: ORIGINAL";
+  if(soundButton.getButtonText()!=soundText)soundButton.setButtonText(soundText);
   const auto modeName = processor.getRequestedLiveMode() ? "LIVE" : "STUDIO";
   const juce::String modeText = processor.isModeChangePending()
       ? juce::String(modeName) + " (pending)"
@@ -1616,8 +1615,7 @@ void FunkyMooseAudioProcessorEditor::timerCallback() {
           ? " " + juce::String(processor.getProcessingLatencyMs(), 2) + " ms" : "");
   if (processingModeButton.getButtonText() != modeText)
     processingModeButton.setButtonText(modeText);
-  inVu.setLevel(processor.getInRms());
-  outVu.setLevel(processor.getOutRms());
+
   
   // Update Preset Name Sync
   if (processor.currentPresetName.isNotEmpty() && presetSelector.getButtonText() != processor.currentPresetName) {
@@ -1638,7 +1636,7 @@ void FunkyMooseAudioProcessorEditor::timerCallback() {
 
   // Update Compressor GR Meter
   compGr.setLevel(juce::Decibels::decibelsToGain(
-      processor.dspChain.getCompressor().getGainReductionDb()));
+      processor.getCompGainReductionDb()));
 
   // Sync Tube Sat Indicator (Instant rise, slow fall)
   float peak = processor.getSaturationLevel();
@@ -1667,6 +1665,9 @@ void FunkyMooseAudioProcessorEditor::timerCallback() {
     else if (idx == 3)
       txt = "CAB: USER IR";
 
+    if(processor.getIRStatus()==IRLoader::Status::loading)txt="CAB: LOADING";
+    if(processor.getIRStatus()==IRLoader::Status::error)cabButton.setTooltip(processor.getIRError());
+    else cabButton.setTooltip("Cabinet / custom IR");
     if (cabButton.getButtonText() != txt)
       cabButton.setButtonText(txt);
   }
@@ -1674,7 +1675,7 @@ void FunkyMooseAudioProcessorEditor::timerCallback() {
   // --- Visual Dimming for all modules ---
   {
     auto setAlphaForModule = [](bool isOn,
-                                const std::vector<juce::Component *> &comps) {
+                                std::initializer_list<juce::Component *> comps) {
       const float targetAlpha = isOn ? 1.0f : 0.76f;
       for (auto *c : comps) {
         if (std::abs(c->getAlpha() - targetAlpha) > 0.01f)
@@ -1757,8 +1758,16 @@ void FunkyMooseAudioProcessorEditor::timerCallback() {
   // Tuner Check: Ensure text is white
   tunerToggle.setColour(juce::ToggleButton::textColourId, juce::Colours::white);
 
-  // repaint only the content canvas (keeps it snappy)
-  content.repaint();
+  const auto layout=getLayout();
+  uint64_t mask=0;int bit=0;
+  for(const auto* button:{&autoGateToggle,&compOn,&octOn,&envOn,&ampOnToggle,&tubeToggle,&phaserOn,&chorusOn,&masterOn})
+    mask|=uint64_t(button->getToggleState())<<bit++;
+  const int cabinet=(int)processor.apvts.getRawParameterValue("cabType")->load();
+  mask|=uint64_t(cabinet)<<bit;
+  if(mask!=lastFlowMask){content.repaint(layout.chainBar.toNearestInt());lastFlowMask=mask;}
+  if(cabinet!=lastCabCurve){content.repaint(layout.cab.toNearestInt());lastCabCurve=cabinet;}
+  if(std::abs(oldTube-tubeSatVisual)>.001f)content.repaint(tubeToggle.getBounds().expanded(16));
+  if(std::abs(oldGate-smartGateVisual)>.001f)content.repaint(autoGateToggle.getBounds().expanded(16));
 }
 
 void FunkyMooseAudioProcessorEditor::paint(juce::Graphics &g) {

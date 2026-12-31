@@ -1,0 +1,4 @@
+PASS Output module remains finite after invalid input
+FAIL Output filters recover audible finite signal after invalid input
+PASS Processor output remains finite after invalid input
+FAIL Processor recovers audible finite signal after invalid input

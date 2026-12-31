@@ -1,0 +1,65 @@
+name: DSP Sanitizers
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [codex/realtime-and-dsp-improvements]
+permissions:
+  contents: read
+jobs:
+  sanitizer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: ['address,undefined', thread, realtime]
+    env:
+      CC: clang-20
+      CXX: clang++-20
+      ASAN_OPTIONS: detect_leaks=0
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LLVM 20 and JUCE build dependencies
+        run: |
+          curl --fail --location https://apt.llvm.org/llvm-snapshot.gpg.key -o llvm.asc
+          gpg --dearmor < llvm.asc > llvm.gpg
+          sudo install -m 644 llvm.gpg /usr/share/keyrings/funky-llvm.gpg
+          echo 'deb [signed-by=/usr/share/keyrings/funky-llvm.gpg] https://apt.llvm.org/noble/ llvm-toolchain-noble-20 main' | sudo tee /etc/apt/sources.list.d/funky-llvm.list
+          sudo apt-get update
+          sudo apt-get install -y clang-20 libclang-rt-20-dev ninja-build xvfb libasound2-dev libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxcursor-dev libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev libwebkit2gtk-4.1-dev
+      - name: Checkout pinned JUCE 8 maintenance source
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: e929d107f59a7d14d826236bbe66fcc4ee46fdc8
+          path: juce_src
+      - name: Configure instrumentation
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DFUNKY_JUCE_SOURCE_DIR="${GITHUB_WORKSPACE}/juce_src" \
+            -DFUNKY_BUILD_TESTS=ON -DFUNKY_COPY_PLUGIN_AFTER_BUILD=OFF \
+            -DFUNKY_SANITIZER='${{ matrix.sanitizer }}'
+      - name: Build instrumented tests
+        run: |
+          case '${{ matrix.sanitizer }}' in
+            thread) cmake --build build --parallel 2 --target FunkyMooseAsyncTests ;;
+            realtime) cmake --build build --parallel 2 --target FunkyMooseControlTests ;;
+            *) cmake --build build --parallel 2 --target FunkyMooseDSPTests FunkyMooseTimingTests FunkyMooseEngineTests FunkyMooseLiveTests FunkyMooseTrackingTests FunkyMooseControlTests FunkyMooseQualityTests FunkyMooseAsyncTests FunkyMooseRecoveryTests ;;
+          esac
+      - name: Run ASan and UBSan regression suite
+        if: matrix.sanitizer == 'address,undefined'
+        run: xvfb-run -a ctest --test-dir build --output-on-failure --timeout 180
+      - name: Run ownership and tuner races under TSan
+        if: matrix.sanitizer == 'thread'
+        run: xvfb-run -a ctest --test-dir build -R AsyncResources --output-on-failure --timeout 180
+      - name: Run annotated audio callbacks under RTSan
+        if: matrix.sanitizer == 'realtime'
+        run: xvfb-run -a ctest --test-dir build -R RealtimeControl --output-on-failure --timeout 180
+      - name: Preserve sanitizer results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanitizer-${{ strategy.job-index }}
+          path: build/Testing/Temporary/LastTest.log

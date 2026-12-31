@@ -1,0 +1,159 @@
+[ 28%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_dsp/juce_dsp.mm.o
+[ 28%] Building CXX object CMakeFiles/audit.dir/audit.cpp.o
+[ 42%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
+[ 57%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
+[ 71%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 85%] Building CXX object CMakeFiles/audit.dir/JUCE/modules/juce_core/juce_core.mm.o
+[100%] Linking CXX executable audit
+Undefined symbols for architecture arm64:
+  "juce::Colour::Colour(unsigned int)", referenced from:
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      __GLOBAL__sub_I_audit.cpp in audit.cpp.o
+      ...
+ld: symbol(s) not found for architecture arm64
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [audit] Error 1
+make[2]: *** [CMakeFiles/audit.dir/all] Error 2
+make[1]: *** [CMakeFiles/audit.dir/rule] Error 2
+make: *** [audit] Error 2

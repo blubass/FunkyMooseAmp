@@ -1,0 +1,703 @@
+Start testing: Dec 31 12:48 Coordinated Universal Time
+----------------------------------------------------------
+1/9 Testing: DSPRealtime
+1/9 Test: DSPRealtime
+Command: "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/Release/FunkyMooseDSPTests.exe"
+Directory: D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"DSPRealtime" start time: Dec 31 12:48 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+C++ allocations: amp=0 cab=0 punch=0; rendered samples=498528
+Failures: 0
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"DSPRealtime" end time: Dec 31 12:48 Coordinated Universal Time
+"DSPRealtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/9 Testing: DSPTiming
+2/9 Test: DSPTiming
+Command: "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/Release/FunkyMooseTimingTests.exe"
+Directory: D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"DSPTiming" start time: Dec 31 12:48 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+PASS Sag independent of block size: 0
+PASS Sag independent of polarity: 0
+PASS Octaver off retains declared delay: 1024
+Unity pitch impulse: measured delay=1024 declared=1024
+PASS Pitch delay matches impulse: 1024
+PASS Unity pitch preserves gain and phase over one second: 8.96398e-08
+PASS Serial ModFX fades to dry within 20ms: 0
+PASS Parallel ModFX fades to dry within 20ms: 0
+PASS Compressor bypass fades Punch and makeup as well as gain reduction: 0.000220433
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"DSPTiming" end time: Dec 31 12:48 Coordinated Universal Time
+"DSPTiming" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/9 Testing: ProcessorTiming
+3/9 Test: ProcessorTiming
+Command: "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/Release/FunkyMooseEngineTests.exe"
+Directory: D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"ProcessorTiming" start time: Dec 31 12:48 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=1 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=2 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=3 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/2 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/2 mode=1 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/2 mode=2 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/2 mode=3 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=1/2 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=2/2 mode=1 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=1/2 mode=2 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=2/2 mode=3 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=1/2 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=2/2 mode=1 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=1/2 mode=2 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=2/2 mode=3 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/1 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/1 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=1 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=2 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=3 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/2 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/2 mode=1 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/2 mode=2 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/2 mode=3 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=96000 input/output=1/2 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=96000 input/output=2/2 mode=1 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=96000 input/output=1/2 mode=2 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=96000 input/output=2/2 mode=3 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=192000 input/output=1/2 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=192000 input/output=2/2 mode=1 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=192000 input/output=1/2 mode=2 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=192000 input/output=2/2 mode=3 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/1 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/1 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Correlated DI blend equals linear combination of aligned endpoints: 0
+PASS Correlated DI blend equals linear combination of aligned endpoints: 0
+PASS Correlated DI blend equals linear combination of aligned endpoints: 0
+PASS 100% wet to DI uses current history and a 20ms fade: 3.5584e-05
+PASS Final peak protection includes boosted DI: 0.99
+PASS Global bypass crossfade has no abrupt gain jump: 7.83447e-05
+Processor failures=0
+<end of output>
+Test time =   1.11 sec
+----------------------------------------------------------
+Test Passed.
+"ProcessorTiming" end time: Dec 31 12:48 Coordinated Universal Time
+"ProcessorTiming" time elapsed: 00:00:01
+----------------------------------------------------------
+
+4/9 Testing: LiveMode
+4/9 Test: LiveMode
+Command: "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/Release/FunkyMooseLiveTests.exe"
+Directory: D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"LiveMode" start time: Dec 31 12:48 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+PASS Stopped mode request applies with synchronous host listener: 0
+PASS Stopped mode request applies with synchronous host listener: 0
+PASS Both mode changes notify latency exactly once: 2
+PASS Host latency notification releases callback lock for another thread: 0
+PASS Prepared mode is published before host latency notification: 0
+PASS New instance defaults to Live: 0
+PASS Live latency is 18 samples: 18
+PASS Sound preset retains the session processing mode: 0
+PASS Mode change is deferred during playback: 0
+PASS Recording-only transport state also defers mode changes: 0
+PASS Stopped transport applies Studio and updates latency: 0
+PASS Switch back restores Live and resumes processing: 0
+PASS Live session state roundtrip: 0
+PASS Session without mode property migrates to Studio: 0
+PASS Auto-Gain reference follows Live/Studio latency with DI blend: 0
+Octave alias stress: raw=2.75237e-05 oversampled=4.20789e-09
+PASS 4x octave processing suppresses selected folded component by >40dB: 4.20789e-09
+PASS Oversampled Live voices are independent of tested host block sizes: 2.7246e-16
+PASS Oversampled Live voices are independent of tested host block sizes: 2.7246e-16
+PASS Actual oversampled module retains both octave voices: 44100
+PASS Actual oversampled module retains both octave voices: 48000
+PASS Actual oversampled module retains both octave voices: 96000
+PASS Actual oversampled module retains both octave voices: 192000
+PASS New voice generator handles nonfinite/out-of-range input: 0
+Core voice=0 mix=0 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=0 mix=50 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=0 mix=100 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=1 mix=0 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=1 mix=50 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=1 mix=100 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 3.63798e-12
+Core voice=2 mix=0 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=2 mix=50 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+Core voice=2 mix=100 peak difference=0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 3.63798e-12
+Octave rate=44100 f=30.8677 sub=0.217404 upper=0.254242
+PASS Sub voice contains the half-frequency fundamental: 0.217404
+PASS Upper voice contains the double-frequency fundamental: 0.254242
+PASS Live octave decays to silence: 7.97678e-15
+Octave rate=44100 f=41.2034 sub=0.227543 upper=0.25994
+PASS Sub voice contains the half-frequency fundamental: 0.227543
+PASS Upper voice contains the double-frequency fundamental: 0.25994
+PASS Live octave decays to silence: 8.27934e-15
+Octave rate=44100 f=55 sub=0.232584 upper=0.262071
+PASS Sub voice contains the half-frequency fundamental: 0.232584
+PASS Upper voice contains the double-frequency fundamental: 0.262071
+PASS Live octave decays to silence: 1.36366e-14
+Octave rate=44100 f=98 sub=0.236524 upper=0.263256
+PASS Sub voice contains the half-frequency fundamental: 0.236524
+PASS Upper voice contains the double-frequency fundamental: 0.263256
+PASS Live octave decays to silence: 1.30097e-14
+Octave rate=44100 f=164.814 sub=0.237512 upper=0.263484
+PASS Sub voice contains the half-frequency fundamental: 0.237512
+PASS Upper voice contains the double-frequency fundamental: 0.263484
+PASS Live octave decays to silence: 1.25e-14
+Octave rate=48000 f=30.8677 sub=0.217409 upper=0.254256
+PASS Sub voice contains the half-frequency fundamental: 0.217409
+PASS Upper voice contains the double-frequency fundamental: 0.254256
+PASS Live octave decays to silence: 1.54288e-14
+Octave rate=48000 f=41.2034 sub=0.227549 upper=0.259954
+PASS Sub voice contains the half-frequency fundamental: 0.227549
+PASS Upper voice contains the double-frequency fundamental: 0.259954
+PASS Live octave decays to silence: 8.59353e-15
+Octave rate=48000 f=55 sub=0.23259 upper=0.262085
+PASS Sub voice contains the half-frequency fundamental: 0.23259
+PASS Upper voice contains the double-frequency fundamental: 0.262085
+PASS Live octave decays to silence: 1.36138e-14
+Octave rate=48000 f=98 sub=0.236531 upper=0.263273
+PASS Sub voice contains the half-frequency fundamental: 0.236531
+PASS Upper voice contains the double-frequency fundamental: 0.263273
+PASS Live octave decays to silence: 1.30007e-14
+Octave rate=48000 f=164.814 sub=0.237517 upper=0.263498
+PASS Sub voice contains the half-frequency fundamental: 0.237517
+PASS Upper voice contains the double-frequency fundamental: 0.263498
+PASS Live octave decays to silence: 1.24907e-14
+Octave rate=96000 f=30.8677 sub=0.217447 upper=0.254332
+PASS Sub voice contains the half-frequency fundamental: 0.217447
+PASS Upper voice contains the double-frequency fundamental: 0.254332
+PASS Live octave decays to silence: 1.54641e-14
+Octave rate=96000 f=41.2034 sub=0.227589 upper=0.260033
+PASS Sub voice contains the half-frequency fundamental: 0.227589
+PASS Upper voice contains the double-frequency fundamental: 0.260033
+PASS Live octave decays to silence: 8.60628e-15
+Octave rate=96000 f=55 sub=0.23263 upper=0.262166
+PASS Sub voice contains the half-frequency fundamental: 0.23263
+PASS Upper voice contains the double-frequency fundamental: 0.262166
+PASS Live octave decays to silence: 1.36501e-14
+Octave rate=96000 f=98 sub=0.236571 upper=0.263354
+PASS Sub voice contains the half-frequency fundamental: 0.236571
+PASS Upper voice contains the double-frequency fundamental: 0.263354
+PASS Live octave decays to silence: 1.30331e-14
+Octave rate=96000 f=164.814 sub=0.237559 upper=0.263579
+PASS Sub voice contains the half-frequency fundamental: 0.237559
+PASS Upper voice contains the double-frequency fundamental: 0.263579
+PASS Live octave decays to silence: 1.25262e-14
+Octave rate=192000 f=30.8677 sub=0.217463 upper=0.254371
+PASS Sub voice contains the half-frequency fundamental: 0.217463
+PASS Upper voice contains the double-frequency fundamental: 0.254371
+PASS Live octave decays to silence: 1.54231e-14
+Octave rate=192000 f=41.2034 sub=0.227607 upper=0.260074
+PASS Sub voice contains the half-frequency fundamental: 0.227607
+PASS Upper voice contains the double-frequency fundamental: 0.260074
+PASS Live octave decays to silence: 8.58092e-15
+Octave rate=192000 f=55 sub=0.232649 upper=0.262207
+PASS Sub voice contains the half-frequency fundamental: 0.232649
+PASS Upper voice contains the double-frequency fundamental: 0.262207
+PASS Live octave decays to silence: 1.36131e-14
+Octave rate=192000 f=98 sub=0.236591 upper=0.263396
+PASS Sub voice contains the half-frequency fundamental: 0.236591
+PASS Upper voice contains the double-frequency fundamental: 0.263396
+PASS Live octave decays to silence: 1.29987e-14
+Octave rate=192000 f=164.814 sub=0.237579 upper=0.26362
+PASS Sub voice contains the half-frequency fundamental: 0.237579
+PASS Upper voice contains the double-frequency fundamental: 0.26362
+PASS Live octave decays to silence: 1.249e-14
+Live failures=0
+<end of output>
+Test time =   3.62 sec
+----------------------------------------------------------
+Test Passed.
+"LiveMode" end time: Dec 31 12:48 Coordinated Universal Time
+"LiveMode" time elapsed: 00:00:03
+----------------------------------------------------------
+
+5/9 Testing: OctaverTracking
+5/9 Test: OctaverTracking
+Command: "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/Release/FunkyMooseTrackingTests.exe"
+Directory: D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"OctaverTracking" start time: Dec 31 12:48 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+PASS rate=44100 f=30.8677 second=0 sub=0.104353 octave-error=9.6762e-06
+PASS rate=44100 f=30.8677 second=1 sub=0.0894337 octave-error=8.53718e-06
+PASS rate=44100 f=30.8677 second=3 sub=0.0940212 octave-error=9.0703e-06
+PASS rate=44100 f=41.2034 second=0 sub=0.10922 octave-error=1.25866e-05
+PASS rate=44100 f=41.2034 second=1 sub=0.0916852 octave-error=8.94811e-06
+PASS rate=44100 f=41.2034 second=3 sub=0.0968826 octave-error=1.1163e-05
+PASS rate=44100 f=55 second=0 sub=0.111639 octave-error=1.44195e-06
+PASS rate=44100 f=55 second=1 sub=0.0926808 octave-error=1.3542e-06
+PASS rate=44100 f=55 second=3 sub=0.0984721 octave-error=1.47104e-06
+PASS rate=44100 f=98 second=0 sub=0.11353 octave-error=1.10259e-08
+PASS rate=44100 f=98 second=1 sub=0.0938429 octave-error=2.61477e-08
+PASS rate=44100 f=98 second=3 sub=0.10007 octave-error=5.48089e-09
+PASS rate=44100 f=164.814 second=0 sub=0.114005 octave-error=6.22396e-06
+PASS rate=44100 f=164.814 second=1 sub=0.0947643 octave-error=5.42929e-06
+PASS rate=44100 f=164.814 second=3 sub=0.100829 octave-error=6.35086e-06
+PASS rate=48000 f=30.8677 second=0 sub=0.104356 octave-error=9.71213e-06
+PASS rate=48000 f=30.8677 second=1 sub=0.0894389 octave-error=8.62682e-06
+PASS rate=48000 f=30.8677 second=3 sub=0.0940236 octave-error=8.92806e-06
+PASS rate=48000 f=41.2034 second=0 sub=0.109223 octave-error=7.12595e-06
+PASS rate=48000 f=41.2034 second=1 sub=0.0916886 octave-error=7.80492e-08
+PASS rate=48000 f=41.2034 second=3 sub=0.0968858 octave-error=8.15326e-07
+PASS rate=48000 f=55 second=0 sub=0.111642 octave-error=2.30989e-06
+PASS rate=48000 f=55 second=1 sub=0.0926842 octave-error=1.45617e-06
+PASS rate=48000 f=55 second=3 sub=0.0984752 octave-error=1.58934e-06
+PASS rate=48000 f=98 second=0 sub=0.113533 octave-error=2.14859e-06
+PASS rate=48000 f=98 second=1 sub=0.0938468 octave-error=3.65289e-06
+PASS rate=48000 f=98 second=3 sub=0.100074 octave-error=1.82959e-06
+PASS rate=48000 f=164.814 second=0 sub=0.114007 octave-error=3.1987e-06
+PASS rate=48000 f=164.814 second=1 sub=0.0947638 octave-error=1.55553e-06
+PASS rate=48000 f=164.814 second=3 sub=0.100828 octave-error=1.1924e-06
+PASS rate=96000 f=30.8677 second=0 sub=0.104374 octave-error=9.75365e-06
+PASS rate=96000 f=30.8677 second=1 sub=0.0894571 octave-error=8.43922e-06
+PASS rate=96000 f=30.8677 second=3 sub=0.0940439 octave-error=8.92833e-06
+PASS rate=96000 f=41.2034 second=0 sub=0.109242 octave-error=7.56498e-06
+PASS rate=96000 f=41.2034 second=1 sub=0.0917094 octave-error=4.29339e-07
+PASS rate=96000 f=41.2034 second=3 sub=0.0969068 octave-error=7.82039e-07
+PASS rate=96000 f=55 second=0 sub=0.111662 octave-error=2.3109e-06
+PASS rate=96000 f=55 second=1 sub=0.092705 octave-error=1.35233e-06
+PASS rate=96000 f=55 second=3 sub=0.0984962 octave-error=1.69307e-06
+PASS rate=96000 f=98 second=0 sub=0.113553 octave-error=3.09695e-06
+PASS rate=96000 f=98 second=1 sub=0.0938658 octave-error=1.75199e-06
+PASS rate=96000 f=98 second=3 sub=0.100095 octave-error=5.5879e-07
+PASS rate=96000 f=164.814 second=0 sub=0.114028 octave-error=2.02917e-06
+PASS rate=96000 f=164.814 second=1 sub=0.0947809 octave-error=1.8963e-06
+PASS rate=96000 f=164.814 second=3 sub=0.100846 octave-error=2.00444e-06
+PASS rate=192000 f=30.8677 second=0 sub=0.104382 octave-error=9.87789e-06
+PASS rate=192000 f=30.8677 second=1 sub=0.0894661 octave-error=8.38655e-06
+PASS rate=192000 f=30.8677 second=3 sub=0.0940536 octave-error=8.8953e-06
+PASS rate=192000 f=41.2034 second=0 sub=0.109251 octave-error=3.42469e-06
+PASS rate=192000 f=41.2034 second=1 sub=0.0917187 octave-error=2.15415e-06
+PASS rate=192000 f=41.2034 second=3 sub=0.0969163 octave-error=2.48775e-06
+PASS rate=192000 f=55 second=0 sub=0.111671 octave-error=1.72037e-06
+PASS rate=192000 f=55 second=1 sub=0.0927144 octave-error=1.37614e-06
+PASS rate=192000 f=55 second=3 sub=0.098506 octave-error=1.47477e-06
+PASS rate=192000 f=98 second=0 sub=0.113563 octave-error=1.32354e-06
+PASS rate=192000 f=98 second=1 sub=0.0938756 octave-error=8.92063e-07
+PASS rate=192000 f=98 second=3 sub=0.100105 octave-error=8.32262e-07
+PASS rate=192000 f=164.814 second=0 sub=0.114038 octave-error=1.62413e-07
+PASS rate=192000 f=164.814 second=1 sub=0.0947894 octave-error=1.21541e-08
+PASS rate=192000 f=164.814 second=3 sub=0.100856 octave-error=4.25044e-08
+PASS pitch transition rate=44100 f=41.2034 stable-after-ms=59.8413
+PASS pitch transition rate=44100 f=98 stable-after-ms=39.2063
+PASS pitch transition rate=44100 f=30.8677 stable-after-ms=62.4717
+PASS pitch transition rate=44100 f=164.814 stable-after-ms=37.8458
+PASS silence releases pitch confidence rate=44100
+PASS integrated quiet/noisy harmonics rate=44100 f=30.8677 sub=0.00906734 octave-error=8.11522e-07
+PASS integrated quiet/noisy harmonics rate=44100 f=41.2034 sub=0.00932898 octave-error=6.23459e-07
+PASS integrated quiet/noisy harmonics rate=44100 f=55 sub=0.00945673 octave-error=4.15559e-07
+PASS integrated quiet/noisy harmonics rate=44100 f=98 sub=0.00955489 octave-error=1.60406e-08
+PASS integrated quiet/noisy harmonics rate=44100 f=164.814 sub=0.00958949 octave-error=1.41635e-08
+PASS pitch transition rate=48000 f=41.2034 stable-after-ms=59.9792
+PASS pitch transition rate=48000 f=98 stable-after-ms=39.9792
+PASS pitch transition rate=48000 f=30.8677 stable-after-ms=63.9792
+PASS pitch transition rate=48000 f=164.814 stable-after-ms=35.9792
+PASS silence releases pitch confidence rate=48000
+PASS integrated quiet/noisy harmonics rate=48000 f=30.8677 sub=0.00906764 octave-error=9.10045e-07
+PASS integrated quiet/noisy harmonics rate=48000 f=41.2034 sub=0.00932928 octave-error=2.72691e-07
+PASS integrated quiet/noisy harmonics rate=48000 f=55 sub=0.00945769 octave-error=2.31795e-07
+PASS integrated quiet/noisy harmonics rate=48000 f=98 sub=0.00955482 octave-error=4.43805e-08
+PASS integrated quiet/noisy harmonics rate=48000 f=164.814 sub=0.00958946 octave-error=2.41515e-07
+PASS pitch transition rate=96000 f=41.2034 stable-after-ms=59.9896
+PASS pitch transition rate=96000 f=98 stable-after-ms=39.9896
+PASS pitch transition rate=96000 f=30.8677 stable-after-ms=63.9896
+PASS pitch transition rate=96000 f=164.814 stable-after-ms=35.9896
+PASS silence releases pitch confidence rate=96000
+PASS integrated quiet/noisy harmonics rate=96000 f=30.8677 sub=0.00906821 octave-error=8.48077e-07
+PASS integrated quiet/noisy harmonics rate=96000 f=41.2034 sub=0.00932971 octave-error=2.59678e-07
+PASS integrated quiet/noisy harmonics rate=96000 f=55 sub=0.00945801 octave-error=1.13002e-07
+PASS integrated quiet/noisy harmonics rate=96000 f=98 sub=0.00955536 octave-error=5.84115e-08
+PASS integrated quiet/noisy harmonics rate=96000 f=164.814 sub=0.00959002 octave-error=6.69034e-08
+PASS pitch transition rate=192000 f=41.2034 stable-after-ms=59.9948
+PASS pitch transition rate=192000 f=98 stable-after-ms=39.9948
+PASS pitch transition rate=192000 f=30.8677 stable-after-ms=63.9948
+PASS pitch transition rate=192000 f=164.814 stable-after-ms=35.9948
+PASS silence releases pitch confidence rate=192000
+PASS integrated quiet/noisy harmonics rate=192000 f=30.8677 sub=0.00906951 octave-error=8.20178e-07
+PASS integrated quiet/noisy harmonics rate=192000 f=41.2034 sub=0.00933023 octave-error=2.16157e-07
+PASS integrated quiet/noisy harmonics rate=192000 f=55 sub=0.00945828 octave-error=2.17026e-07
+PASS integrated quiet/noisy harmonics rate=192000 f=98 sub=0.00955584 octave-error=6.32181e-08
+PASS integrated quiet/noisy harmonics rate=192000 f=164.814 sub=0.00959051 octave-error=9.58444e-08
+Tracking failures=0
+<end of output>
+Test time =   1.83 sec
+----------------------------------------------------------
+Test Passed.
+"OctaverTracking" end time: Dec 31 12:48 Coordinated Universal Time
+"OctaverTracking" time elapsed: 00:00:01
+----------------------------------------------------------
+
+6/9 Testing: RealtimeControl
+6/9 Test: RealtimeControl
+Command: "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/Release/FunkyMooseControlTests.exe" "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/control-fixtures"
+Directory: D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"RealtimeControl" start time: Dec 31 12:48 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+PASS MIDI/SysEx callback has no counted C++ allocation or deletion
+PASS MIDI controls DSP without servicing UI messages
+PASS Host/UI notification is deferred
+PASS State snapshot includes unflushed MIDI value
+PASS Host can restore the pre-MIDI value before UI notification
+PASS Host-visible parameter agrees with unflushed MIDI
+PASS Control timer publishes latest MIDI value
+PASS Genuine host automation supersedes MIDI override
+PASS Two unflushed MIDI pad toggles cancel each other
+PASS MIDI sample offset changes only the event suffix
+PASS IR fixture directory is writable
+PASS Invalid WAV fixture really exists
+PASS Invalid existing WAV is rejected with a load error
+PASS IR engineering fixture written
+PASS Valid IR is prepared on worker
+PASS Prepared restored IR is fully active from the first rendered sample
+PASS Prepared IR adoption/crossfade performs no counted allocation or deletion
+PASS Failed replacement retains last valid IR path
+PASS IR clear is queued without accessing active DSP
+Failures=0
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"RealtimeControl" end time: Dec 31 12:48 Coordinated Universal Time
+"RealtimeControl" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/9 Testing: QualityRegression
+7/9 Test: QualityRegression
+Command: "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/Release/FunkyMooseQualityTests.exe"
+Directory: D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"QualityRegression" start time: Dec 31 12:48 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+PASS Refined EQ automation is independent of host partition metric=0
+PASS Refined EQ automation is independent of host partition metric=0
+PASS Refined EQ automation is independent of host partition metric=0
+PASS Refined EQ automation is independent of host partition metric=0
+Output folded 3k alias original=0.00471646 refined=0.000278414 improvement-dB=24.5785
+PASS Output residual ADAA reduces selected alias stress component by at least 6 dB metric=0
+PASS Global Auto-Gain moves loud wet signal toward pre-chain reference metric=0.0708416
+PASS Slow compensation preserves the initial attack metric=0
+PASS Residual antiderivative is stable near silence and at constant input metric=0
+PASS New instances use refined processing metric=0
+PASS Refined processing survives session roundtrip metric=0
+PASS Old sessions preserve original output/Auto-Gain behavior metric=0
+PASS Explicit sound opt-in is saved metric=0
+PASS All original factory presets remain present metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS All assignments retained for factory preset metric=0
+PASS Progressive tracker acquires clean bass tones before former 76 ms metric=68
+PASS Progressive tracker acquires clean bass tones before former 76 ms metric=52
+PASS Progressive tracker acquires clean bass tones before former 76 ms metric=40
+Quality failures=0
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"QualityRegression" end time: Dec 31 12:48 Coordinated Universal Time
+"QualityRegression" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/9 Testing: AsyncResources
+8/9 Test: AsyncResources
+Command: "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/Release/FunkyMooseAsyncTests.exe" "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/async-fixtures"
+Directory: D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"AsyncResources" start time: Dec 31 12:48 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+PASS Async fixture directory available metric=0
+PASS Finite IR stress fixtures written metric=0
+PASS IR is ready before first restored/offline callback metric=0
+PASS Concurrent worker IR swaps, fades and clear remain finite metric=14829
+PASS Decimated background tuner tracks Low B metric=44100
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=48000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=96000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Decimated background tuner tracks Low B metric=192000
+PASS Disabled tuner publishes no stale pitch metric=0
+PASS Voice sleep resumes within bounded synthetic fade difference metric=5.27778e-05
+Async failures=0
+<end of output>
+Test time =   2.18 sec
+----------------------------------------------------------
+Test Passed.
+"AsyncResources" end time: Dec 31 12:48 Coordinated Universal Time
+"AsyncResources" time elapsed: 00:00:02
+----------------------------------------------------------
+
+9/9 Testing: InvalidInputRecovery
+9/9 Test: InvalidInputRecovery
+Command: "D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests/Release/FunkyMooseRecoveryTests.exe"
+Directory: D:/a/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"InvalidInputRecovery" start time: Dec 31 12:48 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+PASS Output module remains finite after invalid input
+PASS Output filters recover audible finite signal after invalid input
+PASS Processor output remains finite after invalid input
+PASS Processor recovers audible finite signal after invalid input
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"InvalidInputRecovery" end time: Dec 31 12:48 Coordinated Universal Time
+"InvalidInputRecovery" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 31 12:48 Coordinated Universal Time

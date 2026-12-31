@@ -1,0 +1,22 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "CMakeLists.txt": "840b2ae918c9bb9881b94222963a0928fb4a91260f9f028caa5ca50b52f9403f",
+    "additional-checks.txt": "3edb270edcf38fd659dd6989350ade5e7293f14f318bcd76e6eafd11c7c1587c",
+    "alias-check.txt": "449acb7c8503c8a60a4b4d03897b01b927db685003fb2038556febf1cc777a58",
+    "audit-initial.cpp": "b4599180450b023e061c15861572e8bf92cb00c13ebaf1e1c7ed6f6bf1cb1fd1",
+    "audit.cpp": "11b5aa78fb185099cab762979229556324b6fc5fcff40b97139fc6b82685abc9",
+    "build-alias.txt": "9460f08a402f142abb4bccdeabac33771b4a8c4af8a5b8fb84aa50087081ccef",
+    "build-checks.txt": "9460f08a402f142abb4bccdeabac33771b4a8c4af8a5b8fb84aa50087081ccef",
+    "build-final.txt": "196ad00b65a85a3adc5abbab860af94bfb04bc461c28da4672538c1ebf75e2f3",
+    "build-flags.txt": "5e4ffb68a32ef4e36786b5343cc5da25096d624a252cfc790e2b138d0534d588",
+    "build-initial-link-failure.txt": "06208aa5b866922893e68732d93da7c26aa46abee1e73e352860b2fcbf759b8f",
+    "configure.txt": "b47863daf586ebe3700760837f8062c94692b64dcabd88b496f55743d62fcb42",
+    "execution.json": "2141899def0a68ee12b4239c6a9e8a3a29a2c4bd54c92f8769e333ff3ea434c5",
+    "juce-release-research.json": "c65c6f723cdd2c3f8c1ef7c8bd89e8345905e09b5dd64f28958a7e1088e726ae",
+    "preflight-result.json": "f3bf09a991bd2ae401e2014ab15c89edfd0c1e7e5895d59ed250604971bfb004",
+    "probe.txt": "38157e4130c3a83344a6e6aba45ed624f3df34bd14b79c1786571de76d30c3a3",
+    "results.json": "51eec6f9184a907322ed09d1475923a5a5d9c80a30fd7d9107b086f79dafab83",
+    "source-sha256.json": "b193dfb2b0e12d377d9ec45ac761e509714060669f4e072a56d0f98514e37755"
+  }
+}

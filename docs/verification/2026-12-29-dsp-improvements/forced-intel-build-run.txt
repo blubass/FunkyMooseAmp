@@ -1,0 +1,12 @@
+Forced Intel snapshot Live exit: 0
+PASS Auto-Gain reference follows Live/Studio latency with DI blend: 0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 3.63798e-12
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 0
+PASS Time-aligned amp/drive/compressor/Punch/Cab matches Studio: 3.63798e-12
+Live failures=0

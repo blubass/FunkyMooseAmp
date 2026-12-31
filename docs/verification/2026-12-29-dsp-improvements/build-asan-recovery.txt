@@ -1,0 +1,5 @@
+[ 24%] Built target FUNKY_MOOSE_AMPData
+[ 95%] Built target FUNKY_MOOSE_AMP
+[ 97%] Building CXX object tests/CMakeFiles/FunkyMooseRecoveryTests.dir/RecoveryTests.cpp.o
+[100%] Linking CXX executable FunkyMooseRecoveryTests
+[100%] Built target FunkyMooseRecoveryTests

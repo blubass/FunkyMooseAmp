@@ -1,0 +1,13 @@
+{
+  "baseline_commit": "ecc956d9174a395f0894ac2546f13956ddd5dffe",
+  "JUCE": "8.0.10",
+  "sample_rate": 48000,
+  "channels": 2,
+  "block_size": 64,
+  "samples_compared_after_one_second": 192000,
+  "max_sample_difference": 1.3010426069826053e-18,
+  "limit": 1e-06,
+  "old_sha256": "2b9199dd65cd3ac19a1df0fc977dc9f07700f4e959852002376958444c112f81",
+  "updated_sha256": "8520ba7924f2a58216f45631ee33b68ab33222645e42e71c713ac2e0ba9bbd44",
+  "scope": "One driven/compressed/punch/cab synthetic steady-state original-sound configuration, not every preset or automation."
+}

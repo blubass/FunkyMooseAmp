@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../JuceIncludes.h"
+#include "DspIncludes.h"
 #include "LatencyMix.h"
 #include <cmath>
 #include <memory>
@@ -47,6 +47,8 @@ public:
 
     lastLoFreq = 180.0f;
     lastClankFreq = 2400.0f;
+    loSmooth.reset(osSpec.sampleRate,.05);clankSmooth.reset(osSpec.sampleRate,.05);
+    loSmooth.setCurrentAndTargetValue(targetLoFreq);clankSmooth.setCurrentAndTargetValue(targetClankFreq);controlCounter=0;
     prepared = true;
   }
 
@@ -66,6 +68,7 @@ public:
     mojoDrive01.setTargetValue(juce::jlimit(0.0f, 1.0f, d01));
   }
 
+  void setModernProcessing(bool value) noexcept { refined=value; }
   void setEnabled(bool value) noexcept { enabled = value; }
 
   void setCrossoverFreq(float freq) {
@@ -91,7 +94,8 @@ public:
     const size_t numCh = osBlock.getNumChannels();
 
     // 1. Dynamic tuning update (only if changed significantly)
-    if (std::abs(targetLoFreq - lastLoFreq) > 1.0f || std::abs(targetClankFreq - lastClankFreq) > 1.0f) {
+    loSmooth.setTargetValue(targetLoFreq);clankSmooth.setTargetValue(targetClankFreq);
+    if (!refined && (std::abs(targetLoFreq - lastLoFreq) > 1.0f || std::abs(targetClankFreq - lastClankFreq) > 1.0f)) {
       for (int i = 0; i < 2; ++i) {
         lpCrossover[i].setCutoffFrequency(targetLoFreq);
         hpCrossover[i].setCutoffFrequency(targetLoFreq);
@@ -113,6 +117,14 @@ public:
         chPtrs[ch] = osBlock.getChannelPointer(ch);
 
     for (size_t n = 0; n < numSamples; ++n) {
+      if(refined) {
+        const float low=loSmooth.getNextValue(),clank=clankSmooth.getNextValue();
+        if(controlCounter++==0 && (std::abs(low-lastLoFreq)>.05f||std::abs(clank-lastClankFreq)>.05f)) {
+          for(int ch=0;ch<2;++ch){lpCrossover[ch].setCutoffFrequency(low);hpCrossover[ch].setCutoffFrequency(low);clankPeak[ch].setCutoffFrequency(clank);}
+          lastLoFreq=low;lastClankFreq=clank;
+        }
+        if(controlCounter==32)controlCounter=0;
+      }
       const float currentDrive = mojoDrive01.getNextValue();
 
       if (currentDrive > 0.001f) {
@@ -196,4 +208,6 @@ private:
   float lastClankFreq = 2400.0f;
 
   bool prepared{false};
+  bool refined=true;int controlCounter=0;
+  juce::SmoothedValue<float> loSmooth{180},clankSmooth{2400};
 };

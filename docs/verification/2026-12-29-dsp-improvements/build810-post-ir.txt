@@ -1,0 +1,60 @@
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+-- Testing juceaide
+-- Finished setting up juceaide
+-- Configuring done (1.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: /private/tmp/fm-implementation-20261229/build810
+[ 10%] Built target FUNKY_MOOSE_AMPData
+[ 12%] Built target FUNKY_MOOSE_AMP_vst3_helper
+[ 14%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginEditor.cpp.o
+[ 14%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginProcessor.cpp.o
+[ 15%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginEntry.cpp.o
+[ 16%] Linking CXX static library "FUNKY_MOOSE_AMP_artefacts/Release/libFunky Moose Amp_SharedCode.a"
+[ 37%] Built target FUNKY_MOOSE_AMP
+[ 38%] Linking CXX executable "FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/Funky Moose Amp"
+[ 39%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/Funky Moose Amp"
+Enforcing Elch icon over dummy Icon.icns and refreshing bundle...
+[ 52%] Built target FUNKY_MOOSE_AMP_Standalone
+[ 64%] Built target FUNKY_MOOSE_AMP_AU
+[ 65%] Building CXX object tests/CMakeFiles/FunkyMooseDSPTests.dir/DSPRealtimeTests.cpp.o
+[ 66%] Linking CXX CFBundle shared module "FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp"
+/private/tmp/fm-implementation-20261229/build810/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: code object is not signed at all
+-- Replacing invalid signature with ad-hoc signature
+/private/tmp/fm-implementation-20261229/build810/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3: replacing existing signature
+removing moduleinfo.json
+creating /private/tmp/fm-implementation-20261229/build810/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3
+[ 79%] Built target FUNKY_MOOSE_AMP_VST3
+[ 80%] Linking CXX executable FunkyMooseTimingTests
+[ 81%] Built target FunkyMooseTimingTests
+[ 82%] Building CXX object tests/CMakeFiles/FunkyMooseEngineTests.dir/EngineTests.cpp.o
+[ 83%] Linking CXX executable FunkyMooseDSPTests
+[ 83%] Built target FunkyMooseDSPTests
+[ 84%] Building CXX object tests/CMakeFiles/FunkyMooseLiveTests.dir/LiveTests.cpp.o
+[ 85%] Linking CXX executable FunkyMooseEngineTests
+[ 85%] Built target FunkyMooseEngineTests
+[ 86%] Building CXX object tests/CMakeFiles/FunkyMooseEditorTests.dir/EditorTests.cpp.o
+[ 87%] Linking CXX executable FunkyMooseLiveTests
+[ 87%] Built target FunkyMooseLiveTests
+[ 88%] Linking CXX executable FunkyMooseTrackingTests
+[ 89%] Built target FunkyMooseTrackingTests
+[ 90%] Building CXX object tests/CMakeFiles/FunkyMooseControlTests.dir/RealtimeControlTests.cpp.o
+[ 91%] Linking CXX executable FunkyMooseEditorTests
+[ 91%] Built target FunkyMooseEditorTests
+[ 92%] Building CXX object tests/CMakeFiles/FunkyMooseQualityTests.dir/QualityTests.cpp.o
+[ 93%] Linking CXX executable FunkyMooseControlTests
+[ 93%] Built target FunkyMooseControlTests
+[ 94%] Building CXX object tests/CMakeFiles/FunkyMooseAsyncTests.dir/AsyncResourceTests.cpp.o
+[ 95%] Linking CXX executable FunkyMooseQualityTests
+[ 95%] Built target FunkyMooseQualityTests
+[ 96%] Building CXX object tests/CMakeFiles/FunkyMooseRecoveryTests.dir/RecoveryTests.cpp.o
+[ 97%] Linking CXX executable FunkyMooseAsyncTests
+[ 97%] Built target FunkyMooseAsyncTests
+[ 98%] Signing macOS bundles after resources are copied...
+/private/tmp/fm-implementation-20261229/build810/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm-implementation-20261229/build810/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm-implementation-20261229/build810/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/../..: replacing existing signature
+[ 98%] Built target FUNKY_MOOSE_AMP_macos_ad_hoc_sign
+[100%] Linking CXX executable FunkyMooseRecoveryTests
+[100%] Built target FunkyMooseRecoveryTests

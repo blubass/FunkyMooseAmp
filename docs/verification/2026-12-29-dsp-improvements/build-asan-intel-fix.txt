@@ -1,0 +1,38 @@
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+-- Testing juceaide
+-- Finished setting up juceaide
+-- Configuring done (2.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /private/tmp/fm-implementation-20261229/asan
+[ 24%] Built target FUNKY_MOOSE_AMPData
+[ 26%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginProcessor.cpp.o
+[ 29%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginEditor.cpp.o
+/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp/Source/PluginEditor.cpp:1305:14: warning: 'Font' is deprecated: Use the constructor that takes a FontOptions argument [-Wdeprecated-declarations]
+ 1305 |   juce::Font font(size, juce::Font::bold);
+      |              ^
+/private/tmp/fm-implementation-20261229/JUCE818/modules/juce_graphics/fonts/juce_Font.h:76:7: note: 'Font' has been explicitly marked deprecated here
+   76 |     [[deprecated ("Use the constructor that takes a FontOptions argument")]]
+      |       ^
+1 warning generated.
+[ 31%] Building CXX object CMakeFiles/FUNKY_MOOSE_AMP.dir/Source/PluginEntry.cpp.o
+[ 34%] Linking CXX static library "FUNKY_MOOSE_AMP_artefacts/RelWithDebInfo/libFunky Moose Amp_SharedCode.a"
+[ 95%] Built target FUNKY_MOOSE_AMP
+[ 97%] Building CXX object tests/CMakeFiles/FunkyMooseControlTests.dir/RealtimeControlTests.cpp.o
+[100%] Linking CXX executable FunkyMooseControlTests
+[100%] Built target FunkyMooseControlTests
+[ 24%] Built target FUNKY_MOOSE_AMPData
+[ 95%] Built target FUNKY_MOOSE_AMP
+[ 97%] Linking CXX executable FunkyMooseAsyncTests
+[100%] Built target FunkyMooseAsyncTests
+[ 24%] Built target FUNKY_MOOSE_AMPData
+[ 95%] Built target FUNKY_MOOSE_AMP
+[ 97%] Building CXX object tests/CMakeFiles/FunkyMooseQualityTests.dir/QualityTests.cpp.o
+[100%] Linking CXX executable FunkyMooseQualityTests
+[100%] Built target FunkyMooseQualityTests
+[ 24%] Built target FUNKY_MOOSE_AMPData
+[ 95%] Built target FUNKY_MOOSE_AMP
+[ 97%] Building CXX object tests/CMakeFiles/FunkyMooseRecoveryTests.dir/RecoveryTests.cpp.o
+[100%] Linking CXX executable FunkyMooseRecoveryTests
+[100%] Built target FunkyMooseRecoveryTests
