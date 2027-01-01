@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — Raw-DI phase alignment — 2027-01-01
+
+- User confirmed fully unprocessed DI at 0% Amp. Added smoothed, unity-magnitude
+  lattice phase alignment for the partial DI blend's built-in amp/cabinet paths;
+  raw 0% and Wet100 remain sample-exact, with no added buffering latency.
+- Added append-only PHASE automation/control. New instances ON; old saved sessions
+  and user presets retain OFF until explicit opt-in; ORIGINAL stays unaligned.
+- JUCE 8.0.10 universal VST3/AU/Standalone builds, 12/12 tests and pluginval 5 pass.
+  The 50 Hz Cubase-style offline case improves from ~20.9 dB loss to ~0.07 dB;
+  expanded low-blend probes retain up to 1.49 dB loss. Full evidence and limits:
+  docs/DI_PHASE_ALIGNMENT_2027-01-01.md.
+- Cubase installation/print acceptance is blocked by the locked Mac; asked for
+  manual unlock. Installed plugins and buffer were not changed. No host-pass claim.
+- Was hätte ich besser machen können? Test the entire blend sweep, not just its
+  midpoint; retain failing baselines and verify raw endpoints separately.
+
 ## Unreleased — Bass/Cab repair and design concept — 2027-01-01
 
 - Replaced cabinet popup with direct OFF / 4x10 / 1x15 / CUSTOM IR selectors

@@ -64,7 +64,7 @@ int main() {
                   << " half_vs_quiet_endpoint="
                   << juce::Decibels::gainToDecibels(half / std::min(dry, wet))
                   << " phase_deg=" << phase * 180 / juce::MathConstants<double>::pi
-                  << " equal_fundamental_level_half_db="
+                  << " uncorrected_equal_level_prediction_db="
                   << juce::Decibels::gainToDecibels(std::abs(std::cos(phase / 2))) << '\n';
       }
   return 0;

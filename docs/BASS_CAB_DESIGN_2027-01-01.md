@@ -47,3 +47,7 @@ Final reconciliation method: commit and push the isolated branch, fetch it and t
 ## Was hätte ich besser machen können?
 
 The original DI blend tests used neutral paths and therefore verified delay alignment without exercising the amp/cabinet phase. Add bass-frequency, level-matched endpoint cases with the actual tone filters before calling a blend musically safe; also make test editors visible before asserting their mouse hit targets. Keep the known failing musical requirement distinct from a passing measurement executable. Inspect actual rendered snapshots as well: cache-reuse assertions cannot detect a well painted over a cap or a translucent drawing opacity inherited by a bitmap. Visual readback caught both, the drawing order and explicit opaque bitmap compositing were corrected, and a pixel-brightness regression now protects the cap.
+
+## Continuation: DI decision confirmed — 2027-01-01
+
+Uwe chose fully unprocessed DI at 0% Amp and authorized phase repair, tests, build and Cubase verification. The earlier pending-choice record above is historical. Implementation and current proof status are recorded in [DI_PHASE_ALIGNMENT_2027-01-01.md](DI_PHASE_ALIGNMENT_2027-01-01.md); the bass repair is not declared host-accepted by the earlier design checks.

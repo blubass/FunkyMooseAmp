@@ -252,6 +252,11 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
 
   monoMakerToggle.setButtonText("");
   content.addAndMakeVisible(monoMakerToggle);
+  diPhaseToggle.setComponentID("di-phase-align");
+  diPhaseToggle.setTitle("DI Phase Alignment");
+  diPhaseToggle.getProperties().set("secondaryControl", true);
+  diPhaseToggle.setTooltip("Refined sound: align the blended DI bass phase to amp / low cut / built-in cabinets. 0% Amp stays raw. Custom IR and modulation phase are not universally corrected.");
+  content.addAndMakeVisible(diPhaseToggle);
 
   tunerToggle.setButtonText("TUNER");
   tunerToggle.setName("tunerToggle");
@@ -567,6 +572,7 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
   mixAtt = std::make_unique<SA>(ts, "masterMix", mixKnob);
   monoMakerAtt = std::make_unique<SA>(ts, "monoMaker", monoMakerKnob);
   monoMakerOnAtt = std::make_unique<BA>(ts, "monoMakerOn", monoMakerToggle);
+  diPhaseAtt = std::make_unique<BA>(ts, "diPhaseAlign", diPhaseToggle);
   thicknessAtt = std::make_unique<SA>(ts, "outThickness", thicknessKnob);
   autoGainAtt = std::make_unique<BA>(ts, "autoGain", autoGainToggle);
   fxParallelAtt = std::make_unique<BA>(ts, "fxParallel", fxParallelToggle);
@@ -1582,6 +1588,8 @@ void FunkyMooseAudioProcessorEditor::layoutMaster(const juce::Rectangle<float> &
   const float s = 62.0f;
   const float sy = cy - s * 0.5f;
   mixKnob.setBounds((int)(cx - 146.0f), (int)sy, (int)s, (int)s);
+  diPhaseToggle.setBounds((int)(mixKnob.getBounds().getCentreX() - 53),
+                         (int)r.getY() + 8, 106, 28);
   monoMakerKnob.setBounds((int)(cx - 244.0f), (int)sy, (int)s, (int)s);
   monoMakerToggle.setBounds((int)(cx - 294.0f), (int)(cy - 12.0f), 44, 40);
   thicknessKnob.setBounds((int)(cx - 366.0f), (int)sy, (int)s, (int)s);
@@ -1621,6 +1629,8 @@ void FunkyMooseAudioProcessorEditor::timerCallback() {
   const float oldTube=tubeSatVisual,oldGate=smartGateVisual;
   const juce::String soundText=processor.isRefinedSound()?"SOUND: REFINED":"SOUND: ORIGINAL";
   if(soundButton.getButtonText()!=soundText)soundButton.setButtonText(soundText);
+  diPhaseToggle.setEnabled(processor.isRefinedSound());
+  diPhaseToggle.setButtonText(diPhaseToggle.getToggleState() ? "PHASE ON" : "PHASE OFF");
   const auto modeName = processor.getRequestedLiveMode() ? "LIVE" : "STUDIO";
   const juce::String modeText = processor.isModeChangePending()
       ? juce::String(modeName) + " (pending)"

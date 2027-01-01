@@ -211,6 +211,67 @@ void bypassTransition() {
   }
   expect(maxStep < 0.0002f, "Global bypass crossfade has no abrupt gain jump", maxStep);
 }
+
+void phaseEndpointsAndAutomation(bool live, int blockSize) {
+  for (float endpoint : {0.0f, 100.0f}) {
+    FunkyMooseAudioProcessor aligned, original;
+    for (auto* p : {&aligned, &original}) {
+      clean(*p); p->requestLiveMode(live);
+      for (auto id : {"ampOn", "lowCutOn", "tubeOn", "compOn", "punch"}) parameter(*p, id, 1);
+      parameter(*p, "cabType", 1); parameter(*p, "masterMix", endpoint);
+      p->setRateAndBufferSizeDetails(48000, blockSize); p->prepareToPlay(48000, blockSize);
+    }
+    parameter(original, "diPhaseAlign", 0);
+    juce::AudioBuffer<float> a(2, blockSize), b(2, blockSize);
+    juce::MidiBuffer midi;
+    float error = 0;
+    heapRequests = 0;
+    for (int offset = 0; offset < 24000; offset += blockSize) {
+      for (int ch = 0; ch < 2; ++ch) for (int i = 0; i < blockSize; ++i) {
+        const auto x = signal(offset + i, ch);
+        a.setSample(ch, i, x); b.setSample(ch, i, x);
+      }
+      trackHeap = true;
+      aligned.processBlock(a, midi); original.processBlock(b, midi);
+      trackHeap = false;
+      for (int ch = 0; ch < 2; ++ch) for (int i = 0; i < blockSize; ++i)
+        error = std::max(error, std::abs(a.getSample(ch, i) - b.getSample(ch, i)));
+    }
+    expect(error == 0, endpoint == 0 ? "0% Amp is sample-exact raw DI with phase on/off, including active tone filters"
+                                     : "100% Amp is sample-exact wet with phase on/off", error);
+    expect(heapRequests == 0, "Phase endpoint processor calls make no counted C++ allocation", (double)heapRequests);
+  }
+  FunkyMooseAudioProcessor p;
+  clean(p); p.requestLiveMode(live);
+  parameter(p, "ampOn", 1); parameter(p, "cabType", 1); parameter(p, "masterMix", 0);
+  p.setRateAndBufferSizeDetails(48000, blockSize); p.prepareToPlay(48000, blockSize);
+  juce::AudioBuffer<float> buffer(2, blockSize);
+  juce::MidiBuffer midi;
+  float previous = 0, maxStep = 0;
+  bool finite = true;
+  heapRequests = 0;
+  for (int offset = 0; offset < 96000; offset += blockSize) {
+    if (offset >= 12000 && offset < 36000) parameter(p, "masterMix", 50);
+    else if (offset >= 36000 && offset < 60000) parameter(p, "masterMix", 100);
+    else if (offset >= 60000) parameter(p, "masterMix", 0);
+    parameter(p, "diPhaseAlign", offset >= 24000 && offset < 30000 ? 0 : 1);
+    for (int i = 0; i < blockSize; ++i) {
+      const auto t = juce::MathConstants<double>::twoPi * (offset + i) / 48000;
+      const float x = (float)(0.005 + 0.06 * std::sin(55 * t) + 0.03 * std::sin(110 * t)
+                                + 0.02 * std::sin(220 * t) + 0.005 * std::sin(1000 * t));
+      for (int ch = 0; ch < 2; ++ch) buffer.setSample(ch, i, x);
+    }
+    trackHeap = true; p.processBlock(buffer, midi); trackHeap = false;
+    for (int i = 0; i < blockSize; ++i) {
+      const auto x = buffer.getSample(0, i);
+      finite &= std::isfinite(x);
+      if (offset > 6000) maxStep = std::max(maxStep, std::abs(x - previous));
+      previous = x;
+    }
+  }
+  expect(finite && maxStep < 0.004f, "Active phase/mix automation on bass multitone plus DC has no abrupt sample jump", maxStep);
+  expect(heapRequests == 0, "Active phase/mix automation makes no counted C++ allocation", (double)heapRequests);
+}
 }
 
 int main() {
@@ -225,6 +286,7 @@ int main() {
   correlatedBlend();
   blendTransitionAndPeakGuard();
   bypassTransition();
+  for (bool live : {true, false}) for (int size : {32, 64}) phaseEndpointsAndAutomation(live, size);
   std::cout << "Processor failures=" << failures << '\n';
   return failures == 0 ? 0 : 1;
 }

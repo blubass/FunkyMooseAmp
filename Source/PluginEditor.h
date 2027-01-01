@@ -374,6 +374,7 @@ private:
                        juce::Slider::NoTextBox};
 
   juce::ToggleButton autoGainToggle{"AUTO"};    // New
+  juce::ToggleButton diPhaseToggle{"PHASE"};
   juce::ToggleButton monoMakerToggle;
   juce::TextButton skinButton{"Skins"};
   juce::TextButton processingModeButton{"LIVE"};
@@ -429,6 +430,7 @@ private:
       thicknessAtt;
   std::unique_ptr<ButtonAttachment> autoGainAtt, monoMakerOnAtt, masterOnAtt,
       autoGateAtt;
+  std::unique_ptr<ButtonAttachment> diPhaseAtt;
   std::unique_ptr<ButtonAttachment> skinAttachment;
   std::unique_ptr<ButtonAttachment> ampAutoGainAtt, compAutoMakeupAtt,
       tunerAttachment, monoInputAtt;

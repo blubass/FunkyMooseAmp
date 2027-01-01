@@ -124,6 +124,16 @@ int main(int argc, char **argv) {
         if (button->getComponentID().startsWith("cab-choice-"))
           check(button->getToggleState() == (button->getComponentID() == "cab-choice-2"),
                 "Host cabinet automation updates all visible selectors");
+      for (auto* button : buttons)
+        if (button->getComponentID() == "di-phase-align") {
+          const auto centre = editor->getLocalPoint(button, button->getLocalBounds().getCentre());
+          check(editor->getComponentAt(centre) == button, "DI phase switch is reachable at its visible centre");
+          const auto initial = button->getToggleState();
+          button->setToggleState(!initial, juce::sendNotificationSync);
+          check((processor.apvts.getRawParameterValue("diPhaseAlign")->load() > 0.5f) == !initial,
+                "Visible DI phase switch retains its host parameter binding");
+          button->setToggleState(initial, juce::sendNotificationSync);
+        }
       // Header controls are arranged in two non-overlapping rows.
       for (size_t i = 0; i < buttons.size(); ++i) {
         auto *a = buttons[i];
