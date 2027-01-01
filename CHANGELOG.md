@@ -20,6 +20,12 @@ All notable changes to this project will be documented in this file.
 - Was hätte ich besser machen können? Test the entire blend sweep, not just its
   midpoint; retain failing baselines and verify raw endpoints separately.
 
+- Cubase continuation: saved a separate test copy, installed and fully verified
+  the user VST3, and independently confirmed Cubase maps its exact new binary.
+  Old system copy is backed up but unchanged (admin password required). TestGenerator
+  settings confirmed; another Mac lock blocked the 32/64 recordings before any
+  buffer change. Driver-128 confirmation and final project save remain pending.
+
 ## Unreleased — Bass/Cab repair and design concept — 2027-01-01
 
 - Replaced cabinet popup with direct OFF / 4x10 / 1x15 / CUSTOM IR selectors

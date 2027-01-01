@@ -1,0 +1,10 @@
+{
+  "utc": "2027-01-01T15:34:50.774067+00:00",
+  "pid": 44968,
+  "mapped_path_lsof": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp",
+  "mapped_binary_sha256": "5f7bb2921fa5dab0b31f6f1a4b734ccca9465222d43c738b0ba3977c81d69f48",
+  "matches_verified_phase_build": true,
+  "observed_editor": "Direct OFF/4x10/1x15/Custom IR plus new DI Phase Alignment toggle; restored old project PHASE off, LIVE 0.41 ms, REFINED",
+  "old_system_binary_sha256": "0d0dcddb10c68ecfdf63900c4c68c12da9fe1438995104aef7aa464d285f0f70",
+  "system_copy_not_mapped_in_targeted_lsof": true
+}

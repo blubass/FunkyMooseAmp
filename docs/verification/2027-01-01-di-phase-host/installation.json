@@ -1,0 +1,130 @@
+{
+  "utc": "2027-01-01T15:33:31.478611+00:00",
+  "source_commit": "247bc74e1f228b91c16d03bb1296f502abf3c64a",
+  "records": [
+    {
+      "label": "user",
+      "installed_path": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3",
+      "backup": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-01-di-phase-host/pre-install-backups/user/Funky Moose Amp.vst3",
+      "before": {
+        "Contents/Info.plist": {
+          "bytes": 1079,
+          "sha256": "37e39e8e42adbc67d34c1798953ad5f4abeb7a90182592a55accd76b3f441f1b"
+        },
+        "Contents/MacOS/Funky Moose Amp": {
+          "bytes": 34165808,
+          "sha256": "0d0dcddb10c68ecfdf63900c4c68c12da9fe1438995104aef7aa464d285f0f70"
+        },
+        "Contents/PkgInfo": {
+          "bytes": 8,
+          "sha256": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11"
+        },
+        "Contents/Resources/AppIcon.icns": {
+          "bytes": 8,
+          "sha256": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac"
+        },
+        "Contents/Resources/moduleinfo.json": {
+          "bytes": 1073,
+          "sha256": "e6adb0d31a6aa699e3dc33b17178b26170db545d22080de30460b4fa9cd6ac49"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "bytes": 2682,
+          "sha256": "fb11ad8ba480a001c9154a568ba8989995a38cc77a639d34c1f3144814a0414b"
+        }
+      },
+      "after": {
+        "Contents/Info.plist": {
+          "bytes": 1076,
+          "sha256": "1b08fcacc5cb474bbc78368eeaf56c44cdd62f6e39c5e1d468a6d29eed477425"
+        },
+        "Contents/MacOS/Funky Moose Amp": {
+          "bytes": 34243296,
+          "sha256": "5f7bb2921fa5dab0b31f6f1a4b734ccca9465222d43c738b0ba3977c81d69f48"
+        },
+        "Contents/PkgInfo": {
+          "bytes": 8,
+          "sha256": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11"
+        },
+        "Contents/Resources/Icon.icns": {
+          "bytes": 8,
+          "sha256": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac"
+        },
+        "Contents/Resources/moduleinfo.json": {
+          "bytes": 1075,
+          "sha256": "bff2d0940a48dce5d832ebe4ab57f41215eab79409979995a8ba79121b30fb60"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "bytes": 2676,
+          "sha256": "7dbc7f6f7b07e463f9aa6af6f4e436c8ec112f32e74382045e3132ea3323699d"
+        }
+      },
+      "updated": true,
+      "signature": "ad hoc",
+      "note": "Updated and verified"
+    },
+    {
+      "label": "system",
+      "installed_path": "/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3",
+      "backup": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-01-di-phase-host/pre-install-backups/system/Funky Moose Amp.vst3",
+      "before": {
+        "Contents/Info.plist": {
+          "bytes": 1079,
+          "sha256": "37e39e8e42adbc67d34c1798953ad5f4abeb7a90182592a55accd76b3f441f1b"
+        },
+        "Contents/MacOS/Funky Moose Amp": {
+          "bytes": 34165808,
+          "sha256": "0d0dcddb10c68ecfdf63900c4c68c12da9fe1438995104aef7aa464d285f0f70"
+        },
+        "Contents/PkgInfo": {
+          "bytes": 8,
+          "sha256": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11"
+        },
+        "Contents/Resources/AppIcon.icns": {
+          "bytes": 8,
+          "sha256": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac"
+        },
+        "Contents/Resources/moduleinfo.json": {
+          "bytes": 1073,
+          "sha256": "e6adb0d31a6aa699e3dc33b17178b26170db545d22080de30460b4fa9cd6ac49"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "bytes": 2682,
+          "sha256": "fb11ad8ba480a001c9154a568ba8989995a38cc77a639d34c1f3144814a0414b"
+        }
+      },
+      "after": {
+        "Contents/Info.plist": {
+          "bytes": 1079,
+          "sha256": "37e39e8e42adbc67d34c1798953ad5f4abeb7a90182592a55accd76b3f441f1b"
+        },
+        "Contents/MacOS/Funky Moose Amp": {
+          "bytes": 34165808,
+          "sha256": "0d0dcddb10c68ecfdf63900c4c68c12da9fe1438995104aef7aa464d285f0f70"
+        },
+        "Contents/PkgInfo": {
+          "bytes": 8,
+          "sha256": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11"
+        },
+        "Contents/Resources/AppIcon.icns": {
+          "bytes": 8,
+          "sha256": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac"
+        },
+        "Contents/Resources/moduleinfo.json": {
+          "bytes": 1073,
+          "sha256": "e6adb0d31a6aa699e3dc33b17178b26170db545d22080de30460b4fa9cd6ac49"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "bytes": 2682,
+          "sha256": "fb11ad8ba480a001c9154a568ba8989995a38cc77a639d34c1f3144814a0414b"
+        }
+      },
+      "updated": false,
+      "signature": "ad hoc",
+      "note": "Original remains unchanged: OS admin password required; sudo noninteractive unavailable. Backup independently verified."
+    }
+  ],
+  "project": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2026-12-31-1.42.0/Cubase/FunkyMooseAmp-DI-Phase-Test-2027-01-01.cpr",
+  "project_sha256": "93dac9512c713c513bd6d21c7c06d33199978a8859d68f8ad370b684280c8329",
+  "project_preinstall_copy": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-01-di-phase-host/pre-install-project.cpr",
+  "cubase_fresh_loaded_identity": "pending"
+}
