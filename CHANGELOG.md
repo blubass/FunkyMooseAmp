@@ -9,15 +9,25 @@ All notable changes to this project will be documented in this file.
 - Installed official 1.42.0 VST3 at both existing user/system paths after verified
   backups; full installed file hashes and codesign integrity checks pass. These
   signatures are **ad hoc**, not Apple Developer ID or notarized.
-- Cubase registry visibly reports 1.42.0, user VST3 path and 18 samples; zero
-  instances so far. Saved a durable new test project and secured historical prints.
+- Cubase registry reports 1.42.0, user VST3 path and 18 samples. After manual insert
+  setup, the loaded editor visibly shows v1.42.0/REFINED; Cubase's mapped user VST3
+  executable and all six file hashes independently match the official release.
+  Saved a durable new test project and secured historical prints.
 - Startup scan eventually completed after a duplicate-entry timeout. Duplicate
   scan is a hypothesis, not a proven cause of the 32-sample overload.
 - Buffer visually confirmed at 128; no buffer change or new audio test yet.
-  Transient Insert selection needs a manual unblock. DI/bypass/mode/32-sample
+  Insert setup is complete; post-amp routing needs a manual unblock. DI/bypass/mode/32-sample
   acceptance remains pending; details in docs/CUBASE_1.42.0_2026-12-31.md.
 - Was hätte ich besser machen können? Distinguish ad-hoc integrity from Developer
   ID signing up front, inventory duplicate paths and verify the host-loaded instance.
+- Continuation 2027-01-01: recovered autosave after a main-thread Cubase crash;
+  diagnostic preserved, plugin causality unproven. At 44.1 kHz/32 samples,
+  ≥129 s closed-editor/Oct-off and ≥138 s open-editor/Oct-on monitoring show no
+  host-reported dropouts. Recording load/acoustic acceptance remains open.
+  Restored and visibly confirmed 128. DI/internal/host bypass controls and both
+  deferred Live/Studio state transitions read back correctly. OS aggregate CPU
+  report identifies main-thread rotary-shadow painting as an optimisation lead,
+  not a proven audio-overrun cause. Capture routing still needs a manual unblock.
 
 ## 1.42.0 — 2026-12-31 — Published
 

@@ -1,0 +1,89 @@
+{
+  "utc": "2027-01-01T07:57:33.456697+00:00",
+  "version": "1.42.0",
+  "sample_rate_hz": 44100,
+  "driver": "Integrated CoreAudio 5.3.0.2; built-in MacBook Air audio",
+  "runs": [
+    {
+      "start_utc": "2027-01-01T07:48:40.045Z",
+      "minimum_observed_seconds": 129.295,
+      "editor": "closed",
+      "octaver": "off",
+      "buffer_samples": 32,
+      "host_dropout_message": "Keine Audio-Aussetzer erkannt",
+      "profiler": false,
+      "recording": false
+    },
+    {
+      "start_utc": "2027-01-01T07:51:22.596Z",
+      "minimum_observed_seconds": 138.415,
+      "editor": "open",
+      "octaver": "on, levels40/40, mix50",
+      "buffer_samples": 32,
+      "host_dropout_message": "Keine Audio-Aussetzer erkannt",
+      "profiler": false,
+      "recording": false
+    }
+  ],
+  "controls_at_128": {
+    "wet_percent_ui_readbacks": [
+      0,
+      50,
+      100
+    ],
+    "internal_master_ui_readbacks": [
+      "off",
+      "on"
+    ],
+    "host_insert_colors": [
+      "grey",
+      "blue"
+    ],
+    "mode_ui_readbacks": [
+      "STUDIO (pending)",
+      "STUDIO 23.49 ms",
+      "LIVE (pending)",
+      "LIVE 0.41 ms"
+    ]
+  },
+  "final_buffer_ui_confirmed": 128,
+  "final_mode": "Live",
+  "final_wet_percent": 100,
+  "final_master": "on",
+  "final_octaver": "off; mix0",
+  "source_monitor": "on",
+  "record_arms": "off; Capture does not yet exist",
+  "output": "Stereo Out -infinity",
+  "transport": "stopped after pending Live applied",
+  "project": "FunkyMooseAmp-1.42.0-Recovered.cpr",
+  "project_bytes": 277727,
+  "project_sha256": "18eb24f90bc337a2323a62cdbbeeb8e147bfdfdd0eaf12916b8f1b502622e361",
+  "limitations": [
+    "No post-amp recording; Capture routing pending manual action",
+    "No acoustic click/dropout acceptance",
+    "No 32-sample recording load or real bass/interface acceptance",
+    "Historical overload not reproduced; cause remains unknown",
+    "Editor/Octaver differ between the two runs; no isolated cause inferred"
+  ],
+  "evidence_scope": "Observed CUA AX/screenshot states and wall-clock intervals; no audio recording. Raw reports and backups remain local.",
+  "os_cpu_report": {
+    "start_local": "2027-01-01 08:51:35.635 +0100",
+    "end_local": "2027-01-01 08:53:51.889 +0100",
+    "cpu_seconds": 90,
+    "wall_seconds": 136,
+    "average_percent_one_cpu": 66,
+    "action": "none",
+    "heaviest_stack": "Main-thread AppKit/Quartz → JUCE painting → rotary DropShadow/box blur",
+    "interpretation": "GUI optimisation lead; no demonstrated audio overrun"
+  },
+  "crash": {
+    "capture_local": "2027-01-01 08:45:35.7195 +0100",
+    "thread": "main",
+    "exception": "EXC_BAD_ACCESS / SIGSEGV / KERN_PROTECTION_FAILURE",
+    "leading_images": [
+      "libcpsrt.dylib",
+      "Cubase 16"
+    ],
+    "plugin_causality": "unproven"
+  }
+}
