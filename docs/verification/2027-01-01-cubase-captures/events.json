@@ -1,0 +1,36 @@
+{
+  "live128": {
+    "file": "FM Capture_03.wav",
+    "record_utc_approx": "2027-01-01T09:27:07.544Z",
+    "wet": [2, 5], "di": [10, 18], "half": [26, 35],
+    "events": [
+      ["wet_to_di", "2027-01-01T09:27:13.939Z", 1, 0],
+      ["di_to_half", "2027-01-01T09:27:29.183Z", 0, 0.5],
+      ["half_to_wet", "2027-01-01T09:27:46.073Z", 0.5, 1],
+      ["master_off", "2027-01-01T09:27:51.438Z", 1, 0],
+      ["master_on", "2027-01-01T09:27:57.447Z", 0, 1],
+      ["host_bypass_on", "2027-01-01T09:28:06.111Z", 1, 0],
+      ["host_bypass_off", "2027-01-01T09:28:13.116Z", 0, 1]
+    ],
+    "mode_requested_utc": "2027-01-01T09:28:19.596Z",
+    "mode_requested": "STUDIO (pending)",
+    "stop_utc_approx": "2027-01-01T09:28:28.432Z"
+  },
+  "studio32": {
+    "file": "FM Capture_04.wav",
+    "record_utc_approx": "2027-01-01T09:29:18.797Z",
+    "wet": [2, 4], "di": [8, 10], "half": [13, 15],
+    "events": [
+      ["wet_to_di", "2027-01-01T09:29:24.685Z", 1, 0],
+      ["di_to_half", "2027-01-01T09:29:29.789Z", 0, 0.5],
+      ["half_to_wet", "2027-01-01T09:29:35.057Z", 0.5, 1],
+      ["master_off", "2027-01-01T09:29:41.509Z", 1, 0],
+      ["master_on", "2027-01-01T09:29:46.839Z", 0, 1],
+      ["host_bypass_on", "2027-01-01T09:29:54.957Z", 1, 0],
+      ["host_bypass_off", "2027-01-01T09:30:02.205Z", 0, 1]
+    ],
+    "mode_requested_utc": "2027-01-01T09:30:08.949Z",
+    "mode_requested": "LIVE (pending)",
+    "stop_utc_approx": "2027-01-01T09:30:30.879Z"
+  }
+}

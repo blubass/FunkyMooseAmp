@@ -1,0 +1,55 @@
+{
+  "checked_utc": "2027-01-01T09:36:29.023246+00:00",
+  "files": [
+    {
+      "file": "FM Capture_02.wav",
+      "bytes": 6383298,
+      "sha256": "a8f18a877655e32ced342e2e7c66c445af38aa0872da0d8d317f92c9886fbd8a",
+      "rate": 44100,
+      "channels": 1,
+      "width": 3,
+      "frames": 2127533,
+      "seconds": 48.243378684807254
+    },
+    {
+      "file": "FM Capture_03.wav",
+      "bytes": 10814634,
+      "sha256": "8d39172d7aaf84629dd51bcaa1184de22e3d2e1b00d981904fb421107894efcd",
+      "rate": 44100,
+      "channels": 1,
+      "width": 3,
+      "frames": 3604645,
+      "seconds": 81.73798185941043
+    },
+    {
+      "file": "FM Capture_04.wav",
+      "bytes": 9636300,
+      "sha256": "9895e09603bcd1ed7a775eba507f43d19ff99e4ea0182be6a2e1c29120dce390",
+      "rate": 44100,
+      "channels": 1,
+      "width": 3,
+      "frames": 3211867,
+      "seconds": 72.83145124716553
+    }
+  ],
+  "project": {
+    "file": "FunkyMooseAmp-1.42.0-Recovered.cpr",
+    "bytes": 332910,
+    "sha256": "1de530de6441a06ee0f3b6af756b9a824715edb948962bf7655993d00bcd31f0"
+  },
+  "final_ui": {
+    "buffer_samples": 128,
+    "sample_rate_hz": 44100,
+    "mode": "LIVE 0.41 ms",
+    "wet_percent": 100,
+    "master": "on",
+    "octaver": "off; Mix0",
+    "host_insert": "active",
+    "transport": "stopped",
+    "record_arms": "all off",
+    "source_monitor": "on",
+    "capture_monitor": "off",
+    "stereo_out": "-infinity"
+  },
+  "scope": "Internal synthetic post-amp recording; no subjective/physical-loopback acceptance"
+}

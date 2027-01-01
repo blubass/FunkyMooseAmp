@@ -28,6 +28,17 @@ All notable changes to this project will be documented in this file.
   deferred Live/Studio state transitions read back correctly. OS aggregate CPU
   report identifies main-thread rotary-shadow painting as an optimisation lead,
   not a proven audio-overrun cause. Capture routing still needs a manual unblock.
+- Capture follow-up 2027-01-01: solved native routing via popup search + Return;
+  secured actual post-amp control and Live128/Studio32 recordings. All fourteen
+  measured DI/internal/host-bypass transitions have ~15.964ms 10–90% ramps, bounded
+  sample steps and no flat gap ≥1ms in the analyzed signal. Host reports no
+  Studio32 audio dropouts; restored/read back 128 and saved the project.
+  Found reproducible **~20.93dB loss at 50Hz in the 50% DI/Wet blend**, with ~169.7°
+  phase separation. Smooth fades do not establish bass/punch preservation.
+  A small stationary Studio envelope deviation is retained as a flagged diagnostic;
+  the stopped mode handoff remains acoustically uncaptured. No DSP binary change.
+  Full evidence, limits and reflection: docs/CUBASE_1.42.0_2026-12-31.md and
+  docs/verification/2027-01-01-cubase-captures/.
 
 ## 1.42.0 — 2026-12-31 — Published
 

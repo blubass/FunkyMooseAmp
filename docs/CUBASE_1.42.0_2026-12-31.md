@@ -200,3 +200,113 @@ without overwriting the earlier record. The receipts record the actual
 independent GitHub readback, complete trees, file contents and SHA-256 results.
 The audio acceptance remains pending regardless of repository synchronization;
 separate unidentified mirrors remain UNVERIFIED.
+
+## Capture acceptance continuation — 2027-01-01, 09:25–09:32 UTC
+
+The user confirmed Capture ready and authorised the remaining DI/bypass/mode
+click tests, return to 128 and save. Fresh preflight independently read all
+known GitHub trees and complete contents again: 554/483/304/483 paths, 1,824
+content/SHA-256 comparisons, exit 0. Receipt SHA-256
+`5af03d2afa53ad46406d787b752ec5cbe9b9d3156d429416b4203187aa5cc024`.
+Separate unidentified mirrors remain UNVERIFIED.
+
+Despite that confirmation, Capture was absent from both observed project and
+mixer inventories. Created the missing mono `FM Capture`, initially disarmed.
+Found a reliable native-UI routing method: enter `FM Print` in the input popup's
+AX search field, then **Return**. The mixer and project inspector then visibly
+read `FM Print` input / `Stereo Out` output. This supersedes the earlier routing
+blocker. Capture monitor stayed off, only Capture was armed, source Audio 01
+monitor on and arm off. Stereo Out remained −∞; system volume/mute untouched.
+No microphone audio was recorded. No further manual routing was needed.
+
+### Actual prints and measured transitions
+
+The same generated 50 Hz/−18 dBFS sine, input gain off, passed through the loaded
+v1.42.0 REFINED amp, mono Print group and Capture. A control print proves that
+the amp was actually in the recorded path: amp-active THD about −40.3 dB versus
+about −140.1 dB with Master bypassed, returning to −40.3 dB after reactivation.
+Nearly equal RMS alone would have missed this because Auto-Gain is active.
+
+| File | Mode / buffer | Frames at 44.1 kHz | Duration | Purpose |
+| --- | --- | --- | --- | --- |
+| FM Capture_02.wav | Live / 128 | 2,127,533 | 48.243 s | Post-amp control, Master off/on |
+| FM Capture_03.wav | Live / 128 | 3,604,645 | 81.738 s | Wet 100→0→50→100, Master off/on, actual host insert bypass on/off, Studio request |
+| FM Capture_04.wav | Studio / 32 | 3,211,867 | 72.831 s | Same transition sequence, Live request, real recording load |
+
+All three were independently copied to the durable local `secured-prints-2027-01-01`
+folder and SHA-256 compared with their sources. Raw audio remains outside Git.
+Hashes, format, project save hash and UI end state:
+[manifest](verification/2027-01-01-cubase-captures/manifest.json).
+The analyzer, observed action timestamps and full numerical results are retained
+in that same verification directory. Analyzer execution completed with exit 0;
+its diagnostic check results, including the false flag, are not hidden.
+
+Both full prints contain seven measured transitions. All fourteen show
+**15.964 ms 10–90% ramps**, consistent with the intended 20 ms full fade. Maximum
+adjacent sample step is 0.0006825 Live / 0.0006672 Studio; longest near-zero run
+is one sample in each analyzed interior (first 2 s and last 0.1 s excluded).
+These observations support smooth recorded transitions for this stationary input,
+not a blanket claim of subjective inaudibility or hardware/dropout immunity.
+Cubase's Performance Monitor showed no detected audio dropouts during the
+Studio/32 recording; no native profiler ran.
+
+One diagnostic remains flagged: Studio exceeds the fixed-template convex-envelope
+criterion of 0.0002, reaching 0.00024616 at 70.1029 s, **25.250 s from the nearest
+transition**. This occurs in stationary wet audio, not the switch window; the
+result is retained rather than changing the threshold to manufacture a pass.
+The precise source of this small steady variation is not established.
+
+### Reproduced sound issue: DI/Wet phase cancellation
+
+The requested 50% blend reproduces a substantial bass loss in **both** modes:
+
+| Measurement at 50 Hz | Live / 128 | Studio / 32 |
+| --- | --- | --- |
+| DI plateau RMS | −24.0206 dBFS | −24.0206 dBFS |
+| Wet plateau RMS | −24.0220 dBFS | −24.0234 dBFS |
+| 50% plateau RMS | −44.9483 dBFS | −44.9531 dBFS |
+| Loss relative to DI | **−20.9277 dB** | **−20.9325 dB** |
+| Wet/DI fundamental phase difference | 169.703° | 169.706° |
+
+The blend matches the measured linear dry/wet sum within 1.97e−6 / 5.11e−6.
+Thus the large loss is destructive interference, not a missing parameter update
+or dropout. Algorithmic latency alignment alone does not align the tone filters'
+frequency-dependent phase. Source inspection confirms the dry reference is
+captured before the DSP chain and delayed for algorithmic latency, then linearly
+blended after the filtered wet chain. The 4x10 model includes high-pass/mid/low-pass
+filters; their individual contribution has **not** been isolated in a bypass
+ablation. Do not prescribe a universal polarity inversion from one test frequency.
+This finding is open for a deliberate phase/DI design change and broadband,
+real-bass validation. The installed/released binary was not patched during tests.
+
+### Live/Studio and final save
+
+The recorded requests remain pending during recording. Studio becomes 23.49 ms
+at Stop; the reverse request becomes Live 0.41 ms at Stop, independently read back.
+No large sample jump or flat gap appears while the request is pending. The actual
+stopped reconfiguration is outside the internal print: **its acoustic handoff is
+still unmeasured**. No loopback/gapless claim is made.
+
+Returned the driver from 32 to **128 samples**, read back in AX and screenshot.
+Disarmed Capture; selecting Audio 01 automatically armed it, so explicitly
+disarmed Audio 01 too. Final source monitor on, Capture monitor off, Live 0.41 ms,
+REFINED, Wet100, Master on, Octaver off/Mix0, host insert active, Stereo Out −∞.
+Closed the editor and saved `FunkyMooseAmp-1.42.0-Recovered.cpr`. Independently
+read the saved file (332,910 bytes, SHA-256 in manifest). Historical projects,
+prints and prior reconciliation receipts are preserved.
+
+Requirement review: real post-amp DI/internal/host-bypass recordings and mode
+request tests now performed, including 32-sample recording load and restored 128.
+Listening with real bass/interface and the stopped handoff remain outside the
+evidence. Quality review: no speculative DSP fix or release replacement; phase
+cancellation and the stationary diagnostic deviation are reported explicitly.
+
+**Was hätte ich besser machen können?** Test popup search plus Return before
+repeating mouse selection/manual handoffs. Also evaluate bass amplitude and phase,
+not just click ramps: a smooth crossfade can still cancel nearly all of a bass
+fundamental. Use both transition and frequency-response criteria in future DI work.
+
+Postwork known-copy receipt for this continuation:
+`FunkyMooseAmp-reconciliation-2027-01-01-cubase-captures.json` beside the repository.
+It supplements, never replaces, the earlier receipts; unidentified mirrors remain
+UNVERIFIED.
