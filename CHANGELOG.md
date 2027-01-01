@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — New-look Cubase64 verification — 2027-01-01
+
+- Installed the verified rack-depth user VST3 after full backup; independently
+  confirmed Cubase's mapped executable hash, not merely version metadata.
+- Recorded Live/Studio64 DI0/50/100, PHASE OFF/ON, internal/host bypass and pending
+  mode-change cases. Measured midpoint loss with PHASE ON ~0.073 dB; no interior
+  flat gap >=1 ms. Stopped hardware-output handoff and listening are not captured.
+- Ran five editor/Octaver comparisons at32; Cubase reported no detected dropouts.
+  Historical CPU evidence identifies UI shadow/blur work; current caching avoids
+  repeated construction. Prior overload not reproduced; unique cause unresolved.
+- Returned/read back128, Capture disarmed, distinct test project saved and secured.
+  Full evidence, limitations and concrete reflection: docs/DI_PHASE_ALIGNMENT_2027-01-01.md.
+
 ## Unreleased — Rack depth and Cubase phase prints — 2027-01-01
 
 - Adapted the supplied black-rack reference: deeper knurled knobs, directional

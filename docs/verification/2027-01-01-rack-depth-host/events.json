@@ -1,0 +1,8 @@
+{
+  "clock":"CUA action wall UTC; approximate, not sample timestamps",
+  "live64":{"file":7,"events":[["record_raw_di","18:27:12.969"],["half_phase_off","18:27:25.072"],["half_phase_on","18:27:28.536"],["wet100","18:27:32.450"],["master_bypass","18:27:41.718"],["master_active","18:27:45.206"],["host_bypass","18:27:49.686"],["host_active","18:27:58.848"],["request_studio_pending","18:28:08.067"],["stop_studio_23.49ms","18:28:10.531"]]},
+  "studio64":{"file":8,"events":[["record_raw_di","18:28:20.428"],["half_phase_off","18:28:24.306"],["half_phase_on","18:28:27.767"],["wet100","18:28:38.306"],["master_bypass","18:28:41.772"],["master_active","18:28:45.233"],["host_bypass","18:28:49.740"],["host_active","18:28:56.997"],["request_live_pending","18:29:08.766"],["stop_live_0.41ms","18:29:11.229"]]},
+  "live32_stress":{"file":9,"events":[["record_editor_open_oct_off","18:29:38.823"],["editor_closed_oct_off","18:30:02.842"],["editor_open_oct_on_mix40","18:30:30.165"],["stop","18:30:56.087"]]},
+  "studio32_stress":{"file":10,"events":[["record_editor_open_oct_on_mix40","18:30:56.983"],["editor_closed_oct_on","18:31:26.834"],["stop","18:31:51.996"]]},
+  "date":"2027-01-01"
+}

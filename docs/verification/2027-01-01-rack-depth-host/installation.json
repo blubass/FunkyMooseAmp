@@ -1,0 +1,28 @@
+{
+  "time_utc": "2027-01-01T18:25:18.358221+00:00",
+  "source": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-01-rack-depth-build/VST3/Funky Moose Amp.vst3",
+  "installed": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3",
+  "new_project": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2026-12-31-1.42.0/Cubase/FunkyMooseAmp-Rack-Look-Test-2027-01-01.cpr",
+  "before": {
+    "Contents/Info.plist": "1b08fcacc5cb474bbc78368eeaf56c44cdd62f6e39c5e1d468a6d29eed477425",
+    "Contents/MacOS/Funky Moose Amp": "5f7bb2921fa5dab0b31f6f1a4b734ccca9465222d43c738b0ba3977c81d69f48",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/Resources/Icon.icns": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac",
+    "Contents/Resources/moduleinfo.json": "bff2d0940a48dce5d832ebe4ab57f41215eab79409979995a8ba79121b30fb60",
+    "Contents/_CodeSignature/CodeResources": "7dbc7f6f7b07e463f9aa6af6f4e436c8ec112f32e74382045e3132ea3323699d"
+  },
+  "after": {
+    "Contents/Info.plist": "1b08fcacc5cb474bbc78368eeaf56c44cdd62f6e39c5e1d468a6d29eed477425",
+    "Contents/MacOS/Funky Moose Amp": "508b8e2a62617df13633aa3662e10eec553965748f8eeee265a6fcaec51407bd",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/Resources/Icon.icns": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac",
+    "Contents/Resources/moduleinfo.json": "bff2d0940a48dce5d832ebe4ab57f41215eab79409979995a8ba79121b30fb60",
+    "Contents/_CodeSignature/CodeResources": "7dbc7f6f7b07e463f9aa6af6f4e436c8ec112f32e74382045e3132ea3323699d"
+  },
+  "backup": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-01-rack-depth-host/pre-install-user/Funky Moose Amp.vst3",
+  "project_before_sha256": "1c9f88b80502e763819808901029cd2f3e65c60c0a8882e00592f66d8d0206e4",
+  "signature_verification_exit_code": 0,
+  "signature_output": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3: valid on disk\n/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3: satisfies its Designated Requirement\n",
+  "signing": "ad hoc; not Developer ID/notarized",
+  "system_duplicate": "Not changed; prior admin-password restriction. Must verify actual host mapping."
+}

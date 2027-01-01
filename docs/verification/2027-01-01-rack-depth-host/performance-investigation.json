@@ -1,0 +1,80 @@
+{
+  "historical_cpu_report_sha256": "7f7601d43d0da83ea1037e1be3130a5276b6d10514d624a6abbb30d7c91a812b",
+  "historical_crash_report_sha256": "1ad227eef9c319936b52fe93e1309b2d6541dbd104593fef45097f52d35b9eb1",
+  "cpu_report_summary": {
+    "report_period_local": "2027-01-01 08:51:35\u201308:53:51 +0100",
+    "event": "cpu usage",
+    "cpu_time_seconds": 90,
+    "wall_seconds": 136,
+    "average_process_cpu_percent": 66,
+    "action_taken": "none",
+    "samples": 35,
+    "limitations": "Process power/CPU diagnostic, not callback timing or an xrun log. Sparse and nested sample counts are not additive."
+  },
+  "heaviest_ui_stack_excerpt": [
+    "5   FunkyMooseLookAndFeel::drawRotarySlider(juce::Graphics&, int, int, int, int, float, float, float, juce::Slider&) + 1528 (Funky Moose Amp + 577628) [0x14f61105c]",
+    "5   juce::DropShadow::drawForPath(juce::Graphics&, juce::Path const&) const + 828 (Funky Moose Amp + 3293920) [0x14f8a82e0]",
+    "4   juce::ImagePixelData::applySingleChannelBoxBlurEffectInArea(juce::Rectangle<int>, int) + 452 (Funky Moose Amp + 2809272) [0x14f831db8]"
+  ],
+  "source_comparison": {
+    "released_v1.42.0": "Rotary drawForPath calls occur without the later cap/shadow cache",
+    "current": "Static cap/shadow construction is inside cap.isNull(); existing EditorPresentation regression verifies no cache rebuild on parameter repaint"
+  },
+  "independent_crash_summary": {
+    "capture_local": "2027-01-01 08:45:35.7195 +0100",
+    "exception_type": "EXC_BAD_ACCESS",
+    "signal": "SIGSEGV",
+    "faulting_queue": "com.apple.main-thread",
+    "first_frames": [
+      {
+        "image": "libcpsrt.dylib",
+        "imageOffset": 12153208,
+        "symbol": null
+      },
+      {
+        "image": "libcpsrt.dylib",
+        "imageOffset": 12120428,
+        "symbol": null
+      },
+      {
+        "image": "libcpsrt.dylib",
+        "imageOffset": 12144712,
+        "symbol": null
+      },
+      {
+        "image": "libcpsrt.dylib",
+        "imageOffset": 12144712,
+        "symbol": null
+      },
+      {
+        "image": "libcpsrt.dylib",
+        "imageOffset": 12144712,
+        "symbol": null
+      },
+      {
+        "image": "libcpsrt.dylib",
+        "imageOffset": 12144712,
+        "symbol": null
+      },
+      {
+        "image": "libcpsrt.dylib",
+        "imageOffset": 12144712,
+        "symbol": null
+      },
+      {
+        "image": "libcpsrt.dylib",
+        "imageOffset": 12144712,
+        "symbol": null
+      }
+    ],
+    "interpretation": "First fault frames are in SynchroArts libcpsrt.dylib on main thread. Does not establish why that library faulted or prove any link to 32-sample xruns. No third-party component changed."
+  },
+  "current_observations": {
+    "live32_editor_open_oct_off": "Host no detected audio dropouts; low Real Time/Peak; plugin UI snapshot CPU4.5%",
+    "live32_editor_closed_oct_off": "Host no detected audio dropouts; low Real Time/Peak",
+    "live32_editor_open_oct_on_mix40": "Host no detected audio dropouts; low Real Time/Peak",
+    "studio32_editor_open_oct_on_mix40": "Host no detected audio dropouts; Peak visibly higher than Live, below overload",
+    "studio32_editor_closed_oct_on_mix40": "Host no detected audio dropouts; Peak below overload"
+  },
+  "conclusion": "Historical UI shadow/blur cost is evidenced; newer caching removes repeated construction. Prior 32-sample overload not reproduced today. No unique root-cause or universal cure claimed."
+}

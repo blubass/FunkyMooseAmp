@@ -1,0 +1,25 @@
+{
+  "readback_utc": "2027-01-01T18:34:44.714716+00:00",
+  "pid": 48309,
+  "mapped_binary": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp",
+  "sha256": "508b8e2a62617df13633aa3662e10eec553965748f8eeee265a6fcaec51407bd",
+  "end_state": {
+    "driver_buffer_samples": 128,
+    "evidence": "Native CoreAudio popup readback 128 followed by final mixer inspection and Cmd+S",
+    "mode": "Live 0.41ms",
+    "phase_on": true,
+    "master_on": true,
+    "amp_percent": 100,
+    "oct_on": false,
+    "oct_mix": 0,
+    "source_arm": false,
+    "capture_arm": false,
+    "source_monitor": true,
+    "capture_monitor": false,
+    "stereo_out": "minus infinity",
+    "system_volume_mute": "unchanged"
+  },
+  "project": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2026-12-31-1.42.0/Cubase/FunkyMooseAmp-Rack-Look-Test-2027-01-01.cpr",
+  "project_bytes": 344880,
+  "project_sha256": "1346d652a1ab9e8f7f3d96284e0d58452a5d8fa31f98d2e989123655a118d35c"
+}
