@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — Rack depth and Cubase phase prints — 2027-01-01
+
+- Adapted the supplied black-rack reference: deeper knurled knobs, directional
+  contact/cast shadows, darker Classic metal and pressed switch displacement.
+  Shared static cap/shadow cache retained; actual native previews preserved.
+- Recorded Live/Studio32 DI/PHASE/bypass prints. At 50% Amp, PHASE improves the
+  measured 50 Hz cancellation from ~20.93 dB to ~0.073 dB in both modes.
+  No interior flat gap >=1 ms; stopped mode pending/readback observed separately.
+- Driver restored/read back at 128; source/Capture disarmed, project saved and
+  independently hashed. 64-sample print remains blocked by computer-control
+  coordinate errors. Original 32-sample overload cause remains unresolved.
+- JUCE 8.0.10 universal VST3/AU/Standalone build and 12/12 CTest pass.
+  Strict ad-hoc signature/file-integrity checks pass; new UI build not installed.
+- Full current evidence/limits/reflection: docs/DI_PHASE_ALIGNMENT_2027-01-01.md
+  and docs/BASS_CAB_DESIGN_2027-01-01.md. Historical pending entries below retained.
+
 ## Unreleased — Raw-DI phase alignment — 2027-01-01
 
 - User confirmed fully unprocessed DI at 0% Amp. Added smoothed, unity-magnitude

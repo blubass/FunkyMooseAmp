@@ -861,7 +861,7 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
 
   // 1. Anodized brushed aluminum chassis background
   auto full = juce::Rectangle<float>(0.0f, 0.0f, (float)designW, (float)designH);
-  juce::ColourGradient chassisGrad(juce::Colour(0xff161b24), 0.0f, 0.0f,
+  juce::ColourGradient chassisGrad(juce::Colour(0xff101212), 0.0f, 0.0f,
                                    kBg, 0.0f, (float)designH, false);
   g.setGradientFill(chassisGrad);
   g.fillRect(full);
@@ -894,18 +894,22 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
     // Ambient cast shadow
     juce::Path p;
     p.addRoundedRectangle(r, rad);
-    juce::DropShadow ds(juce::Colours::black.withAlpha(0.62f), 18, {0, 6});
+    juce::DropShadow ds(juce::Colours::black.withAlpha(0.78f), 12, {3, 6});
     ds.drawForPath(g, p);
 
     HardwareSurface::brushedMetal(g, r, kPanelTop, kPanelBot, (int)r.getY());
+    // Directional undercut makes the plate thickness readable without a glow.
+    g.setColour(juce::Colours::black.withAlpha(0.95f));
+    g.drawLine(r.getX() + rad, r.getBottom() - 2.0f,
+               r.getRight() - rad, r.getBottom() - 2.0f, 3.0f);
     // Two nested milled bevels give the plate a visible thickness.
     g.setColour(juce::Colour(0xff090b0c));
     g.drawRoundedRectangle(r.reduced(0.8f), rad, 2.5f);
-    g.setColour(juce::Colour(0xff777b7a).withAlpha(0.65f));
+    g.setColour(juce::Colour(0xff777b7a).withAlpha(0.36f));
     g.drawRoundedRectangle(r.reduced(2.5f), rad - 1, 1.4f);
     g.setColour(juce::Colours::black.withAlpha(0.8f));
     g.drawRoundedRectangle(r.reduced(5.0f), rad - 3, 1.3f);
-    g.setColour(juce::Colours::white.withAlpha(0.20f));
+    g.setColour(juce::Colours::white.withAlpha(0.28f));
     g.drawLine(r.getX() + rad, r.getY() + 3, r.getRight() - rad, r.getY() + 3, 1.2f);
     HardwareSurface::screw(g, r.getX() + 17, r.getY() + 18);
     HardwareSurface::screw(g, r.getX() + 17, r.getBottom() - 17);

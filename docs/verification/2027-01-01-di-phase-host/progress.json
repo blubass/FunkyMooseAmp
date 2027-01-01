@@ -1,26 +1,35 @@
 {
-  "utc": "2027-01-01T15:36:55.636420+00:00",
-  "project": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2026-12-31-1.42.0/Cubase/FunkyMooseAmp-DI-Phase-Test-2027-01-01.cpr",
-  "source_commit": "247bc74e1f228b91c16d03bb1296f502abf3c64a",
-  "installed_user_build": true,
-  "system_copy_updated": false,
-  "system_copy_backed_up": true,
-  "loaded_new_build_independently_verified": true,
-  "loaded_binary_sha256": "5f7bb2921fa5dab0b31f6f1a4b734ccca9465222d43c738b0ba3977c81d69f48",
-  "test_generator_confirmed": {
-    "shape": "sine",
-    "Hz": 50,
-    "level_db": -18,
-    "input_gain": "OFF"
+  "recorded_at_utc": "2027-01-01T18:18:26.025383+00:00",
+  "supersedes": "progress-installation-checkpoint.json",
+  "installed_test_binary_sha256": "5f7bb2921fa5dab0b31f6f1a4b734ccca9465222d43c738b0ba3977c81d69f48",
+  "cases": {
+    "live32": "Recorded FM Capture_05, DI 0/50/100, PHASE OFF/ON, internal Master bypass, Studio pending while recording; Studio 23.49ms after Stop",
+    "studio32": "Recorded FM Capture_06, DI 0/50/100, PHASE OFF/ON, internal Master and host insert bypass; Live pending while recording, Live 0.41ms after Stop",
+    "64": "Driver selected and verified 64, but new monitoring print not performed due coordinate control error -10005 noWindowsAvailable. Subsequent second 64 attempt did not reach driver settings."
   },
-  "actual_buffer_changes_this_turn": [],
-  "actual_recordings_this_turn": [],
-  "last_successful_ui": "TestGenerator editor, 50 Hz / -18 dB / input OFF",
-  "blocker": "CUA again reports locked Mac; asked for manual unlock before proceeding",
-  "pending": [
-    "arm Capture only; keep source monitor on and Capture monitor off",
-    "driver32 then Live/Studio prints: DI0/50/100, PHASE OFF/ON, internal/host bypass, mode request while recording then apply at Stop",
-    "repeat at64",
-    "visually restore128, disarmCapture, PHASE ON Live, saveproject"
-  ]
+  "end_state": {
+    "driver_buffer_samples": 128,
+    "evidence": "Native CoreAudio popup readback 128; no subsequent driver changes",
+    "capture_armed": false,
+    "capture_monitor": false,
+    "source_armed": false,
+    "source_monitor": true,
+    "master_on": true,
+    "phase_on": true,
+    "mode": "Live 0.41ms",
+    "wet_percent": 100,
+    "stereo_out": "minus infinity",
+    "system_volume_mute": "unchanged",
+    "project_save": "Cmd+S issued after final mixer readback; existing cpr independently reread",
+    "project_bytes": 335454,
+    "project_sha256": "8dfb0c759d511213928e79cc588524be26d02f8c01f1a71d19da9c307688bb23"
+  },
+  "limits": [
+    "50Hz test generator only; no real bass/listening/hardware-loopback acceptance",
+    "Stopped mode reconfiguration is not inside recorded print",
+    "Early Live32 Performance monitor reported no audio dropouts; not a whole-session overload clearance",
+    "Original 32-sample overload cause remains unresolved",
+    "No exact UTC transition timestamps exported before CUA kernel reset; analysis uses inferred waveform plateau bounds"
+  ],
+  "analysis": "../2027-01-01-di-phase-captures/analysis.json"
 }

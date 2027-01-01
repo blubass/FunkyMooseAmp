@@ -1,8 +1,8 @@
 #include "FunkyMooseLookAndFeel.h"
 
 namespace {
-const juce::Colour kBodyTop(0xff50534f);
-const juce::Colour kBodyBottom(0xff101311);
+const juce::Colour kBodyTop(0xff4b4c4a);
+const juce::Colour kBodyBottom(0xff0a0b0c);
 const juce::Colour kWellDark(0xff0b0e13);
 } // namespace
 
@@ -39,7 +39,7 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
   const float cy = fullBounds.getCentreY();
   const float outerR = minDim * 0.5f - 4.0f;
   const float arcR = outerR - 3.0f;
-  const float bodyR = outerR - (isMaster ? 10.0f : 8.0f);
+  const float bodyR = outerR - (isMaster ? 12.0f : 10.0f);
 
   const float startAngle = juce::MathConstants<float>::pi * 0.75f;
   const float endAngle = juce::MathConstants<float>::pi * 2.25f;
@@ -70,30 +70,32 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
       juce::Path shadowPath;
       shadowPath.addEllipse(bodyRect);
 
-      juce::DropShadow ambient(juce::Colours::black.withAlpha(0.65f), 14, {2, 5});
+      juce::DropShadow ambient(juce::Colours::black.withAlpha(0.72f), 9, {3, 5});
       ambient.drawForPath(capGraphics, shadowPath);
 
-      juce::DropShadow tight(juce::Colours::black.withAlpha(0.88f), 5, {1, 2});
+      juce::DropShadow tight(juce::Colours::black.withAlpha(0.94f), 3, {1, 3});
       tight.drawForPath(capGraphics, shadowPath);
     }
 
-    // 5. Machined knurled metal skirt
+    // 5. Raised barrel sidewall: visible below the cap under top-left light.
     const int knurlCount = isMaster ? 72 : 54;
     const float skirtR = bodyR + 1.2f;
     {
-      capGraphics.setColour(juce::Colour(0xff0b0e13));
+      capGraphics.setGradientFill(juce::ColourGradient(
+          juce::Colour(0xff383a38), cx - bodyR, cy - bodyR,
+          juce::Colour(0xff060707), cx + bodyR, cy + bodyR + 4.0f, false));
       capGraphics.fillEllipse(juce::Rectangle<float>(skirtR * 2.0f, skirtR * 2.0f)
-                        .withCentre({cx, cy + 1.2f}));
+                        .withCentre({cx, cy + 3.5f}));
 
       for (int i = 0; i < knurlCount; ++i) {
         const float a =
             juce::MathConstants<float>::twoPi * (float)i / (float)knurlCount;
         const float light = 0.5f + 0.5f * std::cos(a + 2.35f);
-        capGraphics.setColour(juce::Colours::white.withAlpha(0.09f + 0.24f * light));
+        capGraphics.setColour(juce::Colours::white.withAlpha(0.045f + 0.25f * light));
         const float r1 = bodyR - 0.6f;
         const float r2 = skirtR + 0.6f;
         capGraphics.drawLine(cx + std::cos(a) * r1, cy + std::sin(a) * r1,
-                   cx + std::cos(a) * r2, cy + std::sin(a) * r2, 1.1f);
+                   cx + std::cos(a) * r2, cy + std::sin(a) * r2 + 2.5f, 1.1f);
       }
     }
 
@@ -102,20 +104,22 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
       juce::ColourGradient capGrad(kBodyTop, cx - bodyR * 0.55f,
                                    cy - bodyR * 0.6f, kBodyBottom,
                                    cx + bodyR * 0.65f, cy + bodyR * 0.7f, false);
+      capGrad.addColour(0.35, juce::Colour(0xff343634));
+      capGrad.addColour(0.70, juce::Colour(0xff191b1a));
       capGraphics.setGradientFill(capGrad);
       capGraphics.fillEllipse(bodyRect);
 
       // Subtle concentric brushed rings
       const float capR = bodyR - 3.5f;
       for (float rr = capR; rr > 4.0f; rr -= 0.85f) {
-        capGraphics.setColour(juce::Colours::white.withAlpha(0.11f));
+        capGraphics.setColour(juce::Colours::white.withAlpha(0.028f));
         capGraphics.drawEllipse(
             juce::Rectangle<float>(rr * 2.0f, rr * 2.0f).withCentre({cx, cy}),
             0.5f);
       }
 
       // Specular top-left bevel highlight
-      juce::ColourGradient rimHigh(juce::Colours::white.withAlpha(0.26f),
+      juce::ColourGradient rimHigh(juce::Colours::white.withAlpha(0.52f),
                                    cx - bodyR * 0.7f, cy - bodyR * 0.7f,
                                    juce::Colours::transparentWhite, cx, cy, true);
       capGraphics.setGradientFill(rimHigh);
@@ -130,7 +134,7 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
 
       // Subtle top-face specular dome
       const float domeR = bodyR * 0.55f;
-      juce::ColourGradient dome(juce::Colours::white.withAlpha(0.06f),
+      juce::ColourGradient dome(juce::Colours::white.withAlpha(0.11f),
                                 cx - bodyR * 0.22f, cy - bodyR * 0.28f,
                                 juce::Colours::transparentWhite,
                                 cx + domeR, cy + domeR, true);
@@ -248,7 +252,9 @@ void FunkyMooseLookAndFeel::drawToggleButton(
 
   // A crisp offset undercut avoids allocating/blur-rendering toggle shadows.
   g.setColour(juce::Colours::black.withAlpha(0.85f));
-  g.fillRoundedRectangle(r.translated(0, down ? 1.0f : 2.0f), rad);
+  g.fillRoundedRectangle(r.translated(1.0f, down ? 1.0f : 3.0f), rad);
+  if (down)
+    r = r.translated(0.0f, 1.0f);
 
   // Active outer ambient glow
   if (on) {
@@ -261,8 +267,8 @@ void FunkyMooseLookAndFeel::drawToggleButton(
       on ? juce::ColourGradient(accentCol.withAlpha(0.28f), r.getX(), r.getY(),
                                 juce::Colour(0xff141922), r.getX(),
                                 r.getBottom(), false)
-         : juce::ColourGradient(juce::Colour(0xff29303e), r.getX(), r.getY(),
-                                juce::Colour(0xff161b24), r.getX(),
+         : juce::ColourGradient(juce::Colour(0xff30312f), r.getX(), r.getY(),
+                                juce::Colour(0xff111312), r.getX(),
                                 r.getBottom(), false);
   g.setGradientFill(bodyGrad);
   g.fillRoundedRectangle(r, rad);
