@@ -380,7 +380,8 @@ private:
   juce::TextButton soundButton{"SOUND: REFINED"};
   uint64_t lastFlowMask=~uint64_t{0};
   int lastCabCurve=-1;
-  juce::TextButton cabButton{"OFF"};
+  std::array<juce::TextButton, 4> cabChoices;
+  juce::TextButton loadIRButton{"LOAD IR"};
 
   juce::ToggleButton tunerToggle, monoInputButton;
   std::unique_ptr<TunerComponent> tunerOverlay;

@@ -31,6 +31,15 @@ void capture(juce::Component &editor, const juce::File &file) {
 
 int main(int argc, char **argv) {
   juce::ScopedJuceInitialiser_GUI gui;
+  {
+    FunkyMooseLookAndFeel finish;
+    juce::Slider knob;
+    juce::Image image(juce::Image::ARGB, 124, 124, true);
+    juce::Graphics g(image);
+    finish.drawRotarySlider(g, 0, 0, 124, 124, 0.0f, 0.0f, 1.0f, knob);
+    check(image.getPixelAt(48, 48).getBrightness() > 0.15f,
+          "Metal knob face remains opaque after translucent well drawing");
+  }
   const auto output = argc > 1 ? juce::File(argv[1]) :
       juce::File::getSpecialLocation(juce::File::tempDirectory)
           .getChildFile("fm-ui-polish-renders");
@@ -64,6 +73,7 @@ int main(int argc, char **argv) {
     processor.apvts.getParameter("skin")->setValueNotifyingHost(skin < 12 ? skin / 11.0f : 0.0f);
     processor.setGenreSkin(skin < 12 ? -1 : skin - 12);
     auto editor = std::make_unique<FunkyMooseAudioProcessorEditor>(processor);
+    editor->setVisible(true); // A DAW makes its hosted editor visible too.
     std::vector<juce::Slider *> sliders;
     std::vector<juce::Button *> buttons;
     collect(*editor, sliders, buttons);
@@ -83,6 +93,37 @@ int main(int argc, char **argv) {
       // Service the real JUCE async/timer callbacks before checking rendered state.
       CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.08, false);
       juce::Timer::callPendingTimersSynchronously();
+      // Check real hit targets under the editor's scaling transform. A callback
+      // alone would miss controls hidden beneath another component.
+      for (int choice : {1, 2, 0, 3}) {
+        juce::Button* target = nullptr;
+        for (auto* button : buttons)
+          if (button->getComponentID() == "cab-choice-" + juce::String(choice))
+            target = button;
+        check(target != nullptr, "Every cabinet type has a direct selector");
+        if (target == nullptr) continue;
+        const auto centre = editor->getLocalPoint(target, target->getLocalBounds().getCentre());
+        if (editor->getComponentAt(centre) != target && skin == 0)
+          std::cout << "HIT target=" << target->getComponentID() << " point=" << centre.toString()
+                    << " actual=" << (editor->getComponentAt(centre) == nullptr ? "null"
+                        : editor->getComponentAt(centre)->getName()) << '\n';
+        check(editor->getComponentAt(centre) == target,
+              "Cabinet selector is reachable at its visible centre");
+        target->triggerClick();
+        CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.15, false);
+        juce::Timer::callPendingTimersSynchronously();
+        check((int)processor.apvts.getRawParameterValue("cabType")->load() == choice,
+              "Cabinet click updates the host parameter without a popup or file chooser");
+        check(target->getToggleState(), "Cabinet selection is visibly highlighted");
+      }
+      auto* cabParameter = processor.apvts.getParameter("cabType");
+      cabParameter->setValueNotifyingHost(cabParameter->convertTo0to1(2.0f));
+      CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.05, false);
+      juce::Timer::callPendingTimersSynchronously();
+      for (auto* button : buttons)
+        if (button->getComponentID().startsWith("cab-choice-"))
+          check(button->getToggleState() == (button->getComponentID() == "cab-choice-2"),
+                "Host cabinet automation updates all visible selectors");
       // Header controls are arranged in two non-overlapping rows.
       for (size_t i = 0; i < buttons.size(); ++i) {
         auto *a = buttons[i];
@@ -103,6 +144,15 @@ int main(int argc, char **argv) {
                 "Inactive Octaver presentation has actually updated");
       capture(*editor, output.getChildFile("skin-" + juce::String(skin)
             + "-" + juce::String(width) + ".png"));
+      auto& hardware = dynamic_cast<FunkyMooseLookAndFeel&>(editor->getLookAndFeel());
+      const auto warmedCaps = hardware.getKnobCacheBuildCount();
+      check(warmedCaps > 0 && warmedCaps <= 32, "Static knob caps use a bounded shared size cache");
+      const auto oldValue = sliders.front()->getValue();
+      sliders.front()->setValue(sliders.front()->getMaximum());
+      const auto repaint = editor->createComponentSnapshot(editor->getLocalBounds());
+      check(repaint.isValid() && hardware.getKnobCacheBuildCount() == warmedCaps,
+            "Parameter repaint reuses caps and shadows instead of rebuilding them");
+      sliders.front()->setValue(oldValue);
     }
     if (skin == 0) {
       processor.setGenreSkin(5);

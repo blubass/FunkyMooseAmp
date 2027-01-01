@@ -1,5 +1,6 @@
 #include "PluginEditor.h"
 #include "BinaryData.h"
+#include "ui/HardwareSurface.h"
 
 static void initKnob(juce::Slider &s) {
   s.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
@@ -115,35 +116,34 @@ FunkyMooseAudioProcessorEditor::FunkyMooseAudioProcessorEditor(
   gainKnob.setName("GAIN_AMP");
   outKnob.setName("MASTER_OUT");
 
-  // Cab Button Logic
-  cabButton.setClickingTogglesState(false);
-  cabButton.onClick = [this] {
-    juce::PopupMenu m;
-    m.addItem(1, "OFF");
-    m.addItem(2, "4x10");
-    m.addItem(3, "1x15");
-    m.addSeparator();
-    m.addItem(4, "User IR...");
+  for (auto* rocker : {&lowCutToggle, &tubeToggle, &slapToggle, &autoGateToggle, &monoMakerToggle})
+    rocker->getProperties().set("hardwareRocker", true);
 
-    m.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&cabButton),
-                    [this](int result) {
-                      if (result == 0)
-                        return;
-
-                      if (result == 4) {
-                        openIrChooser();
-                      } else {
-                        int targetIdx = result - 1;
-                        float val = (float)targetIdx /
-                                    3.0f; // 4 choices total -> denon is 3
-                        auto *p = processor.apvts.getParameter("cabType");
-                        p->beginChangeGesture();
-                        p->setValueNotifyingHost(val);
-                        p->endChangeGesture();
-                      }
-                    });
-  };
-  content.addAndMakeVisible(cabButton);
+  // Cabinet selection must not depend on a transient host popup. Loading a new
+  // file is separate from selecting an already loaded custom IR.
+  const char* cabNames[] = {"OFF", "4x10", "1x15", "CUSTOM IR"};
+  for (size_t i = 0; i < cabChoices.size(); ++i) {
+    auto& button = cabChoices[i];
+    button.setButtonText(cabNames[i]);
+    button.setComponentID("cab-choice-" + juce::String((int)i));
+    button.setName("Cabinet " + juce::String(cabNames[i]));
+    button.getProperties().set("cabinetChoice", true);
+    button.getProperties().set("secondaryControl", true);
+    button.onClick = [this, i] {
+      if (auto* parameter = processor.apvts.getParameter("cabType")) {
+        parameter->beginChangeGesture();
+        parameter->setValueNotifyingHost(parameter->convertTo0to1((float)i));
+        parameter->endChangeGesture();
+      }
+    };
+    content.addAndMakeVisible(button);
+  }
+  loadIRButton.setComponentID("cab-load-ir");
+  loadIRButton.getProperties().set("warmControl", true);
+  savePresetButton.getProperties().set("warmControl", true);
+  loadIRButton.setTooltip("Load a custom cabinet impulse response (WAV / AIFF)");
+  loadIRButton.onClick = [this] { openIrChooser(); };
+  content.addAndMakeVisible(loadIRButton);
 
   masterOn.setButtonText("");
   masterOn.setName("mainToggle");
@@ -846,7 +846,7 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
 
   const auto L = getLayout();
   const juce::Colour kBg = currentPalette.background;
-  const juce::Colour kPanelTop = currentPalette.panel.brighter(0.14f);
+  const juce::Colour kPanelTop = currentPalette.panel.brighter(0.08f);
   const juce::Colour kPanelBot = currentPalette.plate;
   const juce::Colour kCyan = currentPalette.accent;
   const juce::Colour kAmber = currentPalette.secondaryAccent;
@@ -891,39 +891,37 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
     juce::DropShadow ds(juce::Colours::black.withAlpha(0.62f), 18, {0, 6});
     ds.drawForPath(g, p);
 
-    // Beveled panel gradient
-    juce::ColourGradient grad(kPanelTop, r.getX(), r.getY(),
-                              kPanelBot, r.getX(), r.getBottom(), false);
-    g.setGradientFill(grad);
-    g.fillRoundedRectangle(r, rad);
-
-    // Top specular catch-light & dark bottom rim
-    g.setColour(juce::Colours::white.withAlpha(0.13f));
-    g.drawLine(r.getX() + rad, r.getY() + 1.0f,
-               r.getRight() - rad, r.getY() + 1.0f, 1.2f);
-    g.setColour(juce::Colour(0xff2c3444));
-    g.drawRoundedRectangle(r.reduced(0.5f), rad, 1.1f);
-    g.setColour(juce::Colours::black.withAlpha(0.75f));
-    g.drawLine(r.getX() + rad, r.getBottom() - 0.8f,
-               r.getRight() - rad, r.getBottom() - 0.8f, 1.2f);
+    HardwareSurface::brushedMetal(g, r, kPanelTop, kPanelBot, (int)r.getY());
+    // Two nested milled bevels give the plate a visible thickness.
+    g.setColour(juce::Colour(0xff090b0c));
+    g.drawRoundedRectangle(r.reduced(0.8f), rad, 2.5f);
+    g.setColour(juce::Colour(0xff777b7a).withAlpha(0.65f));
+    g.drawRoundedRectangle(r.reduced(2.5f), rad - 1, 1.4f);
+    g.setColour(juce::Colours::black.withAlpha(0.8f));
+    g.drawRoundedRectangle(r.reduced(5.0f), rad - 3, 1.3f);
+    g.setColour(juce::Colours::white.withAlpha(0.20f));
+    g.drawLine(r.getX() + rad, r.getY() + 3, r.getRight() - rad, r.getY() + 3, 1.2f);
+    HardwareSurface::screw(g, r.getX() + 17, r.getY() + 18);
+    HardwareSurface::screw(g, r.getX() + 17, r.getBottom() - 17);
+    HardwareSurface::screw(g, r.getRight() - 17, r.getBottom() - 17);
 
     // Subtle header divider & title
     if (title.isNotEmpty()) {
       const float titleY = r.getY() + 8.0f;
-      const float dotX = r.getX() + 18.0f;
+      const float dotX = r.getX() + 39.0f;
       const float dotY = titleY + 11.0f;
       g.setColour(dotCol.withAlpha(0.24f));
-      g.fillEllipse(dotX - 7.0f, dotY - 7.0f, 14.0f, 14.0f);
+      g.fillRoundedRectangle(dotX - 6.0f, dotY - 13.0f, 12.0f, 26.0f, 3.0f);
       g.setColour(dotCol);
-      g.fillEllipse(dotX - 4.0f, dotY - 4.0f, 8.0f, 8.0f);
+      g.fillRoundedRectangle(dotX - 2.0f, dotY - 10.0f, 4.0f, 20.0f, 1.5f);
 
       g.setFont(juce::FontOptions(22.0f, juce::Font::bold));
-      g.setColour(kText.withAlpha(0.92f));
+      g.setColour(kText);
       g.drawText(title,
-                 juce::Rectangle<float>(r.getX() + 32.0f, titleY - 1.0f, 260.0f, 30.0f),
+                 juce::Rectangle<float>(r.getX() + 52.0f, titleY - 1.0f, 260.0f, 30.0f),
                  juce::Justification::centredLeft, false);
 
-      g.setColour(juce::Colours::white.withAlpha(0.05f));
+      g.setColour(juce::Colours::white.withAlpha(0.025f));
       g.drawLine(r.getX() + 14.0f, r.getY() + 50.0f,
                  r.getRight() - 14.0f, r.getY() + 50.0f, 1.0f);
     }
@@ -941,6 +939,10 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
     g.setColour(juce::Colours::white.withAlpha(0.09f));
     g.drawLine(r.getX() + rad, r.getBottom() - 0.8f,
                r.getRight() - rad, r.getBottom() - 0.8f, 1.0f);
+    g.setColour(juce::Colour(0xff444b49));
+    g.drawRoundedRectangle(r.expanded(3.0f), rad + 2, 1.5f);
+    g.setColour(juce::Colours::black.withAlpha(0.85f));
+    g.drawRoundedRectangle(r.reduced(3.5f), rad - 2, 3.0f);
     // Faint glass sheen
     juce::ColourGradient sheen(juce::Colours::white.withAlpha(0.055f),
                                r.getX(), r.getY(),
@@ -956,7 +958,7 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
     juce::ColourGradient hdrGrad(juce::Colour(0xff1a202b), L.topBar.getX(), L.topBar.getY(),
                                  juce::Colour(0xff11151d), L.topBar.getX(), L.topBar.getBottom(), false);
     g.setGradientFill(hdrGrad);
-    g.fillRoundedRectangle(L.topBar, 10.0f);
+    HardwareSurface::brushedMetal(g, L.topBar, currentPalette.panel, currentPalette.plate, 91);
     g.setColour(juce::Colour(0xff2c3444));
     g.drawRoundedRectangle(L.topBar.reduced(0.5f), 10.0f, 1.0f);
     g.setColour(juce::Colours::white.withAlpha(0.08f));
@@ -965,12 +967,12 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
 
     // Brand Wordmark right next to compact Elch badge
     const float bx = L.elchArea.getRight() + 16.0f;
-    g.setFont(juce::FontOptions(34.0f, juce::Font::bold));
+    g.setFont(juce::FontOptions(44.0f, juce::Font::bold));
     g.setColour(kCyan);
-    g.drawText("FUNKY", juce::Rectangle<float>(bx, L.topBar.getY() + 14.0f, 128.0f, 36.0f),
+    g.drawText("FUNKY", juce::Rectangle<float>(bx, L.topBar.getY() + 8.0f, 166.0f, 44.0f),
                juce::Justification::centredLeft, false);
     g.setColour(kText);
-    g.drawText("MOOSE", juce::Rectangle<float>(bx + 126.0f, L.topBar.getY() + 14.0f, 150.0f, 36.0f),
+    g.drawText("MOOSE", juce::Rectangle<float>(bx + 164.0f, L.topBar.getY() + 8.0f, 210.0f, 44.0f),
                juce::Justification::centredLeft, false);
     g.setFont(juce::FontOptions(20.0f, juce::Font::bold));
     g.setColour(kMuted);
@@ -995,11 +997,17 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
 
   // Bottom Master Bar Bay
   drawBay(L.master, "", kAmber);
+  for (const float x : {L.master.getX() + 565.0f, L.master.getRight() - 565.0f}) {
+    g.setColour(juce::Colours::black.withAlpha(0.85f));
+    g.drawLine(x, L.master.getY() + 40, x, L.master.getBottom() - 28, 2.0f);
+    g.setColour(juce::Colours::white.withAlpha(0.22f));
+    g.drawLine(x + 2, L.master.getY() + 40, x + 2, L.master.getBottom() - 28, 1.0f);
+  }
 
   // Recessed Cabinet Curve Screen
   {
-    auto screen = juce::Rectangle<float>(L.cab.getX() + 18.0f, L.cab.getY() + 50.0f,
-                                         L.cab.getWidth() - 180.0f, L.cab.getHeight() - 72.0f);
+    auto screen = juce::Rectangle<float>(L.cab.getX() + 18.0f, L.cab.getY() + 54.0f,
+                                         L.cab.getWidth() - 180.0f, L.cab.getHeight() - 128.0f);
     drawRecessedWell(screen, 8.0f);
     // Subtle EQ grid lines
     g.setColour(juce::Colours::white.withAlpha(0.06f));
@@ -1068,7 +1076,7 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
   // Bottom Master Bar labels
   drawUnder(thicknessKnob, "THICK", 4.0f, 80.0f);
   drawUnder(monoMakerKnob, "MONO", 4.0f, 72.0f);
-  drawUnder(mixKnob, "DRY/WET", 4.0f, 110.0f);
+  drawUnder(mixKnob, "DI / AMP", 4.0f, 110.0f);
   drawUnder(outKnob, "MASTER", 4.0f, 110.0f);
   drawUnder(mojoLoKnob, "MOJO LO", 4.0f, 84.0f);
   drawUnder(mojoHiKnob, "MOJO HI", 4.0f, 84.0f);
@@ -1212,8 +1220,8 @@ void FunkyMooseAudioProcessorEditor::paintContent(juce::Graphics &g) {
 
   // 2. Live Cabinet Frequency Curve inside recessed screen
   {
-    const auto screen = juce::Rectangle<float>(L.cab.getX() + 18.0f, L.cab.getY() + 50.0f,
-                                               L.cab.getWidth() - 180.0f, L.cab.getHeight() - 72.0f)
+    const auto screen = juce::Rectangle<float>(L.cab.getX() + 18.0f, L.cab.getY() + 54.0f,
+                                               L.cab.getWidth() - 180.0f, L.cab.getHeight() - 128.0f)
                             .reduced(10.0f, 14.0f);
     const int cabIdx = (int)processor.apvts.getRawParameterValue("cabType")->load();
     juce::Path curve;
@@ -1343,7 +1351,7 @@ FunkyMooseAudioProcessorEditor::getLayout() const {
   L.topBar = work.removeFromTop(76.0f);
   work.removeFromTop(12.0f);
   L.elchArea = juce::Rectangle<float>(L.topBar.getX() + 10.0f, L.topBar.getY() + 6.0f,
-                                      64.0f, 64.0f);
+                                      90.0f, 64.0f);
 
   // 2. Horizontal Signal-Flow Chain Strip
   L.chainBar = work.removeFromTop(52.0f);
@@ -1451,8 +1459,13 @@ void FunkyMooseAudioProcessorEditor::layoutContent() {
 
   // CAB controls inside right panel
   const float cabCtrlX = L.cab.getRight() - 150.0f;
-  cabButton.setBounds((int)cabCtrlX, (int)(L.cab.getY() + 58.0f), 126, 36);
-  irMixKnob.setBounds((int)(cabCtrlX + 26.0f), (int)(L.cab.getY() + 114.0f), 74, 74);
+  auto choices = juce::Rectangle<float>(L.cab.getX() + 18.0f,
+      L.cab.getBottom() - 58.0f, L.cab.getWidth() - 180.0f, 32.0f);
+  const auto choiceWidth = choices.getWidth() / (float)cabChoices.size();
+  for (auto& choice : cabChoices)
+    choice.setBounds(choices.removeFromLeft(choiceWidth).reduced(2.0f, 0).toNearestInt());
+  loadIRButton.setBounds((int)cabCtrlX, (int)(L.cab.getBottom() - 58.0f), 126, 32);
+  irMixKnob.setBounds((int)(cabCtrlX + 13.0f), (int)(L.cab.getY() + 66.0f), 100, 100);
 
   for (auto *c : {static_cast<juce::Component *>(&presetSelector),
                   static_cast<juce::Component *>(&savePresetButton),
@@ -1470,7 +1483,7 @@ void FunkyMooseAudioProcessorEditor::layoutContent() {
 }
 
 void FunkyMooseAudioProcessorEditor::layoutAmp(const juce::Rectangle<float> &r) {
-  const float k = 104.0f;
+  const float k = 124.0f;
   const float gap = juce::jlimit(24.0f, 70.0f, (r.getWidth() - 120.0f - k * 5.0f) / 4.0f);
   const float totalW = k * 5.0f + gap * 4.0f;
   float x = r.getCentreX() - totalW * 0.5f;
@@ -1499,7 +1512,7 @@ void FunkyMooseAudioProcessorEditor::layoutComp(const juce::Rectangle<float> &r)
                    (int)(r.getHeight() - 88.0f));
 
   // Evenly distribute 6 large knobs across the full Compressor width
-  const float k = 100.0f;
+  const float k = 118.0f;
   const float leftX = r.getX() + 92.0f;
   const float rightEdge = r.getRight() - 210.0f;
   const float availW = rightEdge - leftX;
@@ -1524,7 +1537,7 @@ void FunkyMooseAudioProcessorEditor::layoutFx(const juce::Rectangle<float> &) {
 
   auto layout3 = [&](juce::Rectangle<float> area, juce::Component &a,
                      juce::Component &b, juce::Component &c) {
-    const float k = 92.0f;
+    const float k = 102.0f;
     const float gap = juce::jlimit(16.0f, 44.0f, (area.getWidth() - 48.0f - k * 3.0f) / 2.0f);
     const float totalW = k * 3.0f + gap * 2.0f;
     float x = area.getCentreX() - totalW * 0.5f;
@@ -1538,7 +1551,7 @@ void FunkyMooseAudioProcessorEditor::layoutFx(const juce::Rectangle<float> &) {
 
   auto layout4 = [&](juce::Rectangle<float> area, juce::Component &a,
                      juce::Component &b, juce::Component &c, juce::Component &d) {
-    const float k = 80.0f;
+    const float k = 90.0f;
     const float gap = juce::jlimit(10.0f, 26.0f, (area.getWidth() - 36.0f - k * 4.0f) / 3.0f);
     const float totalW = k * 4.0f + gap * 3.0f;
     float x = area.getCentreX() - totalW * 0.5f;
@@ -1654,22 +1667,15 @@ void FunkyMooseAudioProcessorEditor::timerCallback() {
 
   refreshSkin();
 
-  // Sync Cab Button Text
-  if (auto *raw = processor.apvts.getRawParameterValue("cabType")) {
-    int idx = (int)std::round(raw->load());
-    juce::String txt = "CAB: OFF";
-    if (idx == 1)
-      txt = "CAB: 4x10";
-    else if (idx == 2)
-      txt = "CAB: 1x15";
-    else if (idx == 3)
-      txt = "CAB: USER IR";
-
-    if(processor.getIRStatus()==IRLoader::Status::loading)txt="CAB: LOADING";
-    if(processor.getIRStatus()==IRLoader::Status::error)cabButton.setTooltip(processor.getIRError());
-    else cabButton.setTooltip("Cabinet / custom IR");
-    if (cabButton.getButtonText() != txt)
-      cabButton.setButtonText(txt);
+  // Reflect host automation / restored sessions without sending another gesture.
+  if (auto* raw = processor.apvts.getRawParameterValue("cabType")) {
+    const auto selected = juce::roundToInt(raw->load());
+    for (size_t i = 0; i < cabChoices.size(); ++i)
+      cabChoices[i].setToggleState(selected == (int)i, juce::dontSendNotification);
+    const auto status = processor.getIRStatus();
+    loadIRButton.setButtonText(status == IRLoader::Status::loading ? "LOADING..." : "LOAD IR");
+    loadIRButton.setTooltip(status == IRLoader::Status::error ? processor.getIRError()
+        : "Load a custom cabinet impulse response (WAV / AIFF)");
   }
 
   // --- Visual Dimming for all modules ---

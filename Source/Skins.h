@@ -178,8 +178,8 @@ static Palette getPalette(int index) {
             juce::Colour(0xff795548).withAlpha(0.4f)};
   default: // Classic (Obsidian Studio 3D)
     return {juce::Colour(0xff0d1015), // Deep anodized charcoal background
-            juce::Colour(0xff141820), // Machined plate
-            juce::Colour(0xff1c212b), // Beveled module bay
+            juce::Colour(0xff121515), // Machined plate
+            juce::Colour(0xff292d2c), // Beveled module bay
             juce::Colour(0xff2a313e), // Sculpted knob metal
             juce::Colour(0xff2dd4f5), // Electric cyan indicator
             juce::Colour(0xffeef1f6), // Crisp off-white text

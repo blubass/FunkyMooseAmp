@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — Bass/Cab repair and design concept — 2027-01-01
+
+- Replaced cabinet popup with direct OFF / 4x10 / 1x15 / CUSTOM IR selectors
+  and a separate LOAD IR button; retained host parameter IDs/indices, added
+  selection highlighting and scaled hit-target/automation checks.
+- Added a bass-frequency amp/cabinet ablation; it documents the DI cancellation,
+  **does not fix it or count its measurement success as musical acceptance**.
+  DI semantics choice and a verified DSP repair remain open.
+- Added a depth/character mockup with its exact Imagegen prompt, then implemented
+  the explicitly approved direction in the native UI: brushed-metal bays, machined
+  bevels, screws, inset glass and larger tactile knobs, retaining cyan and amber.
+  Cached static knob caps/shadows and eliminated per-paint toggle blur; verified
+  cache reuse under parameter repaint. Cubase CPU/32-sample acceptance remains open.
+- Details, limits, verification and reflection: docs/BASS_CAB_DESIGN_2027-01-01.md.
+
 ## 1.42.0 Cubase acceptance — 2026-12-31 — In progress
 
 - Installed official 1.42.0 VST3 at both existing user/system paths after verified
