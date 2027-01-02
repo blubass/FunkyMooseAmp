@@ -31,6 +31,11 @@ All notable changes to this project will be documented in this file.
   phase executables. Added sanitizer-only build dependencies so the full registered
   suite actually runs them; no test removed and no audio calculation changed.
 
+- First macOS release CI exposed a Cabinet highlight test race: parameters/hit
+  targets and all audio tests passed, but fixed CFRunLoop waits did not guarantee
+  timer refresh. The GUI harness now waits for the actual state with a 1 s bound;
+  every original assertion remains. No production UI/DSP change or test skipped.
+
 ## README presentation — 2027-01-02
 
 - Uwe requested the new plugin image on the public GitHub README. Replaced the

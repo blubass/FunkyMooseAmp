@@ -8,6 +8,17 @@ void check(bool ok, const char *description) {
   std::cout << (ok ? "PASS " : "FAIL ") << description << '\n';
   failures += ok ? 0 : 1;
 }
+template <typename Ready> void serviceUntil(Ready ready) {
+  const auto deadline = juce::Time::getMillisecondCounterHiRes() + 1000.0;
+  while (!ready() && juce::Time::getMillisecondCounterHiRes() < deadline) {
+    CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.01, false);
+    juce::Timer::callPendingTimersSynchronously();
+    // A CF run-loop call may return before its maximum duration. Let JUCE's
+    // timer thread become due; the unchanged state assertions below still fail
+    // if the UI does not settle within the bounded deadline.
+    if (!ready()) juce::Thread::sleep(1);
+  }
+}
 void collect(juce::Component &root, std::vector<juce::Slider *> &sliders,
              std::vector<juce::Button *> &buttons) {
   for (auto *child : root.getChildren()) {
@@ -110,16 +121,23 @@ int main(int argc, char **argv) {
         check(editor->getComponentAt(centre) == target,
               "Cabinet selector is reachable at its visible centre");
         target->triggerClick();
-        CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.15, false);
-        juce::Timer::callPendingTimersSynchronously();
+        serviceUntil([&] {
+          return (int)processor.apvts.getRawParameterValue("cabType")->load() == choice
+              && target->getToggleState();
+        });
         check((int)processor.apvts.getRawParameterValue("cabType")->load() == choice,
               "Cabinet click updates the host parameter without a popup or file chooser");
         check(target->getToggleState(), "Cabinet selection is visibly highlighted");
       }
       auto* cabParameter = processor.apvts.getParameter("cabType");
       cabParameter->setValueNotifyingHost(cabParameter->convertTo0to1(2.0f));
-      CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.05, false);
-      juce::Timer::callPendingTimersSynchronously();
+      serviceUntil([&] {
+        for (auto* button : buttons)
+          if (button->getComponentID().startsWith("cab-choice-")
+              && button->getToggleState() != (button->getComponentID() == "cab-choice-2"))
+            return false;
+        return true;
+      });
       for (auto* button : buttons)
         if (button->getComponentID().startsWith("cab-choice-"))
           check(button->getToggleState() == (button->getComponentID() == "cab-choice-2"),

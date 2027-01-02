@@ -48,3 +48,15 @@ test target to those two new executables. Neither is skipped or deregistered;
 standard builds and DSP source are unchanged. Fresh final-head CI must demonstrate
 that all eleven Linux ASan/UBSan tests actually run. Superseded-head checks do not
 count toward final release acceptance.
+
+First final-head macOS CI failed EditorPresentation: 12 Cabinet selection/
+automation highlight assertions; parameter and hit-target assertions passed.
+All eleven audio tests passed, including DIPhaseAlignment; GUI ran 79.45 s, so
+this was not a test timeout. Retained the failed XML/full log/screenshots locally
+under pr-validation-macOS-failed. Source uses a timer to reflect parameter state;
+the harness assumed a fixed CFRunLoop maximum-duration call plus one pending-timer
+flush guaranteed refresh. Replaced only those Cabinet waits with condition-driven
+JUCE/CF event pumping, bounded at 1 s, yielding briefly for the timer thread.
+All original assertions, cases, hit tests and cache checks remain unchanged; no
+production UI/DSP change and no timeout/acceptance criterion removed. Fresh CI on
+the updated exact head is required; passing older-head checks are historical.
