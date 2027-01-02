@@ -190,3 +190,117 @@ Was hätte ich besser machen können? Export each confirmed driver/routing state
 immediately; a CUA reset can lose in-memory event arrays. This checkpoint preserves
 the emitted event times and explicitly distinguishes installed/loaded from tested,
 and requested128 restoration from verified128 restoration.
+
+
+## Official 1.43.0 Cubase32/64 prints completed — 2027-01-02
+
+User confirmed unlocked Mac and authorized continuation of all32/64 tests,
+final128/save. Fresh preflight read/compared all eight known histories, **4367**
+complete paths/blob contents/SHA256 plus current worktrees and internal technical
+copies, exit0. Receipt ../FunkyMooseAmp-reconciliation-2027-01-02-cubase-1.43.0-resume-preflight.json,
+SHA256 1437e5afc44ba1eab8b0846c3c94cb7f9bbe19cf6c50ccda17acf2c2746f1e7f.
+Unknown internal/other-machine mirrors remain UNVERIFIED. Earlier locked/pending
+checkpoint above is preserved as history and superseded only for completed work.
+
+Tested the actual installed OFFICIAL1.43.0 VST3 in the same dedicated project.
+Final independent lsof readback remains PID58448/user VST3, executable SHA256
+**d626a0d8fc61ba6bfb384e456eba965801c21ad0444eb2e44926794d34b4f964**.
+No reinstall, DSP/source/test/release change. Native CoreAudio confirmed64 after
+both64 prints, selected/read back32 before32 prints and confirmed32 before the
+final128 restoration. Cubase16.0.10.208/built-in CoreAudio5.3.0.2 at44.1kHz.
+
+Preserved the user's Metal / **1x15** preset, TunerON and ASR-10 instrument track;
+the latter stayed disarmed. Do not compare this directly with older4x10's20.9dB
+cancellation as though it were the same preset. TestGenerator SINE50Hz/-18dBFS,
+InputGainOFF, Audio01 monitorON/armOFF -> FMPrint -> Capture inputFMPrint,
+monitorOFF/armON only while recording; StereoOut minus infinity throughout.
+No microphone recording, system volume/mute or third-party configuration change.
+
+Every new print covers DI0 with PHASE ON then OFF, Amp50 PHASE OFF then ON,
+Amp100, internal Master bypass/reactivation and actual Cubase insert bypass/
+reactivation (grey/blue slot visually checked). Opposite-mode requests display
+STUDIO/LIVE pending during recording and apply only after Stop:23.49/0.41ms.
+Stopped mode reconfiguration is outside these internal prints: hardware-output
+handoff and hardware roundtrip remain unmeasured, no gapless claim.
+
+| Actual post-amp print | Seconds | 50% PHASE OFF / ON loss* | Max adjacent step |
+|---|---:|---:|---:|
+| Live64 FM Capture_11.wav |80.997823|−17.4950 / −0.05387dB|0.000748754|
+| Studio64 FM Capture_12.wav |47.998503|−17.4999 / −0.05385dB|0.000757337|
+| Live32 FM Capture_13.wav |234.789138|−17.4949 / −0.05397dB|0.001123548|
+| Studio32 FM Capture_14.wav |174.229524|−17.5015 / −0.05364dB|0.001138568|
+
+*Fundamental loss relative to coherent half-sum of measured DI/Wet endpoint
+magnitudes. Relative to raw DI, PHASE-ON RMS is about−0.0547 to−0.0549dB.
+Raw-DI PHASE-toggle RMS difference <=0.000021dB; both internal/host bypass RMS
+within0.000020dB of DI. These host level checks are NOT a sample-exact bypass
+proof or universal raw-DI transfer measurement; earlier offline endpoint tests
+remain separate evidence.
+
+All four full interior scans: longest near-zero run **1sample**, no flat gap>=1ms;
+max adjacent steps below retained0.003 diagnostic criterion. Bass midpoint within
+retained1.5dB coherent criterion. No obsolete convex DI/Wet-envelope assertion
+applied to phase morphing. Script/analyzer exit0 and complete results preserved.
+Scans exclude first2s and final100ms; actual file durations include all frames.
+Original captures were secured byte-identically and SHA256 compared. Raw WAVs
+remain outside Git in host-tests/2027-01-02-1.43.0/secured-prints; technical
+manifests/events/full per-second diagnostics are in verification/2027-01-02-cubase-1.43.0.
+Event times were emitted immediately, exported after64 and finally after32; labels
+normalized for analysis. UTC times are UI completion observations, not exact sample
+markers. A duration-derived~0.92s offset only locates conservative cycle-aligned
+plateaus; it is NOT measured plugin latency. Plateau windows and their measured
+stationarity are recorded explicitly. Small steady wet-cycle variations are
+retained, not silently called switching impulses or deleted.
+
+### Historical32-sample overload investigation
+
+Real recording load, no profiler/build/test runner/CPU polling during the intervals.
+Cubase Audio-Performance-Monitor was freshly observed in seven conditions:
+Live32 editorOPEN/TunerON/OctOFF; editorCLOSED with same Tuner/Oct; editorOPEN/
+TunerOFF/OctOFF; same with OctON voices40/40 Mix40; Studio32 editorOPEN/TunerON/
+OctOFF; same with OctON40/40 Mix40; editorCLOSED with same active FFT-Octaver.
+Five explicit dwell intervals are>=30s; other observations are snapshots, no
+invented duration/CPU percentage. Every condition: **Keine Audio-Aussetzer erkannt**,
+overload indicator dark and bars below overload. Retained ASR instrument/other
+running applications mean this is not an isolated machine benchmark. Mode-vs-mode
+Oct cases also differ in tuner; isolated causal comparison is not inferred.
+
+The earlier overload was NOT reproduced. No concrete hot callback exists from
+this run to profile, so no profiler perturbation or speculative patch was added.
+Old OS evidence still supports expensive uncached shadow/blur painting in1.42;
+current cached graphics removes repeated work, but neither proves the historical
+xrun cause. Real-bass/listening/interface acceptance, longer reliability runs and
+the unique intermittent-overload cause remain open. No all-scenarios inaudibility,
+zero-dropout or unique-cause claim follows from these stationary engineering tests.
+
+### Verified end state / review
+
+Restored OctOFF/Mix0, TunerON, Live0.41ms, PHASEON, Amp100, MasterON, 1x15/Metal,
+host insert active. Stopped, disarmed Capture; final mixer screenshot confirms ALL
+record armsOFF, Capture monitorOFF, Audio01 monitorON, StereoOut minus infinity.
+Native CoreAudio AX+ screenshot **128** at16:17:14.775Z, no later driver change.
+Returned to exact test project and Cmd+S at16:17:26.938Z. Independently reread and
+secured byte-identical actual project: **2831863bytes**, SHA256
+**37dad8b5de652d166a22931df063c99a0a73b582599fdc0fdb07d02d0f2c94c6**.
+Updated progress.json; preserved pending record as progress-before-resume.json.
+
+Requirement review: requested32/64 engineering captures/control checks complete,
+actual release identity and final128/disarm/save verified; limits above explicit.
+Code-quality review: no production changes; bounded scalar PCM scan reuses existing
+analyzer. New wrapper reads only named generated-tone files, checks expected format,
+uses conservative whole-cycle windows and writes full diagnostics before asserting.
+No threshold raised after results; no failed evidence discarded or build rerun claimed.
+
+Was hätte ich besser machen können? Raise the native Cubase window explicitly
+when coordinate input stops taking effect, before repeating clicks or requesting
+manual editor setup. Also keep transport/control timestamps and waveform plateau
+locations separate; export checkpoints immediately rather than relying on one
+in-memory event array. These measures retain reproducibility across CUA resets.
+
+Postwork sync: append existing journals, publish only these documentation/evidence
+changes to known main/development copies, fast-forward separate main worktree,
+independently fetch/read complete trees/every blob byte/SHA256 across known histories
+and compare the complete technical-record mirror. Actual receipt is external:
+../FunkyMooseAmp-reconciliation-2027-01-02-cubase-1.43.0-completed.json.
+Its actual execution/exit0, not this procedural description, establishes the check;
+unidentified copies remain UNVERIFIED. Tags/ZIPs and installed binary remain unchanged.

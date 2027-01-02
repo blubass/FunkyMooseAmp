@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Official 1.43.0 Cubase32/64 acceptance — 2027-01-02
+
+- Completed four actual post-amp generated50Hz recordings in both Live/Studio at
+  32/64 samples with DI0/50/100, PHASEOFF/ON, internal/actual host bypass and
+  deferred mode requests. Actual official VST3 mapped-file SHA256 reverified.
+- Preserved user's1x15 preset: half-blend loss~17.5dB OFF/~0.054dB ON versus
+  coherent endpoint magnitudes. All scans maxstep<0.003, longest nearzero1sample;
+  seven host performance observations show no detected dropouts. Historical32
+  overload not reproduced; unique cause and real-bass/hardware acceptance open.
+- Confirmed native128, all armsOFF, Capture monitorOFF, Live/PHASEON, then saved
+  and independently secured actual project (SHA256 in final-state.json). Previous
+  blocked checkpoint retained; full numerical/event/identity/manifests archived.
+- No DSP/source/build/release replacement. Existing phase journal records exact
+  case durations, retained criteria, limits, review and complete known-copy sync.
+- Was hätte ich besser machen können? Raise native windows before repeated clicks;
+  export event checkpoints and distinguish approximate UI timing from waveform time.
+
 ## Official 1.43.0 Cubase installation checkpoint — 2027-01-02
 
 - Installed the checked official VST3 reversibly; previous bundle/latest user

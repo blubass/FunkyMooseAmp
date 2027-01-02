@@ -1,0 +1,20 @@
+[
+  {
+    "file": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-1.43.0/secured-prints/FM Capture_11.wav",
+    "frames": 3572004,
+    "rate": 44100,
+    "channels": 1,
+    "sample_bytes": 3,
+    "seconds": 80.9978231292517,
+    "sha256": "7c3f646f1526f203e98db0aaa3b9bbd9a056a192da2cb3170b0c3a72813e6aa8"
+  },
+  {
+    "file": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-1.43.0/secured-prints/FM Capture_12.wav",
+    "frames": 2116734,
+    "rate": 44100,
+    "channels": 1,
+    "sample_bytes": 3,
+    "seconds": 47.998503401360544,
+    "sha256": "946c16ebe19ba91429e36055d3ae45bd8ac6f53fc325adaeefe0ecb839621494"
+  }
+]

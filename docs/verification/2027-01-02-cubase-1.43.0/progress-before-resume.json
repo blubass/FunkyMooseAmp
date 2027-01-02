@@ -1,0 +1,17 @@
+{
+  "utc": "2027-01-02T15:03:02.827638+00:00",
+  "installed_and_loaded": "Official1.43.0 verified; d626a0d8fc61ba6bfb384e456eba965801c21ad0444eb2e44926794d34b4f964",
+  "project": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2026-12-31-1.42.0/Cubase/FunkyMooseAmp-1.43.0-Monitoring-2027-01-02.cpr",
+  "project_current_bytes": 2821372,
+  "project_current_sha256": "a4ba957520548ce8a140e8d9f7e7cf0db3e422a738ac81f97f8db592de0a444d",
+  "last_driver_readback": 64,
+  "final128": "NOT YET RESTORED; Mac locked",
+  "capture_arm": true,
+  "capture_monitor": false,
+  "source_arm": false,
+  "source_monitor": true,
+  "transport": "Stopped; no play/record command issued",
+  "tests": "NOT STARTED; no acceptance claimed",
+  "blocker": "CUA explicitly reports locked Mac; user unlock requested",
+  "next": "Unlock, reopen native editor, rawDI0, capture bothmodes at64/32; one-variable editor/Tuner/Oct comparisons; end128/disarm/save"
+}

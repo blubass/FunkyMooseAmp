@@ -1,0 +1,85 @@
+{
+  "method": "Cubase Audio-Performance-Monitor observations while actually recording; no native profiler, build/test runner or CPU polling during measurement. Conditions with begin+observed fields have >=30s dwell; other entries are snapshots without a claimed duration. CUA tool screenshots, not archived screenshot files or continuous telemetry.",
+  "conditions": [
+    {
+      "mode": "Live32",
+      "editor": "open",
+      "tuner": true,
+      "octaver": false,
+      "observed_utc": [
+        "16:10:46.146",
+        "16:11:07.301"
+      ]
+    },
+    {
+      "mode": "Live32",
+      "editor": "closed",
+      "tuner": true,
+      "octaver": false,
+      "begin": "16:11:12.312",
+      "observed": "16:11:53.992"
+    },
+    {
+      "mode": "Live32",
+      "editor": "open",
+      "tuner": false,
+      "octaver": false,
+      "begin": "16:12:10.830",
+      "observed": "16:12:49.963"
+    },
+    {
+      "mode": "Live32",
+      "editor": "open",
+      "tuner": false,
+      "octaver": true,
+      "mix": 40,
+      "voices": [
+        40,
+        40
+      ],
+      "begin": "16:13:01.931",
+      "observed": "16:13:41.298"
+    },
+    {
+      "mode": "Studio32",
+      "editor": "open",
+      "tuner": true,
+      "octaver": false,
+      "observed": "16:14:53.561"
+    },
+    {
+      "mode": "Studio32",
+      "editor": "open",
+      "tuner": true,
+      "octaver": true,
+      "mix": 40,
+      "voices": [
+        40,
+        40
+      ],
+      "begin": "16:15:03.825",
+      "observed": "16:15:45.480"
+    },
+    {
+      "mode": "Studio32",
+      "editor": "closed",
+      "tuner": true,
+      "octaver": true,
+      "mix": 40,
+      "voices": [
+        40,
+        40
+      ],
+      "begin": "16:15:51.206",
+      "observed": "16:16:31.323"
+    }
+  ],
+  "observed_for_every_condition": "Keine Audio-Aussetzer erkannt; overload indicator dark, RealTime/Peak below overload. Bars are visual snapshots, no invented numeric CPU percentages.",
+  "limits": [
+    "Historical overload not reproduced; unique cause unresolved",
+    "Existing ASR-10 instrument retained/disarmed; other applications not forcibly terminated, not an isolated machine benchmark",
+    "One-variable comparisons are within a mode/matching tuner+Oct settings; Live-vs-Studio Oct cases differ in tuner and are not an isolated causal comparison",
+    "Old OS shadow/blur diagnostic supports old UI cost, does not prove a specific audio-deadline failure",
+    "No profiler started because there is no reproduced overrun to profile; profiler perturbation would weaken these baseline observations"
+  ]
+}
