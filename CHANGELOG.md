@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## README presentation — 2027-01-02
+
+- Uwe requested the new plugin image on the public GitHub README. Replaced the
+  old release screenshot in English and German with the current native Metal
+  editor render (1440x810, SHA-256 `761139eeb49d7de287640e4da05430d6bc44371989eb9419ca49d6f2cc366655`).
+- Captions explicitly identify a development preview. Published downloads and
+  release tags are unchanged; this documentation-only main update does not merge
+  the pending UI/DSP development branch. Image, relative links and dimensions
+  independently checked locally; final GitHub render/content checks and complete
+  logbook reconciliation recorded in the external README receipt.
+- Preflight: five known histories, 2448 complete paths/blob contents/SHA-256;
+  receipt `/private/tmp/fm-cubase-1.42.0-20261231/readme-light-preflight.json`,
+  SHA-256 `985a446d3b6d2e9c121328aa7a5a1a536a5c048ccfe7472b2ebf7c4011260418`.
+  Unknown internal/other-machine mirrors remain UNVERIFIED.
+- Was hätte ich besser machen können? Update the public README image alongside
+  visible design milestones, and label previews so visitors can distinguish the
+  current development appearance from the existing release downloads.
+
 ## 1.42.0 Cubase acceptance — 2026-12-31 — In progress
 
 - Installed official 1.42.0 VST3 at both existing user/system paths after verified

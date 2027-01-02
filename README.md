@@ -8,9 +8,9 @@ Funky Moose Amp brings amp tone shaping, compression, cabinet voices and bass
 effects into one plugin. Blend your DI with the processed signal, add movement
 with the octaver or modulation effects, and keep the controls within reach.
 
-![Funky Moose Amp — v1.42.0 interface](docs/verification/2026-12-31-release-1.42.0/classic-1440.png)
+![Funky Moose Amp — Metal skin with sculpted controls and studio lighting](docs/images/funky-moose-metal-2027-01-02.png)
 
-*Funky Moose Amp v1.42.0: REFINED/ORIGINAL processing, low-latency Live mode and 18 visual skins.*
+*Current development preview · Metal skin with sculpted controls and studio lighting.*
 
 ## New in 1.42.0
 
