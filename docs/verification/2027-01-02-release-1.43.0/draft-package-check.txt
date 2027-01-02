@@ -1,0 +1,85 @@
+FunkyMooseAmp-macOS-AU.zip 19471337 f171dea2152789a722c9e48ddd5eafd6eb1ce2f9c6c10fe7584921e045bd9f44
+FunkyMooseAmp-macOS-Standalone.zip 22267005 1dfcecc9943f3fde1c02ffb78348f39f9c1dca8b83bfe2e18d9bccd9e8f0dbd6
+FunkyMooseAmp-macOS-VST3.zip 19667464 9fc09d43ce1043d91a3b1eb837db238630e23dd12c6722e0648a56a614ed3715
+FunkyMooseAmp-Windows-Standalone.zip 8216149 bb8a283452c61500d34db16cf4b4e96bc10915ac29ae37100b9431253c48d32f
+FunkyMooseAmp-Windows-VST3.zip 8170381 74b7ab78de6cb774667ec111c01238beb2b9d12ae489ebc5a2b87cf1b66edaa3
+[
+  {
+    "file": "FunkyMooseAmp-macOS-VST3.zip",
+    "sha256": "9fc09d43ce1043d91a3b1eb837db238630e23dd12c6722e0648a56a614ed3715",
+    "bytes": 19667464,
+    "CRC": "pass",
+    "version": "1.43.0",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "signature_exit_code": 0,
+    "signature_output": "/private/tmp/fm-release-1.43.0-20270102/draft-assets/checked-macos/FunkyMooseAmp-macOS-VST3/VST3/Funky Moose Amp.vst3: valid on disk\n/private/tmp/fm-release-1.43.0-20270102/draft-assets/checked-macos/FunkyMooseAmp-macOS-VST3/VST3/Funky Moose Amp.vst3: satisfies its Designated Requirement\n"
+  },
+  {
+    "file": "FunkyMooseAmp-macOS-AU.zip",
+    "sha256": "f171dea2152789a722c9e48ddd5eafd6eb1ce2f9c6c10fe7584921e045bd9f44",
+    "bytes": 19471337,
+    "CRC": "pass",
+    "version": "1.43.0",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "signature_exit_code": 0,
+    "signature_output": "/private/tmp/fm-release-1.43.0-20270102/draft-assets/checked-macos/FunkyMooseAmp-macOS-AU/AU/Funky Moose Amp.component: valid on disk\n/private/tmp/fm-release-1.43.0-20270102/draft-assets/checked-macos/FunkyMooseAmp-macOS-AU/AU/Funky Moose Amp.component: satisfies its Designated Requirement\n"
+  },
+  {
+    "file": "FunkyMooseAmp-macOS-Standalone.zip",
+    "sha256": "1dfcecc9943f3fde1c02ffb78348f39f9c1dca8b83bfe2e18d9bccd9e8f0dbd6",
+    "bytes": 22267005,
+    "CRC": "pass",
+    "version": "1.43.0",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "signature_exit_code": 0,
+    "signature_output": "/private/tmp/fm-release-1.43.0-20270102/draft-assets/checked-macos/FunkyMooseAmp-macOS-Standalone/Standalone/Funky Moose Amp.app: valid on disk\n/private/tmp/fm-release-1.43.0-20270102/draft-assets/checked-macos/FunkyMooseAmp-macOS-Standalone/Standalone/Funky Moose Amp.app: satisfies its Designated Requirement\n"
+  },
+  {
+    "file": "FunkyMooseAmp-Windows-VST3.zip",
+    "sha256": "74b7ab78de6cb774667ec111c01238beb2b9d12ae489ebc5a2b87cf1b66edaa3",
+    "bytes": 8170381,
+    "CRC": "pass",
+    "architecture": "x86_64",
+    "file_version": [
+      1,
+      43,
+      0,
+      0
+    ],
+    "product_version": [
+      1,
+      43,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "FunkyMooseAmp-Windows-Standalone.zip",
+    "sha256": "bb8a283452c61500d34db16cf4b4e96bc10915ac29ae37100b9431253c48d32f",
+    "bytes": 8216149,
+    "CRC": "pass",
+    "architecture": "x86_64",
+    "file_version": [
+      1,
+      43,
+      0,
+      0
+    ],
+    "product_version": [
+      1,
+      43,
+      0,
+      0
+    ]
+  }
+]
+DRAFT PACKAGE INSPECTION COMPLETE; not yet published

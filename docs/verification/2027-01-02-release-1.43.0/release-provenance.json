@@ -1,0 +1,12 @@
+{
+  "pr": 5,
+  "head": "d4603d164e05add8f472d89120ce071672fdb046",
+  "merge_commit": "6a455a74f9b9b7b9b1315dabd3004eff2c3eff7f",
+  "merged_at": "2027-01-02T09:46:34Z",
+  "merge_tree_equals_validated_head": true,
+  "tag_object": "3ef6d2cbd5849d584ba3aabc4a0ce444885265ac",
+  "tag_run_id": 53280409605,
+  "pr_platform_run_id": 53278971121,
+  "pr_sanitizer_run_id": 53278971128,
+  "redundant_main_run_cancelled": 53280350860
+}

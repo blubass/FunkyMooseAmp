@@ -8,9 +8,18 @@ Funky Moose Amp brings amp tone shaping, compression, cabinet voices and bass
 effects into one plugin. Blend your DI with the processed signal, add movement
 with the octaver or modulation effects, and keep the controls within reach.
 
-![Funky Moose Amp — Metal skin with sculpted controls and studio lighting](docs/images/funky-moose-metal-2027-01-02.png)
+![Funky Moose Amp — Metal skin with sculpted controls and studio lighting](docs/images/funky-moose-1.43.0-metal.png)
 
-*Current development preview · Metal skin with sculpted controls and studio lighting.*
+*Version 1.43.0 · Metal skin with sculpted controls, studio lighting and deeper shadows.*
+
+## New in 1.43.0
+
+- **More depth:** convex knobs, machined edges, light reflections and cached shadows across all 18 skins.
+- **Direct Cabinet selection:** OFF, 4x10, 1x15 or CUSTOM IR; LOAD IR opens the file picker separately.
+- **PHASE for DI blending:** phase alignment reduces bass cancellation with built-in amp/cabinet paths. At 0% Amp the DI stays completely unprocessed; at 100% the amp output is preserved. No additional buffer latency.
+- New instances start with PHASE ON. Earlier sessions and presets retain PHASE OFF; enable it when needed. SOUND: ORIGINAL remains unaligned.
+
+[Release checks and known limits](docs/RELEASE_1.43.0_2027-01-02.md): arbitrary custom IRs and modulation are not universally phase-corrected. The earlier 32-sample overload was not reproduced in recent checks; its unique cause remains unresolved.
 
 ## New in 1.42.0
 
@@ -69,14 +78,16 @@ with the session. [View the gallery and UI checks](docs/UI_POLISH_2026-12-29.md)
 ## Downloads and formats
 
 The [latest release](https://github.com/blubass/FunkyMooseAmp/releases/latest)
-is **v1.42.0**. Choose the file for your platform and plugin format:
+is **v1.43.0**. Choose the file for your platform and plugin format:
 
 | Platform | Formats |
 | --- | --- |
 | macOS | VST3, AU and Standalone; universal Apple Silicon + Intel builds |
 | Windows | VST3 and Standalone |
 
-[Release notes and all five downloads](https://github.com/blubass/FunkyMooseAmp/releases/tag/v1.42.0).
+[Release notes and all five downloads](https://github.com/blubass/FunkyMooseAmp/releases/tag/v1.43.0).
+
+macOS packages are **ad-hoc signed**, without Apple Developer ID signing or notarization.
 
 ## Installation
 
@@ -103,7 +114,7 @@ cmake --build build --config Release --parallel 2
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-The release passes ten macOS and nine Windows regression suites, VST3 pluginval level 5 and macOS AU validation. Additional sanitizer checks cover resource ownership and marked realtime callbacks. These checks complement the
+The release passes twelve macOS and eleven Windows regression suites, VST3 pluginval level 5 and macOS AU validation. Additional sanitizer checks cover resource ownership and marked realtime callbacks. These checks complement the
 [documented DAW tests and open limits](docs/CUBASE_TRANSITIONS_2026-12-29.md).
 
 ## Author and license

@@ -1,0 +1,6 @@
+tree 969072ca4111356d7e2e8bd65acc0e634dd08aaf
+parent 7fb3c4723da02e11951fd49f7da0e25014e5eca8
+author Uwe Arthur Felchle <uwearthurfelchle@MacBook-Air-von-Uwe.local> 1798880937 +0100
+committer Uwe Arthur Felchle <uwearthurfelchle@MacBook-Air-von-Uwe.local> 1798880937 +0100
+
+Prepare 1.43.0 release with bass phase fixes and sculpted UI

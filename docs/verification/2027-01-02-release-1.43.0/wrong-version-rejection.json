@@ -1,0 +1,7 @@
+{
+  "input": "previous published 1.42.0 VST3 ZIP",
+  "expected": "reject actual embedded old version",
+  "exit_code": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/private/tmp/fm-release-1.43.0-20270102/verify_packages.py\", line 42, in <module>\n    info=plistlib.loads(z.read(plists[0]));assert info['CFBundleVersion']==info['CFBundleShortVersionString']=='1.43.0'\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "result": "PASS: version mismatch rejected before extraction/publication"
+}

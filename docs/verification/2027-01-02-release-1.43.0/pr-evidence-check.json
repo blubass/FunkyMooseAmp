@@ -1,0 +1,54 @@
+{
+  "head": "d4603d164e05add8f472d89120ce071672fdb046",
+  "platforms": {
+    "macOS": {
+      "tests": 12,
+      "failures": 0,
+      "skipped": 0,
+      "pluginval": "SUCCESS",
+      "GUI": "Editor failures=0 in full log; passing JUnit stdout is truncated",
+      "AU": "SUCCEEDED"
+    },
+    "Windows": {
+      "tests": 11,
+      "failures": 0,
+      "skipped": 0,
+      "pluginval": "SUCCESS",
+      "GUI": "separate macOS GUI coverage",
+      "AU": "not applicable"
+    }
+  },
+  "sanitizers": [
+    {
+      "path": "/private/tmp/fm-release-1.43.0-20270102/pr-final-sanitizers/sanitizer-0/LastTest.log",
+      "executed": [
+        "DSPRealtime",
+        "DSPTiming",
+        "ProcessorTiming",
+        "LiveMode",
+        "OctaverTracking",
+        "RealtimeControl",
+        "QualityRegression",
+        "AsyncResources",
+        "InvalidInputRecovery",
+        "BassBlendCharacterisation",
+        "DIPhaseAlignment"
+      ],
+      "passed": true
+    },
+    {
+      "path": "/private/tmp/fm-release-1.43.0-20270102/pr-final-sanitizers/sanitizer-1/LastTest.log",
+      "executed": [
+        "AsyncResources"
+      ],
+      "passed": true
+    },
+    {
+      "path": "/private/tmp/fm-release-1.43.0-20270102/pr-final-sanitizers/sanitizer-2/LastTest.log",
+      "executed": [
+        "RealtimeControl"
+      ],
+      "passed": true
+    }
+  ]
+}

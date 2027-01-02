@@ -1,0 +1,31 @@
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+-- Testing juceaide
+-- Finished setting up juceaide
+-- Configuring done (2.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /private/tmp/fm-implementation-20261229/build810
+[ 10%] Built target FUNKY_MOOSE_AMPData
+[ 12%] Built target FUNKY_MOOSE_AMP_vst3_helper
+[ 36%] Built target FUNKY_MOOSE_AMP
+[ 38%] Built target FunkyMooseDSPTests
+[ 51%] Built target FUNKY_MOOSE_AMP_Standalone
+[ 64%] Built target FUNKY_MOOSE_AMP_VST3
+[ 69%] Built target FunkyMooseTimingTests
+[ 79%] Built target FUNKY_MOOSE_AMP_AU
+[ 81%] Built target FunkyMooseEngineTests
+[ 83%] Built target FunkyMooseLiveTests
+[ 85%] Built target FunkyMooseTrackingTests
+[ 87%] Built target FunkyMooseEditorTests
+[ 89%] Built target FunkyMooseControlTests
+[ 91%] Built target FunkyMooseAsyncTests
+[ 93%] Built target FunkyMooseQualityTests
+[ 95%] Built target FunkyMooseRecoveryTests
+[ 97%] Built target FunkyMooseBassBlendTests
+[ 98%] Signing macOS bundles after resources are copied...
+/private/tmp/fm-implementation-20261229/build810/FUNKY_MOOSE_AMP_artefacts/Release/Standalone/Funky Moose Amp.app/Contents/MacOS/../..: replacing existing signature
+[100%] Built target FunkyMoosePhaseBlendTests
+/private/tmp/fm-implementation-20261229/build810/FUNKY_MOOSE_AMP_artefacts/Release/AU/Funky Moose Amp.component/Contents/MacOS/../..: replacing existing signature
+/private/tmp/fm-implementation-20261229/build810/FUNKY_MOOSE_AMP_artefacts/Release/VST3/Funky Moose Amp.vst3/Contents/MacOS/../..: replacing existing signature
+[100%] Built target FUNKY_MOOSE_AMP_macos_ad_hoc_sign

@@ -1,0 +1,38 @@
+Start testing: Jan 02 09:37 UTC
+----------------------------------------------------------
+6/11 Testing: RealtimeControl
+6/11 Test: RealtimeControl
+Command: "/home/runner/work/FunkyMooseAmp/FunkyMooseAmp/build/tests/FunkyMooseControlTests" "/home/runner/work/FunkyMooseAmp/FunkyMooseAmp/build/tests/control-fixtures"
+Directory: /home/runner/work/FunkyMooseAmp/FunkyMooseAmp/build/tests
+"RealtimeControl" start time: Jan 02 09:37 UTC
+Output:
+----------------------------------------------------------
+PASS MIDI/SysEx callback has no counted C++ allocation or deletion
+PASS MIDI controls DSP without servicing UI messages
+PASS Host/UI notification is deferred
+PASS State snapshot includes unflushed MIDI value
+PASS Host can restore the pre-MIDI value before UI notification
+PASS Host-visible parameter agrees with unflushed MIDI
+PASS Control timer publishes latest MIDI value
+PASS Genuine host automation supersedes MIDI override
+PASS Two unflushed MIDI pad toggles cancel each other
+PASS MIDI sample offset changes only the event suffix
+PASS IR fixture directory is writable
+PASS Invalid WAV fixture really exists
+PASS Invalid existing WAV is rejected with a load error
+PASS IR engineering fixture written
+PASS Valid IR is prepared on worker
+PASS Prepared restored IR is fully active from the first rendered sample
+PASS Prepared IR adoption/crossfade performs no counted allocation or deletion
+PASS Failed replacement retains last valid IR path
+PASS IR clear is queued without accessing active DSP
+Failures=0
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"RealtimeControl" end time: Jan 02 09:37 UTC
+"RealtimeControl" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Jan 02 09:37 UTC

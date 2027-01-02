@@ -1,0 +1,231 @@
+{
+  "tag-validation-macOS": [
+    {
+      "path": "au-components.txt",
+      "bytes": 2485,
+      "sha256": "1dc4e8200f8930c21bbb92b6249a84d843cd9958c178e33d8b07db7a3bfa3cb3"
+    },
+    {
+      "path": "auval.log",
+      "bytes": 18454,
+      "sha256": "544a0e1e4c8cf734cc8af5990f605ff69a1fc250089ab9e9aeb2dbe21399b890"
+    },
+    {
+      "path": "build/Testing/Temporary/LastTest.log",
+      "bytes": 327402,
+      "sha256": "41f06e7a2ecba060f481c802316f61da8c6ab254e62a7660fa22303587e7ba07"
+    },
+    {
+      "path": "build/test-results.xml",
+      "bytes": 12382,
+      "sha256": "36b79e9974bb41628ee13df7f6b4a6336403676775fd45b6ba7baea919809700"
+    },
+    {
+      "path": "build/tests/ui-renders/genre-switch-live.png",
+      "bytes": 1058791,
+      "sha256": "4c1869332dcdba48374166a5af87692e6958a87c395dd0e256d57abaf7233e53"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-0-1024.png",
+      "bytes": 459587,
+      "sha256": "b0a8733fb9ea3ee7667b2f87539a95ac43d382d46ab20c73a2f76e7fddcad122"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-0-1440.png",
+      "bytes": 939219,
+      "sha256": "2cbb8926cd200d4f9f06ae8fe4870360ee80c34aaf1d825b2db6677bf93db1c3"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-1-1024.png",
+      "bytes": 437223,
+      "sha256": "ccc2aa88e590a098992869645644a50c6d91dc3dd4ffd635070b88d8f326dc81"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-1-1440.png",
+      "bytes": 898351,
+      "sha256": "7ded7223f85acd879fb7f6fc2821dc0098ca1adbf42e4415fd5c7c12c8e8a57f"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-10-1024.png",
+      "bytes": 512687,
+      "sha256": "5612f549e310df070a681f53a22c4360221c568eec1e8e840776865a33532e70"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-10-1440.png",
+      "bytes": 1043094,
+      "sha256": "12dbb4709a523bc06217db19710ab72be46bd1d970988647beabb493faba0463"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-11-1024.png",
+      "bytes": 520715,
+      "sha256": "52154a282137f8f38d7c992bf18f7d93266a97f8f2b60fa764f325baac3e181f"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-11-1440.png",
+      "bytes": 1074374,
+      "sha256": "fea9234039b909285ee02cdeef9b49068d7ea3bec4c19fd918ec88bc6490d935"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-12-1024.png",
+      "bytes": 513831,
+      "sha256": "9ebbe74bfba55ec146f881da43623be1690dcba2205b8e364be9fc332bd6ddab"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-12-1440.png",
+      "bytes": 1057765,
+      "sha256": "7fa19952aee30c6e60aed90391ff9ed426ab99cd124df16f5ae18365363ea7d5"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-13-1024.png",
+      "bytes": 489591,
+      "sha256": "57c70efc303637ec1e45f672bd0449ac91536157bed61f2e1060e13473796c2b"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-13-1440.png",
+      "bytes": 1004239,
+      "sha256": "0060957595da680c8a72e224baac6c43bee0be0f91bb1dfc9e256ba52e49e868"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-14-1024.png",
+      "bytes": 505727,
+      "sha256": "0cce764acec334edf6e3f8ba5e07f6c93f4582d6b2123079477e18c19fb9415c"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-14-1440.png",
+      "bytes": 1035108,
+      "sha256": "823241791c7516a788ff671344ab2ed9eac59b9473bf518422c266e4ea7ea4d2"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-15-1024.png",
+      "bytes": 476805,
+      "sha256": "cd9d33abebfd44104aa71c43f8507b866b08b6991863f8c8482c2cba26e6ba2d"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-15-1440.png",
+      "bytes": 974633,
+      "sha256": "609d0cc12b353d36aaf436f8b06976d95c24b90360dc616225ce8057c5fc6d1c"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-16-1024.png",
+      "bytes": 512034,
+      "sha256": "06f57e5df46120f01871f65695bfda8b50821056d70bedd12925655d929de068"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-16-1440.png",
+      "bytes": 1049885,
+      "sha256": "3aab3feb695e195fba9a995f1dcbffa70cf04287e6286dcd98f37f1d7d4cfe07"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-17-1024.png",
+      "bytes": 516288,
+      "sha256": "fe519e30084aa7f54a0f7b1f8d14a4c1cbe449c2ecd2b96229948df55817798b"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-17-1440.png",
+      "bytes": 1059474,
+      "sha256": "3f8285116aa0878bd0d05fcd29c9086d6d5c235e4b7319763ac616ea12b84f5e"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-2-1024.png",
+      "bytes": 487420,
+      "sha256": "20662d4fcda23eacee103dfa987a51dd1a2f1ec979dccb0997f1654f93163b44"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-2-1440.png",
+      "bytes": 1000163,
+      "sha256": "c9028480bf5376b1d91e135208f6bd2cd93ad1d3792b1ccce8d2a5097c3769e3"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-3-1024.png",
+      "bytes": 395956,
+      "sha256": "99bfc7be218abbe5f3465c7e6afdc192feb8665eded9ebbffbeaec0810989b18"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-3-1440.png",
+      "bytes": 814833,
+      "sha256": "4dcede37cb65fd0919af582317daac190cdfa610d4e3aed4392475ff13c0318d"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-4-1024.png",
+      "bytes": 495658,
+      "sha256": "cc4361825d379bff5a2e9849dc9ddf87d61fc09ac7a27a3398510378974ed8f5"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-4-1440.png",
+      "bytes": 1021110,
+      "sha256": "0d6e1124171967413a5af0a124f1507f30d9015f991ff0db13d36994df86df21"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-5-1024.png",
+      "bytes": 411688,
+      "sha256": "b2556ad79ac666859e645550039872afbe4f9cf0e71a6c6c6b316061ee2758c6"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-5-1440.png",
+      "bytes": 851024,
+      "sha256": "a04e5e2b4809838afd2121f25aa96ae53dc03c8f1cf7a69c8aa87cb86d48f46d"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-6-1024.png",
+      "bytes": 368023,
+      "sha256": "03d2f50c584b4629afb8a572c7cb84395e0e0df7a8933d04a0eb9810290421d4"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-6-1440.png",
+      "bytes": 740942,
+      "sha256": "1739e4df39fb656a7cb0f4eb195165d10af482ea7b6f657b0b55b5c0b71ceb91"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-7-1024.png",
+      "bytes": 390718,
+      "sha256": "621d0cb3a988288b6ceb3c36759ace3b33c7a003f7428333c7b4e78a8661b9ce"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-7-1440.png",
+      "bytes": 809793,
+      "sha256": "07c350a3c2bd52295c191418d86a5b40ac8f87e4163c791811c1f13b7a2200d9"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-8-1024.png",
+      "bytes": 390698,
+      "sha256": "32b2ebe700a9251a0ca862b1087a8beb64e1b455b218130074e5e872d96e2266"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-8-1440.png",
+      "bytes": 809289,
+      "sha256": "28818e04e64b1ed7694630579e7ae574829efed4aab471f4b6b6dcd516bf9b1d"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-9-1024.png",
+      "bytes": 522701,
+      "sha256": "abd1fa5ca580c37a87c377b37235611f7f82ae470db21a425b3fdec75f8a86ff"
+    },
+    {
+      "path": "build/tests/ui-renders/skin-9-1440.png",
+      "bytes": 1070439,
+      "sha256": "421267ffad626bf159105a03b13175772aa6328166ce7a1799fde38d8923d2c5"
+    },
+    {
+      "path": "pluginval-logs/Funky Moose Audio - Funky Moose Amp 1.43.0 - Mac OSX 15.8.3 VST3_20270102T100051.722Z.txt",
+      "bytes": 5589,
+      "sha256": "1ff978922027a19de510db8f1e5187ce234e964c2f038877d65ba635ba963ec8"
+    }
+  ],
+  "tag-validation-Windows": [
+    {
+      "path": "build/Testing/Temporary/LastTest.log",
+      "bytes": 53550,
+      "sha256": "cdde70471030025a5dd86b7069bd7f715fe2358f991cc36e9001dc2b67de14fd"
+    },
+    {
+      "path": "build/test-results.xml",
+      "bytes": 11316,
+      "sha256": "24c88c9ecc7fa096aa776e21d23fdf1deaf4d140251520499987df049402b33b"
+    },
+    {
+      "path": "pluginval-logs/Funky Moose Amp.vst3_20270102T095403.785Z.txt",
+      "bytes": 5561,
+      "sha256": "ae7a95fe4336a06adb04d7015925d46ece033a368aa0319aa3b21f90e940dbb6"
+    }
+  ]
+}

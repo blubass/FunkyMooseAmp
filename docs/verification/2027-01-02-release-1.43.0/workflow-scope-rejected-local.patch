@@ -1,0 +1,144 @@
+From e48da7ebbde0d76f0f0e64503eb761711f152b3d Mon Sep 17 00:00:00 2001
+From: Uwe Arthur Felchle <uwearthurfelchle@MacBook-Air-von-Uwe.local>
+Date: Sat, 2 Jan 2027 10:08:57 +0100
+Subject: [PATCH] Prepare 1.43.0 release with bass phase fixes and sculpted UI
+
+---
+ .github/workflows/release.yml     | 22 ++++++++++++--------
+ CHANGELOG.md                      | 23 +++++++++++++++++++++
+ CMakeLists.txt                    |  2 +-
+ docs/RELEASE_1.43.0_2027-01-02.md | 34 +++++++++++++++++++++++++++++++
+ 4 files changed, 71 insertions(+), 10 deletions(-)
+ create mode 100644 docs/RELEASE_1.43.0_2027-01-02.md
+
+diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
+index cb30d2e..48c659b 100644
+--- a/.github/workflows/release.yml
++++ b/.github/workflows/release.yml
+@@ -277,14 +277,18 @@ jobs:
+ 
+             Bass Guitar Amp Simulation für macOS und Windows.
+ 
+-            ### Highlights in ${{ github.ref_name }}
+-            - IR-Dateien werden im Hintergrund validiert und vorbereitet; der Audiopfad übernimmt fertige Engines mit Überblendung.
+-            - MIDI-Steuerung arbeitet nach Sampleposition; UI-/Host-Meldungen und Speicherung werden getrennt verarbeitet.
+-            - SOUND: REFINED bietet wirksamen, begrenzten Auto-Gain, blockunabhängige EQ-Glättung und aliasreduzierte Ausgangssättigung.
+-            - Frühere Sessions laden SOUND: ORIGINAL. Klangversion und Live/Studio bleiben Session-Einstellungen.
+-            - Tuner-Analyse auf einem Worker, schnellere sichere Anlaufkonfidenz für reine Basstöne und weniger unhörbare Octaver-Arbeit.
++            ### Neu in 1.43.0
++            - Neuer Metall-Look mit plastischen Reglern, gefrästen Kanten, Studiolicht-Reflexen und gecachten Schlagschatten; 18 Skins bleiben verfügbar.
++            - Cabinet direkt auswählen: OFF, 4x10, 1x15 oder CUSTOM IR; LOAD IR bleibt separat.
++            - PHASE gleicht die Bassphase des zugemischten DI-Signals an die eingebauten Amp-/Cabinet-Pfade an. 0% Amp bleibt vollständig rohe DI; 100% bleibt der Amp-Ausgang. Keine zusätzliche Pufferlatenz.
++            - Neue Instanzen: PHASE ON. Alte Sessions und Presets behalten PHASE OFF, bis der Schalter bewusst aktiviert wird; ORIGINAL bleibt unverändert.
++            - Cubase-Prüfungen bei 32/64 Samples: DI/PHASE, interner/Host-Bypass und zurückgestellte Live-/Studio-Wechsel; Grenzen stehen in den Release-Notizen.
+             - JUCE 8.0.18-security, DSP-/GUI-/Zustandstests, VST3-pluginval und macOS-AU-Validierung im Build.
+-            - macOS-Universal-Pakete sind ad-hoc signiert und nicht notarisiert. Reale DAW-/Interface-/Hörtests bleiben eigenständige Prüfungen.
++
++            ### Grenzen und Signierung
++            - Die Phasenkorrektur ist nicht universell für beliebige Custom-IRs oder Modulation. Im erweiterten Offline-Sweep bleibt nahe 10% Amp bis zu 1,49 dB Pegelverlust.
++            - Die früher gemeldete 32-Sample-Überlast wurde in den jüngsten Tests nicht reproduziert; ihre eindeutige Ursache bleibt offen. Messsignaltests ersetzen keinen Spiel-/Hörtest mit echtem Bass.
++            - macOS-Universal-Pakete sind ad-hoc signiert, nicht mit Apple Developer ID signiert oder notarisiert.
+ 
+             ### Downloads
+             | Datei | Beschreibung |
+@@ -296,8 +300,8 @@ jobs:
+             | `FunkyMooseAmp-Windows-Standalone.zip` | Standalone App für Windows |
+ 
+             ### Installation macOS
+-            - **VST3**: Entpacken → nach `/Library/Audio/Plug-Ins/VST3/`
+-            - **AU**: Entpacken → nach `/Library/Audio/Plug-Ins/Components/`
++            - **VST3**: Entpacken → nach `~/Library/Audio/Plug-Ins/VST3/`
++            - **AU**: Entpacken → nach `~/Library/Audio/Plug-Ins/Components/`
+             - **Standalone**: Entpacken → nach `/Applications/`
+             - Beim ersten Start: *Systemeinstellungen → Datenschutz → App erlauben*
+ 
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index a8e5afd..cb23d8e 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file.
+ 
+ ---
+ 
++## 1.43.0 — Release preparation — 2027-01-02
++
++- User authorized merging the current look/bass-fix branch into main and publishing
++  a new release with all macOS/Windows downloads. Chose the next minor 1.43.0;
++  CMake remains the single binary-version source. Existing tags/assets preserved.
++- Includes smoothed DI bass-phase alignment with raw0/Wet100 endpoints and appended
++  PHASE control; old sessions/presets opt in explicitly. Direct Cab choices and
++  the cached, sculpted metal/light UI are included. Known low-blend/custom-IR,
++  listening and historical overload limitations are retained in release notes.
++- Preflight fully read/reconciled six known histories, 3008 complete paths/blob
++  contents/SHA-256; receipt /private/tmp/fm-release-1.43.0-preflight.json,
++  SHA-256 45f5b29f8c19ac8ec05ac3ce28253f93887d79cdd5173354bd7272884f7e65ac.
++  Unknown internal/other-machine mirrors remain UNVERIFIED.
++- Merged main's README publication history into the development branch. The sole
++  CHANGELOG conflict was resolved only after proving the shared entry occurs once
++  and the entire older historical tail is byte-identical; unique records retained.
++- Release workflow retains gated cross-platform validation and a draft-only
++  publisher; updated its notes to the actual new look/DI changes and limits.
++  Fresh head/merge/tag validation, package inspection and publication remain pending.
++- Was hätte ich besser machen können? Keep version, tagged binary provenance and
++  visible release state synchronized; do not treat prior local development tests
++  as fresh cross-platform release evidence.
++
+ ## README presentation — 2027-01-02
+ 
+ - Uwe requested the new plugin image on the public GitHub README. Replaced the
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 3d2ca36..892bc14 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.22)
+ set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
+ set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Build Universal Binary")
+ 
+-project(FUNKY_MOOSE_AMP VERSION 1.42.0 LANGUAGES C CXX)
++project(FUNKY_MOOSE_AMP VERSION 1.43.0 LANGUAGES C CXX)
+ 
+ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+diff --git a/docs/RELEASE_1.43.0_2027-01-02.md b/docs/RELEASE_1.43.0_2027-01-02.md
+new file mode 100644
+index 0000000..6fc0de8
+--- /dev/null
++++ b/docs/RELEASE_1.43.0_2027-01-02.md
+@@ -0,0 +1,34 @@
++# Release 1.43.0 — 2027-01-02
++
++Preparation, not a publication claim. Uwe explicitly authorized merging the current
++new-look/DI-bass-fix branch and publishing a new version with macOS and Windows
++downloads. Next minor version is 1.43.0; CMake is the binary version source.
++
++Before work, a fresh independent HTTPS clone read/compared all six known histories:
++3008 complete paths, blob bytes and SHA-256, exit 0. Preflight receipt
++`/private/tmp/fm-release-1.43.0-preflight.json`, SHA-256
++`45f5b29f8c19ac8ec05ac3ce28253f93887d79cdd5173354bd7272884f7e65ac`.
++Unknown internal/other-machine mirrors remain UNVERIFIED. Existing historical
++records and release tags/assets are retained. The README-only main history was
++merged first; its one CHANGELOG conflict was resolved after proving all main-only
++text is already present once and its complete older history matches byte-for-byte.
++
++Scope: new convex/machined metal UI, light reflections/cached shadows, 18 skins,
++direct Cab choices/separate IR loading, smoothed DI phase alignment. Raw0 and
++Wet100 endpoints retained; PHASE appended and old sessions/presets default OFF.
++Limits: arbitrary Custom IR/modulation phase not universally corrected; up to
++1.49 dB residual near 10% Amp in the offline sweep; old 32-sample overload not
++reproduced but unique cause unresolved; existing engineering host tests do not
++replace real-bass listening/hardware-loopback acceptance. macOS signing is ad hoc,
++not Developer ID/notarized. See the existing DI/design journals for dated proof.
++
++Release sequence: validate exact PR head on both platforms; merge preserving
++history; independently check merge tree equals validated head; annotate immutable
++v1.43.0 on that merge; validate fresh tag builds; download/inspect every draft ZIP
++(CRC, actual binary version, architectures/signatures and asset digests); upload
++checksums; publish; independently download all public files and recheck. Append
++actual outcomes after execution. No new release or test success is claimed here.
++
++Was hätte ich besser machen können? Keep the completed preflight as a hard
++mutation dependency, and record actual package contents before publication rather
++than inferring versions or availability from filenames and workflow labels.
+-- 
+2.54.0 (Apple Git-157)
+

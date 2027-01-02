@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 1.43.0 — Published — 2027-01-02
+
+- PR#5 merged into main; v1.43.0 tagged at6a455a7 and published with all five
+  macOS/Windows ZIPs and SHA256SUMS.txt. New sculpted/lighted UI, direct Cab
+  controls and DI bass-phase alignment included; compatibility/limits retained.
+- Fresh tag CI: macOS12/12, Windows11/11, VST3 pluginval5 and AU validation passed.
+  Final PR ASan/UBSan11, TSan and RTSan passed. All draft ZIPs inspected, all six
+  public downloads independently rechecked without authentication (HTTP200,
+  SHA-256, CRC, embedded1.43.0 version/architectures; strict macOS signature check).
+- Both READMEs use the real tag-built1.43.0 Metal render; old preview preserved.
+  macOS remains ad-hoc signed, not DeveloperID/notarized; historic32-sample cause
+  and real-bass listening remain open. No Cubase/driver settings changed here.
+- Selected evidence and original failures preserved under
+  docs/verification/2027-01-02-release-1.43.0; known-copy complete reconciliation
+  follows the procedure in docs/RELEASE_1.43.0_2027-01-02.md and external receipt.
+  Unidentified mirrors remain UNVERIFIED; original rejected local workflow commit
+  retained as raw object/patch, not a falsely claimed GitHub backup ref.
+- Was hätte ich besser machen können? Check OAuth scope before workflow edits;
+  use state-driven GUI waits and verify the actual public binaries before claims.
+
 ## 1.43.0 — Release preparation — 2027-01-02
 
 - User authorized merging the current look/bass-fix branch into main and publishing
