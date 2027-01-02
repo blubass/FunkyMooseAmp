@@ -138,3 +138,55 @@ Requirement review: requested new-look build is installed and independently prov
 **Was hätte ich besser machen können?** Inspect existing OS diagnostics earlier instead of repeatedly treating all historical failures as one audio problem. Keep main-thread rendering cost, third-party crash location and actual audio deadline failures separate, then run one-variable comparisons before proposing another DSP patch. Preserve approximate event times immediately and keep their uncertainty explicit.
 
 Postwork reconciliation: commit/push this continuation's records on the existing development branch, independently fetch all five known histories, and compare complete paths/every blob byte/SHA-256 plus working files. The new external receipt is `../FunkyMooseAmp-reconciliation-2027-01-01-rack-depth-host.json`; earlier receipts remain intact. Independently compare all verification-record files to the durable internal host-test copy as well. Unknown internal/other-machine mirrors remain UNVERIFIED; method description does not substitute for the receipt's execution result.
+
+
+## Official 1.43.0 installation / host acceptance checkpoint — 2027-01-02
+
+User authorized official1.43.0 installation and DI/PHASE/internal+host bypass/
+Live-Studio monitoring checks at32/64, investigation of historical32 overload,
+and final128/save. Before work, freshly fetched explicit source/destination refs
+into the independent HTTPS clone and reconciled all eight known histories:
+4357 complete paths/every blob byte/SHA-256, current worktrees and release evidence
+mirror, exit0. Receipt ../FunkyMooseAmp-reconciliation-2027-01-02-cubase-1.43.0-preflight.json,
+SHA256 6d9fd45da027e82cd48bb0365346f7eede68a080b1e936027025599195e22af2.
+Unidentified other-machine/internal mirrors remain UNVERIFIED.
+
+Saved the user's latest Light-Depth project and quit Cubase normally. Independent
+process check confirmed no Cubase/scanner before plugin replacement. Preserved
+latest project/user changes (including the ASR-10 instrument track) and the
+previous user VST3 with complete SHA256 readback. Created a separate test copy
+FunkyMooseAmp-1.43.0-Monitoring-2027-01-02.cpr beside the existing Audio folder.
+Official VST3 ZIP SHA256 9fc09d43ce1043d91a3b1eb837db238630e23dd12c6722e0648a56a614ed3715.
+Installed by reversible staged rename; all six files match the checked release;
+strict/deep codesign exit0, ad hoc NOT DeveloperID/notarized. System duplicate
+remains byte-unchanged. No release/source/DSP change.
+
+Restarted Cubase and opened the exact new test copy. Native editor visibly reads
+v1.43.0 / Metal / REFINED / Live0.41ms / 1x15 / PHASE ON / Amp100 / MasterON /
+OctOFF Mix0 / TunerON. PID58448 independently maps the USER VST3 executable,
+SHA256 d626a0d8fc61ba6bfb384e456eba965801c21ad0444eb2e44926794d34b4f964,
+matching the official release. Registry/version text alone was not substituted
+for actual loaded-binary identity.
+
+Driver readback128, then selected/read back64 in native CoreAudio settings.
+TestGenerator confirmed SINE50Hz/-18dBFS, InputGainOFF. Source Audio01 monitorON/
+armOFF -> FMPrint -> Capture inputFMPrint, monitorOFF/armON. ASR track disarmed;
+StereoOut minus infinity; system volume/mute unchanged. No play/record command
+was issued. Insert clicks then stopped opening the editor; alternate channel
+access timed out and reset CUA. Fresh getApp explicitly reported locked Mac and
+failed automatic unlock. Requested manual unlock; no attempt to bypass the lock.
+
+At this checkpoint: installation/identity complete, new32/64 acceptance NOT
+STARTED, no new captured audio or overload conclusion. Last buffer64, Capture
+armed, transport stopped; final128/disarm/save NOT YET DONE because Mac locked.
+Durable checkpoint/installation/identity/events in
+verification/2027-01-02-cubase-1.43.0 and the matching host-test folder.
+On unlock: recheck routing, capture both modes at64/32, compare editor open/closed
+holding tuner/Oct fixed, then separately change tuner/Oct, observe host counters
+without profiler first; end128/disarm/save. Old reports evidence expensive old
+UI shadow blur, not a proven unique audio-overload cause.
+
+Was hätte ich besser machen können? Export each confirmed driver/routing state
+immediately; a CUA reset can lose in-memory event arrays. This checkpoint preserves
+the emitted event times and explicitly distinguishes installed/loaded from tested,
+and requested128 restoration from verified128 restoration.

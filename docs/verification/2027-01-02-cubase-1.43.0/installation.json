@@ -1,0 +1,40 @@
+{
+  "utc": "2027-01-02T14:58:31.174964+00:00",
+  "source_zip_sha256": "9fc09d43ce1043d91a3b1eb837db238630e23dd12c6722e0648a56a614ed3715",
+  "source": "/private/tmp/fm-release-1.43.0-20270102/public-assets/checked-macos/FunkyMooseAmp-macOS-VST3/VST3/Funky Moose Amp.vst3",
+  "installed": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3",
+  "version": "1.43.0",
+  "installed_files": {
+    "Contents/Info.plist": "c25207320ccf14c3ebc93c26bff99ffc93a3b75d2f68414244b0169797457c28",
+    "Contents/MacOS/Funky Moose Amp": "d626a0d8fc61ba6bfb384e456eba965801c21ad0444eb2e44926794d34b4f964",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/Resources/AppIcon.icns": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac",
+    "Contents/Resources/moduleinfo.json": "d1b379a36de4b9951a5cfefe742e33c8f9ce0c6a22dbe499474a4743d177f225",
+    "Contents/_CodeSignature/CodeResources": "e2ad0ff77e289d6357f15b0bc68236f6d665bc92340ab318bf35de07dae90a19"
+  },
+  "backup": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-1.43.0/pre-install",
+  "previous_files": {
+    "Contents/Info.plist": "1b08fcacc5cb474bbc78368eeaf56c44cdd62f6e39c5e1d468a6d29eed477425",
+    "Contents/MacOS/Funky Moose Amp": "d451a38b739801d7dbc256ebf8267778df33e62f61aa7d036c522cb3b4e6ff4f",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/Resources/Icon.icns": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac",
+    "Contents/Resources/moduleinfo.json": "bff2d0940a48dce5d832ebe4ab57f41215eab79409979995a8ba79121b30fb60",
+    "Contents/_CodeSignature/CodeResources": "7dbc7f6f7b07e463f9aa6af6f4e436c8ec112f32e74382045e3132ea3323699d"
+  },
+  "reversible_previous": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp-pre-1.43.0.backup",
+  "system_duplicate_unchanged": {
+    "Contents/Info.plist": "37e39e8e42adbc67d34c1798953ad5f4abeb7a90182592a55accd76b3f441f1b",
+    "Contents/MacOS/Funky Moose Amp": "0d0dcddb10c68ecfdf63900c4c68c12da9fe1438995104aef7aa464d285f0f70",
+    "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+    "Contents/Resources/AppIcon.icns": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac",
+    "Contents/Resources/moduleinfo.json": "e6adb0d31a6aa699e3dc33b17178b26170db545d22080de30460b4fa9cd6ac49",
+    "Contents/_CodeSignature/CodeResources": "fb11ad8ba480a001c9154a568ba8989995a38cc77a639d34c1f3144814a0414b"
+  },
+  "project_before": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2026-12-31-1.42.0/Cubase/FunkyMooseAmp-Light-Depth-Test-2027-01-02.cpr",
+  "project_before_sha256": "a4ba957520548ce8a140e8d9f7e7cf0db3e422a738ac81f97f8db592de0a444d",
+  "new_project": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2026-12-31-1.42.0/Cubase/FunkyMooseAmp-1.43.0-Monitoring-2027-01-02.cpr",
+  "signature_exit_code": 0,
+  "signature_output": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp-1.43.0-stage.vst3: valid on disk\n/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp-1.43.0-stage.vst3: satisfies its Designated Requirement\n",
+  "signing": "ad hoc; not Developer ID/notarized",
+  "host_acceptance": "PENDING; verify actual mapped binary before testing"
+}

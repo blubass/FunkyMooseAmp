@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Official 1.43.0 Cubase installation checkpoint — 2027-01-02
+
+- Installed the checked official VST3 reversibly; previous bundle/latest user
+  project retained. New dedicated test copy; Cubase's actual mapped binary SHA256
+  matches1.43.0. macOS remains ad hoc, not DeveloperID/notarized.
+- Native buffer128→64 confirmed, signal/routing ready. Before any new recording,
+  CUA timed out and then explicitly reported Mac locked; manual unlock requested.
+  New32/64 acceptance NOT STARTED; last buffer64, Capturearmed, transport stopped.
+  Final128/disarm/save remains pending; no new overload/click result claimed.
+- Complete preflight4357 paths/contents/SHA256 across eight known histories passed;
+  unidentified mirrors UNVERIFIED. Technical receipts in
+  docs/verification/2027-01-02-cubase-1.43.0; existing phase journal appended.
+- Was hätte ich besser machen können? Export driver/event checkpoints immediately,
+  and keep installation evidence distinct from pending host acceptance.
+
 ## 1.43.0 — Published — 2027-01-02
 
 - PR#5 merged into main; v1.43.0 tagged at6a455a7 and published with all five

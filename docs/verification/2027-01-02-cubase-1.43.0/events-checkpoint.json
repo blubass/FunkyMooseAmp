@@ -1,0 +1,18 @@
+[
+  {
+    "utc": "2027-01-02T15:00:23.040Z",
+    "action": "Selected64 from confirmed128; native popup readback64"
+  },
+  {
+    "utc": "2027-01-02T15:00:29.473Z",
+    "action": "Readback64 confirmed; driver closed"
+  },
+  {
+    "utc": "2027-01-02T15:00:48.458Z",
+    "action": "Generator SINE50Hz/-18dBFS, InputGainOFF visually confirmed; Captureonly armed, monitorOFF, Audio01 monitorON; StereoOut minus infinity"
+  },
+  {
+    "utc": "2027-01-02T15:03:02.824627+00:00",
+    "action": "CUA timeout then kernel reset; fresh getApp explicitly reports Mac locked; asked user to unlock; no record/play command has been issued"
+  }
+]

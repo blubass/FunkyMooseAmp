@@ -1,0 +1,9 @@
+{
+  "utc": "2027-01-02T14:59:55.622635+00:00",
+  "pid": 58448,
+  "mapped_binary": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp",
+  "sha256": "d626a0d8fc61ba6bfb384e456eba965801c21ad0444eb2e44926794d34b4f964",
+  "visible_editor": "v1.43.0, Metal, REFINED, 1x15, Live0.41ms, PHASE ON, Amp100, MasterON, OctOFF/Mix0, TunerON",
+  "routing": "Audio01 monitorON/armOFF -> FMPrint -> FMCapture inputFMPrint, monitorOFF/armOFF; StereoOut minus infinity",
+  "user_changes_preserved": "ASR-10 instrument track retained in separate test project, disarmed before testing"
+}
