@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2027-01-02T07:37:25.676188+00:00",
+  "pid": 51760,
+  "mapped_binary": "/Users/uwearthurfelchle/Library/Audio/Plug-Ins/VST3/Funky Moose Amp.vst3/Contents/MacOS/Funky Moose Amp",
+  "sha256": "d451a38b739801d7dbc256ebf8267778df33e62f61aa7d036c522cb3b4e6ff4f",
+  "native_host_observation": "New stronger light reflections and convex/chamfered knobs observed in Cubase; editor left open. User-restored Metal skin and 1x15 cabinet preserved. Live0.41ms, PHASE ON, Amp100, MasterON, OctOFF/Mix0 read back. No parameter changed.",
+  "project": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2026-12-31-1.42.0/Cubase/FunkyMooseAmp-Light-Depth-Test-2027-01-02.cpr",
+  "project_bytes": 342337,
+  "project_sha256": "6a750430272ffe9b2e6b82feaa2dc0ead0c126e4679e1d6f41930c7d319f6e3b",
+  "save": "Cmd+S then independent file read and secured byte-identical copy",
+  "driver": "No driver setting actions in this design continuation; last 128 readback is historical, not reverified today",
+  "limits": "Visual host check only; no new audio capture, 32/64 test or output listening acceptance"
+}

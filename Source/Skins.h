@@ -177,9 +177,9 @@ static Palette getPalette(int index) {
             juce::Colour(0xffff5722),
             juce::Colour(0xff795548).withAlpha(0.4f)};
   default: // Classic (Obsidian Studio 3D)
-    return {juce::Colour(0xff0d1015), // Deep anodized charcoal background
-            juce::Colour(0xff141820), // Machined plate
-            juce::Colour(0xff1c212b), // Beveled module bay
+    return {juce::Colour(0xff090b0c), // Black rack chassis
+            juce::Colour(0xff0e1010), // Recessed black machined plate
+            juce::Colour(0xff1a1d1c), // Raised dark rack faceplate
             juce::Colour(0xff2a313e), // Sculpted knob metal
             juce::Colour(0xff2dd4f5), // Electric cyan indicator
             juce::Colour(0xffeef1f6), // Crisp off-white text

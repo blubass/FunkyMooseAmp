@@ -374,13 +374,15 @@ private:
                        juce::Slider::NoTextBox};
 
   juce::ToggleButton autoGainToggle{"AUTO"};    // New
+  juce::ToggleButton diPhaseToggle{"PHASE"};
   juce::ToggleButton monoMakerToggle;
   juce::TextButton skinButton{"Skins"};
   juce::TextButton processingModeButton{"LIVE"};
   juce::TextButton soundButton{"SOUND: REFINED"};
   uint64_t lastFlowMask=~uint64_t{0};
   int lastCabCurve=-1;
-  juce::TextButton cabButton{"OFF"};
+  std::array<juce::TextButton, 4> cabChoices;
+  juce::TextButton loadIRButton{"LOAD IR"};
 
   juce::ToggleButton tunerToggle, monoInputButton;
   std::unique_ptr<TunerComponent> tunerOverlay;
@@ -428,6 +430,7 @@ private:
       thicknessAtt;
   std::unique_ptr<ButtonAttachment> autoGainAtt, monoMakerOnAtt, masterOnAtt,
       autoGateAtt;
+  std::unique_ptr<ButtonAttachment> diPhaseAtt;
   std::unique_ptr<ButtonAttachment> skinAttachment;
   std::unique_ptr<ButtonAttachment> ampAutoGainAtt, compAutoMakeupAtt,
       tunerAttachment, monoInputAtt;

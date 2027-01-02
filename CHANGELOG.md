@@ -4,6 +4,38 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 1.43.0 — Release preparation — 2027-01-02
+
+- User authorized merging the current look/bass-fix branch into main and publishing
+  a new release with all macOS/Windows downloads. Chose the next minor 1.43.0;
+  CMake remains the single binary-version source. Existing tags/assets preserved.
+- Includes smoothed DI bass-phase alignment with raw0/Wet100 endpoints and appended
+  PHASE control; old sessions/presets opt in explicitly. Direct Cab choices and
+  the cached, sculpted metal/light UI are included. Known low-blend/custom-IR,
+  listening and historical overload limitations are retained in release notes.
+- Preflight fully read/reconciled six known histories, 3008 complete paths/blob
+  contents/SHA-256; receipt /private/tmp/fm-release-1.43.0-preflight.json,
+  SHA-256 45f5b29f8c19ac8ec05ac3ce28253f93887d79cdd5173354bd7272884f7e65ac.
+  Unknown internal/other-machine mirrors remain UNVERIFIED.
+- Merged main's README publication history into the development branch. The sole
+  CHANGELOG conflict was resolved only after proving the shared entry occurs once
+  and the entire older historical tail is byte-identical; unique records retained.
+- Release workflow retains gated cross-platform validation and a draft-only
+  publisher; updated its notes to the actual new look/DI changes and limits.
+  Fresh head/merge/tag validation, package inspection and publication remain pending.
+- Was hätte ich besser machen können? Keep version, tagged binary provenance and
+  visible release state synchronized; do not treat prior local development tests
+  as fresh cross-platform release evidence.
+
+- Release CI integration: the fixed ASan/UBSan target list predated the new bass/
+  phase executables. Added sanitizer-only build dependencies so the full registered
+  suite actually runs them; no test removed and no audio calculation changed.
+
+- First macOS release CI exposed a Cabinet highlight test race: parameters/hit
+  targets and all audio tests passed, but fixed CFRunLoop waits did not guarantee
+  timer refresh. The GUI harness now waits for the actual state with a 1 s bound;
+  every original assertion remains. No production UI/DSP change or test skipped.
+
 ## README presentation — 2027-01-02
 
 - Uwe requested the new plugin image on the public GitHub README. Replaced the
@@ -21,6 +53,84 @@ All notable changes to this project will be documented in this file.
 - Was hätte ich besser machen können? Update the public README image alongside
   visible design milestones, and label previews so visitors can distinguish the
   current development appearance from the existing release downloads.
+
+## Unreleased — Stronger lighting and convex hardware — 2027-01-02
+
+- Added broad studio reflections, cyan/amber spill and deeper panel/glass bevels.
+  Knobs now have a convex lit face, strip-light reflection, machined chamfer and
+  taller visible sidewall; all static lighting/shadows remain cached.
+- JUCE 8.0.10 universal macOS builds pass; EditorPresentation passes 18 skins at
+  two sizes, including cache reuse and Cab/PHASE/control access. UI-only change.
+- Installed the verified user VST3 after backup and independently confirmed the
+  exact new binary loaded in Cubase. Preserved the user's Metal/1x15 settings;
+  saved a distinct design project and left the editor open. No driver changes.
+- Full evidence, limits and reflection: docs/BASS_CAB_DESIGN_2027-01-01.md.
+
+## Unreleased — New-look Cubase64 verification — 2027-01-01
+
+- Installed the verified rack-depth user VST3 after full backup; independently
+  confirmed Cubase's mapped executable hash, not merely version metadata.
+- Recorded Live/Studio64 DI0/50/100, PHASE OFF/ON, internal/host bypass and pending
+  mode-change cases. Measured midpoint loss with PHASE ON ~0.073 dB; no interior
+  flat gap >=1 ms. Stopped hardware-output handoff and listening are not captured.
+- Ran five editor/Octaver comparisons at32; Cubase reported no detected dropouts.
+  Historical CPU evidence identifies UI shadow/blur work; current caching avoids
+  repeated construction. Prior overload not reproduced; unique cause unresolved.
+- Returned/read back128, Capture disarmed, distinct test project saved and secured.
+  Full evidence, limitations and concrete reflection: docs/DI_PHASE_ALIGNMENT_2027-01-01.md.
+
+## Unreleased — Rack depth and Cubase phase prints — 2027-01-01
+
+- Adapted the supplied black-rack reference: deeper knurled knobs, directional
+  contact/cast shadows, darker Classic metal and pressed switch displacement.
+  Shared static cap/shadow cache retained; actual native previews preserved.
+- Recorded Live/Studio32 DI/PHASE/bypass prints. At 50% Amp, PHASE improves the
+  measured 50 Hz cancellation from ~20.93 dB to ~0.073 dB in both modes.
+  No interior flat gap >=1 ms; stopped mode pending/readback observed separately.
+- Driver restored/read back at 128; source/Capture disarmed, project saved and
+  independently hashed. 64-sample print remains blocked by computer-control
+  coordinate errors. Original 32-sample overload cause remains unresolved.
+- JUCE 8.0.10 universal VST3/AU/Standalone build and 12/12 CTest pass.
+  Strict ad-hoc signature/file-integrity checks pass; new UI build not installed.
+- Full current evidence/limits/reflection: docs/DI_PHASE_ALIGNMENT_2027-01-01.md
+  and docs/BASS_CAB_DESIGN_2027-01-01.md. Historical pending entries below retained.
+
+## Unreleased — Raw-DI phase alignment — 2027-01-01
+
+- User confirmed fully unprocessed DI at 0% Amp. Added smoothed, unity-magnitude
+  lattice phase alignment for the partial DI blend's built-in amp/cabinet paths;
+  raw 0% and Wet100 remain sample-exact, with no added buffering latency.
+- Added append-only PHASE automation/control. New instances ON; old saved sessions
+  and user presets retain OFF until explicit opt-in; ORIGINAL stays unaligned.
+- JUCE 8.0.10 universal VST3/AU/Standalone builds, 12/12 tests and pluginval 5 pass.
+  The 50 Hz Cubase-style offline case improves from ~20.9 dB loss to ~0.07 dB;
+  expanded low-blend probes retain up to 1.49 dB loss. Full evidence and limits:
+  docs/DI_PHASE_ALIGNMENT_2027-01-01.md.
+- Cubase installation/print acceptance is blocked by the locked Mac; asked for
+  manual unlock. Installed plugins and buffer were not changed. No host-pass claim.
+- Was hätte ich besser machen können? Test the entire blend sweep, not just its
+  midpoint; retain failing baselines and verify raw endpoints separately.
+
+- Cubase continuation: saved a separate test copy, installed and fully verified
+  the user VST3, and independently confirmed Cubase maps its exact new binary.
+  Old system copy is backed up but unchanged (admin password required). TestGenerator
+  settings confirmed; another Mac lock blocked the 32/64 recordings before any
+  buffer change. Driver-128 confirmation and final project save remain pending.
+
+## Unreleased — Bass/Cab repair and design concept — 2027-01-01
+
+- Replaced cabinet popup with direct OFF / 4x10 / 1x15 / CUSTOM IR selectors
+  and a separate LOAD IR button; retained host parameter IDs/indices, added
+  selection highlighting and scaled hit-target/automation checks.
+- Added a bass-frequency amp/cabinet ablation; it documents the DI cancellation,
+  **does not fix it or count its measurement success as musical acceptance**.
+  DI semantics choice and a verified DSP repair remain open.
+- Added a depth/character mockup with its exact Imagegen prompt, then implemented
+  the explicitly approved direction in the native UI: brushed-metal bays, machined
+  bevels, screws, inset glass and larger tactile knobs, retaining cyan and amber.
+  Cached static knob caps/shadows and eliminated per-paint toggle blur; verified
+  cache reuse under parameter repaint. Cubase CPU/32-sample acceptance remains open.
+- Details, limits, verification and reflection: docs/BASS_CAB_DESIGN_2027-01-01.md.
 
 ## 1.42.0 Cubase acceptance — 2026-12-31 — In progress
 
@@ -1081,3 +1191,11 @@ Features
 - Sub-octave generator.
 - Cabinet simulation.
 - Standalone / VST3 / AU formats.
+
+### 1.43.0 preparation correction — 2027-01-02
+
+GitHub rejected the initial unpublished push: OAuth lacks `workflow` scope.
+Restored release.yml to the existing gated draft workflow; release notes will be
+set directly on the draft instead. Original local commit e48da7e is retained on
+local branch codex/release-143-workflow-attempt. No expanded credentials requested.
+Only CI tied to the final successfully pushed head will count as release proof.

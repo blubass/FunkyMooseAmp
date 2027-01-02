@@ -92,6 +92,7 @@ bool FunkyMooseAudioProcessor::applyPendingProcessingMode() {
     dspChain.getOctEnv().reset();
     latency = (int)std::lround(dspChain.getLatency());
     diMix.prepare(mState.spec, latency);
+    diPhaseAlignment.prepare(mState.spec);
     bypassMix.prepare(mState.spec, latency);
     activeLive.store(live);
     processingLatencyMs.store((float)(1000.0 * latency / mState.spec.sampleRate));
@@ -274,6 +275,9 @@ FunkyMooseAudioProcessor::createParams() {
   p.push_back(std::make_unique<APF>("outThickness", "Thickness", 
                                     juce::NormalisableRange<float>(0.0f, 100.0f, 1.0f, 1.0f), 20.0f));
 
+  // Append only: existing host parameter indices and factory mappings stay put.
+  p.push_back(std::make_unique<APB>("diPhaseAlign", "DI Phase Alignment", true));
+
   return {p.begin(), p.end()};
 }
 
@@ -347,6 +351,7 @@ void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
   mojoClankParam = getRealtimeValue("mojoClank");
   ampSagParam = getRealtimeValue("ampSag");
   outThicknessParam = getRealtimeValue("outThickness");
+  diPhaseAlignParam = getRealtimeValue("diPhaseAlign");
 
   dspChain.getOutputGain().setModernProcessing(refinedSound.load());
   dspChain.getOutputGain().setGainDecibels(masterOutParam->load());
@@ -367,6 +372,7 @@ void FunkyMooseAudioProcessor::prepareToPlay(double sampleRate,
 
   const int latency = (int)std::lround(dspChain.getLatency());
   diMix.prepare(mState.spec, latency);
+  diPhaseAlignment.prepare(mState.spec);
   bypassMix.prepare(mState.spec, latency);
 
   // Report Latency (Oversampling)
@@ -732,7 +738,12 @@ void FunkyMooseAudioProcessor::processAudio(juce::AudioBuffer<float>& buffer, bo
 
   // DI and processed audio have the same fixed algorithmic latency. The
   // master and final peak guard control their sum, including at 0% wet.
-  diMix.blend(block);
+  diPhaseAlignment.configure(refinedSound.load() && diPhaseAlignParam->load() > 0.5f,
+      ampOnParam->load() > 0.5f, tubeOnParam->load() > 0.5f,
+      lowCutOnParam->load() > 0.5f, (int)cabTypeParam->load(), irMixParam->load() / 100.0f);
+  diMix.blendTransformed(block,
+      [this](float amount) { diPhaseAlignment.beginSample(amount); },
+      [this](size_t channel, float dry) { return diPhaseAlignment.process(channel, dry); });
   dspChain.getOutputGain().processMaster(ctx);
   // Bypass is the delayed original input, with a 20ms transition. Keep the
   // processing history warm so re-enabling does not replay stale tails.
@@ -772,6 +783,7 @@ void FunkyMooseAudioProcessor::setStateInformation(const void *data,
       juce::ignoreUnused(vt.getProperty("version", 0));
       const bool needsChorusCrossoverMigration =
           !stateHasParameter(vt, "chCrossover");
+      const bool needsDIPhaseMigration = !stateHasParameter(vt, "diPhaseAlign");
 
       setLastEditorSize((int)vt.getProperty("editorWidth", defaultEditorWidth),
                         (int)vt.getProperty("editorHeight",
@@ -786,6 +798,10 @@ void FunkyMooseAudioProcessor::setStateInformation(const void *data,
 
       apvts.replaceState(vt);
       syncRealtimeValues();
+      // Earlier saved mixes retain their exact prior DI semantics until the
+      // user explicitly enables PHASE. Newly created instances default to on.
+      if (needsDIPhaseMigration)
+        if (auto* p = apvts.getParameter("diPhaseAlign")) p->setValueNotifyingHost(0.0f);
       setGenreSkin((int)vt.getProperty("editorGenreSkin", -1));
 
       if (needsChorusCrossoverMigration) {
@@ -842,6 +858,7 @@ void FunkyMooseAudioProcessor::loadPreset(const juce::String &presetName) {
       auto state = juce::ValueTree::fromXml(*xml);
       const bool needsChorusCrossoverMigration =
           !stateHasParameter(state, "chCrossover");
+      const bool needsDIPhaseMigration = !stateHasParameter(state, "diPhaseAlign");
       const juce::String irPath = state.getProperty("customIrPath", "");
       if (irPath.isNotEmpty())
         requestCustomIR(irPath);
@@ -850,6 +867,8 @@ void FunkyMooseAudioProcessor::loadPreset(const juce::String &presetName) {
 
       apvts.replaceState(state);
       syncRealtimeValues();
+      if (needsDIPhaseMigration)
+        if (auto* p = apvts.getParameter("diPhaseAlign")) p->setValueNotifyingHost(0.0f);
 
       if (needsChorusCrossoverMigration) {
         if (auto *p = apvts.getParameter("chCrossover"))

@@ -1,0 +1,298 @@
+3/12 Testing: ProcessorTiming
+3/12 Test: ProcessorTiming
+Command: "/private/tmp/fm-implementation-20261229/build810/tests/FunkyMooseEngineTests"
+Directory: /private/tmp/fm-implementation-20261229/build810/tests
+"ProcessorTiming" start time: Jan 01 15:57 CET
+Output:
+----------------------------------------------------------
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=1 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=2 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=3 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/2 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/2 mode=1 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/2 mode=2 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/2 mode=3 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=1/2 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=2/2 mode=1 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=1/2 mode=2 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=96000 input/output=2/2 mode=3 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=1/2 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=2/2 mode=1 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=1/2 mode=2 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=192000 input/output=2/2 mode=3 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/1 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/1 mode=0 latency=1036
+PASS Mode reports the measured algorithmic delay: 1036
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 1036
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=1 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=44100 input/output=1/2 mode=2 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=44100 input/output=2/2 mode=3 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/2 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/2 mode=1 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/2 mode=2 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/2 mode=3 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=96000 input/output=1/2 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=96000 input/output=2/2 mode=1 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=96000 input/output=1/2 mode=2 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=96000 input/output=2/2 mode=3 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=192000 input/output=1/2 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=192000 input/output=2/2 mode=1 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=192000 input/output=1/2 mode=2 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=192000 input/output=2/2 mode=3 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=1/1 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Supported bus layout: 0
+Rate=48000 input/output=2/1 mode=0 latency=18
+PASS Mode reports the measured algorithmic delay: 18
+PASS No counted C++ allocation in exercised processor calls: 0
+PASS Latency stable after switches: 0
+PASS Delayed DI / bypass and master gain match reference: 0
+PASS Wet path impulse equals host latency after reprepare: 18
+PASS Correlated DI blend equals linear combination of aligned endpoints: 7.45058e-09
+PASS Correlated DI blend equals linear combination of aligned endpoints: 7.45058e-09
+PASS Correlated DI blend equals linear combination of aligned endpoints: 7.45058e-09
+PASS 100% wet to DI uses current history and a 20ms fade: 3.5584e-05
+PASS Final peak protection includes boosted DI: 0.99
+PASS Global bypass crossfade has no abrupt gain jump: 7.8341e-05
+PASS 0% Amp is sample-exact raw DI with phase on/off, including active tone filters: 0
+PASS Phase endpoint processor calls make no counted C++ allocation: 0
+PASS 100% Amp is sample-exact wet with phase on/off: 0
+PASS Phase endpoint processor calls make no counted C++ allocation: 0
+PASS Active phase/mix automation on bass multitone plus DC has no abrupt sample jump: 0.00209243
+PASS Active phase/mix automation makes no counted C++ allocation: 0
+PASS 0% Amp is sample-exact raw DI with phase on/off, including active tone filters: 0
+PASS Phase endpoint processor calls make no counted C++ allocation: 0
+PASS 100% Amp is sample-exact wet with phase on/off: 0
+PASS Phase endpoint processor calls make no counted C++ allocation: 0
+PASS Active phase/mix automation on bass multitone plus DC has no abrupt sample jump: 0.00209243
+PASS Active phase/mix automation makes no counted C++ allocation: 0
+PASS 0% Amp is sample-exact raw DI with phase on/off, including active tone filters: 0
+PASS Phase endpoint processor calls make no counted C++ allocation: 0
+PASS 100% Amp is sample-exact wet with phase on/off: 0
+PASS Phase endpoint processor calls make no counted C++ allocation: 0
+PASS Active phase/mix automation on bass multitone plus DC has no abrupt sample jump: 0.00209243
+PASS Active phase/mix automation makes no counted C++ allocation: 0
+PASS 0% Amp is sample-exact raw DI with phase on/off, including active tone filters: 0
+PASS Phase endpoint processor calls make no counted C++ allocation: 0
+PASS 100% Amp is sample-exact wet with phase on/off: 0
+PASS Phase endpoint processor calls make no counted C++ allocation: 0
+PASS Active phase/mix automation on bass multitone plus DC has no abrupt sample jump: 0.00209243
+PASS Active phase/mix automation makes no counted C++ allocation: 0
+Processor failures=0
+<end of output>
+Test time =   3.25 sec
+----------------------------------------------------------
+Test Passed.
+"ProcessorTiming" end time: Jan 01 15:57 CET
+"ProcessorTiming" time elapsed: 00:00:03
+----------------------------------------------------------
+

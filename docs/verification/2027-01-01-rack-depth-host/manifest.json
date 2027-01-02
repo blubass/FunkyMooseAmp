@@ -1,0 +1,17 @@
+{
+  "files": {
+    "analysis.json": "bd3e876db5ad3d60962c3e5706de140265d7807e07da7a8a935ce7791874333d",
+    "analyze_rack_captures.py": "aaedd9b59394202adc8e092c05461c2c2400769185753b1034c65750a54f0030",
+    "events.json": "9e37be4e1f776225471b372a35d061c32b4e6bbf1347a62a8e03339c6221de97",
+    "installation.json": "67c2f46a01ef9b6659f78bb51f13de90ecc36a231b5524c7b00b5b7c9bd4a154",
+    "loaded-and-final-state.json": "44ca1069898ac1f3538f04e7f585e2c8fc19d051ec5a7570b13d4826e70152d4",
+    "performance-investigation.json": "a75a06ee9f50ce7ca355d04d482450198ba1d8521c1f754964800626e4799282"
+  },
+  "journals": {
+    "CHANGELOG.md": "4dea19fde5f0c9aab2972d93b4d2da0ffc8117f9a29122f156f9d67cd9e3d41e",
+    "docs/DI_PHASE_ALIGNMENT_2027-01-01.md": "7948192310b6a48a58443bae457153c8f3b641fbdc4ebc90c5f72a7962cac3a7",
+    "docs/BASS_CAB_DESIGN_2027-01-01.md": "f3be0a429f9f1f7c6d3efcf4290d60f954c95419348cbab2b23b6bf8232feab5"
+  },
+  "known_git_histories": "Final independent complete tree/blob/SHA check recorded in external FunkyMooseAmp-reconciliation-2027-01-01-rack-depth-host.json",
+  "unverified": "Other unidentified internal/other-machine mirrors remain UNVERIFIED"
+}

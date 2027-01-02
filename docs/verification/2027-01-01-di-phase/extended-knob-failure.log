@@ -1,0 +1,70 @@
+PASS New instances enable phase alignment: 0
+PASS Explicit phase-off survives session restore: 0
+PASS Explicit phase-on survives session restore: 0
+PASS Old Refined sessions keep the prior unaligned blend until explicit opt-in: 0
+PASS New host parameter is appended after all existing parameters: 0
+PASS Normalized lattice remains energy bounded under fast coefficient automation: 0.998636
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 18
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Phase correction adds no buffering latency: 1036
+PASS Bass grid covers 3 rates, both modes, amp on/off and all built-in cabinets: 216
+PASS 31–110 Hz blend stays within 1.5 dB of coherent endpoint magnitude: -0.291331
+PASS 220–7040 Hz is not worsened by more than 1 dB versus the old sum: -0.294475
+PASS Original 50 Hz Cubase-style preset cancellation is reproduced: -20.9246
+CAPTURE live=1 mix=10 dry=-21.0103 wet=-21.0146 old_half=-41.9371 aligned=-22.7842
+FAIL Corrected 50 Hz preset blend loses at most 1.5 dB across the knob: -1.77345
+CAPTURE live=1 mix=25 dry=-21.0103 wet=-21.0146 old_half=-41.9371 aligned=-21.0648
+PASS Corrected 50 Hz preset blend loses at most 1.5 dB across the knob: -0.0533767
+CAPTURE live=1 mix=50 dry=-21.0103 wet=-21.0146 old_half=-41.9371 aligned=-21.0838
+PASS Corrected 50 Hz preset blend loses at most 1.5 dB across the knob: -0.0713337
+CAPTURE live=1 mix=75 dry=-21.0103 wet=-21.0146 old_half=-41.9371 aligned=-21.067
+PASS Corrected 50 Hz preset blend loses at most 1.5 dB across the knob: -0.0534036
+CAPTURE live=1 mix=90 dry=-21.0103 wet=-21.0146 old_half=-41.9371 aligned=-21.0398
+PASS Corrected 50 Hz preset blend loses at most 1.5 dB across the knob: -0.0255556
+PASS Original 50 Hz Cubase-style preset cancellation is reproduced: -20.928
+CAPTURE live=0 mix=10 dry=-21.0103 wet=-21.0142 old_half=-41.9402 aligned=-22.7842
+FAIL Corrected 50 Hz preset blend loses at most 1.5 dB across the knob: -1.77351
+CAPTURE live=0 mix=25 dry=-21.0103 wet=-21.0142 old_half=-41.9402 aligned=-21.0647
+PASS Corrected 50 Hz preset blend loses at most 1.5 dB across the knob: -0.0534055
+CAPTURE live=0 mix=50 dry=-21.0103 wet=-21.0142 old_half=-41.9402 aligned=-21.0836
+PASS Corrected 50 Hz preset blend loses at most 1.5 dB across the knob: -0.0713703
+CAPTURE live=0 mix=75 dry=-21.0103 wet=-21.0142 old_half=-41.9402 aligned=-21.0666
+PASS Corrected 50 Hz preset blend loses at most 1.5 dB across the knob: -0.0534295
+CAPTURE live=0 mix=90 dry=-21.0103 wet=-21.0142 old_half=-41.9402 aligned=-21.0394
+PASS Corrected 50 Hz preset blend loses at most 1.5 dB across the knob: -0.0255676
+PASS Bass alignment also covers Tube / Low Cut combinations: -0.550276
+PASS Bass alignment follows partial built-in cabinet mix too: -0.550276
+Phase blend failures=2

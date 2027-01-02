@@ -82,13 +82,10 @@ private:
   juce::Image metalOverlay, knobSpec, knobScratches;
   juce::Image knobBig, knobSmall;
 
-  // Caching for performance
-  struct KnobCache {
-    juce::Image base; // Ring + Background
-    juce::Image cap;  // Colored Cap
-    juce::Colour lastCol;
-  };
-  std::map<juce::String, KnobCache> knobCache;
+  // Static caps are rendered once at 2x; animated arcs/pointers stay vector.
+  std::map<int, juce::Image> hardwareKnobs;
+  size_t knobCacheBuildCount = 0;
 
-  juce::Image glowImage; // Pre-rendered soft glow
+public:
+  size_t getKnobCacheBuildCount() const noexcept { return knobCacheBuildCount; }
 };

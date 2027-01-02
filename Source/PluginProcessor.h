@@ -2,6 +2,7 @@
 #include "JuceIncludes.h"
 #include "dsp/AudioFifo.h"
 #include "dsp/MooseDSPChain.h"
+#include "dsp/DIPhaseAlignment.h"
 #include "engine/RealtimeParameter.h"
 #include "engine/TunerAnalyzer.h"
 #include <array>
@@ -303,6 +304,8 @@ private:
   void processAudioRange(juce::AudioBuffer<float>&, int start, int count, bool hostBypassed);
   void processMidi(const juce::MidiMessageMetadata&) noexcept;
   LatencyMix diMix, bypassMix;
+  DIPhaseAlignment diPhaseAlignment;
+  RealtimeParameter* diPhaseAlignParam = nullptr;
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FunkyMooseAudioProcessor)
 };

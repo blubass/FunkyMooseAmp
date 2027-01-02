@@ -1,0 +1,301 @@
+{
+  "scope": "Source, tests and CMakeLists.txt at verified local development build; resource/history correspondence is covered by the final independent full-tree receipt",
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "3c5aba4260249931b0fae7ec48bad3dbd76fb7a39bbdc2718bb7639ab9e79be4"
+    },
+    {
+      "path": "Source/Assets/FrameOverlay.png",
+      "sha256": "98094335796f676e9cf15790d36f349e65dd3f2c83ac10c93d2790f935e5089a"
+    },
+    {
+      "path": "Source/Assets/FunkyMoose.icns",
+      "sha256": "a425f88543844f5672660d4f3aa83db1b7752ead4c8c1024e88da4980966532d"
+    },
+    {
+      "path": "Source/Assets/FunkyMoose.ico",
+      "sha256": "93b096a16b4efbc169f80cf4228a066ad71abb570084c96cd4b9826a9a403902"
+    },
+    {
+      "path": "Source/Assets/elch_vintage.png",
+      "sha256": "0958c0de8218e0b5c82012e1bcfc8ba597673701e0744764dc47c6845b8d6522"
+    },
+    {
+      "path": "Source/Assets/knob_big.png",
+      "sha256": "5e862eaa2c52f216d715233a71416a4ee796653c3015b4c86b2f891e44356adc"
+    },
+    {
+      "path": "Source/Assets/knob_scratches.png",
+      "sha256": "5e6c04df29bc523ba270ca445336c6e81f58af1e61b3978c2a176ed7f73c4d0f"
+    },
+    {
+      "path": "Source/Assets/knob_small.png",
+      "sha256": "cfd9a095e364df10ce54fcf5dd5a7ae318c765bd23ff00049c7ab64f80b88226"
+    },
+    {
+      "path": "Source/Assets/knob_spec.png",
+      "sha256": "ae49a6bf7f6dd27d9864e125c9296735693d28e8451a7676a56197d6ebffaa81"
+    },
+    {
+      "path": "Source/Assets/metal_tile.png",
+      "sha256": "390e57053689c970bfc135c9e4d33e80a7598715c0b45801982186620779797a"
+    },
+    {
+      "path": "Source/Assets/screenshot_v106.png",
+      "sha256": "824e655032280736fb1098ff882e6d3b7c0a6b688d5618408116a5e10f26e160"
+    },
+    {
+      "path": "Source/Assets/screenshot_v120.png",
+      "sha256": "0af37700ca617dafd353cc68fb9a1565dcc6dfe571393883e1191942179544e9"
+    },
+    {
+      "path": "Source/Assets/screenshot_v141.png",
+      "sha256": "f11ec331e7bb893ab51692fa67f785b2cac8edfba3d7ae957836b24234404c20"
+    },
+    {
+      "path": "Source/JuceIncludes.h",
+      "sha256": "a3f1308780f6a06c4e08f22439d520498f02acbad40550eeaf78076d4812d979"
+    },
+    {
+      "path": "Source/PluginEditor.cpp",
+      "sha256": "f901191eceb36d3d4576b9220373828d57cd16d3d825b99563f329d7ba174d80"
+    },
+    {
+      "path": "Source/PluginEditor.h",
+      "sha256": "3bc7cef84ae2d3321d7435dcf0c555e1a765c15e3b2cadeae9294601701f57f5"
+    },
+    {
+      "path": "Source/PluginEntry.cpp",
+      "sha256": "b23d39116a08f8cb722025e906e032d8a5dffc28ac5f403d9e9c7875d50dcb13"
+    },
+    {
+      "path": "Source/PluginProcessor.cpp",
+      "sha256": "da16fd702df6d84a9a49e265b562d8a7a805e99ec75758ac1eb573c8e265fd60"
+    },
+    {
+      "path": "Source/PluginProcessor.h",
+      "sha256": "1298a6aaaf688866783efa06201fbee5f58c93b4b90aab900e614b15f9f1b0a1"
+    },
+    {
+      "path": "Source/Skins.h",
+      "sha256": "77f88e36958f241ae457df53f922fc3c6f6b64d44e76709d550eeab5d2ef73ae"
+    },
+    {
+      "path": "Source/dsp/AmpBlock.h",
+      "sha256": "a29b12312a78bd7e214da2c0ba1655336164f63445eeaa5bb20ddc651d40a628"
+    },
+    {
+      "path": "Source/dsp/AmpCabBlock.h",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Source/dsp/AmpToneModule.h",
+      "sha256": "026b8e2d8b52f5c1c16e8200dc0a9e21b1d9a408fd102337d99e60e570dae8eb"
+    },
+    {
+      "path": "Source/dsp/AudioFifo.h",
+      "sha256": "e5a816ce045d35181789714c6cb6744dc2855470923f36e977c354195f1f64ee"
+    },
+    {
+      "path": "Source/dsp/CabSim.h",
+      "sha256": "c0763a4ea0f83f2044d085036f532f62734edfe4087275525edf42c39f2ddd43"
+    },
+    {
+      "path": "Source/dsp/CompressorModule.h",
+      "sha256": "6e22b462d5edf32ce1751b373aff3d773510893a2ee440e001b97cbb74276fb2"
+    },
+    {
+      "path": "Source/dsp/DspIncludes.h",
+      "sha256": "d5aae1e8c53d9416036a0807884e0000ff77c24d2aea5a144de0743dd1e0fd42"
+    },
+    {
+      "path": "Source/dsp/FxModule.h",
+      "sha256": "2d86352e58f970f3ed51932d528701706c8a4cfd172177c46194f11faecbb82a"
+    },
+    {
+      "path": "Source/dsp/LatencyMix.h",
+      "sha256": "02118ff67000af667ad2dd99b3ee63855b753186b5a61fdd6ccaad00f87bfbcb"
+    },
+    {
+      "path": "Source/dsp/LiveOctaver.h",
+      "sha256": "dea6d3560ec81d353a5fcf4e26ca97c9093b267c72eb4e231874381aab1cb99c"
+    },
+    {
+      "path": "Source/dsp/LivePitchTracker.h",
+      "sha256": "a8d6081acee329eedddf7e6809288d6e2794ca510a2cbbf52da5dfe982c915f3"
+    },
+    {
+      "path": "Source/dsp/ModFxModule.h",
+      "sha256": "9d967f839decc240d530cb7370109e03c4e4c03e304fb38c59277628d45d07e0"
+    },
+    {
+      "path": "Source/dsp/MooseDSPChain.h",
+      "sha256": "386f29f93b7b377b0a95a9da286d12c5095461f4b3aa365142a8caf798af1276"
+    },
+    {
+      "path": "Source/dsp/OctEnvModule.h",
+      "sha256": "5df316b3109f762a026c4b13263b00f2cb54548bd5bf859989dcc8086b9b7efb"
+    },
+    {
+      "path": "Source/dsp/OutputModule.h",
+      "sha256": "3f2e67b3194d3760deb5a9ecd97961aca7d6bfdb060145083cd5691af31477f1"
+    },
+    {
+      "path": "Source/dsp/PitchShifter.h",
+      "sha256": "fec29cba018c779b3017e926df44657437f4b37a61aa0bdd6ddee15ae6db9f18"
+    },
+    {
+      "path": "Source/dsp/ResidualSaturator.h",
+      "sha256": "0e257c263806532e33824aa4c77d3e8574471ab6d4ae095724c860662d8629ea"
+    },
+    {
+      "path": "Source/dsp/SagModule.h",
+      "sha256": "cca2245e88a08e659a1ea6c3f7bec0e19a6dafc82e1404df015ad103b66f1248"
+    },
+    {
+      "path": "Source/dsp/SampleClockedIIR.h",
+      "sha256": "e188ac091ede964e7965c4926a2ec29159ef98841e27a7c64cbe611ff53aef6a"
+    },
+    {
+      "path": "Source/dsp/SmartGate.h",
+      "sha256": "569f44fbf44fcbe38845dcc93e474a9c7469b94e11546913b525c75962cc556d"
+    },
+    {
+      "path": "Source/dsp/SmoothLowCut.h",
+      "sha256": "d7ab2e51931649b55f06009dc5a647d1c408ef5dd5b5ce77305e6ca1c6abb9aa"
+    },
+    {
+      "path": "Source/dsp/TunerMath.h",
+      "sha256": "df026d2608964e846222b66102ca0d7714fc08541923451f2ef9f5519ff98fa3"
+    },
+    {
+      "path": "Source/dsp/YinPitch.h",
+      "sha256": "3d895d9df640d6bab899f83247de0964983a12cf8db58179e14d0a4cae9fc17d"
+    },
+    {
+      "path": "Source/engine/FactoryPresets.h",
+      "sha256": "ef7dcb094ae28d3947f8fa32c06e7581e86e4cbf07d12c66951caeef8da1abc8"
+    },
+    {
+      "path": "Source/engine/IRLoader.h",
+      "sha256": "15ea1b3838e52e6ec5e77ae0acb177a3f8ac6437d53ec89d3a8b33ac315fa58d"
+    },
+    {
+      "path": "Source/engine/RealtimeParameter.h",
+      "sha256": "3d400f4a0aeddaaaadfd1a8f66134cdae50b4415c760409625a56c26152e0393"
+    },
+    {
+      "path": "Source/engine/TunerAnalyzer.h",
+      "sha256": "4da37f5d501ed7c1194d5bebaa3fff4b57ee6f9d0c5afd8dcc72792de878200a"
+    },
+    {
+      "path": "Source/mac_entitlements.plist",
+      "sha256": "d70ae7a3f925e53536fe56d205e4bab9bc1df03495738bf8dfdb6cb6dbb53c7d"
+    },
+    {
+      "path": "Source/ui/ElchComponent.cpp",
+      "sha256": "0c7ab9fdb6fcb1e543ef948e5590bebb414a2a37234dfbb7589b722f54222aa0"
+    },
+    {
+      "path": "Source/ui/ElchComponent.h",
+      "sha256": "5574f7cfb7a474c7903401405f74513331d2f1a74a9b663b69b5a32c4fb547c8"
+    },
+    {
+      "path": "Source/ui/FunkyMooseLookAndFeel.cpp",
+      "sha256": "840ff2cb1048dbf1b65c37e145a8e42318b66864f397549714f438bdbb439855"
+    },
+    {
+      "path": "Source/ui/FunkyMooseLookAndFeel.h",
+      "sha256": "d71c4254ab429729fc8bc4366b8ac652ecc5bcddf13470877ca41f0e460aa10e"
+    },
+    {
+      "path": "Source/ui/HardwareSurface.h",
+      "sha256": "b53a47c320fd628c002f99e25cfa410c637f54c71563f6183cfddfbfbc7acb88"
+    },
+    {
+      "path": "Source/ui/JuceIncludes.h",
+      "sha256": "a3f1308780f6a06c4e08f22439d520498f02acbad40550eeaf78076d4812d979"
+    },
+    {
+      "path": "Source/ui/PluginEntry.cpp",
+      "sha256": "b23d39116a08f8cb722025e906e032d8a5dffc28ac5f403d9e9c7875d50dcb13"
+    },
+    {
+      "path": "Source/ui/TunerComponent.cpp",
+      "sha256": "b8afb6da0dd305c5fd35a62d3296af6af37d416a4f1570c6bbf57f18b0bdfa6f"
+    },
+    {
+      "path": "Source/ui/TunerComponent.h",
+      "sha256": "b6a51c3a3b38a44c27c6ab20f1e361ac44dfae3b3e2236eafccbeb47d786b64c"
+    },
+    {
+      "path": "tests/AsyncResourceTests.cpp",
+      "sha256": "b3bad7579edfc9bdce385fb7969e518628d5a51f036e6eed71fe695728b4c7a7"
+    },
+    {
+      "path": "tests/BassBlendTests.cpp",
+      "sha256": "012a9f2886020d7629af733667b29d4426f8a1ba270308095b9654da7d2b973e"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "sha256": "f23038744fe9e7c0962878717eaad96c5a6528613b7d8973f9a329379fcc45e0"
+    },
+    {
+      "path": "tests/DSPRealtimeTests.cpp",
+      "sha256": "cf7a789ab44df1b5d070b3be6f7d2969e0271fcc1611e7f146b39409d408cd5d"
+    },
+    {
+      "path": "tests/EditorTests.cpp",
+      "sha256": "25ad985cab216ed6fc7820208e124ed6d28cd335315f197e0a57b001d04f1b96"
+    },
+    {
+      "path": "tests/EngineTests.cpp",
+      "sha256": "4b5c4db7e2abccfafe2094002b4513e3afb097d7a88b2e43dd8b1e00dfce86fb"
+    },
+    {
+      "path": "tests/LiveTests.cpp",
+      "sha256": "6e0d7ec5b32bc356c5f8aa5e7f04b6f7bb59f6b6ceb1261a44244c114dddbc1d"
+    },
+    {
+      "path": "tests/OctaverTrackingTests.cpp",
+      "sha256": "ca8a7c3112071647a0c133701438736579680e302b6751277625ed99ad3f7b9c"
+    },
+    {
+      "path": "tests/QualityTests.cpp",
+      "sha256": "1d047bb814cc0eb77ddee362cd76268298f8f5f6595803631d2fd4e917d8ec62"
+    },
+    {
+      "path": "tests/README.md",
+      "sha256": "759924cc4821015b97fefae8435e293e92954e35fd233268aaa00b5621efc34b"
+    },
+    {
+      "path": "tests/RealtimeControlTests.cpp",
+      "sha256": "f678a915dc1f3ea1de2ba869fcbc1b673e59c5bca6c177bf8cf7145978febde3"
+    },
+    {
+      "path": "tests/RecoveryTests.cpp",
+      "sha256": "fa38b42ccac5790213e7f67c5404305914e5b58fdd8ebd00f9aa36a650d5f1ad"
+    },
+    {
+      "path": "tests/TimingTests.cpp",
+      "sha256": "f95575f0689eb696e46d5032210e274cd95bb1883ed8ec1624c864fa7b64a832"
+    },
+    {
+      "path": "tests/host/README.md",
+      "sha256": "24200e7dd4351ea40e3186ca243413384f51d2ccc61c4b8868d97a54285ac454"
+    },
+    {
+      "path": "tests/host/ReaperHostChecks.lua",
+      "sha256": "3f655af2effb53067d83dc8ee92efbb8681bcb0e655dd646fdf67aeb74a9fdbe"
+    },
+    {
+      "path": "tests/host/analyze_cubase_transitions.py",
+      "sha256": "6e31f712d340b881627f48af770f36cb9fb62fd35b837c1bc487bbab31f6f66a"
+    },
+    {
+      "path": "tests/host/analyze_reaper.py",
+      "sha256": "03fd29f6b1dd720257fa712d6fc9943376a2be2f4a8cb11b44358bdc8f069bc0"
+    }
+  ]
+}
