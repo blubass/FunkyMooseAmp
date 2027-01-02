@@ -8,9 +8,9 @@ Funky Moose Amp verbindet Verstärker, Kompressor, Cabinet-Sounds und Basseffekt
 in einem Plugin. Mische dein DI-Signal mit dem bearbeiteten Sound, ergänze Octaver
 oder Modulation und forme deinen Bass über eine übersichtliche Oberfläche.
 
-![Funky Moose Amp — Oberfläche von v1.42.0](docs/verification/2026-12-31-release-1.42.0/classic-1440.png)
+![Funky Moose Amp — Metal-Skin mit plastischen Reglern und Studiolicht](docs/images/funky-moose-metal-2027-01-02.png)
 
-*Funky Moose Amp v1.42.0: REFINED/ORIGINAL-Verarbeitung, schneller Live-Modus und 18 visuelle Skins.*
+*Aktuelle Entwicklungsvorschau · Metal-Skin mit plastischen Reglern und Studiolicht.*
 
 ## Neu in 1.42.0
 
