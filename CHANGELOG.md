@@ -27,6 +27,10 @@ All notable changes to this project will be documented in this file.
   visible release state synchronized; do not treat prior local development tests
   as fresh cross-platform release evidence.
 
+- Release CI integration: the fixed ASan/UBSan target list predated the new bass/
+  phase executables. Added sanitizer-only build dependencies so the full registered
+  suite actually runs them; no test removed and no audio calculation changed.
+
 ## README presentation — 2027-01-02
 
 - Uwe requested the new plugin image on the public GitHub README. Replaced the

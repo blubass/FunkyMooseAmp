@@ -40,3 +40,11 @@ were requested. Preserved the rejected local commit e48da7e under local branch
 codex/release-143-workflow-attempt, restored the existing tested workflow unchanged,
 and will set the new notes directly on the draft. The first PR request may have
 seen the older remote head; only checks on the final updated exact head count.
+
+CI integration review found that the unchanged ASan/UBSan workflow builds a fixed
+nine-executable target list, while CTest now registers two additional bass/phase
+executables. Added an ASan/UBSan-only dependency from the already-requested engine
+test target to those two new executables. Neither is skipped or deregistered;
+standard builds and DSP source are unchanged. Fresh final-head CI must demonstrate
+that all eleven Linux ASan/UBSan tests actually run. Superseded-head checks do not
+count toward final release acceptance.

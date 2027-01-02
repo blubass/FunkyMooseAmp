@@ -46,4 +46,9 @@ if (TARGET FUNKY_MOOSE_AMP)
     funky_add_regression(FunkyMooseRecoveryTests RecoveryTests.cpp InvalidInputRecovery)
     funky_add_regression(FunkyMooseBassBlendTests BassBlendTests.cpp BassBlendCharacterisation)
     funky_add_regression(FunkyMoosePhaseBlendTests PhaseBlendTests.cpp DIPhaseAlignment)
+    # The existing ASan/UBSan job requests an explicit set of targets. Keep the
+    # newer blend executables in that build, so its full CTest run exercises them.
+    if(FUNKY_SANITIZER STREQUAL "address,undefined")
+        add_dependencies(FunkyMooseEngineTests FunkyMooseBassBlendTests FunkyMoosePhaseBlendTests)
+    endif()
 endif()
