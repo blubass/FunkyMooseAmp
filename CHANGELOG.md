@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## Unreleased — Stronger lighting and convex hardware — 2027-01-02
+
+- Added broad studio reflections, cyan/amber spill and deeper panel/glass bevels.
+  Knobs now have a convex lit face, strip-light reflection, machined chamfer and
+  taller visible sidewall; all static lighting/shadows remain cached.
+- JUCE 8.0.10 universal macOS builds pass; EditorPresentation passes 18 skins at
+  two sizes, including cache reuse and Cab/PHASE/control access. UI-only change.
+- Installed the verified user VST3 after backup and independently confirmed the
+  exact new binary loaded in Cubase. Preserved the user's Metal/1x15 settings;
+  saved a distinct design project and left the editor open. No driver changes.
+- Full evidence, limits and reflection: docs/BASS_CAB_DESIGN_2027-01-01.md.
+
 ## Unreleased — New-look Cubase64 verification — 2027-01-01
 
 - Installed the verified rack-depth user VST3 after full backup; independently

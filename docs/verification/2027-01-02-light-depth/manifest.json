@@ -1,0 +1,63 @@
+{
+  "created_at_utc": "2027-01-02T07:35:01.578375+00:00",
+  "juce": "8.0.10",
+  "configuration": "Release",
+  "signing": "ad hoc; not Developer ID/notarized",
+  "installed": false,
+  "version_metadata": "1.42.0 development; not a new numbered release",
+  "bundles": [
+    {
+      "path": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-light-depth-build/VST3/Funky Moose Amp.vst3",
+      "architectures": "x86_64 arm64",
+      "signature_check_exit_code": 0,
+      "signature_check_output": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-light-depth-build/VST3/Funky Moose Amp.vst3: valid on disk\n/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-light-depth-build/VST3/Funky Moose Amp.vst3: satisfies its Designated Requirement\n",
+      "files": {
+        "Contents/Info.plist": "1b08fcacc5cb474bbc78368eeaf56c44cdd62f6e39c5e1d468a6d29eed477425",
+        "Contents/MacOS/Funky Moose Amp": "d451a38b739801d7dbc256ebf8267778df33e62f61aa7d036c522cb3b4e6ff4f",
+        "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+        "Contents/Resources/Icon.icns": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac",
+        "Contents/Resources/moduleinfo.json": "bff2d0940a48dce5d832ebe4ab57f41215eab79409979995a8ba79121b30fb60",
+        "Contents/_CodeSignature/CodeResources": "7dbc7f6f7b07e463f9aa6af6f4e436c8ec112f32e74382045e3132ea3323699d"
+      }
+    },
+    {
+      "path": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-light-depth-build/AU/Funky Moose Amp.component",
+      "architectures": "x86_64 arm64",
+      "signature_check_exit_code": 0,
+      "signature_check_output": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-light-depth-build/AU/Funky Moose Amp.component: valid on disk\n/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-light-depth-build/AU/Funky Moose Amp.component: satisfies its Designated Requirement\n",
+      "files": {
+        "Contents/Info.plist": "62f56f451de13c70c8b43670016e2c1e94ac412331b92470a3a23172a1f8093a",
+        "Contents/MacOS/Funky Moose Amp": "7f6d44852ca05895aed6dd0447e7351ca838ca7297f52ba6cea0e36706af7640",
+        "Contents/PkgInfo": "d06a80ba92de0833d0ed03de1b02b7c8913f126d9e8c8931b190765dd5d83b11",
+        "Contents/Resources/Icon.icns": "29a556a340ad1950fc1be278e43eab18a92a72e98d405086f835a39d43d835ac",
+        "Contents/_CodeSignature/CodeResources": "8bbe112c4f819d9060bf28a90e507e2f5e62e1b146f27b655daa2922de106b5f"
+      }
+    },
+    {
+      "path": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-light-depth-build/Standalone/Funky Moose Amp.app",
+      "architectures": "x86_64 arm64",
+      "signature_check_exit_code": 0,
+      "signature_check_output": "/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-light-depth-build/Standalone/Funky Moose Amp.app: valid on disk\n/Users/uwearthurfelchle/Developer/WalterApp/FunkyMooseAmp-host-tests/2027-01-02-light-depth-build/Standalone/Funky Moose Amp.app: satisfies its Designated Requirement\n",
+      "files": {
+        "Contents/Info.plist": "b246392f5b8ba7dda7bfd0b2149c6b3e351ecc400c74ee04755267d883248bcf",
+        "Contents/MacOS/Funky Moose Amp": "b570b04fd9b13ea2f51101c337d612b55396137a0fd542fa53a25b041b1cb813",
+        "Contents/PkgInfo": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+        "Contents/Resources/Icon.icns": "a425f88543844f5672660d4f3aa83db1b7752ead4c8c1024e88da4980966532d",
+        "Contents/Resources/RecentFilesMenuTemplate.nib": "718eb4c5a3a5564dd832ae9a36cf649f3ef257ce896dd921693eeb6101bd008a",
+        "Contents/_CodeSignature/CodeResources": "b12be686c28aa4f9f532b84bda7a1e087a77b2ca6ec5a78e5859ddb09382a243"
+      }
+    }
+  ],
+  "sources": {
+    "Source/PluginEditor.cpp": "050755ff5e35b49b651ef1224ab3662c47f3d1267335cb8bd0bed17cbb5be016",
+    "Source/ui/HardwareSurface.h": "81f65a36dbabee000ccea36db6ef611ff97bbe8c439b5117b2fd18ff4dfc8bd2",
+    "Source/ui/FunkyMooseLookAndFeel.cpp": "4f2206e3d22fb9cf6412bfb5c29fb8c579bc4cc90b286515fdb4df1b54c9b18b",
+    "build.log": "6a3d4ec9788b72c5e8e260cac8427d21022c6ff46296c1b50ae8a94589f5a5f1",
+    "editor-tests.log": "d4853d63715a327ae210593c2295175f21f36cac5ae8967d63f52c32b3ee0e34",
+    "editor-full.log": "8c7f04ea5a244d17e7fb7ec7cf9f1600c98f4d17ba94e64ae3bc6218338f9c2d",
+    "classic-1024.png": "efcfdbc402e6321224f8fdf85fe66db96cd33697f2484ed060ce94d58f418919",
+    "classic-1440.png": "a1f14b01240bb7b55bc63d0f5dcab51daab187d9a27fd4693b75d747779b7246",
+    "funk-soul-1024.png": "af62d7191f84bfc92584891427502303348c37429f6e8f02413ec31213a662d3",
+    "funk-soul-1440.png": "c31cabe00120991ce7549ee4bd001843ce9edeb2068d738aa9497896cb13b211"
+  }
+}

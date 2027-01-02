@@ -881,6 +881,19 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
   g.setGradientFill(studioLight);
   g.fillRect(full);
 
+  // Coloured light spill belongs to the static chassis, never an animated blur.
+  juce::ColourGradient coolSpill(kCyan.withAlpha(0.065f),
+      full.getX(), full.getY(), juce::Colours::transparentBlack,
+      full.getWidth() * 0.6f, full.getHeight() * 0.75f, true);
+  g.setGradientFill(coolSpill);
+  g.fillRect(full);
+  juce::ColourGradient warmSpill(kAmber.withAlpha(0.045f),
+      full.getRight(), full.getHeight() * 0.25f,
+      juce::Colours::transparentBlack, full.getWidth() * 0.45f,
+      full.getBottom(), true);
+  g.setGradientFill(warmSpill);
+  g.fillRect(full);
+
   // Outer chamfered chassis rim
   g.setColour(juce::Colours::white.withAlpha(0.10f));
   g.drawRoundedRectangle(full.reduced(1.5f), 12.0f, 1.5f);
@@ -898,6 +911,12 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
     ds.drawForPath(g, p);
 
     HardwareSurface::brushedMetal(g, r, kPanelTop, kPanelBot, (int)r.getY());
+    // Wide bevel catches the key light; the inner lip falls back into shadow.
+    juce::ColourGradient bevel(juce::Colours::white.withAlpha(0.38f),
+        r.getX(), r.getY(), juce::Colours::black.withAlpha(0.9f),
+        r.getRight(), r.getBottom(), false);
+    g.setGradientFill(bevel);
+    g.drawRoundedRectangle(r.reduced(2.5f), rad - 1.0f, 3.5f);
     // Directional undercut makes the plate thickness readable without a glow.
     g.setColour(juce::Colours::black.withAlpha(0.95f));
     g.drawLine(r.getX() + rad, r.getBottom() - 2.0f,
@@ -905,8 +924,8 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
     // Two nested milled bevels give the plate a visible thickness.
     g.setColour(juce::Colour(0xff090b0c));
     g.drawRoundedRectangle(r.reduced(0.8f), rad, 2.5f);
-    g.setColour(juce::Colour(0xff777b7a).withAlpha(0.36f));
-    g.drawRoundedRectangle(r.reduced(2.5f), rad - 1, 1.4f);
+    g.setColour(juce::Colours::white.withAlpha(0.055f));
+    g.drawRoundedRectangle(r.reduced(3.5f), rad - 2, 0.8f);
     g.setColour(juce::Colours::black.withAlpha(0.8f));
     g.drawRoundedRectangle(r.reduced(5.0f), rad - 3, 1.3f);
     g.setColour(juce::Colours::white.withAlpha(0.28f));
@@ -951,6 +970,11 @@ void FunkyMooseAudioProcessorEditor::updateStaticBackground() {
                r.getRight() - rad, r.getBottom() - 0.8f, 1.0f);
     g.setColour(juce::Colour(0xff444b49));
     g.drawRoundedRectangle(r.expanded(3.0f), rad + 2, 1.5f);
+    juce::ColourGradient glassRim(juce::Colours::black,
+        r.getX(), r.getY(), juce::Colours::white.withAlpha(0.25f),
+        r.getX(), r.getBottom(), false);
+    g.setGradientFill(glassRim);
+    g.drawRoundedRectangle(r.expanded(1.0f), rad + 1.0f, 2.0f);
     g.setColour(juce::Colours::black.withAlpha(0.85f));
     g.drawRoundedRectangle(r.reduced(3.5f), rad - 2, 3.0f);
     // Faint glass sheen

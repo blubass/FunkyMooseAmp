@@ -23,6 +23,18 @@ inline void brushedMetal(juce::Graphics& g, juce::Rectangle<float> r,
                     .withAlpha(0.018f + random.nextFloat() * 0.045f));
     g.drawLine(x, y, x + length, y, 0.65f);
   }
+
+  // Broad studio softbox reflected by the brushed metal. Static cache only.
+  juce::ColourGradient reflection(juce::Colours::transparentWhite,
+      r.getX(), r.getY(), juce::Colours::transparentWhite,
+      r.getRight(), r.getY() + r.getHeight() * 0.65f, false);
+  reflection.addColour(0.10, juce::Colours::white.withAlpha(0.025f));
+  reflection.addColour(0.24, juce::Colours::white.withAlpha(0.13f));
+  reflection.addColour(0.32, juce::Colours::white.withAlpha(0.035f));
+  reflection.addColour(0.47, juce::Colours::white.withAlpha(0.075f));
+  reflection.addColour(0.65, juce::Colours::transparentWhite);
+  g.setGradientFill(reflection);
+  g.fillRect(r);
 }
 
 inline void screw(juce::Graphics& g, float x, float y) {

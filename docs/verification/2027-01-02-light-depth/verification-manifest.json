@@ -1,0 +1,21 @@
+{
+  "files": {
+    "build.log": "6a3d4ec9788b72c5e8e260cac8427d21022c6ff46296c1b50ae8a94589f5a5f1",
+    "classic-1024.png": "efcfdbc402e6321224f8fdf85fe66db96cd33697f2484ed060ce94d58f418919",
+    "classic-1440.png": "a1f14b01240bb7b55bc63d0f5dcab51daab187d9a27fd4693b75d747779b7246",
+    "editor-full.log": "8c7f04ea5a244d17e7fb7ec7cf9f1600c98f4d17ba94e64ae3bc6218338f9c2d",
+    "editor-tests.log": "d4853d63715a327ae210593c2295175f21f36cac5ae8967d63f52c32b3ee0e34",
+    "funk-soul-1024.png": "af62d7191f84bfc92584891427502303348c37429f6e8f02413ec31213a662d3",
+    "funk-soul-1440.png": "c31cabe00120991ce7549ee4bd001843ce9edeb2068d738aa9497896cb13b211",
+    "installation.json": "b1301f737ef64833336de959410508408e17deeb1f34b4031c55e27496fe02c3",
+    "loaded-identity.json": "47db1fd8ea78089284cb45f8e76d41aad01febfc8701eb3931446d77784be17b",
+    "manifest.json": "cab8473e258bc189ef30d393ee4cf7d64cb8676dadab6a364ee70e1dcade75af",
+    "metal-1024.png": "0377a304ab10963326cac8825422eb5a12c1bf54dfc4559fed895928aa82dd6b",
+    "metal-1440.png": "761139eeb49d7de287640e4da05430d6bc44371989eb9419ca49d6f2cc366655"
+  },
+  "journals": {
+    "CHANGELOG.md": "4e5478943c57c968918567a3af5fe461d2866febb1e7e2916b5a13484a02fef8",
+    "docs/BASS_CAB_DESIGN_2027-01-01.md": "3e7941bb1a74c937859426807f71ad585c4b37f49d649228dc4e0c622d8226c6"
+  },
+  "unverified": "Other unidentified internal/other-machine mirrors remain UNVERIFIED"
+}

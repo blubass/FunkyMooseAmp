@@ -70,7 +70,7 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
       juce::Path shadowPath;
       shadowPath.addEllipse(bodyRect);
 
-      juce::DropShadow ambient(juce::Colours::black.withAlpha(0.72f), 9, {3, 5});
+      juce::DropShadow ambient(juce::Colours::black.withAlpha(0.78f), 10, {4, 6});
       ambient.drawForPath(capGraphics, shadowPath);
 
       juce::DropShadow tight(juce::Colours::black.withAlpha(0.94f), 3, {1, 3});
@@ -82,10 +82,10 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
     const float skirtR = bodyR + 1.2f;
     {
       capGraphics.setGradientFill(juce::ColourGradient(
-          juce::Colour(0xff383a38), cx - bodyR, cy - bodyR,
+          juce::Colour(0xff565b58), cx - bodyR, cy - bodyR,
           juce::Colour(0xff060707), cx + bodyR, cy + bodyR + 4.0f, false));
       capGraphics.fillEllipse(juce::Rectangle<float>(skirtR * 2.0f, skirtR * 2.0f)
-                        .withCentre({cx, cy + 3.5f}));
+                        .withCentre({cx, cy + 5.0f}));
 
       for (int i = 0; i < knurlCount; ++i) {
         const float a =
@@ -95,7 +95,7 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
         const float r1 = bodyR - 0.6f;
         const float r2 = skirtR + 0.6f;
         capGraphics.drawLine(cx + std::cos(a) * r1, cy + std::sin(a) * r1,
-                   cx + std::cos(a) * r2, cy + std::sin(a) * r2 + 2.5f, 1.1f);
+                   cx + std::cos(a) * r2, cy + std::sin(a) * r2 + 4.0f, 1.1f);
       }
     }
 
@@ -106,11 +106,20 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
                                    cx + bodyR * 0.65f, cy + bodyR * 0.7f, false);
       capGrad.addColour(0.35, juce::Colour(0xff343634));
       capGrad.addColour(0.70, juce::Colour(0xff191b1a));
-      capGraphics.setGradientFill(capGrad);
+      // A substantial chamfer around a convex face, rather than a flat disc.
+      juce::ColourGradient chamfer(juce::Colour(0xffa4aaa5),
+          cx - bodyR, cy - bodyR, juce::Colour(0xff060808),
+          cx + bodyR * 0.65f, cy + bodyR, false);
+      chamfer.addColour(0.35, juce::Colour(0xff4a504d));
+      chamfer.addColour(0.65, juce::Colour(0xff121615));
+      capGraphics.setGradientFill(chamfer);
       capGraphics.fillEllipse(bodyRect);
+      const auto face = bodyRect.reduced(3.0f);
+      capGraphics.setGradientFill(capGrad);
+      capGraphics.fillEllipse(face);
 
       // Subtle concentric brushed rings
-      const float capR = bodyR - 3.5f;
+      const float capR = bodyR - 5.0f;
       for (float rr = capR; rr > 4.0f; rr -= 0.85f) {
         capGraphics.setColour(juce::Colours::white.withAlpha(0.028f));
         capGraphics.drawEllipse(
@@ -132,16 +141,29 @@ void FunkyMooseLookAndFeel::drawRotarySlider(
       capGraphics.setGradientFill(rimDark);
       capGraphics.drawEllipse(bodyRect.reduced(0.6f), 1.2f);
 
-      // Subtle top-face specular dome
-      const float domeR = bodyR * 0.55f;
-      juce::ColourGradient dome(juce::Colours::white.withAlpha(0.11f),
-                                cx - bodyR * 0.22f, cy - bodyR * 0.28f,
+      // Continuous convex illumination, with a reflected strip light clipped
+      // to the face. Both are cached; rotation changes only the pointer.
+      juce::ColourGradient dome(juce::Colours::white.withAlpha(0.22f),
+                                cx - bodyR * 0.5f, cy - bodyR * 0.6f,
                                 juce::Colours::transparentWhite,
-                                cx + domeR, cy + domeR, true);
+                                cx + bodyR * 0.8f, cy + bodyR * 0.85f, true);
       capGraphics.setGradientFill(dome);
-      capGraphics.fillEllipse(
-          juce::Rectangle<float>(domeR * 2.0f, domeR * 2.0f)
-              .withCentre({cx - bodyR * 0.12f, cy - bodyR * 0.14f}));
+      capGraphics.fillEllipse(face);
+      {
+        juce::Graphics::ScopedSaveState save(capGraphics);
+        juce::Path clip;
+        clip.addEllipse(face);
+        capGraphics.reduceClipRegion(clip);
+        juce::ColourGradient strip(juce::Colours::transparentWhite,
+            face.getX(), face.getY(), juce::Colours::transparentWhite,
+            face.getRight(), face.getBottom(), false);
+        strip.addColour(0.18, juce::Colours::transparentWhite);
+        strip.addColour(0.28, juce::Colours::white.withAlpha(0.15f));
+        strip.addColour(0.36, juce::Colours::white.withAlpha(0.025f));
+        strip.addColour(0.50, juce::Colours::transparentWhite);
+        capGraphics.setGradientFill(strip);
+        capGraphics.fillRect(face);
+      }
 
       // Recessed inner ring groove
       capGraphics.setColour(juce::Colours::black.withAlpha(0.45f));
