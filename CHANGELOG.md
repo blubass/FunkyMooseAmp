@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 1.43.0 — Release preparation — 2027-01-02
+
+- User authorized merging the current look/bass-fix branch into main and publishing
+  a new release with all macOS/Windows downloads. Chose the next minor 1.43.0;
+  CMake remains the single binary-version source. Existing tags/assets preserved.
+- Includes smoothed DI bass-phase alignment with raw0/Wet100 endpoints and appended
+  PHASE control; old sessions/presets opt in explicitly. Direct Cab choices and
+  the cached, sculpted metal/light UI are included. Known low-blend/custom-IR,
+  listening and historical overload limitations are retained in release notes.
+- Preflight fully read/reconciled six known histories, 3008 complete paths/blob
+  contents/SHA-256; receipt /private/tmp/fm-release-1.43.0-preflight.json,
+  SHA-256 45f5b29f8c19ac8ec05ac3ce28253f93887d79cdd5173354bd7272884f7e65ac.
+  Unknown internal/other-machine mirrors remain UNVERIFIED.
+- Merged main's README publication history into the development branch. The sole
+  CHANGELOG conflict was resolved only after proving the shared entry occurs once
+  and the entire older historical tail is byte-identical; unique records retained.
+- Release workflow retains gated cross-platform validation and a draft-only
+  publisher; updated its notes to the actual new look/DI changes and limits.
+  Fresh head/merge/tag validation, package inspection and publication remain pending.
+- Was hätte ich besser machen können? Keep version, tagged binary provenance and
+  visible release state synchronized; do not treat prior local development tests
+  as fresh cross-platform release evidence.
+
 ## README presentation — 2027-01-02
 
 - Uwe requested the new plugin image on the public GitHub README. Replaced the
@@ -1159,3 +1182,11 @@ Features
 - Sub-octave generator.
 - Cabinet simulation.
 - Standalone / VST3 / AU formats.
+
+### 1.43.0 preparation correction — 2027-01-02
+
+GitHub rejected the initial unpublished push: OAuth lacks `workflow` scope.
+Restored release.yml to the existing gated draft workflow; release notes will be
+set directly on the draft instead. Original local commit e48da7e is retained on
+local branch codex/release-143-workflow-attempt. No expanded credentials requested.
+Only CI tied to the final successfully pushed head will count as release proof.
